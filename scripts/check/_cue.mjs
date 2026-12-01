@@ -10,12 +10,39 @@
 // `getGrid()` returns the beat grid as scripts/sound.mjs loadGrid gives it ({ beats: number[] | null, declared, missing?, unusable?,
 // kickShare? }); `getLocks()` the `cues` of out/cues.json or null. Both are called only once the schedule has cues.
 // W-CUE.mjs (mm check) passes what it reads from disk; timing.mjs passes ctx.grid.
+// With music under the picture (`opts.music`, the story's audio.track) and a usable grid, every scene needs at least two
+// sounds on the beat (`ON_BEAT_MIN`): a sound within 40 ms of a beat at the story's tempo (`opts.bpm`), counted where it
+// plays (its lock's onset, apex or peak, by its anchor; the picture event without a lock). A scene with fewer reads as
+// moving beside the music rather than with it.
 import { rule } from '../lib/rule.mjs';
 import { DRIFT_S, cueEvents, nearest } from '../lib/cues.mjs';
 import { judgeLock } from '../lib/sound-place.mjs';
 import { baselineOf } from './_cue-baseline.mjs';
 
-export function cueVerdict(schedule, getGrid, getLocks = () => null) {
+export const ON_BEAT_MIN = 2;
+
+/** Where a cue sounds: its lock's onset, apex or peak by its anchor, else the picture event. */
+export function soundAt({ l, pictureS }) {
+  const k = l?.lock;
+  if (!k) return pictureS;
+  const at = k.anchor === 'apex' ? k.apexS : k.anchor === 'peak' ? k.peakS : k.anchor === 'end' ? k.endS : k.onsetS;
+  return Number.isFinite(at) ? at : pictureS;
+}
+
+/** Per scene, how many cues sound on a beat of `beatS` seconds whose phase is the grid's first beat. */
+export function onBeatByScene(schedule, pairs, beatS, phase = 0) {
+  const by = new Map((schedule?.scenes ?? []).map((sc) => [sc.id, { scene: sc.id, cues: 0, onBeat: 0 }]));
+  for (const p of pairs) {
+    const row = by.get(p.c.scene);
+    if (!row) continue;
+    row.cues++;
+    const x = ((soundAt(p) - phase) % beatS + beatS) % beatS;
+    if (Math.min(x, beatS - x) <= DRIFT_S + 1e-9) row.onBeat++;
+  }
+  return [...by.values()];
+}
+
+export function cueVerdict(schedule, getGrid, getLocks = () => null, opts = {}) {
   if (schedule?.kind === 'deck') return rule('W-CUE', 'SKIP', { reason: 'deck cues sit on presses, not on a clock with a beat grid' });
   const cues = cueEvents(schedule).filter((c) => c.name !== 'bed');
   if (!cues.length && !cueEvents(schedule).length) return rule('W-CUE', 'SKIP', { reason: 'the schedule has no cues' });
@@ -55,20 +82,26 @@ export function cueVerdict(schedule, getGrid, getLocks = () => null) {
 
   if (!useGrid && !judged) {
     return rule('W-CUE', 'SKIP', { reason: grid.unusable
-      ? `the beat grid is marked usable: false by the kick check (${grid.kickShare != null ? `${Math.round(grid.kickShare * 100)} %` : 'under half'} of its beats land on a kick): cues are not snapped to it`
+      ? `the beat grid is marked usable: false by the kick check (${grid.kickShare != null ? `${Math.round(grid.kickShare * 100)} %` : 'under half'} of its beats land on a kick): cues are not snapped to it. Do not time anything to it: measure where the track's hits fall (fold its strongest onsets over one beat), then write the grid by arithmetic from that phase`
       : 'no beat grid (audio.beats is null): cues are not snapped' });
   }
   const locked = pairs.filter((p) => p.l && Number.isFinite(p.l.lock?.onsetS));
   const baseline = baselineOf(locked.map((p) => p.pictureS), locked.map((p) => p.l.lock.onsetS))
     ?? { status: 'SKIP', reason: 'no sync locks (run `mm sound`): the sound onsets are not known, so no chance baseline' };
-  const extra = { cues: pairs.length, ...(judged ? { judged } : {}), baseline, ...(deliberate.length ? { deliberate } : {}), ...(acknowledged.length ? { acknowledged } : {}) };
-  if (!bad.length && !sync.length) {
+  // the beat: with music, at least two sounds on the beat in every scene
+  const beatS = 60 / (Number(opts.bpm) > 0 ? Number(opts.bpm) : 120);
+  const scenes = opts.music && useGrid ? onBeatByScene(schedule, pairs, beatS, ((grid.beats[0] % beatS) + beatS) % beatS) : [];
+  const offBeat = scenes.filter((r) => r.onBeat < ON_BEAT_MIN);
+  const extra = { cues: pairs.length, ...(judged ? { judged } : {}), baseline, ...(deliberate.length ? { deliberate } : {}), ...(acknowledged.length ? { acknowledged } : {}), ...(scenes.length ? { onBeat: scenes } : {}) };
+  if (!bad.length && !sync.length && !offBeat.length) {
     return rule('W-CUE', 'PASS', { measured: Math.max(0, ...rows.map((r) => Math.abs(r.driftMs))), threshold: DRIFT_S * 1000, ...extra });
   }
   const parts = [];
   if (bad.length) parts.push(`${bad.length} cue${bad.length > 1 ? 's' : ''} more than ${DRIFT_S * 1000} ms from the nearest beat (before snapping)`);
   if (sync.length) parts.push(`${sync.length} sound${sync.length > 1 ? 's' : ''} off the picture: ${sync.map((s) => `${s.cue} at ${s.instant.toFixed(3)} s: ${s.issue}`).join('; ')}`);
-  const first = bad.length ? bad.reduce((a, r) => (Math.abs(r.driftMs) > Math.abs(a.driftMs) ? r : a)) : sync[0];
+  if (offBeat.length) parts.push(`${offBeat.length} scene${offBeat.length > 1 ? 's' : ''} with fewer than ${ON_BEAT_MIN} sounds on the beat while the music plays: ${offBeat.map((r) => `${r.scene} (${r.onBeat} of ${r.cues})`).join(', ')}`);
+  const firstOff = offBeat.length ? (schedule.scenes ?? []).find((sc) => sc.id === offBeat[0].scene) : null;
+  const first = bad.length ? bad.reduce((a, r) => (Math.abs(r.driftMs) > Math.abs(a.driftMs) ? r : a)) : sync.length ? sync[0] : { selector: `[data-scene="${offBeat[0].scene}"]`, instant: firstOff?.start ?? 0 };
   return rule('W-CUE', 'WARN', {
     selector: first.selector, instant: first.instant, measured: bad.length ? Math.abs(first.driftMs) : null, threshold: DRIFT_S * 1000,
     reason: parts.join('; '), ...(bad.length ? { drifts: bad } : {}), ...(sync.length ? { sync } : {}), ...extra,

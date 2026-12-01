@@ -9,6 +9,8 @@ import { trackedPieces } from './_tracked.mjs';
 import { loadPatterns, loadRules, patternsBaseOf } from '../../scripts/check.mjs';
 import { floorsFor } from '../../scripts/check/_lib.mjs';
 import { cueVerdict } from '../../scripts/check/_cue.mjs';
+import { hasMusic } from '../../scripts/check/W-DEAD.mjs';
+import { voicedTrack } from '../../scripts/check/W-ANCHOR.mjs';
 import { loadGrid } from '../../scripts/sound.mjs';
 import { resolveStory, forFormat, schedule as buildSchedule, addImplicitPlays } from '../../runtime/kit/schedule.js';
 
@@ -49,7 +51,7 @@ export async function prepare(rel, { story } = {}) {
     const patterns = await loadPatterns(s, patternsBase);
     const schedule = buildSchedule(s, style, { patterns });
     out[f] = {
-      dir, root: ROOT, story: s, rawStory: raw, style, kind: written.kind, format: f, formats: written.formats, floors: floorsFor(written.kind, f),
+      dir, root: ROOT, voiced: voicedTrack(dir, s), story: s, rawStory: raw, style, kind: written.kind, format: f, formats: written.formats, floors: floorsFor(written.kind, f),
       schedule, patterns, patternsBase, page: null, mm: null, meta: null, errors: [], requests: [], server: null, browser: null, sub: null, mountError: null, cache: {},
     };
   }
@@ -68,7 +70,7 @@ export async function snapshotFromRules(ids = SNAPSHOT_IDS) {
     for (const [f, ctx] of Object.entries(await prepare(rel))) {
       const rows = [];
       // W-CUE also reads out/cues.json, a local build's output: the snapshot is the verdict from the schedule alone, on any checkout
-      for (const r of rules) for (const row of [r.id === 'W-CUE' ? cueVerdict(ctx.schedule, () => loadGrid(ctx.dir, ctx.story)) : await r.run(ctx)].flat().filter(Boolean)) rows.push(row);
+      for (const r of rules) for (const row of [r.id === 'W-CUE' ? cueVerdict(ctx.schedule, () => loadGrid(ctx.dir, ctx.story), () => null, { music: hasMusic(ctx.story, ctx.voiced), bpm: ctx.story?.audio?.bpm }) : await r.run(ctx)].flat().filter(Boolean)) rows.push(row);
       out[rel][f] = stripRoot(rows);
     }
   }

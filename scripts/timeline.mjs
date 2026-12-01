@@ -31,6 +31,7 @@ import { loadGrid } from './sound.mjs';
 import { addImplicitPlays, forFormat, resolveStory, schedule as buildSchedule } from '../runtime/kit/schedule.js';
 import { timelineModel } from './studio/model.js';
 import { TIMING_IDS, timingRules } from './check/timing.mjs';
+import { voicedTrack } from './check/W-ANCHOR.mjs';
 import { beatsOf } from './lib/cues.mjs';
 import { ChangedSince, EditRefused, ExportRunning, NoReceipt, SchemaRefused, StaleVersion, Unreadable, Unwritable, editStory, readStory, undoReceipt } from './lib/story-edit.mjs';
 
@@ -104,7 +105,7 @@ async function verdicts(dir, story, style, formats) {
   const out = [];
   for (const format of formats) {
     const { resolved, schedule } = await scheduleOf(dir, story, style, format);
-    const rows = await timingRules({ schedule, story: resolved, style, grid: loadGrid(dir, resolved) });
+    const rows = await timingRules({ schedule, story: resolved, style, grid: loadGrid(dir, resolved), voiced: voicedTrack(dir, resolved) });
     for (const id of TIMING_IDS) {
       const mine = rows.filter((r) => r.id === id);
       if (!mine.length) continue;

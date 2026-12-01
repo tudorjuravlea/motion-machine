@@ -26,6 +26,7 @@ import { versionOf } from './lib/story-version.mjs';
 import { journalHead } from './lib/story-edit.mjs';
 import { resolveStory, forFormat, schedule as buildSchedule, addImplicitPlays } from '../runtime/kit/schedule.js';
 import { contractError, floorsFor, refsOf, sample, isWithin } from './check/_lib.mjs';
+import { voicedTrack } from './check/W-ANCHOR.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const RULES_DIR = join(HERE, 'check');
@@ -157,7 +158,7 @@ export async function runCheck(dir, { formats, format, sub = null, browser, serv
         if (Math.abs(mine - theirs) > 1e-6) { await piece.close(); throw new SetupError(`the gate's schedule (${mine}) disagrees with the kit's (${theirs}); patterns base ${relative(ROOT, patternsBase)}`); }
       }
       const ctx = {
-        dir, root: ROOT, story: per[fmt].story, rawStory: per[fmt].rawStory, style, kind: story.kind, format: fmt, formats: fmts, floors: floorsFor(story.kind, fmt),
+        dir, root: ROOT, voiced: voicedTrack(dir, per[fmt].story), story: per[fmt].story, rawStory: per[fmt].rawStory, style, kind: story.kind, format: fmt, formats: fmts, floors: floorsFor(story.kind, fmt),
         schedule: per[fmt].schedule, patterns: per[fmt].patterns, patternsBase, page: piece?.page ?? null, mm: piece?.mm ?? null, meta, errors: piece?.errors ?? [],
         requests, server, browser, sub, mountError, cache: {},
       };

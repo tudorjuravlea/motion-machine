@@ -33,7 +33,7 @@ is, what rules it obeys and, above all, what nobody verified (AXIOMS.md AXIOM 8)
 |---|---|---|
 
 ## H- rules applied
-H-HOOK … H-REF: one line each on how it was applied, or "not applicable" with the reason.
+H-HOOK … H-REF, H-BEAT and H-SOUND: one line each on how it was applied, or "not applicable" with the reason. With music, say how the sync and the stillness were measured (the sounds on the beat per scene; the longest still stretch of the exported film).
 
 ## Named gaps
 <what no pattern could do, the stand-in used, where it is recorded (the piece folder's `gaps.md`)>

@@ -31,7 +31,7 @@ import { rule } from '../lib/rule.mjs';
 import { cueEvents } from '../lib/cues.mjs';
 import { EPS, round, words } from './_pure.mjs';
 import { cueVerdict } from './_cue.mjs';
-import gDead, { keyframes, WINDOW_S as DEAD_S } from './W-DEAD.mjs';
+import gDead, { keyframes, hasMusic, WINDOW_S as DEAD_S } from './W-DEAD.mjs';
 import gLength from './W-LENGTH.mjs';
 import gQuiet from './W-QUIET.mjs';
 import wRead, { readingOf, lineFloor, sceneNeed, lineEnd } from './W-READ.mjs';
@@ -47,7 +47,7 @@ function wCue(ctx) {
   if (ctx.grid == null && ctx.story?.audio?.beats && ctx.schedule?.kind !== 'deck' && cueEvents(ctx.schedule).length) {
     return rule('W-CUE', 'SKIP', { reason: `the beat grid (${ctx.story.audio.beats}) was not passed in ctx.grid` });
   }
-  return cueVerdict(ctx.schedule, () => ctx.grid ?? { beats: null, declared: false });
+  return cueVerdict(ctx.schedule, () => ctx.grid ?? { beats: null, declared: false }, () => null, { music: hasMusic(ctx.story, ctx.voiced), bpm: ctx.story?.audio?.bpm });
 }
 
 const RUN = { 'W-DEAD': gDead, 'W-LENGTH': gLength, 'W-QUIET': gQuiet, 'W-READ': wRead, 'W-PACE': wPace, 'W-HOLD': wHold, 'W-CUE': wCue, 'W-FADE-ONLY': wFadeOnly, 'W-ASK': wAsk };
