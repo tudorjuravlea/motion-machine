@@ -212,14 +212,14 @@ audio not heard, names and dates needing a second read, any face, any ban lifted
 - [ ] **H-HOOK** strongest image first, finished at frame 0, never a logo
 - [ ] **H-ONE** one idea per press; a figure alone in its press
 - [ ] **H-INFO** every movement carries information
-- [ ] **H-STILL** stillness after a big moment
+- [ ] **H-STILL** stillness after a big moment; with music, a bar at most: fill the wait on the rhythm or cut to the next action
+- [ ] **H-BEAT** with music, at least two moves per scene land on the beat (their impact, with the sound on it); check a detected grid against the track's real hits
 - [ ] **H-FILL** content between the header row and just above mid-frame
 - [ ] **H-FACTS** every number cites a story fact with a source
 - [ ] **H-FACES** no face without consent
 - [ ] **H-LAST** the final rest is the line to remember
 - [ ] **H-REF** a reference gives its grammar, never its content
-- [ ] **H-SOUND** the largest motion event of each scene carries a cue (`riser` and
-  `swipe` end on the beat)
+- [ ] **H-SOUND** the largest motion event of each scene carries a cue (`riser`, `swipe` end on the beat); one discrete sound per element, takes varied; soft but never masked by the music
 
 ## Pitfalls and read-first
 

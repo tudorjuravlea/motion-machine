@@ -19,24 +19,40 @@ const cache = new WeakMap();
 // notebook is 2 wide), rise (up, scene units), back (the camera's distance, 1 is the standard one), fill 0 to 1 (the camera goes
 // from its standard place to square in front of the screen, which then covers the canvas), alpha (0 to 1).
 // In the pose a move ends on, "key:value@a-b" moves that key during that part of the beat's time (0 to 1), eased inside it.
+// A key may be written more than once, each with its own part ("lid:1@0-0.1 lid:0@0.8-0.9" opens the lid, then shuts it):
+// the parts run in the order written, each easing from where the one before left the key; the last value is the rest.
 const POSE = { lid: 1, turn: 0, x: 0, rise: 0, back: 1, fill: 0, alpha: 1 };
 export function poseOf(text, base = POSE) {
-  const out = { ...base }, when = {};
+  const out = { ...base }, when = {}, steps = {};
   for (const part of String(text ?? '').trim().split(/\s+/).filter(Boolean)) {
     const m = /^([a-z]+):(-?\d*\.?\d+)(?:@(\d*\.?\d+)-(\d*\.?\d+))?$/.exec(part);
     if (!m || !(m[1] in POSE)) continue;
     out[m[1]] = Number(m[2]);
-    if (m[3] != null) when[m[1]] = [Number(m[3]), Number(m[4])];
+    if (m[3] != null) {
+      when[m[1]] = [Number(m[3]), Number(m[4])];
+      (steps[m[1]] ??= []).push([Number(m[3]), Number(m[4]), Number(m[2])]);
+    }
   }
-  return { pose: out, when };
+  return { pose: out, when, steps };
 }
+const part = (s, t0, t1) => smoothstep01(t1 > t0 ? (s - t0) / (t1 - t0) : s >= t1 ? 1 : 0);
 /** The pose at s (0 to 1 of the beat's time) on the way from `from` to `to`. */
 export function poseAt(from, to, s) {
-  const a = poseOf(from).pose, { pose: b, when } = poseOf(to, a);
+  const a = poseOf(from).pose, { pose: b, when, steps } = poseOf(to, a);
   const out = {};
   for (const k of Object.keys(POSE)) {
+    if (steps[k]?.length > 1) {
+      let v = a[k];
+      for (const [t0, t1, target] of steps[k]) {
+        if (s <= t0) break;
+        v += (target - v) * part(s, t0, t1);
+        if (s < t1) break;
+      }
+      out[k] = v;
+      continue;
+    }
     const [t0, t1] = when[k] ?? [0, 1];
-    out[k] = a[k] + (b[k] - a[k]) * smoothstep01(t1 > t0 ? (s - t0) / (t1 - t0) : s >= t1 ? 1 : 0);
+    out[k] = a[k] + (b[k] - a[k]) * part(s, t0, t1);
   }
   return out;
 }
@@ -149,7 +165,7 @@ export default {
   params: {
     move: { type: 'enum(hero|turntable|still|showcase|pose)', default: 'hero', meaning: 'hero turns from the side to facing while the lid opens, then sways; turntable turns slowly the whole time; still holds a slight angle; showcase starts with the back to the viewer and makes a slow half-turn to face it, then holds; pose travels from the pose in `from` to the one in `to` and holds it, in a deck too' },
     from: { type: 'string', default: '', meaning: 'pose: where it starts, as "key:value …": lid 0 (shut) to 1 (open), turn (radians), x (sideways, the notebook is 2 wide), rise, back (camera distance, 1 is standard), fill 0 to 1 (the camera square in front of the screen, the screen covering the canvas), alpha; a key left out is lid 1, back 1, alpha 1, the others 0' },
-    to: { type: 'string', default: '', meaning: 'pose: where it ends and rests; a key left out stays as in `from`; "key:value@a-b" moves that key during that part of the beat\'s time (lid:1@0-0.5 opens the lid in the first half)' },
+    to: { type: 'string', default: '', meaning: 'pose: where it ends and rests; a key left out stays as in `from`; "key:value@a-b" moves that key during that part of the beat\'s time (lid:1@0-0.5 opens the lid in the first half); a key written again with another window runs after it (lid:1@0-0.1 lid:0@0.8-0.9 opens, then shuts)' },
     status: { type: 'enum(auto|true|false)', default: 'auto', meaning: 'the menu bar (menu items, wifi, battery, time) drawn across the top of the screen: auto shows it on a bare screen and a captured page, and leaves it to a recording or a still, which carry their own' },
     statusTime: { type: 'string', default: '10:00', meaning: 'the time in the menu bar' },
     browser: { type: 'enum(auto|true|false)', default: 'auto', meaning: 'a browser window around the screen picture (three dots, back and forward, an address pill): auto shows it for a captured page, not for a recording or a still' },

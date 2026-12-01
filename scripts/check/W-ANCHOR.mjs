@@ -35,6 +35,12 @@ export function occurrences(words, phrase) {
   return out;
 }
 
+/** Is audio.track a voice: does its `<basename>.words.json` sit beside it? Node only; passed to the timing rules as ctx.voiced. */
+export function voicedTrack(dir, story) {
+  const track = story?.audio?.track;
+  return !!track && existsSync(join(dir, dirname(track), `${basename(track, extname(track))}.words.json`));
+}
+
 /** The film's words as [{ text, start, end }] on the film's clock, and where they came from: { words, source } or { words: null, why }. */
 export function wordsOf(dir, story) {
   const edit = story.footage?.asset ? join(dir, story.footage.asset, 'edit.json') : null;

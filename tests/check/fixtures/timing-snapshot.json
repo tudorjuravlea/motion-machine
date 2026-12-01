@@ -3257,10 +3257,13 @@
   "16x9": [
    {
     "id": "W-DEAD",
-    "status": "PASS",
+    "status": "WARN",
     "evidence": {
+     "instant": 14,
      "measured": 4,
-     "threshold": 4
+     "threshold": 2,
+     "music": true,
+     "reason": "nothing arrives, leaves, cuts or moves from 14s to 18s while the music plays (one bar at 120 BPM is 2 s)"
     }
    },
    {
@@ -3332,15 +3335,60 @@
    },
    {
     "id": "W-CUE",
-    "status": "PASS",
+    "status": "WARN",
     "evidence": {
-     "measured": 1,
+     "selector": "[data-scene=\"intro\"]",
+     "instant": 0,
+     "measured": null,
      "threshold": 40,
+     "reason": "6 scenes with fewer than 2 sounds on the beat while the music plays: intro (0 of 0), how (0 of 0), strong-a (1 of 1), snap-a (1 of 1), bed-a (0 of 0), loud-a (1 of 1)",
      "cues": 8,
      "baseline": {
       "status": "SKIP",
       "reason": "no sync locks (run `mm sound`): the sound onsets are not known, so no chance baseline"
-     }
+     },
+     "onBeat": [
+      {
+       "scene": "intro",
+       "cues": 0,
+       "onBeat": 0
+      },
+      {
+       "scene": "how",
+       "cues": 0,
+       "onBeat": 0
+      },
+      {
+       "scene": "grid-a",
+       "cues": 3,
+       "onBeat": 3
+      },
+      {
+       "scene": "strong-a",
+       "cues": 1,
+       "onBeat": 1
+      },
+      {
+       "scene": "snap-a",
+       "cues": 1,
+       "onBeat": 1
+      },
+      {
+       "scene": "bed-a",
+       "cues": 0,
+       "onBeat": 0
+      },
+      {
+       "scene": "loud-a",
+       "cues": 1,
+       "onBeat": 1
+      },
+      {
+       "scene": "end-a",
+       "cues": 2,
+       "onBeat": 2
+      }
+     ]
     }
    },
    {

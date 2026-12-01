@@ -28,6 +28,23 @@ The heuristics the skill applies and the reviewer checks, with the reasoning beh
 - After the slam, the count-up or the reveal, hold so the moment lands before anything else moves
 - Hold two to three seconds after a new figure appears, and a fraction of a second before a key result
 - Asymmetric timing: a deliberate build is slow and linear, a resolution is fast and eased-out
+- With music, stillness lasts a bar at most: when the beat keeps going and nothing moves, the film reads as stuck, not as a held moment. Fill the wait with something on the rhythm (a checklist that pops in item by item, a picture, a move landing on a beat) or cut to the next action on the beat; only the end card holds longer (W-DEAD: one bar under music, plus the quiet tail on the last frame)
+- Measure stillness on the exported film (the difference between frames), not in the story: a screen that types slowly or a reply that streams reads as still
+
+## H-BEAT: with music, the picture moves on the beat
+
+- A film with a music track is timed to that track: every scene lands at least two moves on the beat, with their sounds (W-CUE counts them per scene)
+- On the beat means the impact is on the beat: a sprung arrival lands about 0.13 s after it starts, so start it a sixteenth early and place its sound on the impact; scenes start on beats, and the clicks inside a recorded screen are timed to the grid too
+- A detected grid is a guess until checked: when `mm beats` marks a grid not usable, measure where the track's own hits fall (fold its strongest onsets over one beat) and write the grid from that phase; a stock track can sit a sixteenth off the grid a detector names, and then every move falls between its hits
+- Choose music with a pulse the motion can follow (a stomp, claps); a pad that only swells gives the picture nothing to land on
+- Measure the sync on the mix, not by eye: each sound's onset, or a swoosh's apex, against the beats
+
+## H-SOUND: a sound belongs to an element, and it is heard
+
+- One discrete sound per element, on its own motion: a short swoosh for what travels, a pop or a click for what lands; vary the takes so neighbours never sound alike; never one swoosh on everything, never notes that climb from item to item
+- Effects sit over the music softly but audibly: never masked by it (W-AUDIBLE); when the beat's loudest hit covers a small sound, give that moment a travel sound or move it off the hit
+- A director's own licensed sample library is used before synthesis when it is offered; each sample carries its licence record
+- The largest motion of each scene carries a cue
 
 ## H-FILL: use the frame
 
@@ -75,6 +92,6 @@ The heuristics the skill applies and the reviewer checks, with the reasoning beh
 | 5. stagger span at most 0.5 s; first tween at least 0.1 s after the cut | W-STAGGER |
 | 6. at most two tweens per scene share an ease; at least three distinct eases | not yet a rule |
 | 7. ambient amplitude at most 20 % of primary; text scale within 5 % | W-AMBIENT |
-| 8. dead zone over 1 s, overlap over 30 %, off-frame element | W-DEAD (4 s window), G-OVERLAP (any overlap), G-EDGE |
+| 8. dead zone over 1 s, overlap over 30 %, off-frame element | W-DEAD (4 s window; one bar while a music track plays), G-OVERLAP (any overlap), G-EDGE |
 | 9. one caption group at a time, within the style's words-per-group range | W-CAPTION |
 | 10. effect peaks 6-8 dB over the bed, cues per 10 s in range, at most two at once, fades present | not yet a rule in the ledger; W-CUE, G-PEAK and W-LOUDNESS cover beat drift, clipping and loudness only |

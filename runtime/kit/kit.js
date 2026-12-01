@@ -258,13 +258,18 @@ async function mountInner({ story, style, root, patternsBase }) {
   // restore() removes whatever a pattern appended. A layer the kit draws itself (data-mm-own: a
   // screen layer) is lifted out first and put back into the restored markup, so patterns' DOM is
   // undone while the layer's decoded pictures stay.
+  // An element may hold more than one screen (two recordings side by side): each layer goes back into
+  // the screen it came from, by its place among the element's screens.
+  const homeOf = (el, own) => { const screens = [...el.querySelectorAll('[data-screen]')]; return own.map((l) => screens.indexOf(l.closest('[data-screen]'))); };
+  const putBack = (el, own, homes) => { const screens = [...el.querySelectorAll('[data-screen]')]; own.forEach((l, i) => (screens[homes[i]] ?? screens[0] ?? el).append(l)); };
   const snapshots = [...managed].map((el) => {
     const own = [...el.querySelectorAll('[data-mm-own]')];
+    const homes = homeOf(el, own);
     const nested = [...managed].some((m) => m !== el && el.contains(m));
     for (const l of own) l.remove();
     const html = nested ? null : el.innerHTML;
-    for (const l of own) (el.querySelector('[data-screen]') ?? el).append(l);
-    return { el, style: el.getAttribute('style'), html, kids: nested ? [...el.childNodes] : null, own: nested ? [] : own };
+    putBack(el, own, homes);
+    return { el, style: el.getAttribute('style'), html, kids: nested ? [...el.childNodes] : null, own: nested ? [] : own, homes: nested ? [] : homes };
   });
   const keeps = [...stage.querySelectorAll('[data-keep]')].map((el) => {
     const sc = el.closest('[data-scene]');
@@ -777,7 +782,7 @@ function restore() {
     if (s.html == null) continue;
     for (const l of s.own) l.remove();
     if (s.el.innerHTML !== s.html) s.el.innerHTML = s.html;
-    for (const l of s.own) (s.el.querySelector('[data-screen]') ?? s.el).append(l);
+    { const screens = [...s.el.querySelectorAll('[data-screen]')]; s.own.forEach((l, i) => (screens[s.homes[i]] ?? screens[0] ?? s.el).append(l)); }
   }
 }
 
