@@ -47,8 +47,8 @@ output go in `pieces/<id>/capture/` or a git-ignored folder, never in the shippe
    taste call when there is more than one honest way.
 6. **Write before you change.** A note goes into `defects.md` with its timecode before anything is
    edited; every call goes into `direction-log.md` as a quotation from the director.
-7. **Honest reporting** (AXIOMS.md AXIOM 8). A rule that did not run is SKIP, a warning is read and
-   answered, a threshold is never loosened to pass a piece, the handover lists what nobody verified.
+7. **Honest reporting** (AXIOMS.md AXIOM 8; what counts as proof: `references/evidence.md`). A rule that did not run is SKIP, a
+   warning is read and answered, a threshold is never loosened to pass a piece, the handover lists what nobody verified.
 8. **Escalate, do not improvise** (AXIOMS.md AXIOM 14). A missing fact is a question; a missing
    pattern is a named gap; a brief too long for its duration gets a re-scope.
 9. **A device only when the viewer must see the product in use**. An idea, a number or a
@@ -243,7 +243,7 @@ audio not heard, names and dates needing a second read, any face, any ban lifted
 - `references/gates.md`: each gate. `references/archetypes.md`: the treatment (incl. stills-first demo, reel).
   `references/beat-sheet.md`: `story.json`. `references/patterns-cheatsheet.md`: any pattern.
   `references/on-brand.md`: gate 3, a param set twice, `mm gen`. `references/handover.md`: gate 7. `references/material.md`: a transcript, caption, file name or captured page.
-  `references/direction-log.md`, `references/defects-ledger.md`: first entry, notes. `references/pitfalls.md`: gate 2, any fail or warning.
+  `references/direction-log.md`, `references/defects-ledger.md`: first entry, notes. `references/pitfalls.md`: gate 2, any fail or warning. `references/evidence.md`: closing gates 4 to 7, any "checked", "looked at" or "heard".
 - Repository root, read when named: `references/pacing.md` (holds, reading time, short-form bands, word reveals),
   `references/transitions.md` (cuts), `references/springs.md` (a motion style), `references/sound.md`
   (cues, loudness, a bed under a voice), `references/bans.md` (a generic look, data restraint), `references/principles.md` (H- rules),

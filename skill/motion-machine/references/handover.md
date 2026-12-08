@@ -63,6 +63,7 @@ Director: <name>, <date> · or · pending
 
 ## Rules
 
+- Each line of the handover names its proof as `references/evidence.md` defines it.
 - Do not write the handover while the last edit is newer than the last check: the `journal` in `out/check.json`
   must be the id of the last receipt in `out/studio/journal.jsonl` (none in both when the story was never edited
   through the journal). Otherwise run `mm check` again first. State the check's `journal` and the story `version`

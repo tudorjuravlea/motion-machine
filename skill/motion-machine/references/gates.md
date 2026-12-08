@@ -2,7 +2,7 @@
 
 Read when: at the start of each gate. Gate N closes round N (SPEC.md §11), and the order never
 changes. A gate is passed once the director has answered what was shown, in words that can be
-quoted in `direction-log.md`.
+quoted in `direction-log.md`. What counts as proof at any gate: `references/evidence.md`.
 
 | Gate | Starts from | You prepare | The director sees | The director answers | The log row records |
 |---|---|---|---|---|---|
