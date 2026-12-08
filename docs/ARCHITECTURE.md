@@ -137,10 +137,12 @@ schedule and the story (`scripts/check/timing.mjs`) also run live in the studio.
 
 Folder: `scripts/stills.mjs`, `scripts/export.mjs`, `scripts/sound.mjs`, `scripts/review.mjs`,
 `scripts/beats.mjs`, `scripts/lib/standalone.mjs`. Contract: [SPEC §8](../SPEC.md#8-cli) and
-[SPEC §9](../SPEC.md#9-sound). Tests: `tests/cli/stills.test.mjs`, `tests/cli/export.test.mjs`,
+[SPEC §9](../SPEC.md#9-sound). Tests: `tests/cli/stills.test.mjs`, `tests/stills-at.test.mjs`,
+`tests/cli/stills-at.test.mjs`, `tests/cli/export.test.mjs`,
 `tests/cli/deck-export.test.mjs`, `tests/sound/`, `tests/cli/review.test.mjs`.
 
-`stills` photographs every rest and mid-entrance onto contact sheets, including a phone-width one.
+`stills` photographs every rest and mid-entrance onto contact sheets, including a phone-width one;
+`--at` or `--count` photographs chosen instants instead, onto `out/at.png` with a map of its tiles in `out/at.json`.
 `export` refuses to run while the check fails, did not finish or judged another version of the
 story (`--force` stamps the file `UNCHECKED`); otherwise it seeks every frame, pipes PNGs to ffmpeg
 in order, and for a deck also writes a standalone folder, a handout and a walkthrough. With

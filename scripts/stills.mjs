@@ -1,16 +1,20 @@
 // mm stills [piece] [--format 16x9]: every rest, every mid-entrance, a 12-frame strip through each
 // move, a contact sheet and a phone-width sheet (SPEC §8).
 //   out/stills/*.png · out/stills/strip-*.png · out/stills/stills.json · out/contact.png · out/phone.png
+// mm stills [piece] --at 0,2.5,9 | --count 6: the instants asked for and nothing else (SPEC §8).
+//   out/at/NN-<t>.png · out/at.png · out/at.json (each tile's instant, scene and place in out/at.png)
 // `photograph` is shared with pattern-stills.mjs.
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { openPiece, framePng } from './lib/browser.mjs';
 import { composeSheet } from './lib/sheet.mjs';
-import { resolvePiece, runMain, slug } from './lib/cli.mjs';
+import { UsageError, resolvePiece, runMain, slug } from './lib/cli.mjs';
 
 export const PHONE_TILE = 378;
 export const STRIP_FRAMES = 12;
+/** The most instants one `--at` or `--count` run photographs: one sheet a reader can still take in. */
+export const AT_MAX = 24;
 
 const r3 = (x) => Math.round(x * 1000) / 1000;
 const pad = (n) => String(n).padStart(2, '0');
@@ -95,9 +99,95 @@ export async function stills(dir, { format } = {}) {
   }
 }
 
+/**
+ * The instants `--at` (a comma-separated list) or `--count` (that many, evenly spread, both ends
+ * included) asks for: seconds of a film or loop, presses of a deck. `--at` keeps the order typed and
+ * may name a part-way press; `--count` on a deck lands on whole presses, each once, since a deck rests
+ * only there (SPEC §10). A request that cannot be met throws a UsageError. Without `sched` (kind,
+ * duration, presses) only the request itself is judged, which needs no piece.
+ */
+export function instantsOf({ at, count }, sched) {
+  if (at !== undefined && count !== undefined) throw new UsageError('--at and --count are two ways to choose the instants: give one');
+  const deck = sched?.kind === 'deck', end = sched ? (deck ? sched.presses : sched.duration) : Infinity;
+  if (count !== undefined) {
+    const n = /^\d+$/.test(count) ? Number(count) : NaN;
+    if (!(n >= 2 && n <= AT_MAX)) throw new UsageError(`--count takes a whole number from 2 to ${AT_MAX}, not "${count}"`);
+    return sched ? [...new Set(Array.from({ length: n }, (_, i) => (deck ? Math.round((i * end) / (n - 1)) : r3((i * end) / (n - 1)))))] : null;
+  }
+  const typed = String(at).split(',').map((s) => s.trim());
+  const bad = typed.find((s) => !/^\d+(\.\d+)?$/.test(s));
+  if (bad !== undefined) throw new UsageError(`--at takes numbers separated by commas (seconds, or presses for a deck), not "${bad}"`);
+  if (typed.length > AT_MAX) throw new UsageError(`--at takes at most ${AT_MAX} instants, not ${typed.length}`);
+  const ts = typed.map(Number), past = ts.find((t) => t > end);
+  if (past !== undefined) throw new UsageError(`--at ${past} is past the end of the piece (${end} ${deck ? 'presses' : 's'})`);
+  return ts;
+}
+
+/** The id of the scene `t` belongs to, or null: a film scene owns [start, end), a deck scene the presses (start, end], as the kit draws them. */
+export function sceneAt(sched, t) {
+  return (sched.scenes ?? [])[ownerAt(sched, t)]?.id ?? null;
+}
+const ownerAt = (sched, t) => {
+  const sc = sched.scenes ?? [];
+  if (sched.kind === 'deck') return t === 0 ? 0 : sc.findIndex((s) => Math.ceil(t) > s.start && Math.ceil(t) <= s.end);
+  const i = sc.findIndex((s) => t >= s.start && t < s.end);
+  return i < 0 ? sc.length - 1 : i;
+};
+
+/** The id of the scene still leaving at `t`, or null: while a timed cut plays the kit draws the scene before it too (SPEC §6). */
+export function leavingAt(sched, t) {
+  const sc = sched.scenes ?? [], i = ownerAt(sched, t), d = sc[i]?.cut?.d ?? 0;
+  if (i < 1 || !(d > 0)) return null;
+  const n = Math.ceil(t);
+  const cutting = sched.kind === 'deck' ? n === sc[i].start + 1 && (t - (n - 1)) * sched.pressLengths[n] < d : t < sc[i].start + d;   // the kit's own comparisons
+  return cutting ? sc[i - 1].id : null;
+}
+
+/**
+ * `--at` / `--count`: photographs the instants asked for into out/at/, composes out/at.png and writes
+ * out/at.json, whose `bounds` are the places the sheet's own layout gave its tiles. The regular stills are not touched.
+ */
+export async function stillsAt(dir, { format, at, count } = {}) {
+  instantsOf({ at, count });   // a bad request is refused before a browser exists
+  const opened = await openPiece(dir, { format });
+  try {
+    const sched = await opened.page.evaluate(() => {
+      const s = window.mm.schedule;
+      return { kind: s.kind, duration: s.duration ?? null, presses: s.presses ?? null, scenes: s.scenes.map(({ id, start, end, cut }) => ({ id, start, end, cut: { d: cut.d } })), pressLengths: s.pressLengths ?? null };
+    });
+    const deck = sched.kind === 'deck';
+    const outDir = join(dir, 'out'), frames = join(outDir, 'at');
+    const tiles = [];
+    for (const [i, t] of instantsOf({ at, count }, sched).entries()) {
+      const scene = sceneAt(sched, t), leaving = leavingAt(sched, t);
+      tiles.push({ index: i + 1, t, scene, leaving, label: `${deck ? `press ${t}` : `${t}s`}${scene ? ` · ${leaving ? `${leaving} → ` : ''}${scene}` : ''}`, file: `out/at/${pad(i + 1)}-${slug(t)}.png`, png: await framePng(opened.page, t) });
+    }
+    const sheet = await composeSheet(tiles, { columns: 4, tileWidth: 480, browser: opened.browser });
+    rmSync(frames, { recursive: true, force: true });
+    mkdirSync(frames, { recursive: true });
+    for (const t of tiles) writeFileSync(join(dir, t.file), t.png);
+    writeFileSync(join(outDir, 'at.png'), sheet.png);
+    const summary = {
+      piece: opened.story.id, format: opened.format, kind: sched.kind,
+      sheet: { file: 'out/at.png', width: sheet.width, height: sheet.height },
+      tiles: tiles.map(({ png, ...t }, i) => (({ x, y, w, h }) => ({ ...t, bounds: { x, y, width: w, height: h } }))(sheet.tiles[i])),
+    };
+    writeFileSync(join(outDir, 'at.json'), JSON.stringify(summary, null, 2) + '\n');
+    return summary;
+  } finally {
+    await opened.close();
+  }
+}
+
 runMain(import.meta, async () => {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { format: { type: 'string' } } });
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { format: { type: 'string' }, at: { type: 'string' }, count: { type: 'string' } } });
   const dir = resolvePiece(positionals[0]);
+  if (values.at !== undefined || values.count !== undefined) {
+    const a = await stillsAt(dir, values);
+    console.log(`stills: ${a.tiles.length} ${a.tiles.length === 1 ? 'instant' : 'instants'} (${a.format})`);
+    console.log(['out/at.png', 'out/at.json', ...a.tiles.map((t) => t.file)].map((f) => `  ${join(dir, f)}`).join('\n'));
+    return 0;
+  }
   const s = await stills(dir, { format: values.format });
   console.log(`stills: ${s.rests} rests, ${s.midEntrances} mid-entrances, ${s.strips} strips (${s.format})`);
   console.log(`  ${join(dir, 'out/contact.png')}\n  ${join(dir, 'out/phone.png')}`);
