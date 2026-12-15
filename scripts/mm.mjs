@@ -23,7 +23,7 @@ const SOUND_SUBS = { mine: 'sound-mine.mjs', clone: 'sound-clone.mjs', find: 'so
 const GROUPS = {
   pattern: { lint: 'pattern-lint.mjs', stills: 'pattern-stills.mjs' },   // `list` is built in
   brand: { init: 'brand-init.mjs', onboard: 'brand-onboard.mjs', sheet: 'brand-sheet.mjs', set: 'brand-onboard.mjs', font: 'brand-onboard.mjs', logo: 'brand-onboard.mjs', capture: 'capture-brand.mjs', mascot: 'mascot-import.mjs' },   // onboard, set, font and logo are one script
-  motion: { capture: 'capture-motion.mjs' },
+  motion: { capture: 'capture-motion.mjs', compare: 'compare-motion.mjs' },
   style: { compose: 'compose.mjs', 'export-designmd': 'export-designmd.mjs', 'export-motion': 'export-motion.mjs' },
   skill: { new: 'skill-new.mjs' },
   media: { prep: 'media-prep.mjs', grade: 'media-grade.mjs', trim: 'media-trim.mjs', frame: 'media-frame.mjs', layers: 'media-layers.mjs' },

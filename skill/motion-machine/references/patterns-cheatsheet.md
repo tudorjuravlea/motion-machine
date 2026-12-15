@@ -434,7 +434,8 @@ Each line in `ui/annotate` and `ui/exchange` means one thing: a thin solid leade
   length. Use it as the rhythm for the beat sheet: keep each part's role, write new words, pictures and look, and
   anchor every beat to a phrase of the new script, never to the reference's times. Nothing of the reference's
   content is kept and none may be reused (H-REF): no sentence, person, voice, product, joke, logo or frame. For
-  its motion (cut kinds, entrance tempo) use `mm motion capture`.
+  its motion (cut kinds, entrance tempo) use `mm motion capture`, and after the export `mm motion compare --ref <video> --film <video>`
+  to see, row by row, where the film's cuts and arrivals differ from the reference's (pitfall 25).
   To dub a recording into another language: `mm footage dub <words.json> --to en` writes `dub.json`, the
   original's sentences as lines. Write each line's `say` from the original text (never from another
   translation), make one sound file per line at its `file` (a recorded voice, or `mm gen voice`, which is paid
