@@ -217,3 +217,31 @@ scene's length from the audio file's own duration, rounded up to a whole frame, 
 word times only for what happens inside the scene. When lines are joined into one track, join
 them decoded and encode once: each encoded file carries its own padding, and joined as files
 the words drift late against the picture. W-VOICE-END warns when the film ends before the voice file does.
+
+## 25. A film "like the reference" that nobody measured against the reference
+
+"Make ours move like this one" means the reference's motion under the brand's look (H-REF). What is
+kept: the order, the stagger, when each step starts and how long it takes, the kind of ease, and how
+far things travel in proportion to their size. Every word, colour, face, picture and sound is the
+brand's. Judged by eye, such a remake looks right on a still and feels off in motion: an ease is
+sharper, something starts a beat late. Three steps make it checkable.
+
+Before the beat sheet, write the reference's motion as rows from its capture
+(`mm motion capture --from <file> --out pieces/<id>/capture/<name>.json`): one row a move, with its
+start, its length, its kind of ease and the gap to the next. A row with a question mark has not been
+read yet.
+
+Then mark every timing that comes from the reference's content and not from its design. A reveal
+that steps once a word or once an item gets longer or shorter with the new script. A move that
+travels a multiple of an item's size changes with the new items. Work those out again from the
+brand's content and keep the rest.
+
+After the export, `mm motion compare --ref <video> --film <video> --out <dir>` reads the exported
+film the same way as the reference and pairs the two: every cut and arrival with its start, its
+length and its kind, the same or different, and anything that moves in one film where the other is
+still. A row is different when a start or a length is more than 0.08 s off (never finer than two
+frames), or a cut is of another kind. Fix one cause a round. What still differs after a few rounds
+goes in the handover with its numbers, never under a looser `--tolerance`. Times are counted from
+each film's first frame and nothing is slid or rescaled, so a film of another length, or one with
+an added opening, differs on every row after it: compare the part that was remade, cut to the same
+start. A stagger finer than 0.15 s, how far things travel and the kind of ease are not compared.
