@@ -194,3 +194,28 @@ test('engine.json records the engine version and commit, and SKILL.md says so', 
   assert.match(t, /G-PATTERN-REF/);
   assert.doesNotMatch(t, /\{\{/);
 });
+
+test('stock is in the skill and off: stock.json says enabled false, SKILL.md says how it is used, --force keeps a switched-on file', () => {
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, 'stock.json'), 'utf8')), { enabled: false, sources: ['pexels', 'pixabay'], mood: '', avoid: '', libraries: [] });
+  const text = readFileSync(join(dir, 'SKILL.md'), 'utf8');
+  assert.match(text, /## Stock footage and photos \(off until the brand switches it on\)/);
+  assert.match(text, /mm stock fetch <reference> --piece <piece> --name <name> --defaults stock\.json/);
+  const again = join(tmp, 'paper-stock');
+  assert.equal(run('--brand', 'paper', '--out', again).status, 0);
+  writeFileSync(join(again, 'stock.json'), JSON.stringify({ enabled: true, mood: 'calm' }));
+  assert.equal(run('--brand', 'paper', '--out', again, '--force').status, 0);
+  assert.equal(JSON.parse(readFileSync(join(again, 'stock.json'), 'utf8')).mood, 'calm');
+});
+
+test('posting is in the skill and off: post.json says enabled false, SKILL.md says how it is used, --force keeps a switched-on file', () => {
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, 'post.json'), 'utf8')), { enabled: false, tags: [], footer: '' });
+  const text = readFileSync(join(dir, 'SKILL.md'), 'utf8');
+  assert.match(text, /## Posting \(off until the brand switches it on\)/);
+  assert.match(text, /mm post <piece> --to reels,tiktok,shorts,stories,linkedin --defaults post\.json/);
+  assert.match(text, /never press post or publish/);
+  const again = join(tmp, 'paper-again');
+  assert.equal(run('--brand', 'paper', '--out', again).status, 0);
+  writeFileSync(join(again, 'post.json'), JSON.stringify({ enabled: true, tags: ['paper'], footer: '' }));
+  assert.equal(run('--brand', 'paper', '--out', again, '--force').status, 0);
+  assert.equal(JSON.parse(readFileSync(join(again, 'post.json'), 'utf8')).enabled, true);
+});

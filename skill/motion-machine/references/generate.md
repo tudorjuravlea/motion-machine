@@ -76,6 +76,35 @@ automatic. A replay of an unchanged request is a cache hit and costs nothing.
 `imagery.tone` grades a picture or clip after it lands: `duotone` maps luma from the palette's ink to its
 canvas, `palette` pulls gently toward that map, `none` leaves it. The record says which was applied.
 
+## People in a generated picture or clip
+
+A generated person stands for someone the viewer should recognise as one of their own. Write the person
+and the place, not a label.
+
+- **Describe, do not label.** Say what the camera sees: an age range, a build, hair, what they wear, what
+  they are doing, where they are, the light. A nationality or an ethnicity on its own is a label; a model
+  answers a label with its most worn picture of it. Name the country or the city when the piece is for
+  that market, and then add the everyday detail that makes it true.
+- **Place carries culture better than a face does.** The language on a sign, the street, the kitchen, the
+  food on the table, the bus, the weather and the light say where we are. Ask for those. Ask for the
+  present day unless the story is about the past.
+- **Everyday clothes, not costume.** Traditional dress, a festival or a landmark belongs in the picture
+  only when the story is about it. People at work wear what people at that kind of work wear there.
+- **No words about attractiveness.** "Beautiful", "handsome", "model-like" and their kin pull every face
+  toward one look. Ask for an expression and an action instead: listening, mid-laugh, concentrating.
+- **A cast is varied on purpose.** For several people, write each one: different ages, builds, skin tones
+  and styles, as that place really has them. "Diverse group" alone is a label too.
+- **Never compare to a real person,** a celebrity or a named character, and never ask for "a type".
+  A real person's face or voice is generated only with their written consent (H-FACES), kept as a note
+  in the piece folder that says who, what for and until when. Without it, do not make the request.
+- **Say it is generated** wherever the platform has a label for synthetic people or voices.
+
+Look before it is used. Reject and regenerate when: the person reads as a stereotype or a costume; every
+face in a group looks like the same person; a sign shows the wrong script or garbled letters; a flag,
+a uniform, a religious item or a hand gesture is wrong or out of place; hands, teeth or eyes are off.
+When the piece speaks for or to a community the team is not part of, a person from it looks at the
+picture before it ships; say so at the review round and record who looked in the direction log.
+
 ## Katana (Higgsfield's agentic edit)
 
 Katana has no CLI verb. It runs in the Higgsfield connector inside the agent, so do it there and bring the

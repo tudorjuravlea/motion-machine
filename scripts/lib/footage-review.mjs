@@ -12,6 +12,17 @@
 //                breath kept after the last word. Given the clip's sound (scripts/lib/footage-acoustic.mjs),
 //                only the part of such a stretch whose sound is silence or noise, not a voice the
 //                transcript missed: at least MIN_DEAD_AIR_S of it, DEAD_AIR_PAD_S left at either end
+//   spoken-edit  (--screencast) the speaker says a remark about the recording itself (EDIT_REMARKS: "scratch
+//                that", "let me start over"): the remark and the attempt it refers to go, from that segment's
+//                start to the remark's last word; marked a judgement, since which attempt is meant is a guess
+//   outside-clip  not proposed here: `mm footage clips --apply` writes two per approved clip (everything before it and after it,
+//                scripts/lib/footage-clips.mjs), in the same approved-cuts file shape
+//   transcript-edit  not proposed here: `mm footage transcript --apply` writes one per run of words deleted from the
+//                transcript text (scripts/lib/footage-transcript.mjs), in the same approved-cuts file
+//
+// With `screencast: true` (a screen recording, where a silence can be the demonstration): a pause longer than
+// SCREENCAST_ASK_S is not cut but listed under `ask` as a question; a retake or false start is marked a
+// judgement (the earlier take may hold the action on screen); `keptScript` runs what stays together as text.
 //
 // A span ends ONSET_ROOM_S before the word that stays, so no cut clips an onset. The approved-cuts file
 // (cuts.approved.json) is the same entries plus `approved`; only the cuts marked true are applied.
@@ -51,7 +62,14 @@ export const LONG_PAUSE_S = 2;
 /** The room kept before the first word and after the last of a take, by the reference these were measured against. */
 export const HEAD_PAD_S = 0.22;
 export const TAIL_PAD_S = 0.34;
-export const CUT_KINDS = Object.freeze(['retake', 'false-start', 'stutter', 'filler', 'long-pause']);
+export const CUT_KINDS = Object.freeze(['retake', 'false-start', 'stutter', 'filler', 'long-pause', 'spoken-edit', 'transcript-edit', 'outside-clip']);
+/** Remarks about the recording itself (with `screencast`): each takes the attempt it refers to with it. */
+export const EDIT_REMARKS = Object.freeze(['scratch that', 'let me redo that', 'let me do that again', 'let me try that again', 'let me start over', 'let me start again', 'start over', 'cut that', 'ignore that', 'one more time']);
+export const SPOKEN_EDIT_CONFIDENCE = 0.7;
+/** With `screencast`, a pause with no word longer than this is asked about, not proposed as a cut. */
+export const SCREENCAST_ASK_S = 5;
+export const SCREENCAST_JUDGEMENT = 'keep the later take unless the earlier one holds the action on screen: watch both before approving';
+export const SPOKEN_EDIT_JUDGEMENT = 'which attempt the remark refers to';
 
 const r3 = (x) => Math.round(x * 1000) / 1000;
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -170,9 +188,43 @@ export function breathAfter(prev, gap) {
   return gap >= LONG_PAUSE_S ? KEPT_BREATH_S.afterLongPause : endsSentence(prev) ? KEPT_BREATH_S.afterSentence : KEPT_BREATH_S.otherwise;
 }
 
-function pauses(words, maxPause, sound) {
+/** Remarks said in the words, longest first at each place, none inside another: the remark's word indices. */
+function remarksIn(words) {
+  const folded = words.map((w) => normWord(w.text));
+  const list = EDIT_REMARKS.map((r) => r.split(' ')).sort((a, b) => b.length - a.length);
+  const out = [];
+  for (let i = 0; i < words.length;) {
+    const hit = list.find((r) => r.every((t, k) => folded[i + k] === t));
+    if (hit) { out.push({ first: i, last: i + hit.length - 1, said: hit.join(' ') }); i += hit.length; } else i++;
+  }
+  return out;
+}
+
+function spokenEdits(words, segs) {
+  const out = [], seen = new Set();
+  for (const m of remarksIn(words)) {
+    const at = segs.findIndex((s) => m.first >= s.first && m.first <= s.last);
+    // a remark that opens its segment refers to the segment before; one inside a segment ends the attempt it is in
+    const seg = segs[m.first === segs[at].first && at > 0 ? at - 1 : at];
+    if (seen.has(seg.first)) continue;
+    seen.add(seg.first);
+    out.push({
+      kind: 'spoken-edit', start: seg.start, end: words[m.last].end, words: words.slice(seg.first, m.last + 1).map((w) => w.text),
+      confidence: SPOKEN_EDIT_CONFIDENCE, judgement: SPOKEN_EDIT_JUDGEMENT,
+      reason: `the speaker says "${m.said}": the remark and the attempt before it (from ${r2(seg.start)} s) go`,
+    });
+  }
+  return out;
+}
+
+function pauses(words, maxPause, sound, ask = null) {
   const out = [];
   for (const run of unspokenRuns(words, maxPause)) {
+    if (ask && run.b - run.a > SCREENCAST_ASK_S) {
+      const seconds = r2(run.b - run.a);
+      ask.push({ kind: 'long-silence', start: r3(run.a), end: r3(run.b), seconds, question: `${seconds} s with no word: is this a wait worth showing (a page loading, a result arriving), or dead time to cut?` });
+      continue;
+    }
     const prev = [...words].reverse().find((w) => w.end <= run.a + 1e-9) ?? words[0];
     const gap = run.b - run.a;
     const breath = breathAfter(prev, gap);
@@ -226,26 +278,59 @@ export function gapAudit(words) {
  * `scenes` are the scene changes (seconds of the sound): a cut edge that would leave a sliver of the other
  * shot moves onto the scene change, unless a word lies between (`scene` on the cut says what happened).
  */
-export function review(words, { language = null, maxPause = DEFAULTS.maxPause, sound = null, scenes = null } = {}) {
+export function review(words, { language = null, maxPause = DEFAULTS.maxPause, sound = null, scenes = null, screencast = false } = {}) {
   const w = [...words].sort((a, b) => a.start - b.start);
   const trusted = !sound || sound.class === 'speech' || sound.class === 'no-audio';
   const segs = segmentsOf(w);
-  const big = trusted ? takes(w, segs) : [];
+  const flag = (c) => screencast && (c.kind === 'retake' || c.kind === 'false-start') ? { ...c, judgement: SCREENCAST_JUDGEMENT, reason: `${c.reason}. ${SCREENCAST_JUDGEMENT}` } : c;
+  const big = trusted ? [...takes(w, segs).map(flag), ...(screencast ? spokenEdits(w, segs) : [])] : [];
   const inside = (c) => big.some((t) => c.start >= t.start - 1e-9 && c.end <= t.end + 1e-9);
-  const small = trusted ? [...stutters(w), ...hesitations(w), ...pauses(w, maxPause, sound?.class === 'speech' ? sound : null)].filter((c) => !inside(c)) : [];
+  const asked = [];
+  const small = trusted ? [...stutters(w), ...hesitations(w), ...pauses(w, maxPause, sound?.class === 'speech' ? sound : null, screencast ? asked : null)].filter((c) => !inside(c)) : [];
+  const ask = asked.filter((a) => !inside(a)).sort((a, b) => a.start - b.start).map((a, i) => ({ id: `a${String(i + 1).padStart(3, '0')}`, ...a }));
   const cuts = [...big, ...small].sort((a, b) => a.start - b.start || a.end - b.end).map((c, i) => {
     const at = scenes?.length ? snapSpan(c, scenes, w) : null;
     const note = at && (at.snapped.length || at.held.length) ? sceneNote(at) : null;
     return {
       id: `c${String(i + 1).padStart(3, '0')}`, kind: c.kind, start: r3(at ? at.start : c.start), end: r3(at ? at.end : c.end), words: c.words, reason: note ? `${c.reason}; ${note}` : c.reason, confidence: c.confidence,
       ...(c.sound ? { sound: c.sound } : {}),
+      ...(c.judgement ? { judgement: c.judgement } : {}),
       ...(note ? { scene: { snapped: at.snapped, held: at.held } } : {}),
     };
   });
   return {
-    kind: 'cuts', status: 'proposed', language, duration: w.length ? r3(Math.max(...w.map((x) => x.end))) : 0, params: { maxPause }, cuts, gaps: gapAudit(w),
+    kind: 'cuts', status: 'proposed', language, duration: w.length ? r3(Math.max(...w.map((x) => x.end))) : 0, params: { maxPause, ...(screencast ? { screencast: true } : {}) }, cuts, ...(screencast ? { ask } : {}), gaps: gapAudit(w),
     ...(sound ? { sound: soundSummary(sound) } : {}),
   };
+}
+
+export const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+/**
+ * What stays if every cut is applied, as text: one paragraph per kept stretch (the words between two cuts),
+ * each led by its source time as [m:ss]. A word is cut when its middle falls inside a cut.
+ */
+export function keptScript(words, cuts) {
+  const w = [...words].sort((a, b) => a.start - b.start);
+  const gone = (x) => cuts.some((c) => (x.start + x.end) / 2 > c.start && (x.start + x.end) / 2 < c.end);
+  const paras = [];
+  let prev = null;
+  for (const x of w) {
+    if (gone(x)) continue;
+    // a cut between this word and the last kept one (a pause cut holds no word) starts a new stretch
+    const split = !prev || cuts.some((c) => c.start < x.start && c.end > prev.end);
+    if (split) paras.push({ at: x.start, text: [] });
+    paras.at(-1).text.push(x.text);
+    prev = x;
+  }
+  return paras.map((p) => `[${clock(p.at)}] ${p.text.join(' ')}`).join('\n\n');
+}
+
+/** The text of `kept-script.md` for a screencast proposal: the kept script, then what is left to decide. */
+export function keptScriptDoc(words, proposal) {
+  const calls = proposal.cuts.filter((c) => c.judgement).map((c) => `- ${c.id} at ${clock(c.start)}: ${c.judgement}`);
+  const asks = (proposal.ask ?? []).map((a) => `- ${a.id} at ${clock(a.start)}: ${a.question}`);
+  return `# Kept script (proposed)\n\nThis is what remains if every proposed cut is approved; a broken sentence shows here and not in the cut table.\n\n${keptScript(words, proposal.cuts)}\n\n## To decide\n\n${[...calls, ...asks].join('\n') || 'Nothing to decide.'}\n`;
 }
 
 /** A sentence for a cut whose edges met scene changes. */

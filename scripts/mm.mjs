@@ -17,7 +17,7 @@ const ROOT = dirname(HERE);
 const VERBS = {
   doctor: 'doctor.mjs', new: 'new.mjs', serve: 'serve.mjs', stills: 'stills.mjs', export: 'export.mjs', review: 'review.mjs',
   check: 'check.mjs', beats: 'beats.mjs', sound: 'sound.mjs', 'sound-listen': 'sound-listen.mjs', 'release-check': 'release-check.mjs',
-  studio: 'studio.mjs', timeline: 'timeline.mjs', gen: 'gen.mjs', 'verify-export': 'verify-export.mjs', credits: 'credits.mjs', share: 'share.mjs', showcase: 'showcase.mjs', 'say-lint': 'say-lint.mjs', distance: 'distance.mjs',
+  studio: 'studio.mjs', timeline: 'timeline.mjs', gen: 'gen.mjs', 'verify-export': 'verify-export.mjs', credits: 'credits.mjs', share: 'share.mjs', post: 'post.mjs', showcase: 'showcase.mjs', 'say-lint': 'say-lint.mjs', distance: 'distance.mjs',
 };
 const SOUND_SUBS = { mine: 'sound-mine.mjs', clone: 'sound-clone.mjs', find: 'sound-find.mjs', fetch: 'sound-fetch.mjs', suggest: 'sound-suggest.mjs' };   // subcommands of `sound`, whose first word is otherwise a piece
 const GROUPS = {
@@ -27,8 +27,9 @@ const GROUPS = {
   style: { compose: 'compose.mjs', 'export-designmd': 'export-designmd.mjs', 'export-motion': 'export-motion.mjs' },
   skill: { new: 'skill-new.mjs' },
   media: { prep: 'media-prep.mjs', grade: 'media-grade.mjs', trim: 'media-trim.mjs', frame: 'media-frame.mjs', layers: 'media-layers.mjs' },
-  footage: { cut: 'footage-cut.mjs', review: 'footage-review.mjs', scenes: 'footage-scenes.mjs', audit: 'footage-audit.mjs', verify: 'footage-verify.mjs', matte: 'footage-matte.mjs' },
+  footage: { cut: 'footage-cut.mjs', review: 'footage-review.mjs', transcript: 'footage-transcript.mjs', clips: 'footage-clips.mjs', dub: 'footage-dub.mjs', format: 'footage-format.mjs', scenes: 'footage-scenes.mjs', audit: 'footage-audit.mjs', verify: 'footage-verify.mjs', matte: 'footage-matte.mjs', reframe: 'footage-reframe.mjs' },
   capture: { site: 'capture-site.mjs' },
+  stock: { find: 'stock-find.mjs', fetch: 'stock-fetch.mjs' },
   project: { new: 'project.mjs', make: 'project.mjs', path: 'project.mjs' },   // one script; the subcommand is its first argument
 };
 

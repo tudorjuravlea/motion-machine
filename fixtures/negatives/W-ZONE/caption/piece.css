@@ -1,0 +1,2 @@
+/* W-ZONE/caption: the headline sits low, inside the safe margin but in the stories bottom band. */
+[data-scene="style"] [data-slot="headline"] { position: relative; top: calc(var(--mm-frame-h) * 0.3); }

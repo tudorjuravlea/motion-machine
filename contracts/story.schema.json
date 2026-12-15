@@ -39,8 +39,8 @@
       "description": "a loop only. Over the last min(1.2 s, 15 %) the kit plays each arrived beat of the last scene back to p = 0, last arrival first, ending on the last exported frame, so the loop ends on its first frame; instant beats stay"
     },
     "platform": {
-      "enum": ["reels", "tiktok", "shorts"],
-      "description": "the app a 9x16 film is made for; G-EDGE keeps text out of the UI it draws (bottom 500 px, right 120 px)"
+      "enum": ["reels", "tiktok", "shorts", "stories", "linkedin", "all"],
+      "description": "the app a 9x16 film is made for; G-EDGE keeps text out of the UI reels, tiktok and shorts draw (bottom 500 px, right 120 px), and W-ZONE advises on the stricter published bands of all six (all: the strictest of them)"
     },
     "footage": {
       "type": "object",

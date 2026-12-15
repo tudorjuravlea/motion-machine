@@ -152,3 +152,68 @@ caption (`story.share`; `mm export` warns on launch clichés such as "excited to
 `mm beats` writes `strong[]`, the beats and onsets that land hardest. Put the film's one to three
 biggest arrivals within 0.15 s of a strong cue and small entrances within 0.10 s of a beat, and
 let reading time win when the two disagree. Nothing checks this yet; do it at the animatic.
+
+## 18. Too long, so the motion was sped up
+
+To fit a length, cut a beat, a click or a whole scene. Shortening every move instead keeps the
+count and loses the piece: moves stop reading, and W-READ and W-HOLD start failing one by one. The
+same holds inside a scene: a list that cannot finish building in its seconds stops early, it does
+not build faster. Nothing checks this; decide it at the beat sheet, where a cut costs nothing.
+
+## 19. The wrong stretch of the track
+
+A film sits on a stretch of a song, and "the last N seconds" is often the wrong one: many files end
+in a second or more of silence, which lands under the end card. Choose the stretch before
+`mm beats`: a quiet start while the hook settles, a hard hit two to three seconds in for the
+first big arrival, a hit every 1.5 to 2.5 s for the cuts, the hardest one a second or two before
+the end for the logo, and sound still ringing in the last second. Trim the file to that stretch,
+then measure the grid on the trimmed file, so every time in `beats.json` is the film's own time.
+
+## 20. A real product's screen with something on it that should not ship (no rule reads a capture)
+
+Open every capture and judge it as a frame before a beat uses it: does the one number that
+carries the point read at a glance, is anything half-loaded, is a hover style or a tooltip left
+on. Then a privacy pass: keys, tokens, emails, customer names, internal addresses, notification
+counts. Fix it in the page (hide the banner, use a demo account, capture again), never in the
+pixels, and never by drawing the interface. If a key was ever on screen in a recording, tell its
+owner to revoke it. Choose the example data for how it reads: a value that shows in one number
+beats a full table.
+
+## 21. A speaker who stays in view, cut as tightly as a reel
+
+Every cut in the voice is a jump in the face. When the speaker is on screen through the piece (a
+corner bubble, a talking head under graphics), cut restarts and dead air only and leave the
+fillers that sit inside flowing speech: `mm footage cut <video> --name <n> --max-pause 1.1`, without
+`--fillers`. Put a restart's cut on a scene change, where the picture cuts too and hides the
+jump. Ask the speaker for three things before recording: one take straight through, a flubbed
+sentence said again from its start, and a pause between scenes. Removing fillers is a request,
+not a default, and never all of them: one glued to the next word takes part of that word with it.
+
+## 22. A collision that lasts two frames, between stills picked by eye
+
+Rest stills and mid-entrance stills miss an overlap that lives only while one scene leaves and
+the next arrives. Take the instants from the story, not from a guess: the end of each exit and
+the start of the next entrance, then `mm stills <piece> --at 3.9,4.1`. Read `out/at.json` for the
+scene each tile shows, and the one leaving. After the export, check the file as well as the
+frames: its frame count is duration times frame rate, and a frame pulled at a known instant
+shows what the story puts there.
+
+## 23. A vertical film's words under the platform's own buttons
+
+Reels, TikTok and Shorts draw a name, a caption, an audio line and a column of buttons over a
+9x16 film, and the engine's safe margin does not know about them. Published guides disagree and
+change with app releases. Take the stricter edge of each: on 1080 by 1920, keep anything that
+must be read below y 288 and above y 1248, 180 in from each side, and out of the right 300 below
+y 840. Background and picture may run to the edge. Look at one still with those bands drawn
+over it before the full export, and at a real upload before a campaign. Setting `story.platform` (reels, tiktok, shorts, stories, linkedin or all)
+switches on W-ZONE, which warns when a text enters that app's bands.
+
+## 24. A voice line timed by its last word
+
+A generated voice file runs on after its last word: close to a second of tail in one measured
+voice, the same for a short line as for a long one, so a short line suffers most. A scene
+timed to the last word's end cuts the tail off or lets the next line start over it. Take a
+scene's length from the audio file's own duration, rounded up to a whole frame, and use the
+word times only for what happens inside the scene. When lines are joined into one track, join
+them decoded and encode once: each encoded file carries its own padding, and joined as files
+the words drift late against the picture. W-VOICE-END warns when the film ends before the voice file does.

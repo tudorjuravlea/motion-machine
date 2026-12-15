@@ -70,6 +70,8 @@ export const FIXES = {
   'W-NUMBER': 'Show the number the cited fact states, at the precision it states it',
   'W-CASE': 'Set that text in capitals by hand, or drop text-transform: uppercase where the evidence names the character',
   'W-VOICE-SCRIPT': 'Generate the voice again (or fix the script) until its transcript says the script; the evidence lists the missing, extra and changed words',
+  'W-ZONE': 'Move the words out of the app\'s bands, or mark picture-only text data-bleed',
+  'W-VOICE-END': 'Lengthen the last scene to the voice file\'s end, rounded up to a frame',
   'W-LOOP-SEAM': 'Make the loop\'s last frames move as its first frames do, so the seam does not jump',
 };
 

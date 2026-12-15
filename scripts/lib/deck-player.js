@@ -13,6 +13,10 @@
 //                  The mute button silences it too. A render never plays it: there it is the clip's first frame.
 //   fit            the stage is a fixed frame (1920 x 1080 for a 16x9 deck): outside a render it is scaled to fit the window, up or down,
 //                  centred on the canvas colour, so a deck shows whole in a small window, a frame of a page or a big screen.
+//   a room         a clicker's start button sends F5: here it is full screen (and again to leave it), never a reload. Its blank button
+//                  sends a full stop (b does the same): the window goes black, and the next key or click brings the slide back
+//                  without being a press. The screen is asked to stay awake (a wake lock, asked again when the page is shown
+//                  again, and at the next key or click when it was refused).
 //   a parent page  may steer the deck with postMessage: { mm: 'goto', press: n }, { mm: 'next' }, { mm: 'prev' } (only from
 //                  the page that embeds it).
 // The unlock sequence and the data-URI decode are howler.js's ideas (NOTICE), written here in a few lines.
@@ -31,6 +35,10 @@ export function decodeDataUri(src) {
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return bytes.buffer;
 }
+
+// black is the point of a blank screen (a projector showing nothing), so it is not a role of the style
+const ROOM_CSS = '.mm-deck-blank { position: fixed; inset: 0; z-index: 2147483001; background: #000; cursor: none; } .mm-deck-blank[hidden] { display: none; }';
+const TYPING = 'input, textarea, select, [contenteditable]';
 
 const CSS = `.mm-deck-mute { position: fixed; right: var(--mm-space-2); bottom: var(--mm-space-2); z-index: 2147483000; font: var(--mm-weight-text) var(--mm-size-micro)/1 var(--mm-font-text); letter-spacing: var(--mm-tracking-text);
   color: color-mix(in srgb, var(--mm-color-ink) 70%, transparent); background: color-mix(in srgb, var(--mm-color-surface) 85%, transparent); border: 1px solid var(--mm-color-line); border-radius: var(--mm-radius-1); padding: .5em .8em; cursor: pointer; }
@@ -140,6 +148,41 @@ export function startDeckPlayer({ sound = null, win = window } = {}) {
     step();
   });
 
+  // ---- a room: the clicker's start and blank buttons, and a screen that stays awake
+  const roomStyle = doc.createElement('style');
+  roomStyle.textContent = ROOM_CSS;
+  doc.head.append(roomStyle);
+  const cover = doc.createElement('div');
+  cover.className = 'mm-deck-blank';
+  cover.hidden = true;
+  doc.body.append(cover);
+  const taken = (e) => { e.preventDefault(); e.stopImmediatePropagation(); };
+  // capture phase, so a key or click that only brings the slide back never reaches the kit as a press
+  win.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target?.closest?.(TYPING)) return;
+    if (e.key === 'F5') {
+      e.preventDefault();
+      if (e.repeat) return;
+      if (doc.fullscreenElement) doc.exitFullscreen?.()?.catch?.(() => {}); else doc.documentElement.requestFullscreen?.()?.catch?.(() => {});
+    } else if (!cover.hidden) {
+      if (!['Shift', 'Escape', 'Tab'].includes(e.key)) { taken(e); if (!e.repeat) cover.hidden = true; }
+    } else if ((e.key === '.' || e.key.toLowerCase() === 'b') && !e.repeat) {
+      taken(e);
+      cover.hidden = false;
+    }
+  }, true);
+  win.addEventListener('click', (e) => { if (!cover.hidden) { taken(e); cover.hidden = true; } }, true);
+  // refused (no gesture yet, a battery saver, a frame without the permission): the deck plays on, and the next key or click asks again
+  let lock = null, asking = false;
+  const awake = () => {
+    if (lock || asking || doc.visibilityState !== 'visible' || !win.navigator.wakeLock?.request) return;
+    asking = true;
+    win.navigator.wakeLock.request('screen').then((held) => { lock = held; held.addEventListener('release', () => { lock = null; }); }, () => {}).finally(() => { asking = false; });
+  };
+  awake();
+  doc.addEventListener('visibilitychange', awake);   // the browser lets go of the lock when the page is hidden
+  for (const type of ['keydown', 'click']) win.addEventListener(type, awake, true);
+
   // ---- a parent page steering the deck
   win.addEventListener('message', (e) => {
     if (e.source !== win.parent) return;
@@ -173,7 +216,7 @@ export function startDeckPlayer({ sound = null, win = window } = {}) {
     button.textContent = 'Sound on';
     button.addEventListener('click', () => api.mute());
     doc.body.append(button);
-    win.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'm' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target?.closest?.('input, textarea, select, [contenteditable]')) api.mute(); });
+    win.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'm' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target?.closest?.(TYPING)) api.mute(); });
     mm.sound = api;
   }
   mm.player = api;   // the player has started: the kit was ready before it, so whoever drives the deck waits for this

@@ -54,6 +54,24 @@ test('review: a transcript with a stutter, a restart and a hesitation becomes cu
   assert.equal(r.stderr, '');
 });
 
+test('review --screencast: writes kept-script.md with a To decide section, and the summary names it', () => {
+  const words = write(join(TMP, 'review/sc.json'), { words: [
+    ...W(['so', 1], ['I', 1.4], ['open', 1.8], ['settings', 2.2], ['scratch', 4.5], ['that', 4.9]),
+    ...W(['first', 8], ['I', 8.4], ['open', 8.8], ['the', 9.2], ['page', 9.6]),
+    ...W(['and', 16], ['done', 16.4]),
+  ] });
+  const out = join(TMP, 'review/sc-out');
+  const r = mm(['footage', 'review', words, '--out', out, '--screencast']);
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.stdout, /kept script: .*kept-script\.md \(1 judgement calls, 1 questions\)/);
+  const md = readFileSync(join(out, 'kept-script.md'), 'utf8');
+  assert.match(md, /^# Kept script \(proposed\)/);
+  assert.match(md, /\n## To decide\n/);
+  const doc = readJson(join(out, 'cuts.proposed.json'));
+  assert.equal(doc.params.screencast, true);
+  assert.equal(doc.ask.length, 1);
+});
+
 test('review: a transcript that is mostly music marks exits 2 with the reason; another language than the story\'s is a warning', () => {
   const marks = write(join(TMP, 'review/marks.json'), W(['♪', 0], ['♪', 1], ['hello', 2], ['♪', 3]));
   let r = mm(['footage', 'review', marks, '--out', join(TMP, 'review/o2')]);

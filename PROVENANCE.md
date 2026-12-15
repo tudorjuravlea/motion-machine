@@ -150,3 +150,6 @@ not recorded; the SHA-256 of each shipped file is:
 | KumarSashank/motiscope | MIT | Ideas only, in our own code: energy from the most active part of a frame, static overlays set aside first, and per-element easing named as not recoverable from a staggered group (`scripts/capture-motion.mjs`) |
 | JohnHeibel/ClaudeAnimationBase | MIT | Ideas only: timing a shot by what the viewer must read in it (W-READS) |
 | Vincentwei1021/video-shotcraft | Apache-2.0 | Ideas only: spending hero devices from a budget per film (W-DEVICES) |
+| every-app/video-skills | MIT | Ideas only, in our own words: cutting a beat before speeding a move, choosing the stretch of a track, looking at a product capture as a frame with a privacy pass, and a lighter cut when the speaker stays in view (`skill/motion-machine/references/pitfalls.md` 18 to 21) |
+| latent-spaces/brag (0.6.0), aniruddhaadak80/OpenCaptions | MIT, MIT | Ideas only, in our own words: mid-transition stills taken from the story's instants, the file checked as well as the frames, and a stricter clear band for words on a vertical film (`skill/motion-machine/references/pitfalls.md` 22 and 23) |
+| harry0703/MoneyPrinterTurbo | MIT | Ideas only, in our own words: a scene timed from the voice file's own length and not its last word, and voice lines joined decoded (`skill/motion-machine/references/pitfalls.md` 24) |

@@ -52,6 +52,47 @@ story's `facts` with their source; a figure that is not in the table gets asked 
 
 {{gate_section}}
 
+## Posting (off until the brand switches it on)
+
+`post.json` holds this brand's posting defaults: `enabled` (false as shipped), `tags` (the hashtags every
+post carries) and `footer` (a closing line for every caption). While `enabled` is false, do not offer to
+prepare posts and do not run the engine's `mm post` for this brand.
+
+When someone sets `enabled` to true, a finished and exported film can be made ready to post:
+`mm post <piece> --to reels,tiktok,shorts,stories,linkedin --defaults post.json` (this skill's file). It
+writes one folder per platform with the film, the caption and a page of what goes where. Then:
+
+- Show the person each `post.md` and caption, and wait for a yes before anything else.
+- Only after that yes, `--open` may open the folders and each platform's own upload page. The person
+  uploads the file, pastes the caption and presses the button.
+- Never sign in, never type a password, never press post or publish, and never connect an account.
+- A generated picture, clip or voice, or a dubbed voice, is said in the caption and labelled with the
+  platform's own switch; `post.md` names it. Do not remove that line.
+
+## Stock footage and photos (off until the brand switches it on)
+
+`stock.json` holds this brand's stock defaults: `enabled` (false as shipped), `sources` (pexels, pixabay),
+`mood` (words added to every search, so results lean the brand's way: "calm natural light"), `avoid`
+(words that drop a result: "protest, hospital") and `libraries` (folders of footage the brand already
+owns, each `{ "dir": "…", "licence": "what the purchase allows" }`). While `enabled` is false, do not
+search for stock for this brand; use the brand's own material or plain type.
+
+When someone sets `enabled` to true, stock is an option, never a default:
+
+- `mm stock find <words> --piece <piece> --defaults stock.json` lists clips (or `--kind photo`), best
+  first: nearest the piece's shape, then nearest this brand's palette where the service gives a colour.
+  It writes nothing. Each service needs the person's own free key (`PEXELS_API_KEY`, `PIXABAY_API_KEY`);
+  creating one is the person's step, never yours.
+- Show the person the pages of the two or three best, and let them choose. The table cannot show the picture.
+- `mm stock fetch <reference> --piece <piece> --name <name> --defaults stock.json` shows a plan; only
+  after the person's yes, run it again with `--yes`. The file lands in `assets/stock/` with a record of
+  where it came from, its licence and its author.
+- The Pexels and Pixabay licences ask no payment or credit but carry conditions, so the check warns
+  until the person has read the terms and the story names the licence in `licences.accepted`. A person
+  shown in stock must never seem to endorse the brand or be put in a bad light.
+- Stock goes behind the brand, not in place of it: a tint, a crop or type from the composed style on
+  top. A clip that fights the palette is the wrong clip.
+
 ## Not in this skill
 
 The engine's gates, patterns, thresholds and render commands. Colours, fonts and motion numbers

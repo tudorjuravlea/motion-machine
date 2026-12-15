@@ -1,7 +1,7 @@
 # text/caption-karaoke
 
 ## Purpose
-Cuts a line into groups of 2 to 6 words, breaking where a reader would breathe, and lights the words of one group in turn: evenly over the beat (`mode: even`), or in time with the words of the story's footage (`mode: words`).
+Cuts a line into groups of 1 to 6 words (one word at a time with `group: 1`, otherwise 2 to 6), breaking where a reader would breathe, and lights the words of one group in turn: evenly over the beat (`mode: even`), or in time with the words of the story's footage (`mode: words`).
 
 ## Use when / Do not use when
 **Use when**
@@ -16,7 +16,7 @@ Cuts a line into groups of 2 to 6 words, breaking where a reader would breathe, 
 ## Params
 | name | type | default | meaning |
 |---|---|---|---|
-| `group` | number | 4 | words per group asked for, clamped to 2 to 6 (with `breaks: score` a group holds 2 to 6 words around it) |
+| `group` | number | 4 | words per group asked for, clamped to 1 to 6; 1 shows one word at a time, whatever `breaks` says (with `breaks: score` and 2 or more, a group holds 2 to 6 words around it) |
 | `mode` | enum(even\|words) | `even` | `even`: the beat's text timed evenly over the entrance; `words`: the footage's words (`story.footage`, edit.json `words`), timed to speech; the beat needs no text |
 | `lead` | number | 0.05 | `mode: words`: seconds a group shows before its first word is heard, clamped to 0 to 0.1 |
 | `breaks` | enum(score\|count) | `score` | where groups break. `score`: at the best break points (a sentence end, then strong punctuation, then a pause of 150 to 400 ms in the speech, then a phrase boundary), never one word alone, never ending on a word that wants the next (the, of, and); `count`: runs of `group` words, as the pattern always cut them |
@@ -31,7 +31,7 @@ Params arrive as `data-p-*` attributes and as `ctx.params`; the kit casts them f
 - duration role `hold` is the whole line; override with `params.dur`
 
 ## Legibility and rest notes
-Exactly one group is visible at any instant (W-CAPTION) and groups swap on a hard cut. `mode: even`: at p = 1 the last group stands with every word in ink, no highlight. `mode: words`: a group appears `lead` seconds before its first word (never after it, never more than 0.1 s before it), whole and at full opacity, and stays until the next group's turn; the word being said is in the accent, said words in ink, words to come muted; before the first word the slot is empty. The words and the clock come from `ctx.footage`, so any seek order gives the same frame. The accent word is a colour change only, no motion. Groups hold 2 to 6 words; with `breaks: count` a one-word tail is merged into the group before it, with `breaks: score` no group is one word. In `mode: even` with `breaks: score` the time is spread over the words, so a long group lights its words as fast as a short one.
+Exactly one group is visible at any instant (W-CAPTION) and groups swap on a hard cut. `mode: even`: at p = 1 the last group stands with every word in ink, no highlight. `mode: words`: a group appears `lead` seconds before its first word (never after it, never more than 0.1 s before it), whole and at full opacity, and stays until the next group's turn; the word being said is in the accent, said words in ink, words to come muted; before the first word the slot is empty. The words and the clock come from `ctx.footage`, so any seek order gives the same frame. The accent word is a colour change only, no motion. With `group: 1` every group is one word, timed to its spoken word in `mode: words`. Otherwise groups hold 2 to 6 words; with `breaks: count` a one-word tail is merged into the group before it, with `breaks: score` no group is one word. In `mode: even` with `breaks: score` the time is spread over the words, so a long group lights its words as fast as a short one.
 
 ## Provenance
 - heygen-com/hyperframes, Apache-2.0: one caption group at a time, within a words-per-group range (W-CAPTION). Idea only; code is original.

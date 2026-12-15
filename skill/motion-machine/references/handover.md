@@ -49,6 +49,29 @@ brand's own material is not put on a public host without the director's say. Ope
 that plays after the first press in the standalone deck; say that it was not heard. Under the reader's
 reduced-motion setting a deck fades and does not move; a style can force that with `motion.reduceMotion: "always"`.
 
+## Stock footage and photos
+
+Optional, and only when the person asks or the brand's skill has stock switched on (`stock.json` with `enabled`
+true). `mm stock find <words> --piece <piece>` lists free clips (`--kind photo` for pictures) from Pexels and
+Pixabay, and from the folders a brand owns, nearest the piece's shape first; it writes nothing. Show the person the
+pages of the best few and let them choose. `mm stock fetch <reference> --piece <piece> --name <name>` prints a
+plan and waits; after their yes, `--yes` puts the file in `assets/stock/` with a record of its page, licence and
+author. The two licences ask no credit but carry conditions, so the check warns until the person has read them and
+the story names the licence in `licences.accepted`. The keys are the person's own (`PEXELS_API_KEY`,
+`PIXABAY_API_KEY`); creating one is their step. Stock sits behind the brand: tint, crop or type from the style.
+
+## Posting
+
+Only when the person asks, or the brand's skill has posting switched on (`post.json` with `enabled` true):
+`mm post <piece> --to reels,tiktok,shorts,stories,linkedin` writes one folder per platform in `out/post/` with the
+exported film in that platform's shape, `caption.txt` (caption, footer, credits, what is generated or dubbed,
+hashtags) and `post.md` (what goes where, which label to switch on). It posts nothing. Show the person each
+caption and `post.md` and wait for a yes; only then may `--open` open the folders and the platforms' own upload
+pages. The person uploads and presses the button: never sign in, never type a password, never press post. A
+caption over a platform's limit or a missing shape stops the run with the reason. For a vertical film set
+`story.platform` and run `mm check` first, so W-ZONE has measured that app's bands. The limits are published
+guidance and change: the upload page has the last word.
+
 ## Unverified
 - Playback was not watched by a human at full speed; pacing was judged from stills and numbers.
 - Audio was not heard; loudness and cue placement were measured, not listened to.

@@ -146,7 +146,11 @@ Folder: `scripts/stills.mjs`, `scripts/export.mjs`, `scripts/sound.mjs`, `script
 `export` refuses to run while the check fails, did not finish or judged another version of the
 story (`--force` stamps the file `UNCHECKED`); otherwise it seeks every frame, pipes PNGs to ffmpeg
 in order, and for a deck also writes a standalone folder, a handout and a walkthrough. With
-`--workers N` several pages draw in parallel and the result is proved identical to one page. `sound`
+`--workers N` several pages draw in parallel and the result is proved identical to one page. A frame
+the page says is unchanged is not photographed again; each run of such frames is checked against one
+real photograph, and `--redraw` photographs every frame. `--draft` is the one place the graphics
+card draws: a quick look into `out/draft/`, stamped `DRAFT`, that the gate, the proof and the final
+export never read. `sound`
 renders each cue once through an `OfflineAudioContext`, mixes it with the track and normalises
 loudness; a cue is code (`pattern.js`) or data (`recipe.json`, rendered to the same samples in Node and
 in the browser by `runtime/kit/synth.js`), voiced by the style's sound profile (`styles/sound/`), and the mix

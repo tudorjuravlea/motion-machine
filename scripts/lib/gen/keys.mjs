@@ -5,7 +5,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-export const KEY_NAMES = { kie: 'KIE_API_KEY', elevenlabs: 'ELEVENLABS_API_KEY', openverse: 'OPENVERSE_TOKEN' };   // openverse: an optional bearer token for `mm sound find` and `mm sound fetch`, only to raise rate limits
+export const KEY_NAMES = { kie: 'KIE_API_KEY', elevenlabs: 'ELEVENLABS_API_KEY', openverse: 'OPENVERSE_TOKEN', pexels: 'PEXELS_API_KEY', pixabay: 'PIXABAY_API_KEY' };   // openverse: an optional bearer token for `mm sound find` and `mm sound fetch`, only to raise rate limits
 /** Where the keys file lives, relative to the home folder. */
 export const KEYS_FILE = join('.config', 'motion-machine', 'keys.env');
 

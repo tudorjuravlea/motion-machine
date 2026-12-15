@@ -16,6 +16,7 @@ test('G-EDGE/pseudo: ::before text placed across the safe margin', async () => {
 });
 
 test('G-EDGE/platform: with platform "reels", a caption inside the bottom UI zone fails', async () => {
-  const r = failsOnly(await run('G-EDGE/platform'), 'G-EDGE');
+  // W-ZONE is the same defect seen by the advisory bands of the app, so it warns here too
+  const r = failsOnly(await run('G-EDGE/platform'), 'G-EDGE', { inherent: ['W-ZONE'] });
   assert.match(r.evidence.reason, /reels UI zone/);
 });
