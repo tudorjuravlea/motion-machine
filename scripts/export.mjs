@@ -1,4 +1,4 @@
-// mm export [piece] [--fps 30] [--sub 1] [--formats 9x16,1x1,4x5,16x9] [--force] [--prove] [--one-file] [--workers N]   (SPEC §2.8, §2.10, §8)
+// mm export [piece] [--fps 30] [--sub 1] [--formats 9x16,1x1,4x5,16x9] [--force] [--prove] [--one-file] [--workers N] [--redraw] [--draft]   (SPEC §2.8, §2.10, §8)
 //   film: out/<id>-<format>.mp4 per format · out/poster.png · out/loop_check.mp4 · out/export.json
 //   both: out/share-copy.txt, one caption (the story's `share`, else its hook, closing headline and link)
 //   deck: out/deck/ (standalone) · out/handout.pdf (one page per rest, set in the brand's bundled faces) ·
@@ -18,6 +18,10 @@
 // draw in one page. out/export.json records `workers` (and `workersRequested` when more were asked than
 // drew), the pages that drew each file (`pages`), the frames redrawn on a fresh page after a page stalled
 // or crashed (`redrawn`, when any) and the capture seconds (`captureS`, per file and in all).
+// A frame the page says is the picture before it is not photographed again (scripts/lib/browser.mjs, frameReuse): the page
+// compares its markup and fields with the last photograph's, never trusts a canvas, a video or an embedded page that shows,
+// and every run of reused frames is checked against one real photograph; a difference stops the export. --redraw photographs
+// every frame. out/export.json records `drawn` and `reused` per file. --prove draws every frame for real, as before.
 // --encoder software|auto|videotoolbox (default software): software is x264, the bit-exact encode the
 // proof is about; auto and videotoolbox use the Mac's hardware H.264 when ffmpeg lists it and fall back
 // to software when it does not, and never with --prove. out/export.json records `encoder` (requested, used).
@@ -27,6 +31,11 @@
 // --alpha (films) draws with a transparent canvas and writes <id>-<format>.webm (VP9 with alpha) instead of an MP4;
 // --alpha-mov adds <id>-<format>.mov (ProRes 4444) for editors. No sound track, poster, loop check or GIF; software encoder.
 // The read-back (QA-ALPHA) decodes the alpha channel: a corner the page left clear is clear, a pixel it drew solid is solid.
+// --draft (films) is a fast look, never the file to ship: the frames are drawn on the graphics card, which is quicker on a
+// piece with 3D or glow, differs from the software draw on the edges of letters and shapes, and is not byte-repeatable.
+// It writes only out/draft/<id>-<format>.mp4 (stamped DRAFT) and out/draft/draft.json, asks nothing of the gate, runs no
+// read-back, and leaves out/export.json and every exported file as they were. Hardware H.264 unless --encoder says
+// otherwise. With no graphics card it draws in software and says so. Not with --prove, --alpha, --gif or --sprite.
 // The file's tags come from the story and never from the clock (scripts/lib/export-meta.mjs): title, description,
 // and the story's `date` as the creation time. --fps 29.97 is written as 30000/1001 (scripts/lib/frame-rate.mjs).
 // A film's outputs (MP4s, GIFs, poster, loop check) are written under staged `.partial` names and
@@ -41,7 +50,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writ
 import { cpus, totalmem } from 'node:os';
 import { basename, extname, join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { ROOT, VIEWPORTS, framePng, openPiece, pageGone, serveRoot, launchBrowser } from './lib/browser.mjs';
+import { ROOT, VIEWPORTS, drawnBy, frameHeldCheck, framePng, frameReuse, launchDraftBrowser, openPiece, pageGone, serveRoot, softwareDrawn, launchBrowser } from './lib/browser.mjs';
 import { ExportBusy, Unreadable, holdForExport } from './lib/story-edit.mjs';
 import { versionOf } from './lib/story-version.mjs';
 import { UsageError, fontFiles, resolvePiece, runMain } from './lib/cli.mjs';
@@ -263,8 +272,9 @@ function fanEncoder(encs) {
   return { write: (buf) => Promise.all(encs.map((e) => e.write(buf))).then(() => {}), end: () => Promise.all(encs.map((e) => e.end())).then(() => {}), abort: () => Promise.all(encs.map((e) => e.abort())).then(() => {}) };
 }
 
-async function renderFilm({ dir, format, fps, sub, out, comment, meta, shared, wantPoster, workers = 1, encoder = 'software', alpha = null, alsoOut = null }) {
+async function renderFilm({ dir, format, fps, sub, out, comment, meta, shared, wantPoster, workers = 1, encoder = 'software', alpha = null, alsoOut = null, redraw = false, trust = false }) {
   const t0 = performance.now();
+  const reuse = redraw ? null : frameReuse({ trust });   // a frame the page says is unchanged is not photographed again (browser.mjs)
   const failFrame = failFrameFor(format);
   let stallFrame = frameFor('MM_EXPORT_STALL_FRAME', format);
   const opened = [await openPiece(dir, { format, ...shared, alpha: !!alpha })];
@@ -300,7 +310,7 @@ async function renderFilm({ dir, format, fps, sub, out, comment, meta, shared, w
       if (n === failFrame) throw new Error(`MM_EXPORT_FAIL_FRAME: the page drawing frame ${n} of ${format} was told to throw`);
       if (n === stallFrame) { stallFrame = -1; await page.evaluate(() => { window.mm.settle = () => new Promise(() => {}); }); }
       const pngs = [];
-      for (const t of instantsOfFrame(n, fps, sub, cuts)) pngs.push(await framePng(page, t, { alpha: !!alpha }));
+      for (const t of instantsOfFrame(n, fps, sub, cuts)) pngs.push(await framePng(page, t, { alpha: !!alpha, reuse }));
       return pngs;
     };
     let redrawn = 0;
@@ -341,6 +351,7 @@ async function renderFilm({ dir, format, fps, sub, out, comment, meta, shared, w
       run: async (wk, c, stopped) => {
         const drawn = [];
         for (let n = chunks[c][0]; n < chunks[c][1] && !stopped(); n++) drawn.push(await drawOn(wk, n));
+        await frameHeldCheck(opened[wk].page, reuse, { alpha: !!alpha });   // the chunk's last run of reused frames, against a photograph
         return drawn;
       },
       take: async (c, drawn) => { for (const [k, pngs] of drawn.entries()) await take(chunks[c][0] + k, pngs); } });
@@ -350,7 +361,7 @@ async function renderFilm({ dir, format, fps, sub, out, comment, meta, shared, w
     enc = null;
     const errors = [...new Set([...retired, ...opened].flatMap((o) => o.errors))];
     return { duration, frames, width: even(width), height: even(height), hashes, first, last, poster: posterPng, errors, warnings: (await opened[0].mm.meta()).warnings,
-      pages, ...(redrawn ? { redrawn } : {}), captureS: Math.round((performance.now() - t0) / 10) / 100 };
+      pages, ...(redrawn ? { redrawn } : {}), drawn: reuse ? reuse.drawn : frames * sub, reused: reuse?.reused ?? 0, captureS: Math.round((performance.now() - t0) / 10) / 100 };
   } finally {
     if (enc) await enc.abort();
     await Promise.all(opened.map((o) => o.close()));
@@ -408,13 +419,13 @@ async function exportFilm(dir, story, o, shared, manifest) {
       const mp4 = stage(out);
       log(`export ${format} → ${out}`);
       const first = format === story.formats[0];   // the poster and loop check are the story's first format's
-      const r = await renderFilm({ dir, format, fps: o.fps, sub: o.sub, out: mp4, comment: o.comment, meta: o.meta, shared, wantPoster: first, workers: o.workers, encoder: o.encoder.used });
+      const r = await renderFilm({ dir, format, fps: o.fps, sub: o.sub, out: mp4, comment: o.comment, meta: o.meta, shared, wantPoster: first, workers: o.workers, encoder: o.encoder.used, redraw: o.redraw });
       frameHashes[format] = r.hashes;
       manifest.captureS = Math.round((manifest.captureS + r.captureS) * 100) / 100;
-      log(`  ${format}: ${r.frames} frames captured in ${r.captureS} s by ${r.pages} page${r.pages > 1 ? 's' : ''}`);
+      log(`  ${format}: ${r.frames} frames captured in ${r.captureS} s by ${r.pages} page${r.pages > 1 ? 's' : ''} (${r.drawn} drawn, ${r.reused} reused)`);
       const info = probe(mp4);
       const v = info.streams.find((s) => s.codec_type === 'video');
-      manifest.files.push({ format, file: out, width: v.width, height: v.height, fps: o.fps, sub: o.sub, frames: Number(v.nb_read_frames ?? v.nb_frames), duration: r.duration, comment: o.comment ?? null, captureS: r.captureS, pages: r.pages, ...(r.redrawn ? { redrawn: r.redrawn } : {}), encoder: o.encoder.used });
+      manifest.files.push({ format, file: out, width: v.width, height: v.height, fps: o.fps, sub: o.sub, frames: Number(v.nb_read_frames ?? v.nb_frames), duration: r.duration, comment: o.comment ?? null, captureS: r.captureS, pages: r.pages, drawn: r.drawn, reused: r.reused, ...(r.redrawn ? { redrawn: r.redrawn } : {}), encoder: o.encoder.used });
       if (o.gif) {
         // a looping GIF from the MP4: one palette for the whole film, no dither (dither flickers flat colour)
         const gif = join(outDir, `${story.id}-${format}.gif`);
@@ -453,13 +464,13 @@ async function exportAlphaFormat({ dir, story, o, shared, manifest, format, stag
   const webm = stage(join(outDir, `${story.id}-${format}.webm`));
   const mov = o.alphaMov ? stage(join(outDir, `${story.id}-${format}.mov`)) : null;
   log(`export ${format} → ${join(outDir, `${story.id}-${format}.webm`)}${mov ? ' and .mov' : ''} (transparent)`);
-  const r = await renderFilm({ dir, format, fps: o.fps, sub: o.sub, out: webm, comment: o.comment, meta: o.meta, shared, wantPoster: false, workers: o.workers, alpha: 'webm', alsoOut: mov ? { out: mov, kind: 'mov' } : null });
+  const r = await renderFilm({ dir, format, fps: o.fps, sub: o.sub, out: webm, comment: o.comment, meta: o.meta, shared, wantPoster: false, workers: o.workers, redraw: o.redraw, alpha: 'webm', alsoOut: mov ? { out: mov, kind: 'mov' } : null });
   frameHashes[format] = r.hashes;
   manifest.captureS = Math.round((manifest.captureS + r.captureS) * 100) / 100;
-  log(`  ${format}: ${r.frames} frames captured in ${r.captureS} s by ${r.pages} page${r.pages > 1 ? 's' : ''}`);
+  log(`  ${format}: ${r.frames} frames captured in ${r.captureS} s by ${r.pages} page${r.pages > 1 ? 's' : ''} (${r.drawn} drawn, ${r.reused} reused)`);
   for (const [tmp, kind] of [[webm, 'webm'], mov && [mov, 'mov']].filter(Boolean)) {
     const v = probe(tmp).streams.find((s) => s.codec_type === 'video');
-    manifest.files.push({ format, file: join(outDir, `${story.id}-${format}.${ALPHA_KINDS[kind].ext}`), width: v.width, height: v.height, fps: o.fps, sub: o.sub, frames: Number(v.nb_read_frames ?? v.nb_frames), duration: r.duration, comment: o.comment ?? null, captureS: r.captureS, pages: r.pages, ...(r.redrawn ? { redrawn: r.redrawn } : {}), encoder: 'software', alpha: true, codec: kind === 'webm' ? 'vp9' : 'prores-4444' });
+    manifest.files.push({ format, file: join(outDir, `${story.id}-${format}.${ALPHA_KINDS[kind].ext}`), width: v.width, height: v.height, fps: o.fps, sub: o.sub, frames: Number(v.nb_read_frames ?? v.nb_frames), duration: r.duration, comment: o.comment ?? null, captureS: r.captureS, pages: r.pages, drawn: r.drawn, reused: r.reused, ...(r.redrawn ? { redrawn: r.redrawn } : {}), encoder: 'software', alpha: true, codec: kind === 'webm' ? 'vp9' : 'prores-4444' });
   }
   for (const e of [...r.errors, ...r.warnings]) log(`  warning: ${e}`);
   if (o.prove) {
@@ -637,9 +648,63 @@ export async function exportPiece(dir, opts = {}) {
   const workersRequested = o.workers;
   o.workers = Math.min(o.workers, maxWorkers());
   assertTools();
+  if (o.draft) {
+    const no = ['prove', 'alpha', 'gif', 'sprite', 'oneFile'].find((k) => o[k]);
+    if (no) throw new UsageError(`--draft is a quick look drawn on the graphics card and cannot be combined with --${no === 'oneFile' ? 'one-file' : no}: drop one of them`);
+    o.encoder = chooseEncoder(opts.encoder ?? 'auto', { prove: false });
+  }
   let held;
   try { held = holdForExport(dir, { by: 'mm export' }); } catch (e) { throw e instanceof ExportBusy ? new UsageError(`export refused: ${e.message}`, 2) : e instanceof Unreadable ? new UsageError(e.reason, 2) : e; }
-  try { return await exportHeld(dir, o, held, workersRequested); } finally { held.release(); }
+  try { return o.draft ? await exportDraft(dir, o, held) : await exportHeld(dir, o, held, workersRequested); } finally { held.release(); }
+}
+
+/** --draft: each format drawn on the graphics card into out/draft/, and nothing else in out/ touched. */
+async function exportDraft(dir, o, { story, version }) {
+  if (story.kind === 'deck') throw new UsageError('--draft is for films: a deck is stepped through in the browser already');
+  o.version = version;
+  const formats = o.formats ?? story.formats;
+  for (const format of formats) if (!VIEWPORTS[format]) throw new UsageError(`unknown format ${format}`);
+  const outDir = join(dir, 'out', 'draft');
+  mkdirSync(outDir, { recursive: true });
+  const manifest = { piece: dir, id: story.id, kind: story.kind, version, draft: true, fps: o.fps, sub: o.sub, workers: o.workers, encoder: { requested: o.encoder.requested, used: o.encoder.used }, files: [], captureS: 0 };
+  const release = guardInterrupts();
+  const sleepAgain = stayAwake();
+  const staged = [];
+  try {
+    let server, browser;
+    try {
+      server = await serveRoot(ROOT);
+      const quiet = { handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false };
+      browser = await launchDraftBrowser(quiet);
+      manifest.drawnBy = await drawnBy(browser);
+      manifest.graphicsCard = !softwareDrawn(manifest.drawnBy);
+      if (!manifest.graphicsCard) {   // no card to draw on: the usual software browser, so the draft is at least what the export would be
+        log(`note: --draft found no graphics card (${manifest.drawnBy}); drawing in software, which is no faster than mm export`);
+        await browser.close();
+        browser = await launchBrowser(quiet);
+      }
+      const shared = { browser, server };
+      for (const format of formats) {
+        const final = join(outDir, `${story.id}-${format}.mp4`);
+        const tmp = final.replace(/\.mp4$/, '.partial.mp4');
+        staged.push([tmp, final]); live.staged.add(tmp);
+        log(`draft ${format} → ${final}`);
+        const r = await renderFilm({ dir, format, fps: o.fps, sub: o.sub, out: tmp, comment: 'DRAFT', meta: exportMeta(dir, story), shared, wantPoster: false, workers: o.workers, encoder: o.encoder.used, redraw: o.redraw, trust: manifest.graphicsCard });
+        for (const e of [...r.errors, ...r.warnings]) log(`  warning: ${e}`);
+        log(`  ${format}: ${r.frames} frames captured in ${r.captureS} s by ${r.pages} page${r.pages > 1 ? 's' : ''} (${r.drawn} drawn, ${r.reused} reused)`);
+        manifest.files.push({ format, file: final, width: r.width, height: r.height, fps: o.fps, sub: o.sub, frames: r.frames, duration: r.duration, comment: 'DRAFT', captureS: r.captureS, pages: r.pages, drawn: r.drawn, reused: r.reused, ...(r.redrawn ? { redrawn: r.redrawn } : {}) });
+        manifest.captureS = Math.round((manifest.captureS + r.captureS) * 100) / 100;
+      }
+      assertPinned(dir, version);
+      for (const [tmp, final] of staged) renameSync(tmp, final);
+    } finally {
+      for (const [tmp] of staged) { removeQuietly(tmp); live.staged.delete(tmp); }
+      await browser?.close();
+      await server?.close();
+    }
+  } finally { sleepAgain(); release(); }
+  writeFileSync(join(outDir, 'draft.json'), JSON.stringify(manifest, null, 2) + '\n');
+  return { manifest, code: 0 };
 }
 
 /** exportPiece, holding the piece's export lock: `held` is the story it pinned ({ story, version }). */
@@ -695,13 +760,14 @@ async function exportHeld(dir, o, { story, version, journal }, workersRequested)
 
 runMain(import.meta, async () => {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
-    fps: { type: 'string', default: '30' }, sub: { type: 'string', default: '1' }, formats: { type: 'string' }, force: { type: 'boolean', default: false }, prove: { type: 'boolean', default: false }, 'one-file': { type: 'boolean', default: false }, gif: { type: 'boolean', default: false }, 'gif-width': { type: 'string' }, workers: { type: 'string' }, encoder: { type: 'string' }, sprite: { type: 'string' }, alpha: { type: 'boolean', default: false }, 'alpha-mov': { type: 'boolean', default: false } } });
+    fps: { type: 'string', default: '30' }, sub: { type: 'string', default: '1' }, formats: { type: 'string' }, force: { type: 'boolean', default: false }, prove: { type: 'boolean', default: false }, 'one-file': { type: 'boolean', default: false }, gif: { type: 'boolean', default: false }, 'gif-width': { type: 'string' }, workers: { type: 'string' }, encoder: { type: 'string' }, sprite: { type: 'string' }, alpha: { type: 'boolean', default: false }, 'alpha-mov': { type: 'boolean', default: false }, redraw: { type: 'boolean', default: false }, draft: { type: 'boolean', default: false } } });
   const dir = resolvePiece(positionals[0]);
-  const { manifest, code } = await exportPiece(dir, { fps: Number(values.fps), sub: Number(values.sub), formats: values.formats?.split(',').map((s) => s.trim()).filter(Boolean), force: values.force, prove: values.prove, oneFile: values['one-file'], gif: values.gif, gifWidth: values['gif-width'] ? Number(values['gif-width']) : undefined, workers: values.workers === undefined ? undefined : /^\d+$/.test(values.workers) ? Number(values.workers) : NaN, encoder: values.encoder, sprite: values.sprite, alpha: values.alpha, alphaMov: values['alpha-mov'] });
+  const { manifest, code } = await exportPiece(dir, { fps: Number(values.fps), sub: Number(values.sub), formats: values.formats?.split(',').map((s) => s.trim()).filter(Boolean), force: values.force, prove: values.prove, oneFile: values['one-file'], gif: values.gif, gifWidth: values['gif-width'] ? Number(values['gif-width']) : undefined, workers: values.workers === undefined ? undefined : /^\d+$/.test(values.workers) ? Number(values.workers) : NaN, encoder: values.encoder, sprite: values.sprite, alpha: values.alpha, alphaMov: values['alpha-mov'], redraw: values.redraw, draft: values.draft });
   for (const f of manifest.files ?? []) console.log(`${f.format}: ${f.file} (${f.width}x${f.height}, ${f.frames} frames)`);
   if (manifest.loop) console.log(`loop: SSIM last vs first ${manifest.loop.ssim}`);
   if (manifest.deck) console.log(`deck: ${manifest.deck.dir}${manifest.deck.sound ? ` (sound: ${manifest.deck.sound.cues} cues, ${(manifest.deck.sound.bytes / 1e6).toFixed(1)} MB as ${manifest.deck.sound.codec})` : ''}${manifest.deck.oneFile ? `\none file: ${manifest.deck.oneFile.file} (${(manifest.deck.oneFile.bytes / 1e6).toFixed(1)} MB; opens by double-click, fonts, pictures, video and sound inside)` : ''}\nhandout: ${manifest.handout.file} (${manifest.handout.pages} pages)\nwalkthrough: ${manifest.walkthrough.file} (${manifest.walkthrough.seconds.toFixed(1)} s, ${manifest.walkthrough.transitions} transitions)`);
   for (const w of manifest.warnings ?? []) console.log(`warning: ${w}`);
+  if (manifest.draft) { console.log(`draft: drawn ${manifest.graphicsCard ? `on the graphics card (${manifest.drawnBy})` : 'in software (no graphics card found)'} in ${manifest.captureS} s. A draft is for looking: run mm export without --draft for the file to ship`); return code; }
   if (manifest.encoder?.used !== 'software') console.log(`encoder: ${manifest.encoder.used}`);
   if (manifest.qa) console.log(manifest.qa.ok === true ? `read back: ok (${manifest.qa.file})` : manifest.qa.ok === false ? `read back FAILED: ${manifest.qa.failed.join(', ')} (see ${manifest.qa.file})` : `read back: not run (${manifest.qa.error})`);
   for (const p of manifest.prove ?? []) console.log(p.mismatches.length ? `prove FAILED (${p.format}): ${p.mismatches.length} of ${p.frames} frames differ: ${p.mismatches.slice(0, 8).join(', ')}` : `prove ok (${p.format}): ${p.frames} frames identical on a second render`);

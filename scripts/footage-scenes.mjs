@@ -22,7 +22,7 @@ const r3 = (x) => Math.round(x * 1000) / 1000;
 const MAX_FPS = 30;
 
 /** { fps, duration, offset } of a video file: the picture's rate (capped at MAX_FPS), its length, and the sound's start minus the picture's. */
-function streamsOf(file) {
+export function streamsOf(file) {
   const r = spawnSync(bin('ffprobe'), ['-v', 'error', '-show_entries', 'stream=codec_type,avg_frame_rate,start_time,duration:format=duration', '-of', 'json', file], { encoding: 'utf8', maxBuffer: 16 << 20 });
   if (r.error) throw r.error.code === 'ENOENT' ? new MissingToolError('ffprobe') : r.error;
   if (r.status !== 0) throw fail(`ffmpeg could not read ${basename(file)}: ${r.stderr.trim().split('\n').pop()}`, 1);

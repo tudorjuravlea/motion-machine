@@ -216,11 +216,15 @@ test('the deck walkthrough stops at once when its ffmpeg dies, and leaves no wal
   assert.deepEqual(mp4sIn(out), [], 'no walkthrough, partial or whole');
 });
 
-/** Starts the 6 s fixture at 30 fps and resolves once frame 91 is drawn (past x264's lookahead, so ffmpeg has written). */
+/**
+ * Starts the 6 s fixture at 30 fps and resolves once frame 91 is drawn (past x264's lookahead, so ffmpeg has written).
+ * --redraw: every frame is photographed, so the export is still capturing when the test interrupts it; with still
+ * frames reused the last 89 go by so fast that the film can be whole and in place before a closed pipe is noticed.
+ */
 function exportUntilFrame91(copy, workers, opts = {}) {
   let kids = [], reached;
   const at91 = new Promise((r) => { reached = r; });
-  const run = runExport([copy.film, '--force', '--fps', '30', '--formats', '1x1', '--workers', workers], { timeout: 60_000, ...opts,
+  const run = runExport([copy.film, '--force', '--fps', '30', '--formats', '1x1', '--workers', workers, '--redraw'], { timeout: 60_000, ...opts,
     onStderr: (s, child) => { if (!kids.length && /frame 91\//.test(s)) { kids = descendants(child.pid); reached(); } } });
   return { run, at91: Promise.race([at91, run]), kids: () => kids };
 }

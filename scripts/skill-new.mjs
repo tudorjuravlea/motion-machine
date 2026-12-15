@@ -4,6 +4,8 @@
 // skill/templates/brand-skill. The folder is self-contained and holds no absolute path:
 //   SKILL.md   frontmatter + "load the engine skill first" + the pinned style + bans the brand lifts
 //   facts.md   the brand's empty facts table
+//   post.json  the brand's posting defaults for `mm post --defaults`: off as written, and kept when it already exists
+//   stock.json the brand's stock defaults for `mm stock find --defaults`: off as written, and kept when it already exists
 //   style/     brand.json, motion.json and the composed style.json (`from` relative to the skill; font
 //              `src` relative to the style file's own folder, so `../fonts/...`, which is how `mm new
 //              --style <skill>/style/style.json` resolves them)
@@ -112,6 +114,8 @@ export function skillNew({ brand, motion = 'calm', out, license = 'Apache-2.0', 
   if (/["\\\n]/.test(vars.description + vars.compatibility)) throw fail('description/compatibility may not contain quotes, backslashes or newlines', 1);
   writeFileSync(join(dest, 'SKILL.md'), fill(readFileSync(join(TEMPLATE, 'SKILL.md'), 'utf8'), vars));
   writeFileSync(join(dest, 'facts.md'), fill(readFileSync(join(TEMPLATE, 'facts.md'), 'utf8'), vars));
+  if (!existsSync(join(dest, 'stock.json'))) copyFileSync(join(TEMPLATE, 'stock.json'), join(dest, 'stock.json'));   // the same for stock: a brand's mood words and library folders are kept
+  if (!existsSync(join(dest, 'post.json'))) copyFileSync(join(TEMPLATE, 'post.json'), join(dest, 'post.json'));   // a brand that switched posting on keeps its file through --force
   return { dir: dest, name: vars.name, style };
 }
 

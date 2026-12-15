@@ -34,6 +34,34 @@ export const launchBrowser = ({ untrusted = false, ...opts } = {}) => chromium.l
 });
 
 /**
+ * Flags for `mm export --draft` only: the graphics card rasterises and composites. Faster on a piece with 3D or
+ * glow; the edges of letters and shapes differ slightly from the software draw, and a frame is not always the same
+ * bytes on a second draw, so nothing here is used by the final export, the gate or the proof.
+ */
+export const DRAFT_ARGS = ['--enable-gpu', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : []),
+  '--run-all-compositor-stages-before-draw', '--force-color-profile=srgb', '--disable-lcd-text',
+  '--disable-dev-shm-usage', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'];
+
+/** A Chromium that draws on the graphics card, for a draft of one's own piece (never a page from the network). */
+export const launchDraftBrowser = (opts = {}) => chromium.launch({ ...opts, args: [...DRAFT_ARGS, ...(opts.args ?? [])] });
+
+/** What draws in `browser`, as WebGL names it (`Apple M2`, `SwiftShader`, …); `none` when it will not say. */
+export async function drawnBy(browser) {
+  const page = await browser.newPage();
+  try {
+    return await page.evaluate(() => {
+      const gl = document.createElement('canvas').getContext('webgl');
+      if (!gl) return 'none';
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      return String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    });
+  } finally { await page.close(); }
+}
+
+/** Whether a renderer name (drawnBy) is software after all: no card, or a machine that refuses it. */
+export const softwareDrawn = (name) => /^none$|swiftshader|llvmpipe|software|basic render/i.test(name);
+
+/**
  * How much longer than usual to wait: the waits that depend on machine speed (the page-ready wait
  * and the slow-frame wait) are multiplied by `MM_TIMEOUT_SCALE` (a positive number; default 1).
  * A loaded machine, or a test run that starts many browsers at once, sets it above 1.
@@ -241,17 +269,72 @@ async function waitingOn(page) {
 export const pageGone = (e) => e?.stalled === true || e?.name === 'TimeoutError' || /crashed|Target closed|has been closed/i.test(String(e?.message ?? ''));
 
 /**
+ * Frame reuse (SPEC §8). A film holds for most of its length, and a photograph is nearly all a frame costs, so an
+ * instant whose picture is the one last photographed on its page is handed the same bytes. The page answers for
+ * itself after each seek: its markup and its fields' values are compared with those of the last photograph, and a
+ * canvas, a video or an embedded page that shows is never trusted (what it draws is not in the markup). That answer
+ * is checked once for every run of reused frames, against a real photograph of the run's last instant; a difference
+ * stops the export. `frameReuse()` is one export's state: { drawn, reused, checked } and what each page last drew.
+ * `trust: true` (a draft drawn on the graphics card, where two photographs of one picture can differ by a pixel) skips that check.
+ */
+export const frameReuse = ({ trust = false } = {}) => ({ drawn: 0, reused: 0, checked: 0, trust, pages: new WeakMap() });
+
+// in the page: seek, wait, and (with `keep`) say whether what shows is what the last photograph showed
+const SEEK = async ([x, keep]) => {
+  window.mm.seek(x);
+  await window.mm.settle?.();
+  if (!keep) return false;
+  let now = null;
+  if (![...document.querySelectorAll('canvas, video, iframe, object, embed')].some((el) => el.checkVisibility({ visibilityProperty: true }))) {
+    now = document.documentElement.outerHTML;
+    for (const el of document.querySelectorAll('input, textarea, select')) now += `\n${el.value}\n${el.checked}`;
+  }
+  const same = now !== null && now === window.__mmDrawn;
+  window.__mmDrawn = now;
+  return same;
+};
+const shoot = (page, alpha) => page.screenshot({ type: 'png', animations: 'disabled', caret: 'hide', ...(alpha ? { omitBackground: true } : {}) });
+const assertHeld = async (page, held, alpha, reuse) => {
+  if (reuse.trust) return;
+  reuse.checked++;
+  if (!held.png.equals(await shoot(page, alpha))) throw new Error(`a reused frame is not the frame the page draws at ${held.at}: the picture changed with no change to the markup. Export with --redraw, which photographs every frame, and report the piece`);
+};
+
+/** The page's last run of reused frames is checked against a photograph of where the page stands (its last instant). */
+export async function frameHeldCheck(page, reuse, { alpha = false } = {}) {
+  const held = reuse?.pages.get(page);
+  if (held?.at == null) return;
+  const { at } = held;
+  held.at = null;
+  await assertHeld(page, { ...held, at }, alpha, reuse);
+}
+
+/**
  * Seeks to `t` (film seconds or deck fractional press) and returns the frame as PNG bytes; `alpha` keeps
  * the page's transparency (a page opened with `alpha`). Past `timeout` (frameMs) it throws an error with
- * `stalled: true` that says what the page was waiting for.
+ * `stalled: true` that says what the page was waiting for. With `reuse` (frameReuse) an instant the page
+ * says is unchanged returns the bytes of the last photograph.
  */
-export async function framePng(page, t, { alpha = false, timeout = frameMs() } = {}) {
+export async function framePng(page, t, { alpha = false, timeout = frameMs(), reuse = null } = {}) {
   let timer;
   const stall = new Promise((_, no) => { timer = setTimeout(() => no(Object.assign(new Error(`frame at ${t} did not finish in ${Math.round(timeout / 100) / 10} s`), { stalled: true })), timeout); });
   try {
     return await Promise.race([stall, (async () => {
-      await page.evaluate(async (x) => { window.mm.seek(x); await window.mm.settle?.(); }, t);   // pixels wait for decodes
-      return page.screenshot({ type: 'png', animations: 'disabled', caret: 'hide', ...(alpha ? { omitBackground: true } : {}) });
+      const same = await page.evaluate(SEEK, [t, !!reuse]);   // pixels wait for decodes
+      if (!reuse) return shoot(page, alpha);
+      const held = reuse.pages.get(page);
+      if (same && held) { held.at = t; reuse.reused++; return held.png; }
+      if (held?.at != null && !reuse.trust) {   // the run ends here: its last instant is photographed and compared, then this one again
+        const { at } = held;
+        held.at = null;
+        await page.evaluate(SEEK, [at, false]);
+        await assertHeld(page, { ...held, at }, alpha, reuse);
+        await page.evaluate(SEEK, [t, false]);
+      }
+      const png = await shoot(page, alpha);
+      reuse.pages.set(page, { png, at: null });
+      reuse.drawn++;
+      return png;
     })()]);
   } catch (e) {
     if (e.stalled) e.message += `: ${await waitingOn(page)}`;

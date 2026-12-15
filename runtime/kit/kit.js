@@ -1224,7 +1224,8 @@ function onKey(e) {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   // Enter and Space are a focused control's own (a link, a button, a field); on the deck they advance
   if ((e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter') && e.target?.closest?.(CONTROLS)) return;
-  if (NEXT.has(e.key)) { e.preventDefault(); next(); } else if (PREV.has(e.key)) { e.preventDefault(); prev(); }
+  // a held button is one press: the repeats it sends are taken (nothing scrolls) and do nothing
+  if (NEXT.has(e.key)) { e.preventDefault(); if (!e.repeat) next(); } else if (PREV.has(e.key)) { e.preventDefault(); if (!e.repeat) prev(); }
 }
 
 // A plain click on the slide is a press forward, as on a clicker. Controls keep their own clicks, and a

@@ -1,4 +1,4 @@
-// text/caption-karaoke: the line is cut into groups of 2 to 6 words; one group is on screen at a
+// text/caption-karaoke: the line is cut into groups of 1 to 6 words (2 to 6 unless `group` is 1); one group is on screen at a
 // time and its words light up in turn: said words in ink, the word being said in the accent,
 // words still to come in the muted colour. Groups swap on a hard cut, never overlapping (W-CAPTION).
 // mode even (the default): the beat's text, timed evenly over the entrance; at rest the last group
@@ -18,7 +18,7 @@ import { captionGroups, countGroups } from '../../../runtime/kit/captions.js';
 const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 
 const params = {
-  group: { type: 'number', default: 4, meaning: 'words per group, clamped to 2 to 6' },
+  group: { type: 'number', default: 4, meaning: 'words per group, clamped to 1 to 6 (1 is one word at a time)' },
   mode: { type: 'enum(even|words)', default: 'even', meaning: 'even: the beat\'s text timed evenly over the entrance; words: the footage\'s words, timed to speech' },
   lead: { type: 'number', default: 0.05, meaning: 'mode words: seconds a group shows before its first word is heard, clamped to 0 to 0.1' },
   breaks: { type: 'enum(score|count)', default: 'score', meaning: 'where groups break: score (at sentence ends, punctuation, pauses and phrase boundaries, never one word alone) or count (runs of group words)' },
@@ -47,7 +47,8 @@ function paint(el, words, colorOf) {
 }
 
 /** The groups of a list of items (strings or timed words) the way the beat asks: by score or by count. */
-const groupsOf = (list, size, prm) => (prm.breaks === 'count' ? countGroups(list, size) : captionGroups(list, { group: size, chars: Number(prm.chars) }));
+// group 1 is one word at a time, whatever `breaks` says
+const groupsOf = (list, size, prm) => (size === 1 ? list.map((x) => [x]) : prm.breaks === 'count' ? countGroups(list, size) : captionGroups(list, { group: size, chars: Number(prm.chars) }));
 
 function spoken(el, list, size, prm, t) {
   const lead = Math.min(0.1, Math.max(0, Number(prm.lead) || 0));
@@ -67,7 +68,7 @@ export default {
   params,
   at(el, p, ctx) {
     const prm = { ...DEFAULTS, ...ctx.params };
-    const size = Math.min(6, Math.max(2, Math.round(Number(prm.group))));
+    const size = Math.min(6, Math.max(1, Math.round(Number(prm.group))));
     const said = ctx.footage?.words ?? [];
     if (prm.mode === 'words' && said.length) return spoken(el, said, size, prm, ctx.footage.t);
     const words = (el.textContent || '').split(/\s+/).filter(Boolean);

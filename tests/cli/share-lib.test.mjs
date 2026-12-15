@@ -232,3 +232,13 @@ test('the page says how to publish it: any static host, nothing is uploaded', ()
   assert.match(page(), /static host/i);
   assert.match(page(), /nothing is uploaded/i);
 });
+
+test('captions with group 1 are one word each and match what the pattern shows', () => {
+  const text = 'Every frame comes from time';
+  for (const params of [{ group: 1 }, { group: 1, breaks: 'count' }]) {
+    const it = { selector: 'x', scene: 'hook', fx: 'text/caption-karaoke', start: 1, d: 5, beat: { text, params } };
+    const cues = captionCues({ items: [it], scenes: [{ id: 'hook', start: 0, end: 9 }], style: {}, words: [] });
+    assert.deepEqual(cues.map((c) => c.text), ['Every', 'frame', 'comes', 'from', 'time']);
+    for (const c of cues) for (const t of [c.start + 0.002, (c.start + c.end) / 2]) assert.equal(patternText(it, { params }, t), cueAt(cues, t), `${JSON.stringify(params)} at ${t}`);
+  }
+});

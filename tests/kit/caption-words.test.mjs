@@ -113,3 +113,27 @@ test('breaks: score keeps a group within chars; 0 is no limit', () => {
   assert.equal(first({ chars: 45 }).split(' ').length, 2);
   assert.ok(first({ chars: 0 }).split(' ').length >= 3, 'with no limit three or more words fit');
 });
+
+test('group 1 shows one word at a time, for either breaks, and each word shows from its own start (mode words)', () => {
+  for (const breaks of ['score', 'count']) {
+    const seen = [];
+    for (let n = 0; n <= 9 * 30; n++) { const s = draw(n / 30, { group: 1, breaks }); if (s.text && s.text !== seen.at(-1)?.text) seen.push({ ...s, n }); }
+    assert.deepEqual(seen.map((s) => s.text), WORDS.map((w) => w.text), `${breaks}: every word alone, none merged into another`);
+    seen.forEach((s, i) => {
+      assert.ok(s.n / 30 <= WORDS[i].at + 1e-9 && s.n / 30 >= WORDS[i].at - 3 / 30 - 1e-9, `${breaks}: "${s.text}" first shown at ${s.n / 30}, its word at ${WORDS[i].at}`);
+      assert.deepEqual(s.colors.length, 1);
+    });
+  }
+  assert.equal(draw(0.2, { group: 1 }).colors[0], 'var(--mm-accent-text)', 'the word being said is in the accent');
+  assert.equal(draw(0.6, { group: 1 }).text, 'frame');
+  assert.equal(draw(0.6, { group: 0.4 }).text, 'frame', 'a value under 1 rounds to 0 and is raised to 1');
+});
+
+test('group 1 in mode even: one word per group, and 2 to 6 behave as before', () => {
+  const el = (p, params) => { const e = fakeEl('one two three four'); karaoke.at(e, p, { params }); return snap(e).text; };
+  assert.equal(el(0.1, { group: 1 }), 'one');
+  assert.equal(el(0.3, { group: 1, breaks: 'count' }), 'two');
+  assert.equal(el(0.6, { group: 1 }), 'three');
+  assert.equal(el(0.1, { group: 2, breaks: 'count' }), 'one two', '2 is still 2');
+  assert.equal(el(0.1, { group: 9, breaks: 'count' }), 'one two three four', 'above 6 is still clamped to 6');
+});

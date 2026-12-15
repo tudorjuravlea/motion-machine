@@ -131,8 +131,8 @@ export function captionCues({ items, scenes, style = {}, words = [] }) {
     if (it.parent || it.fx !== KARAOKE) continue;
     const prm = { group: 4, mode: 'even', lead: 0.05, breaks: 'score', chars: 30, ...(style.patterns?.[KARAOKE] ?? {}), ...scalarParams(it.beat) };
     const asked = Math.round(Number(prm.group));
-    const size = Math.min(6, Math.max(2, Number.isFinite(asked) ? asked : 4));
-    const groupsOf = (list) => (prm.breaks === 'count' ? countGroups(list, size) : captionGroups(list, { group: size, chars: Number(prm.chars) }));
+    const size = Math.min(6, Math.max(1, Number.isFinite(asked) ? asked : 4));
+    const groupsOf = (list) => (size === 1 ? list.map((x) => [x]) : prm.breaks === 'count' ? countGroups(list, size) : captionGroups(list, { group: size, chars: Number(prm.chars) }));
     const end = Math.min(it.exit?.start ?? Infinity, sceneEnd.get(it.scene) ?? Infinity);
     if (!(end > it.start)) continue;
     let starts, texts;

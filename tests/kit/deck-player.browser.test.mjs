@@ -35,7 +35,7 @@ before(async () => {
 });
 after(async () => { await browser?.close(); rmSync(dir, { recursive: true, force: true }); });
 
-async function open(query = '') {
+async function open(query = '', init = '') {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   const problems = [];
   page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
@@ -43,6 +43,7 @@ async function open(query = '') {
   const asked = [];
   page.on('request', (r) => asked.push(r.url()));
   await page.addInitScript(SPY);
+  if (init) await page.addInitScript(init);
   await page.goto(`${url}${query}`, { waitUntil: 'load' });
   await page.waitForFunction(() => window.mm?.player);
   return { page, problems, asked };
@@ -225,4 +226,101 @@ test('the stage is scaled to fit the window, whole and centred, whatever the win
       assert.ok(r.scrollW <= w && r.scrollH <= h, 'no scrollbars');
     } finally { await page.close(); }
   }
+});
+
+// ---- a clicker in a room (SPEC §10): a held button, the start button, the blank button, a screen that stays awake
+const ROOM = `(() => {
+  window.__wake = [];
+  Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: (type) => { window.__wake.push(type); if (window.__wake.length <= (window.__refuse || 0)) return Promise.reject(new DOMException('no', 'NotAllowedError')); return Promise.resolve({ addEventListener(_, fn) { window.__let = fn; }, release: () => Promise.resolve() }); } } });
+  window.__full = 0;
+  Element.prototype.requestFullscreen = function () { window.__full++; return Promise.resolve(); };
+})();`;
+
+test('a held button is one press: the repeats a held key sends do not start the next press', async () => {
+  const { page } = await open();
+  try {
+    await page.keyboard.down('ArrowRight');
+    for (let i = 0; i < 4; i++) await page.keyboard.down('ArrowRight');   // held: each further down is a repeat
+    await page.keyboard.up('ArrowRight');
+    await arrived(page, 1);
+    await page.waitForTimeout(600);
+    assert.equal(await position(page), 1, 'the deck rests on press 1');
+    await page.keyboard.press('ArrowRight');
+    await arrived(page, 2);
+  } finally { await page.close(); }
+});
+
+test('the clicker\'s start button (F5) is full screen, never a reload', async () => {
+  const { page } = await open('', ROOM);
+  try {
+    await page.keyboard.press('ArrowRight');
+    await arrived(page, 1);
+    await page.evaluate(() => { window.__mark = 1; window.addEventListener('keydown', (e) => { if (e.key === 'F5') window.__f5 = e.defaultPrevented; }); });
+    await page.keyboard.press('F5');
+    await page.waitForTimeout(300);
+    assert.deepEqual(await page.evaluate(() => [window.__mark, window.__f5, window.__full]), [1, true, 1], 'the page is the same page, the key was taken, full screen was asked for once');
+    assert.equal(await position(page), 1);
+  } finally { await page.close(); }
+});
+
+test('the blank button (a full stop, or b) blacks the screen; the next key or click brings the slide back and is not a press', async () => {
+  const { page, problems } = await open();
+  try {
+    const blank = () => page.evaluate(() => { const el = document.querySelector('.mm-deck-blank'); return Boolean(el) && !el.hidden; });
+    await page.keyboard.press('ArrowRight');
+    await arrived(page, 1);
+    assert.equal(await blank(), false);
+    await page.keyboard.press('.');
+    assert.equal(await blank(), true, 'a full stop blanks');
+    const box = await page.evaluate(() => { const r = document.querySelector('.mm-deck-blank').getBoundingClientRect(); return [r.left, r.top, r.width, r.height, getComputedStyle(document.querySelector('.mm-deck-blank')).backgroundColor]; });
+    assert.deepEqual(box, [0, 0, 1280, 720, 'rgb(0, 0, 0)'], 'the whole window, black');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(400);
+    assert.deepEqual([await blank(), await position(page)], [false, 1], 'Next while blank brings the slide back and stays on it');
+    await page.keyboard.press('b');
+    assert.equal(await blank(), true, 'b blanks');
+    await page.keyboard.press('b');
+    assert.equal(await blank(), false, 'the same key brings it back');
+    await page.keyboard.press('.');
+    await page.mouse.click(640, 360);
+    await page.waitForTimeout(400);
+    assert.deepEqual([await blank(), await position(page)], [false, 1], 'a click while blank brings the slide back and stays on it');
+    await page.keyboard.press('ArrowRight');
+    await arrived(page, 2);
+    assert.deepEqual(problems, []);
+  } finally { await page.close(); }
+});
+
+test('the screen is asked to stay awake once while a person drives the deck, and again when the browser has let go of it', async () => {
+  const { page } = await open('', ROOM);
+  try {
+    const asked = () => page.evaluate(() => window.__wake);
+    assert.deepEqual(await asked(), ['screen']);
+    await page.keyboard.press('ArrowRight');
+    await arrived(page, 1);
+    assert.deepEqual(await asked(), ['screen'], 'held: a key does not ask again');
+    await page.evaluate(() => { window.__let(); document.dispatchEvent(new Event('visibilitychange')); });
+    assert.deepEqual(await asked(), ['screen', 'screen'], 'let go (the page was hidden), then shown again');
+  } finally { await page.close(); }
+});
+
+test('a wake lock refused at the start is asked for again at the next key, and the deck plays on', async () => {
+  const { page, problems } = await open('', `window.__refuse = 1;${ROOM}`);
+  try {
+    assert.deepEqual(await page.evaluate(() => window.__wake), ['screen']);
+    await page.keyboard.press('ArrowRight');
+    await arrived(page, 1);
+    assert.deepEqual(await page.evaluate(() => window.__wake), ['screen', 'screen']);
+    assert.deepEqual(problems, []);
+  } finally { await page.close(); }
+});
+
+test('in render mode none of the room keys does anything: no blank, no full screen, no wake lock', async () => {
+  const { page } = await open('?render=1', ROOM);
+  try {
+    await page.keyboard.press('.');
+    await page.keyboard.press('F5');
+    await page.waitForTimeout(200);
+    assert.deepEqual(await page.evaluate(() => [document.querySelectorAll('.mm-deck-blank').length, window.__full, window.__wake]), [0, 0, []]);
+  } finally { await page.close(); }
 });
