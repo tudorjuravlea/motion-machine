@@ -4,6 +4,7 @@
 // platform's opener (open on macOS, xdg-open on Linux, cmd's start on Windows); an opener that is
 // missing or fails prints a note and the studio keeps serving.
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { UsageError, resolvePiece, runMain, usageText } from './lib/cli.mjs';
 import { startStudio } from './studio/server.mjs';
@@ -29,6 +30,8 @@ runMain(import.meta, async () => {
   noteStudio(dir, url);
   process.on('exit', () => forgetStudio(dir));
   for (const [sig, n] of [['SIGINT', 2], ['SIGTERM', 15], ['SIGHUP', 1]]) process.on(sig, () => process.exit(128 + n));
+  // a studio whose piece is gone has nothing to serve: it stops by itself
+  setInterval(() => { if (!existsSync(dir)) process.exit(0); }, 15_000);
   console.log(`studio ${url}\n  Ctrl-C to stop`);
   if (values.open) openUrl(url);
   await new Promise(() => {});   // runs until interrupted

@@ -21,6 +21,18 @@ export const postCheck = (format) => call('POST', '/api/check', { format });
 export const postExport = ({ formats, force, sound }) => call('POST', '/api/export', { formats, force: Boolean(force), sound: Boolean(sound) });
 export const getExport = () => call('GET', '/api/export');
 export const cancelExport = () => call('POST', '/api/export/cancel', {});
+/** The piece's versions, newest first, and what no version holds yet. */
+export const getVersions = () => call('GET', '/api/versions');
+/** Save the piece as its next version: 422 `refused` without a title or a request. */
+export const postVersion = ({ title, notes, closes = [] }) => call('POST', '/api/versions', { title, notes, closes });
+/** Bring a version back as a new one: 409 `unsaved` (with the changes) or `exporting`; nothing is touched on a refusal. */
+export const postRestore = (version) => call('POST', '/api/versions/restore', { version });
+/** Comments on the film at an instant: every one, oldest first. */
+export const getComments = () => call('GET', '/api/comments');
+export const postComment = ({ t, format, text, strokes }) => call('POST', '/api/comments', { t, format, text, strokes });
+/** Close a comment by hand (a version that answers it closes it through postVersion's `closes`). */
+export const closeComment = (id) => call('POST', '/api/comments/close', { id });
+export const getVersionDiff = (from, to) => call('GET', `/api/versions/diff?from=${from}&to=${to}`);
 
 /** The piece's journal receipts (the server reads out/studio/journal.jsonl); [] when there is none. */
 export async function getJournal() {
@@ -31,16 +43,18 @@ export async function getJournal() {
 }
 
 /**
- * SSE: onChanged({ version, by, file, receipt? }) for every `changed`, onExport(event) for every `export`, onHello({ version }) on every
+ * SSE: onChanged({ version, by, file, receipt? }) for every `changed`, onExport(event) for every `export`, onVersions({ latest }) for every `versions`, onHello({ version }) on every
  * (re)connect, onDown(reason|null) when the stream drops: null while the browser reconnects by itself,
  * else the server's reason for refusing it (it is then retried every 5 s). Returns a closer.
  */
-export function listen({ onChanged, onHello, onDown, onExport }) {
+export function listen({ onChanged, onHello, onDown, onExport, onVersions, onComments }) {
   let es = null, retry = 0, closed = false;
   const open = () => {
     es = new EventSource('/api/events');
     es.addEventListener('changed', (e) => { try { onChanged(JSON.parse(e.data)); } catch { /* a malformed frame */ } });
     es.addEventListener('export', (e) => { try { onExport?.(JSON.parse(e.data)); } catch { /* a malformed frame */ } });
+    es.addEventListener('comments', () => { try { onComments?.(); } catch { /* the page's own error */ } });
+    es.addEventListener('versions', (e) => { try { onVersions?.(JSON.parse(e.data)); } catch { /* a malformed frame */ } });
     es.addEventListener('hello', (e) => { try { onHello(JSON.parse(e.data)); } catch { /* a malformed frame */ } });
     es.onerror = async () => {
       if (closed) return;

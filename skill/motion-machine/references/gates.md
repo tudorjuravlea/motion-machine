@@ -128,8 +128,10 @@ UNCHECKED). Present pacing, cut weights, holds and entrances as options (SKILL.m
 side"). Tell the director that stills cannot show pacing and that only the export can.
 
 Then start the studio once and leave it running: `mm studio pieces/<id> --open` in the background
-(it prints its URL and opens it; every `mm export` after that ends with a `studio:` line, the live
-link, or the command when the studio has died). Keep that URL for every round to gate 7; check it still answers
+(it prints its URL and opens it; every `mm export`, `mm showcase` and `mm project make` ends with a
+`studio:` line, the live link: when no studio is running the export starts one and leaves it running).
+**Every time you report a finished video, the report carries that studio link beside the file**: copy
+the `studio:` line of the export you just ran, never one you remember. Keep that URL for every round to gate 7; check it still answers
 before a round and start it again only if it died: a second `mm studio` is a second server and a
 second tab. Tell the director what it is for: the piece above a timeline, drag a line to retime it
 or a scene's end to change its length, `?` for the keys, every Instagram, LinkedIn and YouTube size
@@ -143,6 +145,18 @@ carry the `who: "studio"` ones (net of their undos) into the direction log as th
 re-run `mm check`, since a drag can change a verdict. Never undo a studio edit; argue for a change as
 an option instead. When a studio edit fails a G- rule, show the director the failing rule and the
 fix as options and leave the choice to the director; do not revert it yourself.
+
+Keep the rounds. When a round's export is done, save the piece as a version:
+`mm version save pieces/<id> --message "<what this version is>" --note "<the director's request, word for word>"`
+(one `--note` per request; it refuses without one). The version keeps every file and the exported
+films, so the director can watch any earlier round, put two side by side (the studio's **Versions**
+panel, tick two, Compare) and go back with one click or `mm version restore pieces/<id> v<N>`, which
+is itself a new version. Save before you start a risky change, too: a restore is refused while the
+piece has changes no version holds. At the start of each round run `mm version comments pieces/<id>
+--frames`: the director's comments made in the studio, each at its instant, with the drawing on the
+frame in `out/comments/<id>.png`. Read the frames. Carry each comment into the direction log as the
+director's words, and close the ones a version answers with that save's `--closes <id>`; never close
+one you did not answer.
 
 While an Export runs in the studio (its banner says edits are paused), the piece is locked:
 `mm timeline` edits are refused with `refused (exporting)`, and `mm export` or `mm sound` exit 2

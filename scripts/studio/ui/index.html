@@ -13,28 +13,18 @@
     <h1 id="title" class="title">studio</h1>
     <div id="formats" class="seg" role="group" aria-label="Format"></div>
   </div>
-  <div class="tb-group tb-transport">
-    <button id="play" class="icon-btn play" type="button" aria-pressed="false" aria-label="Play (Space)">
-      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>
-      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
-    </button>
-    <span class="time" aria-live="off"><span id="time">00:00.00</span><span class="time-sep">/</span><span id="duration">00:00.00</span></span>
-    <span id="bar" class="barbeat" hidden></span>
-  </div>
   <div class="tb-group tb-tools">
     <button id="snap" class="toggle" type="button" aria-pressed="true" title="Snap to the playhead, music beats, scene and clip edges (S; hold Alt while dragging to skip)">Snap</button>
-    <span class="divider" aria-hidden="true"></span>
-    <button id="undo" class="icon-btn" type="button" aria-label="Undo (⌘Z)" title="Undo (⌘Z)" disabled>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4 2.5 7.5 6 11M3 7.5h6.5a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button id="redo" class="icon-btn" type="button" aria-label="Redo (⇧⌘Z)" title="Redo (⇧⌘Z)" disabled>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l3.5 3.5L10 11M13 7.5H6.5a3.5 3.5 0 0 0 0 7H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
     <span class="divider" aria-hidden="true"></span>
     <button id="gate-pill" class="pill" type="button" data-state="pass"><span class="dot" aria-hidden="true"></span><span class="pill-text">gate</span></button>
     <button class="btn" type="button" data-run-gate title="Run the full gate (mm check) for this format">Run gate</button>
     <button id="copy" class="btn" type="button" title="Copy the piece, format, time, selection and live verdicts as JSON for an agent">Copy<span class="long"> for agent</span></button>
+    <button id="comment-btn" class="btn" type="button" aria-pressed="false" title="Comment on the film at this instant, and draw on the frame (C)">Comment</button>
     <button id="keys-btn" class="icon-btn" type="button" aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)" aria-haspopup="dialog">?</button>
+    <div class="menu-anchor">
+      <button id="versions-btn" class="btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="versions" title="Save this piece as a version, watch or restore an earlier one, compare two">Versions</button>
+      <section id="versions" class="export-panel versions-panel" role="dialog" aria-modal="false" aria-labelledby="versions-h" hidden></section>
+    </div>
     <div class="menu-anchor">
       <button id="export-btn" class="btn btn-primary" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="export" title="Check the gate, then render an MP4 per format (⌘E)">Export</button>
       <section id="export" class="export-panel" role="dialog" aria-modal="false" aria-labelledby="export-h" hidden></section>
@@ -52,13 +42,31 @@
 </div>
 
 <main class="work">
-  <section id="stage" class="stage" aria-label="Stage">
-    <div class="stage-hit" title="Click an element to select its beat"></div>
-    <div class="stage-outline" hidden></div>
-    <p class="stage-message" role="alert" hidden></p>
-  </section>
+  <div class="stage-col">
+    <section id="stage" class="stage" aria-label="Stage">
+      <div class="stage-hit" title="Click an element to select its beat"></div>
+      <div class="stage-outline" hidden></div>
+      <p class="stage-message" role="alert" hidden></p>
+    </section>
+    <div class="transport" role="group" aria-label="Playback and history">
+      <button id="undo" class="icon-btn" type="button" aria-label="Undo (⌘Z)" title="Undo (⌘Z)" disabled>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4 2.5 7.5 6 11M3 7.5h6.5a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="redo" class="icon-btn" type="button" aria-label="Redo (⇧⌘Z)" title="Redo (⇧⌘Z)" disabled>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l3.5 3.5L10 11M13 7.5H6.5a3.5 3.5 0 0 0 0 7H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="divider" aria-hidden="true"></span>
+      <button id="play" class="icon-btn play" type="button" aria-pressed="false" aria-label="Play (Space)">
+        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>
+        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
+      </button>
+      <span class="time" aria-live="off"><span id="time">00:00.00</span><span class="time-sep">/</span><span id="duration">00:00.00</span></span>
+      <span id="bar" class="barbeat" hidden></span>
+    </div>
+  </div>
   <aside class="side">
     <section id="inspector" class="inspector" aria-label="Inspector"></section>
+    <section id="comments" class="comments" aria-labelledby="comments-h"></section>
     <section id="gate" class="gate" tabindex="-1" aria-labelledby="gate-h">
       <h2 id="gate-h" class="side-h">Gate <span class="side-h-note">timing rules, live</span></h2>
       <div class="gate-live"></div>
@@ -91,6 +99,7 @@
           <dt><kbd>=</kbd> <kbd>−</kbd> <kbd>⇧Z</kbd></dt><dd>zoom in, out, fit (or ⌘ + wheel)</dd>
           <dt><kbd>S</kbd></dt><dd>snap on or off (hold Alt while dragging)</dd>
           <dt><kbd>?</kbd></dt><dd>this list</dd>
+          <dt><kbd>C</kbd></dt><dd>comment on the film at this instant, and draw on the frame</dd>
           <dt><kbd>⌘E</kbd></dt><dd>export: check the gate, render the MP4s</dd>
         </dl>
       </section>
@@ -111,6 +120,8 @@
     </div>
   </div>
 </div>
+
+<div id="compare" class="keys-overlay cmp-overlay" hidden></div>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script type="module" src="app.js"></script>

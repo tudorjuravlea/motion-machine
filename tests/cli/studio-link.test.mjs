@@ -7,7 +7,7 @@ import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { MM, workCopy } from './cli-helpers.mjs';
-import { forgetStudio, liveStudio, noteStudio, serverFile, studioLine } from '../../scripts/lib/studio-link.mjs';
+import { forgetStudio, liveStudio, mayStart, noteStudio, serverFile, studioLine } from '../../scripts/lib/studio-link.mjs';
 
 const w = workCopy('studio-link');
 const piece = w.film;
@@ -59,4 +59,18 @@ test('mm studio notes its page while it serves and removes the note when stopped
   const code = await new Promise((r) => { child.removeAllListeners('exit'); child.on('exit', (c, s) => r(c ?? s)); child.kill('SIGTERM'); });
   assert.ok(code === 143 || code === 'SIGTERM', `exit ${code}`);
   assert.equal(existsSync(serverFile(piece)), false);
+});
+
+test('where a studio may be started, a finished render starts one and gives its link', async () => {
+  assert.deepEqual([mayStart({}), mayStart({ CI: '1' }), mayStart({ NODE_TEST_CONTEXT: 'child' }), mayStart({ CI: '1', MM_STUDIO: 'on' }), mayStart({ MM_STUDIO: 'off' })], [true, false, false, true, false]);
+  forgetStudio(piece);
+  writeFileSync(serverFile(piece), '');
+  const line = await studioLine(piece, { start: true });
+  const { url, pid } = JSON.parse(readFileSync(serverFile(piece), 'utf8'));
+  try {
+    assert.equal(line, `studio: ${url}`);
+    assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/scripts\/studio\/ui\/index\.html\?piece=/);
+    assert.notEqual(pid, process.pid, 'it is a process of its own, so it outlives the render');
+    assert.equal(await studioLine(piece, { start: true }), line, 'a second render reuses it');
+  } finally { process.kill(pid, 'SIGTERM'); }
 });

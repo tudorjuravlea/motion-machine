@@ -92,5 +92,5 @@ export function createStage(root, { onPick }) {
     onPick(under[0]?.selector ?? null);
   });
 
-  return { load, seek, outline: outlineSelector, get mm() { return mm(); } };
+  return { load, seek, outline: outlineSelector, get mm() { return mm(); }, /** The piece's frame inside the stage, in the stage's pixels. */ get rect() { return { x: fit.x, y: fit.y, w: size[0] * fit.s, h: size[1] * fit.s }; } };
 }

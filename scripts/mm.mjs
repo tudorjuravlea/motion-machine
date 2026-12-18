@@ -31,6 +31,7 @@ const GROUPS = {
   capture: { site: 'capture-site.mjs' },
   stock: { find: 'stock-find.mjs', fetch: 'stock-fetch.mjs' },
   project: { new: 'project.mjs', make: 'project.mjs', path: 'project.mjs' },   // one script; the subcommand is its first argument
+  version: { save: 'version.mjs', log: 'version.mjs', restore: 'version.mjs', comments: 'version.mjs' },   // the same
 };
 
 const HELP = `mm: Motion Machine  (mm <verb> --help for a verb's flags; mm --version)
@@ -94,7 +95,7 @@ export function plan(argv) {
     let out = args;
     if (verb === 'pattern') out = qualify(args[0], args);
     if (verb === 'motion' && sub === 'capture') out = withDefaultName(args);
-    if (verb === 'project' || (verb === 'brand' && ['onboard', 'set', 'font', 'logo'].includes(sub))) out = [sub, ...args];
+    if (verb === 'project' || verb === 'version' || (verb === 'brand' && ['onboard', 'set', 'font', 'logo'].includes(sub))) out = [sub, ...args];
     return { script, args: out, label: `${verb} ${sub}` };
   }
   if (verb === 'sound' && SOUND_SUBS[rest[0]]) {       // `mm sound mine|clone|find|fetch …`; a piece named mine, clone, find or fetch is reached by path (./mine)

@@ -17,6 +17,9 @@ Thumbs.db
 # Real-brand material stays local
 docs/private/
 
+# A piece's saved versions (mm version): local history, films included
+.versions/
+
 # Scratch folders the tests create next to the pieces (they must sit at the repository's depth)
 .tmp-*/
 

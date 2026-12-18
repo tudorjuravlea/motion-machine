@@ -25,7 +25,9 @@ gesture ─▶ edit ops ─▶ JSON patch ─▶ story.json (only the edited byt
 | `geometry.js` | Time and pixels, zoom anchored under the pointer, snap targets in priority order (playhead, music beat, scene edge, clip edge, frame) within 8 px, never to the dragged thing's own edges | Node, browser |
 | `../check/timing.mjs` | The live gate: the rules `mm check` runs whose verdict needs only the schedule (W-DEAD, W-LENGTH, W-QUIET, W-READ, W-PACE, W-HOLD, W-CUE, W-FADE-ONLY, W-ASK), from the same rule files, plus `floors()`: the shortest each scene may be, and the dead windows | Node, browser |
 | `../lib/story-edit.mjs` | The one writer of `story.json` for the studio and `mm timeline`: version check, story-schema check, a cross-process lock, the receipt appended to `out/studio/journal.jsonl` before an atomic rename; undo by receipt while the file is still that receipt's result; every write refused while an export holds `out/export.lock` (`../lib/export-lock.mjs`: one export of a piece at a time, across processes) | Node |
-| `server.mjs` | `mm studio`'s local server: the repo's files by GET and a small JSON API over one piece (`/api/piece`, `/api/edit`, `/api/undo`, `/api/events` SSE, `/api/selection`, `/api/check`, `/api/export`, `/api/export/cancel`); files with Range support, so a `<video>` seeks. 127.0.0.1 only; foreign Host or Origin refused; writes only the story, `out/studio/`, and the gate's `out/check.json`; Export holds the piece's export lock and runs `mm check`, `mm export`, `mm sound` and, after the mix, `mm check` again, which write under `out/` | Node |
+| `server.mjs` | `mm studio`'s local server: the repo's files by GET and a small JSON API over one piece (`/api/piece`, `/api/edit`, `/api/undo`, `/api/events` SSE, `/api/selection`, `/api/check`, `/api/export`, `/api/export/cancel`, `/api/versions` and its `restore`, `diff` and `film`, `/api/comments` and its `close`); files with Range support, so a `<video>` seeks. 127.0.0.1 only; foreign Host or Origin refused; writes only the story, `out/studio/`, the gate's `out/check.json`, and `.versions/` through the versions and comments routes; Export holds the piece's export lock and runs `mm check`, `mm export`, `mm sound` and, after the mix, `mm check` again, which write under `out/` | Node |
+| `../lib/piece-versions.mjs`, `../lib/piece-comments.mjs` | A piece's versions and the comments on its film, kept in `<piece>/.versions/`: every file and exported film under its hash, a record per version with the request that made it, restore as a new version with every check before the first write; comments at an instant with a drawing in fractions of the frame, closed by the version that answers them (SPEC §16.8) | Node |
+| `ui/versions.js`, `ui/comments.js` | The Versions panel (save, list, watch a kept film, restore), the compare view (two versions' films on one playhead), and comments typed in the side panel and drawn on the stage | browser |
 | `ui/` | The studio page: stage, transport, timeline, inspector, a key legend under the timeline that shows only the keys that work now (`keybar.js`), the format switch with every film format side by side, named by platform (`formats.js`), and Export (`export.js`), which adds a format to the piece when it renders it. Plain ESM, no framework, no build | browser |
 | `../timeline.mjs` | `mm timeline`: the model as a table or JSON, and `move`, `trim`, `out`, `set`, `apply`, `undo`, `check`, `selection`, with a time grammar (`4.5`, `+0.5`, `30f`, `beat:12`, `bar:3`, `end`), `--plan` diffs and receipts; a refusal exits 2 with its hint | Node |
 
@@ -59,8 +61,26 @@ and after the render the MP4s it made. The page matches the server's last export
 reconnect, so a restarted server's lost run is named, and a finished run is shown after a reload.
 A read-only story exports too (export does not edit the story); its formats cannot change.
 `mm studio --open` opens the page in the default browser. While it serves, it notes its page in
-`out/studio/server.json` (`scripts/lib/studio-link.mjs`), so `mm export` ends with the live link, or with
-the command that starts a studio.
+`out/studio/server.json` (`scripts/lib/studio-link.mjs`), so `mm export` ends with the live link; when no
+studio is serving, the export starts one, which keeps running (not in CI, in a test run, or with
+`MM_STUDIO=off`: there the line is the command that starts one).
+
+## Versions, compare and comments
+
+**Versions** (beside Export) opens a panel. Its top says what no version holds yet. Saving needs two
+things: what the version is, and what was asked for, word for word; with open comments, tick the ones
+this version answers. Below, the versions newest first, each with its requests and its changed files.
+**Watch** plays the film a version kept, as it was rendered. **Restore** asks once, then brings the
+version back, film included, as a new version; it is refused while the piece has unsaved changes or
+an export runs. Tick two versions and **Compare** opens both films side by side: Space plays and
+pauses both, the arrows step a frame, the slider moves both, Esc closes; under the films, what was
+asked between the two and which files differ.
+
+**Comment** (C) pauses the piece and frames the stage. Type the comment in the side panel and draw
+on the frame to point at something; Clear drawing starts the drawing over, ⌘Enter saves. A comment
+follows the playhead while you look for the right frame; a drawing belongs to the frame it was made
+on, so moving the playhead or switching format clears it, and says so. Its row in the side panel goes to that instant and shows the drawing there. **Done**
+closes it by hand. An agent reads the open ones with `mm version comments <piece> --frames`.
 
 ## Rules the studio keeps
 

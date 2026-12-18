@@ -57,6 +57,25 @@
 //   GET  /api/export     → the last export event of this server's life, or null
 //   POST /api/export/cancel {} → 200 { cancelled: true } | 409 { error: 'idle' }: SIGTERM to the running step
 //                        (a step not yet started never starts)
+//   GET  /api/versions   → { versions: [{ version, title, notes, saved_at, restored?, changes, films: [{ file, format,
+//                        bytes, url }] }] (newest first), unsaved: { added, modified, removed } }: the piece's
+//                        versions (scripts/lib/piece-versions.mjs) and what no version holds yet
+//   POST /api/versions   { title, notes: [the requests, word for word], closes?: [comment ids] } → 200 { saved: true,
+//                        version, changes, closed } | 200 { saved: false, latest, closed: [] } (nothing changed)
+//                        | 422 { error: 'refused', reason } (no title, no note, an id that names no comment)
+//   POST /api/versions/restore { version } → 200 { restored: true, version, from, changes } | 200 { restored: false, version }
+//                        | 409 { error: 'unsaved', reason, changes } | 409 { error: 'exporting', reason }
+//                        | 404 { error: 'no-version', reason } | 422 { error: 'corrupt' | 'in-the-way', reason }; nothing is touched on a refusal
+//   GET  /api/versions/film?v=<N>&file=out/<name>.mp4 → the film a version kept, with Range support
+//   GET  /api/versions/diff?from=<N>&to=<M> → { from, to, changes, between: [{ version, title, notes }] } (the
+//                        versions after `from` up to `to`, oldest first, when from < to)
+//                        A save or a restore goes out on the SSE stream as `versions` { latest }.
+//   GET  /api/comments   → { comments: [{ id, t, format, text, strokes, made_at, on, closed_by, closed_at? }] } (oldest
+//                        first; scripts/lib/piece-comments.mjs): comments on the film at an instant, each with a
+//                        drawing in fractions of the frame
+//   POST /api/comments   { t, format, text, strokes? } → 200 the comment | 422 { error: 'refused', reason }
+//   POST /api/comments/close { id } → 200 { closed: [ids] } (closed by hand) | 404 { error: 'no-comment', reason }
+//                        A comment added or closed goes out on the SSE stream as `comments` {}.
 // Files are served with Range support (206, 416), so a <video> can seek an MP4.
 // Errors of the request itself: 400 { error: 'bad-request', reason }, 403, 404, 405, 413, 415, 503 { error: 'too-many-clients' }.
 // Errors of the piece: 409 { error: 'unreadable', reason } (story.json or style.json missing or not JSON);
@@ -64,10 +83,13 @@
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, watch, writeFileSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, watch, writeFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { ROOT } from '../lib/browser.mjs';
-import { hostAllowed, isWithin, loopbackHosts, staticFiles } from '../lib/static.mjs';
+import { UsageError } from '../lib/cli.mjs';
+import { addComment, closeComments, listComments, saveAnswering } from '../lib/piece-comments.mjs';
+import { CorruptVersion, InTheWay, RestoreBlocked, UnsavedChanges, diffFiles, listVersions, objectFile, restoreVersion, unsavedChanges } from '../lib/piece-versions.mjs';
+import { byteRange, hostAllowed, isWithin, loopbackHosts, staticFiles } from '../lib/static.mjs';
 
 export { byteRange } from '../lib/static.mjs';
 import { patternsBaseOf } from '../lib/patterns-base.mjs';
@@ -374,6 +396,12 @@ export async function startStudio({ piece, port = 0, exportFps, codeRoots = CODE
     renameSync(tmp, selectionFile);
   }
 
+  /** A version as the page lists it: its record without the file table, plus the films it kept. */
+  const versionView = ({ files, ...v }) => ({
+    ...v,
+    films: Object.keys(files).filter((f) => /^out\/[^/]+\.mp4$/.test(f)).sort().map((f) => ({ file: f, format: /-(\d+x\d+)\.mp4$/.exec(f)?.[1] ?? null, bytes: files[f].bytes, url: `/api/versions/film?v=${v.version}&file=${encodeURIComponent(f)}` })),
+  });
+
   async function api(req, res, path) {
     const route = `${req.method} ${path}`;
     switch (route) {
@@ -466,8 +494,75 @@ export async function startStudio({ piece, port = 0, exportFps, codeRoots = CODE
         exporting.cancel();   // the gate writes no report, export removes what it staged
         return send(res, 200, { cancelled: true });
       }
+
+      case 'GET /api/versions': {
+        const versions = listVersions(dir);
+        return send(res, 200, { versions: versions.map(versionView), unsaved: unsavedChanges(dir, { versions }) });
+      }
+      case 'POST /api/versions': {
+        const b = await readBody(req);
+        const strings = (a) => Array.isArray(a) && a.every((n) => typeof n === 'string');
+        if (!b || typeof b !== 'object' || Array.isArray(b) || typeof b.title !== 'string' || !strings(b.notes) || (b.closes !== undefined && !strings(b.closes))) throw bad('send { title, notes: [the requests, word for word], closes?: [comment ids] }');
+        let r;
+        try { r = saveAnswering(dir, { title: b.title, notes: b.notes, closes: b.closes ?? [] }); } catch (e) { if (e instanceof UsageError) throw new HttpError(422, { error: 'refused', reason: e.message }); throw e; }
+        if (r.saved) broadcast('versions', { latest: r.version });
+        if (r.closed.length) broadcast('comments', {});
+        return send(res, 200, r);
+      }
+      case 'POST /api/versions/restore': {
+        const b = await readBody(req);
+        if (!b || !Number.isInteger(b.version) || b.version < 1) throw bad('send { version: N }');
+        let r;
+        try { r = restoreVersion(dir, b.version); } catch (e) {
+          if (e instanceof UnsavedChanges) throw new HttpError(409, { error: 'unsaved', reason: `${e.message} would be lost: save a version first`, changes: e.changes });
+          if (e instanceof RestoreBlocked) throw new HttpError(409, { error: 'exporting', reason: e.message });
+          if (e instanceof CorruptVersion || e instanceof InTheWay) throw new HttpError(422, { error: e instanceof InTheWay ? 'in-the-way' : 'corrupt', reason: e.message });
+          if (e instanceof UsageError) throw new HttpError(404, { error: 'no-version', reason: e.message });
+          throw e;
+        }
+        if (r.restored) { broadcast('versions', { latest: r.version }); for (const f of WATCHED) report(f); }
+        return send(res, 200, r);
+      }
+      case 'GET /api/comments':
+        return send(res, 200, { comments: listComments(dir) });
+      case 'POST /api/comments': {
+        const b = await readBody(req);
+        if (!b || typeof b !== 'object' || Array.isArray(b)) throw bad('send { t, format, text, strokes? }');
+        let c;
+        try { c = addComment(dir, { t: b.t, format: b.format ?? null, text: b.text, strokes: b.strokes }); } catch (e) { if (e instanceof UsageError) throw new HttpError(422, { error: 'refused', reason: e.message }); throw e; }
+        broadcast('comments', {});
+        return send(res, 200, c);
+      }
+      case 'POST /api/comments/close': {
+        const b = await readBody(req);
+        if (!b || typeof b.id !== 'string') throw bad('send { id }');
+        let closed;
+        try { closed = closeComments(dir, [b.id]); } catch (e) { if (e instanceof UsageError) throw new HttpError(404, { error: 'no-comment', reason: e.message }); throw e; }
+        if (closed.length) broadcast('comments', {});
+        return send(res, 200, { closed: closed.map((c) => c.id) });
+      }
+      case 'GET /api/versions/diff': {
+        const q = new URL(req.url, 'http://x').searchParams, from = Number(q.get('from')), to = Number(q.get('to'));
+        const versions = listVersions(dir), a = versions.find((v) => v.version === from), z = versions.find((v) => v.version === to);
+        if (!a || !z) throw new HttpError(404, { error: 'no-version', reason: 'from and to name two versions of the piece' });
+        const between = versions.filter((v) => v.version > from && v.version <= to).reverse().map(({ version, title, notes }) => ({ version, title, notes }));
+        return send(res, 200, { from, to, changes: diffFiles(a.files, z.files), between });
+      }
+      case 'GET /api/versions/film': {
+        const q = new URL(req.url, 'http://x').searchParams, file = String(q.get('file') ?? '');
+        const ver = listVersions(dir).find((v) => v.version === Number(q.get('v')));
+        const obj = /^out\/[^/]+\.mp4$/.test(file) ? objectFile(dir, ver?.files[file]?.sha256) : null;   // a regular file reached through no link
+        if (!obj) throw new HttpError(404, { error: 'not-found' });
+        const size = statSync(obj).size, range = byteRange(req.headers.range, size);
+        const head = { 'content-type': 'video/mp4', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'accept-ranges': 'bytes' };
+        if (range === 'unsatisfiable') { res.writeHead(416, { ...head, 'content-range': `bytes */${size}` }); return res.end(); }
+        if (range) res.writeHead(206, { ...head, 'content-range': `bytes ${range.start}-${range.end}/${size}`, 'content-length': range.end - range.start + 1 });
+        else res.writeHead(200, { ...head, 'content-length': size });
+        createReadStream(obj, range ?? {}).on('error', () => res.destroy()).pipe(res);
+        return undefined;
+      }
     }
-    const known = ['/api/piece', '/api/edit', '/api/undo', '/api/events', '/api/selection', '/api/check', '/api/export', '/api/export/cancel'];
+    const known = ['/api/piece', '/api/edit', '/api/undo', '/api/events', '/api/selection', '/api/check', '/api/export', '/api/export/cancel', '/api/versions', '/api/versions/restore', '/api/versions/diff', '/api/versions/film', '/api/comments', '/api/comments/close'];
     throw known.includes(path) ? new HttpError(405, { error: 'method-not-allowed' }) : new HttpError(404, { error: 'not-found' });
   }
 

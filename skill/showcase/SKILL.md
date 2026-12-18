@@ -34,7 +34,8 @@ plan, the piece, the gate and the export); this skill finds the file, settles th
 5. **Look before sending.** Open three frames of the MP4 (start, middle, end; ffmpeg `-ss` or
    `mm stills <piece>`), check the right device, the screen upright and not stretched, and fix the
    flags and run again if something is wrong.
-6. **Send** the path the command prints (`mm showcase: wrote …`). Say which device, look and length
+6. **Send** the path the command prints (`mm showcase: wrote …`) and, with it, the `studio:` link
+   printed just before: the film as a timeline, to retime or re-export. Say which device, look and length
    were used if the user did not choose them, and offer another look or device. You saw frames, not
    playback: ask the user to watch it once before posting.
 

@@ -1086,6 +1086,10 @@ sound per element, soft over the music but never masked by it.
 | `review [piece] [--no-stills]` | builds `out/review.html` from the rounds in `direction-log.md` and the stills, strips and last frames of each round (§11) | `out/review.html` |
 | `studio <piece> [--port N] [--open]` | the studio (§16): the piece as a timeline on a local page that writes edits back to `story.json`, adds or removes formats, and exports (the gate, then `export`, then `sound` when asked); `--open` opens the page in the default browser (`open`, `xdg-open`, `start`; a failure to open is a note, never an exit); runs until stopped | URL; edits to `story.json`, `out/studio/`; Export: what `check`, `export` and `sound` write under `out/` |
 | `timeline <piece> [--format F] [--json] [--plan] [--who NAME] [move\|trim\|out\|set\|apply\|undo\|check\|selection …]` | the studio's timeline and its edits for agents (§16.4); a refusal exits 2 with its hint | the model, a diff, a receipt; edits to `story.json` |
+| `version save <piece> --message "<title>" --note "<request>" [--closes <id>]` | saves the piece as its next version in `<piece>/.versions/` (§16.8): every file of the piece and the films an export left in `out/`, each stored once by its hash, with a title and the person's requests word for word (`--note`, once per request). Without both it refuses, says nothing was saved and prints the form to run. Nothing changed since the newest version: nothing is saved, exit 0. `--closes` (once per comment) closes the studio comments this version answers; an id that names no comment refuses the save. Exit 0, 2 usage |
+| `version log <piece> [--json]` | the versions, newest first: number, local time, title, the requests that made it and what changed since the one before (A added, M modified, D removed), under a line for what no version holds yet. `--json` prints the records and `unsaved` |
+| `version restore <piece> v<N>` | brings version N back exactly, its films included, removes the kept kinds of file that version does not have, and records the result as a new version, so going back loses nothing. Refused with nothing touched (exit 1) when the piece has changes no version holds (it lists them and the save to run first), while an export of the piece runs, when a stored file is missing or no longer matches its hash, or when a file or a link sits where one of the version's folders must go; a path in the record that leaves the piece is exit 2 |
+| `version comments <piece> [--all] [--frames] [--json]` | the open comments made in the studio (§16.8), each with its id, its instant, its format, its state and its words. `--frames` photographs the piece at each comment's instant, draws the comment's strokes on the photograph and writes `out/comments/<id>.png`; `--all` lists the closed ones too |
 
 ### Generating assets (`mm gen`)
 
@@ -1681,8 +1685,13 @@ W-QUIET, W-READ, W-PACE, W-HOLD, W-CUE, W-FADE-ONLY, W-ASK) run in the page from
 `mm check` runs (`scripts/check/timing.mjs`), on the gate's schedule, and their verdicts are those of
 `mm check` for the same story. While it serves, the studio notes its page's address and its pid in
 `out/studio/server.json` and removes the note when it stops; `mm export` run outside the studio ends
-with a `studio:` line, that page when its process lives and answers, else the `mm studio <piece> --open`
-command.
+with a `studio:` line that is a link: that page when its process lives and answers; otherwise the export starts
+`mm studio <piece>` as a process of its own, waits for its page to answer and prints it, so every finished render
+comes with a studio that opens (`mm showcase` and `mm project make` end with the same line, since they export). The
+studio it starts keeps running after the export and stops by itself when its piece's folder is gone. Where nobody
+would open it (the environment has `CI`, the export runs inside a test run, or `MM_STUDIO=off`), or when the studio
+does not answer within 10 s, the line is the `mm studio <piece> --open` command instead; `MM_STUDIO=on` starts one
+even there. On the page, play, the time, undo and redo sit in a bar under the film.
 
 **16.6 Parallel capture.** `mm export --workers N` draws disjoint runs of frames in N pages and
 feeds one encoder in order, with at most N + 1 runs drawn ahead. Proved per release by
@@ -1758,3 +1767,31 @@ auto`) so that thermal state and caches do not favour the last; take `captureS` 
 `out/export.json`, discard the first, and compare the medians. More pages than cores only compete for the CPU, and
 the encoder runs in one process whatever the workers.
 
+**16.8 Versions and comments.** A piece's history is its own folder: `<piece>/.versions/` holds `v<N>.json`, one
+record a version, `objects/<aa>/<rest>`, each file's bytes once under their SHA-256, and `comments.json`
+(`scripts/lib/piece-versions.mjs`, `scripts/lib/piece-comments.mjs`). The folder is local history: `.gitignore` leaves it
+out, and no other verb reads it. *A version* records its number, a title, `notes` (the person's requests since the
+version before, word for word), the time, every kept file with its hash and size, and what changed since the version
+before. Kept: every regular file of the piece, and the films of `out/` (`out/*.mp4`, without a `.partial.mp4` or
+`loop_check.mp4`), so an old version plays as it was rendered and is never rendered again. Not kept: the rest of
+`out/` (it can be made again), any name that starts with a dot, `node_modules`, and symbolic links, which are named and
+not followed. A save without a title or without a request is refused and writes nothing: a version that does not say
+what was asked cannot be told from its neighbours later. *Restore* writes a version's files back, removes the kept
+kinds of file it does not have, and records the result as the next version (`restored: N`), so a restore can itself be
+undone. Every check comes before the first write, under the piece's export lock: the piece holds no change that no version holds, no export of the
+piece is running, nothing sits where a folder or a file of the version must go, every path in the record stays inside the piece, and every stored file is present and matches its
+hash. *A comment* holds an instant (film seconds, or a deck's fractional press), the format it was made on, the words,
+and a drawing over the frame as strokes of points, each 0 to 1 across the frame's width and height. It is open until a
+version answers it (`closed_by`, written by the save that names it) or the person closes it by hand. An agent reads the
+open comments with `mm version comments` and, with `--frames`, gets each instant photographed with the drawing on it.
+
+The studio offers the same through its API (`GET` and `POST /api/versions`, `POST /api/versions/restore`,
+`GET /api/versions/diff`, `GET /api/versions/film`, `GET` and `POST /api/comments`, `POST /api/comments/close`) and
+writes `.versions/` only through these. Its **Versions** panel says what is not saved yet, saves a version (both
+fields required, and a tick for each open comment the version answers), lists the versions with their requests and
+changes, plays a version's kept film in place, and restores one after asking once. Two ticked versions open in the
+compare view: both films side by side on one playhead (the longer leads; the other is pulled back when it drifts more
+than 0.07 s; the sound is the newer film's), over the requests made between them and the files that differ. **Comment**
+(C) pauses the piece and frames the stage: the comment is typed in the side panel and drawn on the frame; its row
+goes back to its instant, in its format, and shows the drawing there. Not built: a branch of versions, a merge of two,
+and comparing anything but two kept films of the same format.

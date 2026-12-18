@@ -24,6 +24,8 @@ import { createKeybar } from './keybar.js';
 import { atBounds, frameStep, minDuration, outBounds, rawAt } from './gestures.js';
 import { FORMAT_ORDER, formatShort, formatTitle } from './formats.js';
 import { createExport } from './export.js';
+import { createVersions } from './versions.js';
+import { createComments } from './comments.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -97,6 +99,15 @@ const exporter = createExport({ panel: $('#export'), button: $('#export-btn'), g
   },
 });
 
+// versions keep the piece's files and films; a restore rewrites them on disk, so the page reads everything again
+const versions = createVersions({ panel: $('#versions'), button: $('#versions-btn'), overlay: $('#compare'), toast, getComments: () => comments.open, afterSaves: (fn) => afterSaves(fn),
+  onRestored: () => { S.stageStale = true; afterSaves(() => { chain = sync().then(() => reloadStage({ force: true })); }); } });
+
+// a comment belongs to an instant of the film in one format; its row goes there
+const comments = createComments({ stageRoot: $('#stage'), section: $('#comments'), button: $('#comment-btn'), getRect: () => stage.rect, getTime: () => roundTime(transport.t), getFormat: () => S.format,
+  pause: () => transport.pause(), toast, onChange: () => versions.onComments(),
+  onGo: async (c) => { if (c.format && c.format !== S.format && current().story?.formats?.includes(c.format)) await setFormat(c.format); transport.pause(); transport.seek(c.t); } });
+
 const PAUSED = 'Edits are paused while the export runs: the story the gate checked is the story it renders.';
 /** Pauses editing while an export runs (the server refuses edits meanwhile too): read-only, a banner, then back. */
 function setPaused(on) {
@@ -147,6 +158,7 @@ function readout(t) {
 
 function onTime(t) {
   stage.seek(t);
+  comments.onTime(t);
   timeline.playhead(t);
   timeline.setMarks(transport.marks);
   if (transport.playing) timeline.follow(t);
@@ -624,7 +636,9 @@ function setSnap(on) {
 
 document.addEventListener('keydown', (e) => {
   if (!keysEl.hidden) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeKeys(); } return; }
-  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'e') { e.preventDefault(); exporter.toggle(); return; }
+  if (versions.compareKey(e)) return;
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'e') { e.preventDefault(); versions.close(); exporter.toggle(); return; }
+  if (e.key === 'Escape' && versions.isOpen) { e.preventDefault(); versions.close(); return; }
   if (e.key === 'Escape' && exporter.isOpen) { e.preventDefault(); exporter.close(); return; }
   if (!S.view || timeline.dragging) return;
   const t = e.target;
@@ -650,7 +664,8 @@ document.addEventListener('keydown', (e) => {
     case 'i': case 'I': transport.markIn(); break;
     case 'o': case 'O': transport.markOut(); break;
     case 'x': case 'X': transport.clearMarks(); break;
-    case 'Escape': select(null); break;
+    case 'c': case 'C': e.preventDefault(); comments.start(); break;
+    case 'Escape': if (comments.composing) comments.cancel(); else select(null); break;
     case 's': setSnap(!S.snap); break;
     case '=': case '+': timeline.zoom('in'); break;
     case '-': case '_': timeline.zoom('out'); break;
@@ -700,6 +715,7 @@ async function setFormat(f) {
   formatButtons();
   select(null);
   reloadStage();
+  comments.onFormat();
   await recompute();
 }
 
@@ -737,11 +753,14 @@ window.studio = {
 /** The live connection: changes as they land, a refusal named in a banner, an unreachable server shown as disconnected. */
 function connect() {
   listen({
-    onChanged: (ev) => { outside(ev).catch((e) => toast(String(e.message ?? e), 'error')); },
-    onExport: (ev) => exporter.onEvent(ev),
+    onChanged: (ev) => { versions.onEvent(); outside(ev).catch((e) => toast(String(e.message ?? e), 'error')); },
+    onExport: (ev) => { exporter.onEvent(ev); if (ev.state === 'done') versions.onEvent(); },
+    onVersions: () => versions.onEvent(),
+    onComments: () => comments.refresh(),
     onHello: (ev) => {
       $('#live').hidden = true;
       exporter.reconcile();   // a run this page follows may be gone (a restarted server), or one may have started elsewhere
+      comments.refresh();
       if (S.offline) { online(); afterSaves(() => { chain = sync(); }); return; }
       if (ev.version !== S.version) outside({ file: 'story.json', version: ev.version, by: 'outside' }).catch(() => {});
     },
