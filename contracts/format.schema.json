@@ -9,6 +9,7 @@
     "name",
     "version",
     "essence",
+    "brandable",
     "fits",
     "order",
     "parts",
@@ -58,6 +59,62 @@
             "maxLength": 200
           },
           "description": "what it is not, so it is not chosen for the wrong film"
+        }
+      }
+    },
+    "brandable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "fixed"
+      ],
+      "description": "how much of the look a brand decides, and what stays whatever the brand: a style keeps the things it is known by",
+      "properties": {
+        "level": {
+          "enum": [
+            "nearly-all",
+            "most",
+            "half",
+            "least"
+          ],
+          "description": "how much of what is on screen a brand decides: nearly-all (colour, type, marks, ground and feel; only the structure stays), most, half (a material such as paper stays), least"
+        },
+        "fixed": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "description": "what stays whatever the brand; W-FORMAT warns when the brand or the piece changes one that names a pattern or a style value",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "what"
+            ],
+            "properties": {
+              "what": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "description": "what stays, in plain words"
+              },
+              "pattern": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+/[a-z][a-z0-9-]*$",
+                "description": "the pattern that draws it; one the format uses"
+              },
+              "params": {
+                "type": "object",
+                "minProperties": 1,
+                "description": "the pattern's params that stay, with the value the format keeps; a style's `patterns` entry or a beat that sets another value is drift"
+              },
+              "style": {
+                "type": "object",
+                "minProperties": 1,
+                "description": "values of the style that stay, by dotted path (motion.frameHold), with the value the format keeps"
+              }
+            }
+          }
         }
       }
     },
@@ -405,17 +462,35 @@
         "frame": {
           "description": "where the speaker stands, for a layout that shows the speaker: one speaker frame for every shape, or an object keyed by shape (\"16x9\", \"9x16\", \"1x1\", \"4x5\") with a speaker frame for each; the story's first format takes the scene's own `frame`, the others `variants[shape].frame`",
           "anyOf": [
-            { "$ref": "urn:motion-machine:contracts:story#/$defs/speakerFrame" },
+            {
+              "$ref": "urn:motion-machine:contracts:story#/$defs/speakerFrame"
+            },
             {
               "type": "object",
               "minProperties": 1,
-              "propertyNames": { "enum": ["9x16", "1x1", "4x5", "16x9"] },
-              "additionalProperties": { "$ref": "urn:motion-machine:contracts:story#/$defs/speakerFrame" }
+              "propertyNames": {
+                "enum": [
+                  "9x16",
+                  "1x1",
+                  "4x5",
+                  "16x9"
+                ]
+              },
+              "additionalProperties": {
+                "$ref": "urn:motion-machine:contracts:story#/$defs/speakerFrame"
+              }
             }
           ]
         },
         "beat": {
-          "enum": ["hook", "stake", "turn", "proof", "payoff", "action"],
+          "enum": [
+            "hook",
+            "stake",
+            "turn",
+            "proof",
+            "payoff",
+            "action"
+          ],
           "description": "the story beat every scene of this part plays (story scene `beat`); a content scene may name another"
         },
         "scheme": {

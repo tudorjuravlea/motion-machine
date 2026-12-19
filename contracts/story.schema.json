@@ -53,7 +53,7 @@
           "description": "a folder under assets/ holding a frame sequence (mm media prep) and its edit (mm footage cut: edit.json, voice.wav)"
         }
       },
-      "description": "film only: talking-head footage whose edit sets the film's clock; every <img data-footage> a layout carries (layouts/talking-full) shows the frame the edit maps t to. Put the cut voice in audio.track"
+      "description": "film only: talking-head footage whose edit sets the film's clock; every <img data-footage> a layout carries (layouts/talking-full) shows the frame the edit maps t to (layouts/talking-freeze stands on the frame of its scene's start). Put the cut voice in audio.track"
     },
     "formats": {
       "type": "array",
@@ -576,7 +576,7 @@
       }
     },
     "speakerFrame": {
-      "description": "film only, on a scene whose layout shows the story's footage (layouts/talking-full, layouts/talking-cutout, layouts/talking-pitch): where the speaker stands in the frame, a mode or an object that also gives the column's side, the card's corner or the mode's size",
+      "description": "film only, on a scene whose layout shows the story's footage (layouts/talking-full, layouts/talking-cutout, layouts/talking-pitch, layouts/talking-board, layouts/talking-freeze): where the speaker stands in the frame, a mode or an object that also gives the column's side, the card's corner or the mode's size",
       "oneOf": [
         { "type": "string", "enum": ["hero", "side", "inset", "bottom", "band", "hidden"] },
         {

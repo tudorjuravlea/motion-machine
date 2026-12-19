@@ -100,6 +100,9 @@ export async function main(argv, io = {}) {
     let track = null;
     if (!deck) {
       let words = [];
+      if (!written.footage?.asset && story.audio?.track) {   // a film told by a voice: the words beside its track
+        try { const j = JSON.parse(readInside(dir, `${story.audio.track.replace(/\.[^./]+$/, '')}.words.json`).toString('utf8')); words = (Array.isArray(j) ? j : j.words ?? []).map((w) => ({ text: w.text, at: w.start ?? w.at, end: w.end })); } catch { /* a track with no words file has no spoken captions */ }
+      }
       if (written.footage?.asset) {
         try { words = JSON.parse(readInside(dir, `${written.footage.asset.replace(/\/$/, '')}/edit.json`).toString('utf8')).words ?? []; } catch { notes.push('the footage\'s edit.json could not be read: captions in mode words are not written'); }
       }

@@ -104,6 +104,19 @@ test('a slot that holds for holdS and then leaves is not missing its exit in a s
   await only('exit', undefined, (f) => { hold(f); f.parts.claim.slots.headline.holdS = 1; }, /scene claim-1, slot headline: leaves with nothing; the format asks exits\/fade-out/);
 });
 
+test('a style or a scene that changes what the format keeps is named, with what stays', async () => {
+  const styleFile = join(DIR, 'style.json'), style = JSON.parse(readFileSync(styleFile, 'utf8'));
+  const worn = async (fn, re) => {
+    const s = clone(style); fn(s);
+    writeFileSync(styleFile, JSON.stringify(s));
+    try { await only('fixed', undefined, undefined, re); } finally { writeFileSync(styleFile, JSON.stringify(style)); }
+  };
+  await worn((s) => { s.patterns = { 'moves/push-in': { to: 1.4 } }; }, /the style sets to of moves\/push-in to 1\.4, not 1\.06; the format keeps it: the camera pushes in on the claim/);
+  await worn((s) => { s.motion.frameHold = 3; }, /the style sets motion\.frameHold to 3, not 1; the format keeps it: drawn on every frame/);
+  const f = await only('fixed', (s) => { s.scenes[0].moveParams = { to: 1.2 }; }, undefined, /scene claim-1 sets to of moves\/push-in to 1\.2, not 1\.06/);
+  assert.equal(f.scene, 'claim-1');
+});
+
 test('a scene outside its part\'s length', async () => {
   await only('length', (s) => { s.scenes[0].duration = 4.5; s.scenes[2].duration = 3.5; }, undefined, /scene claim-1 \(claim\) lasts 4\.5 s; the format asks 2 to 4 s/);
 });

@@ -1,0 +1,72 @@
+{
+  "id": "demo-layouts-ladder",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/ladder",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/ladder",
+      "duration": 6.5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "How late is late?",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0.5,
+          "slot": "rung-1",
+          "fx": "entrances/mask-reveal",
+          "text": "A minute"
+        },
+        {
+          "at": 1.2,
+          "slot": "rung-2",
+          "fx": "entrances/mask-reveal",
+          "text": "An hour"
+        },
+        {
+          "at": 1.9,
+          "slot": "rung-3",
+          "fx": "entrances/mask-reveal",
+          "text": "A day"
+        },
+        {
+          "at": 2.6,
+          "slot": "rung-4",
+          "fx": "entrances/mask-reveal",
+          "text": "A month"
+        },
+        {
+          "at": 3.3,
+          "slot": "rung-5",
+          "fx": "entrances/mask-reveal",
+          "text": "Never"
+        }
+      ],
+      "say": "Five rungs, each longer than the last."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

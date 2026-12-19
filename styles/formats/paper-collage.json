@@ -1,0 +1,465 @@
+{
+  "name": "paper-collage",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "an explainer laid by hand on a paper table: torn sheets land one by one as they are named, and a sticker gives the verdict",
+      "every scene opens by tearing the one before it, each time another way; a paper band along the top carries the spoken words"
+    ],
+    "notLike": [
+      "a flat, clean explainer",
+      "a film with a presenter"
+    ]
+  },
+  "brandable": {
+    "level": "half",
+    "fixed": [
+      {
+        "what": "torn paper sheets with an ink outline and one hard shadow",
+        "pattern": "layouts/paper-collage"
+      },
+      {
+        "what": "a scene opens by tearing the one before it",
+        "pattern": "transitions/tear"
+      },
+      {
+        "what": "pieces are carried in by hand and set down",
+        "pattern": "entrances/paper-land"
+      },
+      {
+        "what": "the picture holds each step for three frames, like photographed paper",
+        "style": {
+          "motion.frameHold": 3
+        }
+      },
+      {
+        "what": "paper sounds only, no music"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      60
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "none"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "hole",
+        "slit",
+        "band",
+        "burst"
+      ],
+      "count": [
+        2,
+        14
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/paper-collage",
+      "beat": "hook",
+      "lengthS": [
+        1.5,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/paper-land",
+          "at": "start",
+          "instant": true,
+          "maxChars": 40,
+          "required": true
+        },
+        "card-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "left"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "sticker": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "gapS": 0.2,
+          "cue": "pop-in",
+          "maxChars": 18
+        }
+      },
+      "say": "The opening sheet is on the table from the first frame."
+    },
+    "hole": {
+      "layout": "layouts/paper-collage",
+      "cutParams": {
+        "shape": "hole",
+        "seed": 2
+      },
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/tear",
+      "slots": {
+        "headline": {
+          "enter": "entrances/paper-land",
+          "at": "word",
+          "cue": "tap",
+          "maxChars": 40,
+          "required": true
+        },
+        "picture": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "after",
+          "cue": "tap"
+        },
+        "card-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "left"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "card-2": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "right"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "card-3": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "sticker": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "gapS": 0.2,
+          "cue": "pop-in",
+          "maxChars": 18
+        }
+      },
+      "say": "The sheet tears open from the middle."
+    },
+    "slit": {
+      "layout": "layouts/paper-collage",
+      "cutParams": {
+        "shape": "slit",
+        "seed": 3
+      },
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/tear",
+      "slots": {
+        "headline": {
+          "enter": "entrances/paper-land",
+          "at": "word",
+          "cue": "tap",
+          "maxChars": 40,
+          "required": true
+        },
+        "picture": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "after",
+          "cue": "tap"
+        },
+        "card-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "left"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "card-2": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "right"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "card-3": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "sticker": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "gapS": 0.2,
+          "cue": "pop-in",
+          "maxChars": 18
+        }
+      },
+      "say": "The sheet parts down the middle."
+    },
+    "band": {
+      "layout": "layouts/paper-collage",
+      "cutParams": {
+        "shape": "band",
+        "seed": 4
+      },
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/tear",
+      "slots": {
+        "headline": {
+          "enter": "entrances/paper-land",
+          "at": "word",
+          "cue": "tap",
+          "maxChars": 40,
+          "required": true
+        },
+        "picture": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "after",
+          "cue": "tap"
+        },
+        "card-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "left"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "card-2": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "right"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "card-3": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "sticker": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "gapS": 0.2,
+          "cue": "pop-in",
+          "maxChars": 18
+        }
+      },
+      "say": "The sheet tears across."
+    },
+    "burst": {
+      "layout": "layouts/paper-collage",
+      "cutParams": {
+        "shape": "burst",
+        "seed": 5
+      },
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/tear",
+      "slots": {
+        "headline": {
+          "enter": "entrances/paper-land",
+          "at": "word",
+          "cue": "tap",
+          "maxChars": 40,
+          "required": true
+        },
+        "picture": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "after",
+          "cue": "tap"
+        },
+        "card-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "left"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "card-2": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "right"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "card-3": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "sticker": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "gapS": 0.2,
+          "cue": "pop-in",
+          "maxChars": 18
+        }
+      },
+      "say": "The sheet bursts: the turn of the story."
+    },
+    "close": {
+      "layout": "layouts/paper-collage",
+      "cutParams": {
+        "shape": "hole",
+        "seed": 9
+      },
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        8
+      ],
+      "cut": "transitions/tear",
+      "slots": {
+        "headline": {
+          "enter": "entrances/paper-land",
+          "at": "word",
+          "cue": "tap",
+          "maxChars": 40,
+          "required": true
+        },
+        "card-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "left"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 40
+        },
+        "sticker": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "gapS": 0.2,
+          "cue": "pop-in",
+          "maxChars": 18
+        }
+      },
+      "say": "The last sheet: what to do next."
+    }
+  },
+  "captions": {
+    "show": "always",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 4,
+      "size": "subhead",
+      "chars": 26
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/tear",
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 5
+    },
+    "music": {}
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

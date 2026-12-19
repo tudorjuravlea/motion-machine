@@ -9,12 +9,13 @@
 //   captions shown where the format hides them, or missing where it shows them; the first scene's first words not on the first frame
 //   (when the format asks it), nothing changing in the opening seconds (a film with no recording);
 //   with a usable beat grid and a format that puts cuts or arrivals on the beat, fewer of them on the grid than `beat.share` (the worst three, with their distance);
+//   the style or a scene changing what the format keeps whatever the brand (`brandable.fixed`: a pattern's params, a style value);
 //   more sound cues in a scene than `sound.cues.perSceneMax`, or any when the format has none; music missing when the format requires it.
 // A piece with no format.json is SKIP. Evidence: `reason` (the first finding, with a count of the rest), `all` (every finding: kind, scene, reason, and `instant` and `selector` where there is one).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { rule } from '../lib/rule.mjs';
-import { frameIn, isShaped, matchOrder, patternIndex, schemeOf } from '../lib/format.mjs';
+import { fixedBroken, frameIn, isShaped, matchOrder, patternIndex, schemeOf } from '../lib/format.mjs';
 import { loadGrid } from '../sound.mjs';
 import { hasMusic } from './W-DEAD.mjs';
 
@@ -89,6 +90,9 @@ export default async function (ctx) {
       if ((b.emphasis ?? null) !== (d.emphasis ?? null)) add('emphasis', `${at(i)}, slot ${b.slot}: emphasis ${b.emphasis ?? 'none'}; the format asks ${d.emphasis ?? 'none'}`, there);
     }
   });
+
+  // what stays whatever the brand
+  for (const b of fixedBroken(f, { style: ctx.style, scenes })) add('fixed', b.reason, b.scene ? { scene: b.scene, ...(b.slot ? pos(b.scene, b.slot) : { selector: `[data-scene="${b.scene}"]` }) } : {});
 
   // the film
   const total = ctx.schedule.duration, fit = f.fits;

@@ -24,6 +24,8 @@ export const TAIL_STILL = 0.05;  // ... the steps after it each under this part 
 export const TAIL_MIN = 3;       // ... for at least this many frames, and a third of the window
 export const STITCH_GAP = 2;     // frames of stillness between two motions of one element that make a stitch
 export const ABRUPT = 0.35;      // a motion that stops or starts at this part of its peak step, not easing
+export const STEP_STILL = 0.25;  // a move that stands still on at least this part of its own frames is stepping from pixel to pixel
+export const STEP_MIN = 4;       // ... in at least this many separate waits
 
 /**
  * Frames are the gate's dearest reading, and a film's motion is one clock in every format, so the strips are
@@ -44,24 +46,27 @@ export function share(a, b) {
   return n / a.length;
 }
 
-/** The motions of a film as windows { from, to, selector, kind } in seconds, and the cut spans to stay out of. */
-export function motionsOf(schedule) {
-  const win = [], cuts = [];
+/**
+ * The motions of a film as windows { from, to, selector, kind } in seconds, and the cut spans to stay out of. Each carries `held`
+ * when the style draws on twos or threes, where stepping is the look, and `footage` when a recording is on screen.
+ */
+export function motionsOf(schedule, { held = false, footage = false } = {}) {
+  const win = [], cuts = [], about = { ...(held ? { held } : {}), ...(footage ? { footage } : {}) };
   for (const e of schedule.events) {
     if (e.kind === 'cut') { cuts.push({ from: e.t, to: e.t + (e.d ?? 0) }); continue; }
     if (!(e.d > 0) || e.screen || e.ambient) continue;
     if (e.kind === 'arrive' || e.kind === 'depart') win.push({ from: e.t, to: e.t + e.d, selector: e.selector, kind: e.kind });
     else if (e.kind === 'move') {
-      if (e.d <= LONG_MOVE_S) win.push({ from: e.t, to: e.t + e.d, selector: e.selector, kind: 'move' });
-      else win.push({ from: e.t, to: e.t + 1, selector: e.selector, kind: 'move' }, { from: e.t + e.d - 0.5, to: e.t + e.d, selector: e.selector, kind: 'move' });
+      if (e.d <= LONG_MOVE_S) win.push({ from: e.t, to: e.t + e.d, selector: e.selector, kind: 'move', ...about });
+      else win.push({ from: e.t, to: e.t + 1, selector: e.selector, kind: 'move', ...about }, { from: e.t + e.d - 0.5, to: e.t + e.d, selector: e.selector, kind: 'move', ...about });
     }
   }
   return { win, cuts };
 }
 
 /** The frame numbers to read and the runs they form: { frames: Set, runs: [[n0, n1]], capped }. */
-export function plan(schedule) {
-  const { win, cuts } = motionsOf(schedule);
+export function plan(schedule, opts) {
+  const { win, cuts } = motionsOf(schedule, opts);
   const last = Math.floor(schedule.duration * FPS + 1e-6);
   const bad = (n) => cuts.some((c) => n / FPS >= c.from - 1 / FPS - 1e-9 && n / FPS < c.to - 1e-9);
   const want = new Set();
@@ -157,9 +162,35 @@ export function stitch(a, b, between = 0) {
   return { gap, endsAt: round(a[lastA] / peakA, 2), startsAt: round(b[firstB] / peakB, 2) };
 }
 
-/** The pops, dead stops and stitches among the plan's runs and windows, read from `get(n)` (a frame or undefined). */
+/** Whether two frames are the same picture: no pixel differs by more than one level. */
+export function same(a, b) {
+  for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 1) return false;
+  return true;
+}
+
+/**
+ * Stepping: a move that jumps, waits, jumps: placed on whole pixels in place of a transform. `still[i]` says whether frame i and the next
+ * are the same picture, `steps[i]` how much of it changed. Only waits with a jump of POP_SHARE or more on both sides count, so a thin line
+ * being drawn or a spring dying out is not stepping.
+ */
+export function stepping(still, steps) {
+  const a = still.indexOf(false), b = still.lastIndexOf(false), of = b - a + 1;
+  if (a < 0 || of < 2 * MIN_WINDOW) return null;
+  let n = 0, waits = 0;
+  for (let i = a; i <= b; i++) {
+    if (!still[i]) continue;
+    let j = i;
+    while (still[j + 1]) j++;
+    if (steps[i - 1] >= POP_SHARE && steps[j + 1] >= POP_SHARE) { n += j - i + 1; waits++; }
+    i = j;
+  }
+  // one wait is a pause someone chose; stepping waits again and again
+  return waits >= STEP_MIN && n >= STEP_STILL * of ? { still: n, of } : null;
+}
+
+/** The pops, dead stops, steppings and stitches among the plan's runs and windows, read from `get(n)` (a frame or undefined). */
 export function analyse(p, get) {
-  const out = { pops: [], deadStops: [], stitches: [] };
+  const out = { pops: [], deadStops: [], stitches: [], steppings: [] };
   for (const run of p.runs) {
     if (run[1] - run[0] < 2) continue;
     for (const x of pops(run, get)) out.pops.push({ ...x, selector: p.win.filter((w) => x.instant >= w.from - 1 / FPS && x.instant <= w.to + 1 / FPS).map((w) => w.selector)[0] ?? null });
@@ -171,6 +202,12 @@ export function analyse(p, get) {
     if (!steps) continue;
     const d = deadStop(steps);
     if (d) out.deadStops.push({ selector: w.selector, kind: w.kind, instant: round((n0 + d.index) / FPS), ...d });
+    if (w.kind === 'move' && !w.held) {
+      const still = [];
+      for (let n = n0; n < n1; n++) still.push(same(get(n), get(n + 1)));
+      const k = w.footage ? null : stepping(still, steps);   // a recording repeats its own frames
+      if (k) out.steppings.push({ selector: w.selector, kind: w.kind, instant: round(n0 / FPS), ...k });
+    }
     if (!byEl.has(w.selector)) byEl.set(w.selector, []);
     byEl.get(w.selector).push({ ...w, steps, n0, n1 });
   }
@@ -202,21 +239,22 @@ export async function lumaSure(ctx, n, pass = 'a') {
 }
 
 /**
- * Reads the film's strips once per format: { pops, deadStops, stitches, framesRead, capped, confirmed }.
+ * Reads the film's strips once per format: { pops, deadStops, stitches, steppings, framesRead, capped, confirmed }.
  * Every finding is read again, twice, from full-size screenshots of just its frames, and kept only when it holds both times.
  */
 export async function strips(ctx) {
   if (ctx.cache.strips) return ctx.cache.strips;
-  const p = plan(ctx.schedule);
+  const p = plan(ctx.schedule, { held: ctx.style?.motion?.frameHold > 1, footage: !!ctx.story?.footage });
   for (const n of p.frames) await lumaAt(ctx, n);
   const fast = analyse(p, (n) => ctx.cache.luma.get(n));
-  const out = { pops: [], deadStops: [], stitches: [], framesRead: p.frames.size, capped: p.capped, confirmed: 0 };
-  if (fast.pops.length || fast.deadStops.length || fast.stitches.length) {
+  const out = { pops: [], deadStops: [], stitches: [], steppings: [], framesRead: p.frames.size, capped: p.capped, confirmed: 0 };
+  const slow = [...fast.deadStops, ...fast.stitches, ...fast.steppings];
+  if (fast.pops.length || slow.length) {
     const win = [], runs = [], need = new Set();
     const span = (a, b) => { for (let n = a; n <= b; n++) need.add(n); };
     const near = (sel, from, to) => p.win.filter((w) => w.selector === sel && Math.round(w.to * FPS) >= from && Math.round(w.from * FPS) <= to);
     for (const x of fast.pops) { const n = Math.round(x.instant * FPS); runs.push([n - 1, n + 1]); span(n - 1, n + 1); win.push(...near(x.selector, n - 1, n + 1)); }
-    for (const x of [...fast.deadStops, ...fast.stitches]) {
+    for (const x of slow) {
       const n = Math.round(x.instant * FPS);
       for (const w of near(x.selector, n - FPS, n + FPS)) { win.push(w); span(Math.round(w.from * FPS), Math.round(w.to * FPS)); }
     }
@@ -228,7 +266,7 @@ export async function strips(ctx) {
     };
     const a = await read('a', frames), b = await read('b', [...frames].reverse());
     const both = (xs, ys) => xs.filter((x) => ys.some((y) => y.instant === x.instant && y.selector === x.selector));
-    Object.assign(out, { pops: both(a.pops, b.pops), deadStops: both(a.deadStops, b.deadStops), stitches: both(a.stitches, b.stitches), confirmed: frames.length });
+    Object.assign(out, { pops: both(a.pops, b.pops), deadStops: both(a.deadStops, b.deadStops), stitches: both(a.stitches, b.stitches), steppings: both(a.steppings, b.steppings), confirmed: frames.length });
   }
   ctx.cache.strips = out;
   return out;

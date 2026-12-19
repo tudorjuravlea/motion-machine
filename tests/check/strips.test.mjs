@@ -3,7 +3,7 @@
 // has an edge a pixel wide. No browser.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { share, pops, deadStop, stitch, plan, motionsOf, LUMA_STEP, POP_SHARE, POP_RETURN, JUMP_SHARE, MAX_FRAMES, FPS } from '../../scripts/check/_strips.mjs';
+import { share, pops, deadStop, stitch, stepping, plan, motionsOf, LUMA_STEP, POP_SHARE, POP_RETURN, JUMP_SHARE, STEP_MIN, MAX_FRAMES, FPS } from '../../scripts/check/_strips.mjs';
 
 const N = 10000;
 /** A frame whose first `lit` pixels are bright. */
@@ -131,4 +131,21 @@ test('the number of frames read is bounded per format', () => {
   assert.equal(p.capped, true);
   assert.equal(p.frames.size, MAX_FRAMES);
   assert.equal(FPS, 30);
+});
+
+test('stepping: a move that waits between visible jumps, again and again', () => {
+  const read = (pattern, jump = 0.01) => { const steps = [...pattern].map((c) => (c === 'x' ? jump : 0)); return stepping(steps.map((v) => v === 0), steps); };
+  assert.deepEqual(read('x..x..x..x..x'), { still: 8, of: 13 });
+  assert.equal(read('xxxxxxxxxxxxxx'), null, 'it never waits');
+  assert.equal(read('xxxxx....xxxxx'), null, 'one wait is a pause');
+  assert.equal(read('x..x..x..x..x', POP_SHARE / 2), null, 'jumps too small to see: a thin line being drawn');
+  assert.equal(read('.....xxxxxxxx.....'), null, 'stillness before and after the move is not a wait');
+  assert.equal(STEP_MIN, 4);
+});
+
+test('a motion is marked when its style draws on twos or threes, and when a recording is on screen', () => {
+  const sched = { duration: 6, events: [{ kind: 'move', t: 3, d: 0.6, selector: 'a' }] };
+  assert.deepEqual(motionsOf(sched).win, [{ from: 3, to: 3.6, selector: 'a', kind: 'move' }]);
+  assert.equal(motionsOf(sched, { held: true }).win[0].held, true);
+  assert.equal(motionsOf(sched, { footage: true }).win[0].footage, true);
 });

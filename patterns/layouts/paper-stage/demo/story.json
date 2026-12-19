@@ -1,0 +1,97 @@
+{
+  "id": "demo-layouts-paper-stage",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/paper-stage",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/paper-stage",
+      "duration": 7,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "A street, cut from paper",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0.2,
+          "slot": "back",
+          "fx": "entrances/paper-land"
+        },
+        {
+          "at": 0.7,
+          "slot": "ground-1",
+          "fx": "entrances/paper-land",
+          "params": {
+            "from": "bottom"
+          }
+        },
+        {
+          "at": 1.2,
+          "slot": "ground-2",
+          "fx": "entrances/paper-land",
+          "params": {
+            "from": "bottom"
+          }
+        },
+        {
+          "at": 1.7,
+          "slot": "piece-1",
+          "fx": "entrances/paper-land",
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "at": 2.1,
+          "slot": "piece-2",
+          "fx": "entrances/paper-land",
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "at": 2.5,
+          "slot": "piece-3",
+          "fx": "entrances/paper-land"
+        },
+        {
+          "at": 2.8,
+          "slot": "piece-4",
+          "fx": "entrances/paper-land"
+        },
+        {
+          "at": 3.4,
+          "slot": "hero",
+          "fx": "entrances/paper-land",
+          "params": {
+            "from": "bottom"
+          }
+        }
+      ],
+      "say": "The scene puts itself together, back to front, the hero last."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

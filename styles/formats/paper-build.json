@@ -1,0 +1,477 @@
+{
+  "name": "paper-build",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a paper scene puts itself together while a voice tells the story: the sky, the ground, the buildings, and the one who matters last",
+      "each scene is one place; the pieces come in from the edges and stop dead"
+    ],
+    "notLike": [
+      "a collage of text sheets",
+      "a smooth animated drawing"
+    ]
+  },
+  "brandable": {
+    "level": "half",
+    "fixed": [
+      {
+        "what": "cut paper pieces with an ink outline, standing one behind the other",
+        "pattern": "layouts/paper-stage"
+      },
+      {
+        "what": "pieces are carried in from the edges, back to front, the hero last",
+        "pattern": "entrances/paper-land"
+      },
+      {
+        "what": "a scene opens by tearing the one before it",
+        "pattern": "transitions/tear"
+      },
+      {
+        "what": "the picture holds each step for three frames, like photographed paper",
+        "style": {
+          "motion.frameHold": 3
+        }
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "place",
+        "turn"
+      ],
+      "count": [
+        1,
+        8
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/paper-stage",
+      "beat": "hook",
+      "lengthS": [
+        3,
+        12
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/paper-land",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "required": true
+        },
+        "back": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "ground-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "ground-2": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "piece-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "left"
+          },
+          "at": "stagger",
+          "gapS": 0.3,
+          "cue": "tap"
+        },
+        "piece-2": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "right"
+          },
+          "at": "stagger",
+          "gapS": 0.3,
+          "cue": "tap"
+        },
+        "piece-3": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "piece-4": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "hero": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "stagger",
+          "gapS": 0.6,
+          "cue": "tap",
+          "required": true
+        }
+      },
+      "say": "The first place builds itself."
+    },
+    "place": {
+      "layout": "layouts/paper-stage",
+      "cutParams": {
+        "shape": "hole",
+        "seed": 3
+      },
+      "lengthS": [
+        3,
+        12
+      ],
+      "cut": "transitions/tear",
+      "slots": {
+        "headline": {
+          "enter": "entrances/paper-land",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "required": true
+        },
+        "back": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "ground-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "ground-2": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "piece-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "left"
+          },
+          "at": "stagger",
+          "gapS": 0.3,
+          "cue": "tap"
+        },
+        "piece-2": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "right"
+          },
+          "at": "stagger",
+          "gapS": 0.3,
+          "cue": "tap"
+        },
+        "piece-3": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "piece-4": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "hero": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "stagger",
+          "gapS": 0.6,
+          "cue": "tap",
+          "required": true
+        }
+      },
+      "say": "Another place."
+    },
+    "turn": {
+      "layout": "layouts/paper-stage",
+      "cutParams": {
+        "shape": "burst",
+        "seed": 5
+      },
+      "scheme": "inverse",
+      "beat": "turn",
+      "lengthS": [
+        3,
+        12
+      ],
+      "cut": "transitions/tear",
+      "slots": {
+        "headline": {
+          "enter": "entrances/paper-land",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "required": true
+        },
+        "back": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "ground-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "ground-2": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "piece-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "left"
+          },
+          "at": "stagger",
+          "gapS": 0.3,
+          "cue": "tap"
+        },
+        "piece-2": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "right"
+          },
+          "at": "stagger",
+          "gapS": 0.3,
+          "cue": "tap"
+        },
+        "piece-3": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "piece-4": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "hero": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "stagger",
+          "gapS": 0.6,
+          "cue": "tap",
+          "required": true
+        }
+      },
+      "say": "The place where it changes."
+    },
+    "close": {
+      "layout": "layouts/paper-stage",
+      "cutParams": {
+        "shape": "band",
+        "seed": 7
+      },
+      "beat": "action",
+      "lengthS": [
+        2.5,
+        12
+      ],
+      "cut": "transitions/tear",
+      "slots": {
+        "headline": {
+          "enter": "entrances/paper-land",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "required": true
+        },
+        "back": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "ground-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "ground-2": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "piece-1": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "left"
+          },
+          "at": "stagger",
+          "gapS": 0.3,
+          "cue": "tap"
+        },
+        "piece-2": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "right"
+          },
+          "at": "stagger",
+          "gapS": 0.3,
+          "cue": "tap"
+        },
+        "piece-3": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "piece-4": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "stagger",
+          "gapS": 0.3
+        },
+        "hero": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "stagger",
+          "gapS": 0.6,
+          "cue": "tap",
+          "required": true
+        }
+      },
+      "say": "The last place, and the line to remember."
+    }
+  },
+  "captions": {
+    "show": "always",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 4,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/tear",
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "free",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 9
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

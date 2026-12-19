@@ -11,6 +11,21 @@
       "a film with a speaker or pictures"
     ]
   },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "one or two words a cut, in the middle of the frame",
+        "pattern": "entrances/punch",
+        "params": {
+          "align": "center"
+        }
+      },
+      {
+        "what": "light and dark grounds swap on every cut, and the cuts get quicker"
+      }
+    ]
+  },
   "fits": {
     "kind": "film",
     "formats": [

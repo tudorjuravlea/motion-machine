@@ -125,3 +125,8 @@ export function captionGroups(items, { group = 4, chars = 30 } = {}) {
   if (!byKey.has(key)) byKey.set(key, partition(items, target, limit) ?? partition(items, target, Infinity));
   return byKey.get(key);
 }
+
+/** The groups of a list of items (strings or timed words) the way a caption beat asks: one word at a time, by score or by count. */
+export function groupsOf(list, size, { breaks, chars } = {}) {
+  return size === 1 ? list.map((x) => [x]) : breaks === 'count' ? countGroups(list, size) : captionGroups(list, { group: size, chars: Number(chars) });
+}

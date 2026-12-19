@@ -11,6 +11,22 @@
       "a sales film with no presenter"
     ]
   },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the presenter beside the points in a wide film and below them in a tall one",
+        "pattern": "layouts/talking-pitch"
+      },
+      {
+        "what": "captions follow the spoken words, a few at a time",
+        "pattern": "text/caption-karaoke",
+        "params": {
+          "mode": "words"
+        }
+      }
+    ]
+  },
   "fits": {
     "kind": "film",
     "formats": [

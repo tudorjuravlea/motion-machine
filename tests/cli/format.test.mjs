@@ -113,6 +113,21 @@ test('lint: a format names no colour and no font', () => {
   assert.deepEqual(lint(edit(fixture(), (f) => { f.parts.claim.slots.headline.enterParams = { color: 'accent' }; })), [], 'a palette role is fine');
 });
 
+test('lint: what a format keeps names a pattern the format uses, and the parts do not set it another way', () => {
+  const keep = (x) => edit(fixture(), (f) => { f.brandable.fixed = [{ what: 'it stays', ...x }]; });
+  has(lint(keep({ pattern: 'transitions/nope' })), /"it stays": transitions\/nope is not a pattern/);
+  has(lint(keep({ pattern: 'transitions/wipe' })), /"it stays": no part uses transitions\/wipe/);
+  has(lint(keep({ params: { to: 1 } })), /params need the pattern/);
+  has(lint(edit(keep({ pattern: 'moves/push-in', params: { to: 1.1 } }), (f) => { f.parts.claim.moveParams = { to: 1.3 }; })), /part claim: sets to of moves\/push-in to 1\.3, and brandable\.fixed keeps 1\.1/);
+});
+
+test('every shipped format says how much of it a brand decides; list and show print it', () => {
+  assert.match(mm(['format', 'list']).stdout, /^plain-talk\b.*nearly all of the look is the brand's\)$/m);
+  const show = mm(['format', 'show', 'page-turn']).stdout;
+  assert.match(show, /^brand: nearly all/m);
+  assert.match(show, /^  stays: the whole page turns over/m);
+});
+
 test('lint: the parts can make a film that fits, and a hold needs an exit', () => {
   has(lint(edit(fixture(), (f) => { f.fits.lengthS = [60, 90]; })), /no film made of these parts is 60 to 90 s long/);
   has(lint(edit(fixture(), (f) => { f.parts.claim.slots.headline.holdS = 2; })), /part claim, slot headline: holdS needs an exit/);
@@ -213,6 +228,19 @@ test('formatStory: an item may be { text, mark }: the text is placed and limited
   assert.deepEqual(beats.map((b) => b.params?.mark), [undefined, 'tick', 'cross']);
   assert.ok(!v(edit(c, (x) => { x.scenes[1].slots.item.items[1].mark = 'star'; })), 'a mark is a tick or a cross');
   assert.throws(() => build({ content: edit(c, (x) => { x.scenes[1].slots.item.items[2].text = 'y'.repeat(37); }) }), /item 3 has 37 characters/);
+});
+
+test('formatStory: in a family with at word every item lands on its own words, after the item before it; one that is not said comes a gap later', () => {
+  const f = edit(fixture(), (x) => { x.fits.voice = 'optional'; x.parts.list.slots.item.at = 'word'; x.parts.list.slots.item.gapS = 0.4; });
+  const c = { title: 'x', language: 'en', scenes: [{ part: 'claim', slots: { headline: 'First' } }, { part: 'list', at: 'now', slots: { headline: 'Now', item: { items: ['Late starts', 'No notes', 'Late ends'] } } }] };
+  const words = W([['First', 0.2], ['now', 2], ['late', 3], ['starts', 3.4], ['and', 4], ['late', 5], ['ends', 5.4]]);
+  const { story, notes } = formatStory({ format: f, content: c, id: 'fx', fps: 30, words, duration: 8 });
+  const sc = story.scenes[1], start = story.scenes[0].duration;
+  const at = sc.beats.filter((b) => /^item/.test(b.slot)).map((b) => Math.round((start + b.at) * 100) / 100);
+  assert.ok(Math.abs(at[0] - 2.9) < 0.05, `the first on "late starts": ${at[0]}`);
+  assert.ok(Math.abs(at[1] - 3.3) < 0.05, `the one not said a gap after it: ${at[1]}`);
+  assert.ok(Math.abs(at[2] - 4.9) < 0.05, `the last on the second "late": ${at[2]}`);
+  assert.ok(notes.some((n) => /"no" is not said in the scene; it arrives after the item before it/.test(n)), notes.join('\n'));
 });
 
 test('formatStory: too many items for the layout is an error', () => {

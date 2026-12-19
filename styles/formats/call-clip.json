@@ -11,6 +11,25 @@
       "a clip with stickers or a progress bar"
     ]
   },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the wide picture is shown whole, as a band, never cropped"
+      },
+      {
+        "what": "one headline held from first frame to last, with a hand-drawn underline",
+        "pattern": "emphasis/underline"
+      },
+      {
+        "what": "captions follow the spoken words, a few at a time",
+        "pattern": "text/caption-karaoke",
+        "params": {
+          "mode": "words"
+        }
+      }
+    ]
+  },
   "fits": {
     "kind": "film",
     "formats": [

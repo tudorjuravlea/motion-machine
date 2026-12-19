@@ -1,0 +1,60 @@
+/* ladder: one question and up to seven rungs, each worse (or better) than the one before. The first rung
+   is at the foot and the next stands on it; every rung wears the same mark, a bar under its words,
+   longer and thicker each time, so the climb reads with the sound off. The place of a rung that has not
+   arrived is kept, so nothing moves as they come. */
+.ladder {
+  position: absolute;
+  inset: var(--mm-safe) calc(var(--mm-safe) * 1.15) calc(var(--mm-safe) * 1.5);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--mm-space-5) * var(--mm-density));
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-body);
+  color: var(--mm-color-ink);
+}
+[data-platform] .ladder { inset: max(var(--mm-safe), calc(var(--mm-zone-top) + var(--mm-space-3))) max(calc(var(--mm-safe) * 1.15), var(--mm-zone-side)) max(calc(var(--mm-safe) * 1.5), var(--mm-zone-bottom)); }
+.ladder [data-empty] { display: none; }
+.ladder__headline {
+  flex: none;
+  margin: var(--mm-space-2) 0 0;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 0.9);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.ladder__rungs {
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-evenly;
+  gap: var(--mm-space-2);
+}
+.ladder__rung {
+  --mm-ladder-n: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mm-space-2);
+  line-height: 1.15;
+}
+.ladder__rung > i {
+  display: block;
+  width: calc(10% + 12.8% * var(--mm-ladder-n));
+  height: calc(var(--mm-space-1) * (0.6 + 0.5 * var(--mm-ladder-n)));
+  background: var(--mm-color-accent);
+}
+.ladder__rung[data-slot="rung-2"] { --mm-ladder-n: 2; }
+.ladder__rung[data-slot="rung-3"] { --mm-ladder-n: 3; }
+.ladder__rung[data-slot="rung-4"] { --mm-ladder-n: 4; }
+.ladder__rung[data-slot="rung-5"] { --mm-ladder-n: 5; }
+.ladder__rung[data-slot="rung-6"] { --mm-ladder-n: 6; }
+.ladder__rung[data-slot="rung-7"] { --mm-ladder-n: 7; }
+[data-format="9x16"] .ladder__rung { font-size: calc(var(--mm-size-h2) * 0.9); }
+.ladder__caption { flex: none; margin: 0; min-height: 1.3em; text-align: center; line-height: 1.3; will-change: opacity; }

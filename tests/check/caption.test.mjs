@@ -3,6 +3,7 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { gate, row } from './_harness.mjs';
+import { briefGroups, MIN_GROUP_S } from '../../scripts/check/W-CAPTION.mjs';
 import { variant, cleanup, scene } from './_variant.mjs';
 
 const run = gate();
@@ -38,4 +39,19 @@ test('without a range the half is not measured: a partial SKIP, never a PASS', a
   const r = await check(one(null));
   assert.equal(r.status, 'SKIP');
   assert.equal(r.evidence.partial, true);
+});
+
+test('a group of two words needs its time; one word at a time is not read for it, and a group over a cut counts once', () => {
+  const cue = (text, start, end) => ({ text, start, end });
+  assert.deepEqual(briefGroups([cue('too quick', 0, MIN_GROUP_S - 0.01), cue('long enough', 1, 1 + MIN_GROUP_S), cue('one', 2, 2.1)]).map((c) => c.text), ['too quick']);
+  assert.deepEqual(briefGroups([cue('over a cut', 0, 0.2), cue('over a cut', 0.2, 0.4)]), []);
+});
+
+test('an even caption that rushes its groups warns with the group and its time; given time, it does not', async () => {
+  const rush = (dur) => one([1, 20], (v) => { const b = scene(v.story, 'style').beats.find((x) => x.fx === 'text/caption-karaoke'); b.text = 'Two halves make one style and one gate reads it'; b.params = { group: 2, breaks: 'count', dur }; });
+  const r = await check(rush(1));
+  assert.equal(r.status, 'WARN', JSON.stringify(r.evidence));
+  assert.equal(r.evidence.threshold, MIN_GROUP_S);
+  assert.match(r.evidence.reason, /on screen for 0\.2 s, too short to read/);
+  assert.equal((await check(rush(4))).status, 'PASS');
 });

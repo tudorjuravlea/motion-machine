@@ -11,6 +11,23 @@
       "a film that cuts on every word"
     ]
   },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the whole page turns over into the brand's colours the other way round, and later turns back",
+        "pattern": "transitions/flip"
+      },
+      {
+        "what": "each word arrives as it is said",
+        "pattern": "text/spoken"
+      },
+      {
+        "what": "a slow push runs through every scene",
+        "pattern": "moves/push-in"
+      }
+    ]
+  },
   "fits": {
     "kind": "film",
     "formats": [

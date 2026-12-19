@@ -12,7 +12,7 @@ rows list key params as `name=default` (the first five; `+N` counts the rest, wh
 lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 `params.emphasis` (sub-bags), `cutParams` (transition) and `moveParams` (move).
 
-## layouts (22)
+## layouts (30)
 
 | id | what it does | slots | params |
 |---|---|---|---|
@@ -40,8 +40,14 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `layouts/pile-up` | Up to 14 cards land one at a time, overlapping, newest on top, until the pile is the message; an opaque panel over it carries the line to read. The first four cards sit clear of the panel; deal them `instant: true` on whole frames, quickening, with a pause before the panel. | card-1 … card-14, headline, sub | `align=center` |
 | `layouts/label-column` | An object (a picture, or its layers) with up to six labels in a column beside it, each joined by a leader to its point on the object, like a teardown. Labels shrink toward the body floor to fit; keep names to a few words, labels in point order, and fade them in. | headline, object (asset), measure, label-1 … label-6 | `x=0.5` `y=0.5` `spec=` (label beats) |
 | `layouts/object-card` | Puts one stat inside an object drawn from palette roles: a receipt, a calendar page, a swinging tag, a perforated stamp or a ledger with one hero row. Every slot is inside `object`, so one entrance on it moves the card; the variant is a beat param or the brand's default. | object, mark, row-1 … row-3, label, figure, note | `variant=receipt` |
+| `layouts/talking-board` | A board over the speaker's head fills with what is said; the caption sits in a strip on the seam between the board and the speaker. | board, headline, figure, picture (asset), item-1..4 (`mark=tick\|cross`), caption | scene `frame=bottom` |
+| `layouts/talking-freeze` | The recording stops on a frame and is drawn on: a ring round the head and up to three labelled pointers, while the voice goes on (prepare the matte: it finds the head). | headline, ring (no text), note-1, note-2, note-3 (`tone=accent\|ink\|muted`), caption | scene `frame=hero` |
+| `layouts/evidence-card` | A question that stays at the top and under it one card with the proof (a picture, a figure, a quoted line and its source), or one bare line. | title, card (no text), picture (asset), figure, quote, source, headline, caption | none |
+| `layouts/ladder` | One question and up to seven answers that climb the frame, each bar longer than the last. | headline, rung-1..7, caption | none |
+| `layouts/paper-collage` | Sheets of torn paper on a paper table: a headline sheet, up to three cards, a picture, a round sticker, and a paper band for the spoken words. | headline, card-1, card-2, card-3, picture (asset), sticker, band, caption | none |
+| `layouts/paper-stage` | A scene built from cut paper, back to front, the hero last; each piece a drawn shape or your own cut-out (asset). | headline, back, ground-1, ground-2, piece-1..4, hero (no text; `shape=hill\|house\|tower\|tree\|cloud\|sun\|box\|person\|chair`, `tone=paper\|ground\|accent\|muted\|ink`), caption | none |
 
-## entrances (30)
+## entrances (32)
 
 | id | what it does | key params |
 |---|---|---|
@@ -70,6 +76,8 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `entrances/swing` | Hangs an object from a pivot and lets it swing in and settle, damped to a still hang. | `pivot=top` `angle=16` `swings=1.5` |
 | `entrances/assemble` | Seeded dots travel on spiral arcs into the letterforms, then the real text fades in as they land. | `dots=420` `color=ink` |
 | `entrances/photo-wake` | A photo arrives as a two-colour print in the brand's ink and canvas, and an accent front sweeps across it, leaving its real colours behind. | `origin=left` `band=0.12` `warp=0.35` |
+| `entrances/pen` | Draws the slot's strokes with a pen, one after the other, then its label; plain words are uncovered from left to right, as if written. | `share=0.65` |
+| `entrances/paper-land` | A cut piece of paper is carried in from an edge and set down, its hard shadow closing under it. | `from=top` `turn=4` |
 | `entrances/character` | The brand's mascot (any character: extra parts that swing, floating or legless, armless, eyes-only or screen faces; a cast member picked with `who`) hops into its slot (crouch, arc, squashed landing) and keeps an idle on the beat grid at rest, while the kit reports it finished. | `mood=calm` `to=none` `view=front` `facing=right` `look=center` `+6` |
 | `entrances/diagonal-join` | A title arrives as two halves, cut along a diagonal, that slide toward each other along the cut and join; each half's slide is capped by its own room. | `angle=30` `gap=1.2` |
 | `entrances/card-flip` | A blank card turns over about its vertical axis to show the slot's content, ending at 180° with no mirrored face; `steps: 6` gives a stepped cadence. | `steps=0` |
@@ -113,7 +121,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `emphasis/confetti` | Opt-in particles: on a milestone's landing, chips burst up from the top of the text, flutter and fall away, gone before the rest. Once a piece, never on a serious line; one `cue` (`success`). | `count=32` |
 | `emphasis/dust` | Opt-in particles: where a heavy word lands, a low puff spreads to both sides along its base and thins away. Only on a contact (a drop or a slam); one `cue` (`hit`). | `count=14` |
 
-## transitions (27)
+## transitions (28)
 
 | id | what it does | key params |
 |---|---|---|
@@ -133,6 +141,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `transitions/sketch-to-ink` | Turns a wireframe scene into the finished one: each sketched slot's line straightens onto the matching finished slot, which comes in under it, then the line lifts. | none |
 | `transitions/split` | Opens the incoming scene from a seam through the middle of the frame, like doors opening onto it. | `shape=diagonal` |
 | `transitions/whip-pan` | Pans fast to the next scene with a one-axis blur that swells and falls with the speed. | `direction=left` `amount=1` |
+| `transitions/tear` | The outgoing scene is a sheet of paper that tears open on the next one: a hole, a slit, a band or a burst. | `shape=hole` `rough=1` `rim=1` `seed=1` |
 | `transitions/wipe` | Sweeps a plate across the frame and cuts the outgoing scene away behind it. | `plate=accent` `direction=right` |
 | `transitions/zoom-out` | Pulls the camera back: the outgoing scene recedes and the incoming one settles from larger than the frame. | `depth=0.6` |
 | `transitions/zoom-through` | Dives the camera through the outgoing scene into the incoming one. | `depth=0.8` |
@@ -170,7 +179,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 
 | id | what it does | key params |
 |---|---|---|
-| `text/caption-karaoke` | Cuts a line into groups of 1 to 6 words (`group=1` is one word at a time), breaking at sentence ends, punctuation, pauses and phrase boundaries, and lights the words of one group in turn; `mode: words` times the groups to the footage's spoken words. | `group=4` `mode=even` `lead=0.05` `breaks=score` `chars=30` `lift=0` `grow=1` `size=body\|subhead\|headline` |
+| `text/caption-karaoke` | Cuts a line into groups of 1 to 6 words (`group=1` is one word at a time), breaking at sentence ends, punctuation, pauses and phrase boundaries, and lights the words of one group in turn; `mode: words` times the groups to the spoken words of the footage or the voice. | `group=4` `mode=even` `lead=0.05` `breaks=score` `chars=30` `lift=0` `grow=1` `size=body\|subhead\|headline` |
 | `text/spoken` | The words of a line each appear at the moment they are said (the footage's words or the voice's words file), whole by the end of the scene. | `enter=pop\|rise\|fade` `leadMs=60` `scale=1.15` |
 | `text/fit-headline` | Sizes a headline to the measure its layout gives it, then brings it in with a short rise. | `grow=false` `minRatio=0.5` `d=32` |
 | `text/handwrite` | The line is written: each line's outline is traced in turn, then the fill comes in. | `stroke=ink` |

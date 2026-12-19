@@ -1,0 +1,374 @@
+{
+  "name": "question-cards",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "one question stays at the top while short cuts answer it, each claim followed by the card that shows where it comes from",
+      "it says what is not known, and where the answer stops being true, before it asks for anything"
+    ],
+    "notLike": [
+      "a list of tips",
+      "a film with a presenter"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the question stays at the top from the first frame to the last",
+        "pattern": "layouts/evidence-card"
+      },
+      {
+        "what": "hard cuts only, on the sentence",
+        "pattern": "transitions/hard-cut"
+      },
+      {
+        "what": "captions follow the spoken words",
+        "pattern": "text/caption-karaoke",
+        "params": {
+          "mode": "words"
+        }
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1"
+    ],
+    "lengthS": [
+      12,
+      60
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "claim",
+        "proof",
+        "number",
+        "picture",
+        "doubt"
+      ],
+      "count": [
+        3,
+        24
+      ]
+    },
+    {
+      "part": "limit",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/evidence-card",
+      "scheme": "dark",
+      "beat": "hook",
+      "lengthS": [
+        1.2,
+        5
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44
+        },
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 60,
+          "required": true
+        }
+      },
+      "say": "The question, large in the middle from the first frame; from the next scene on it stands at the top."
+    },
+    "claim": {
+      "layout": "layouts/evidence-card",
+      "scheme": "dark",
+      "lengthS": [
+        0.9,
+        4
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 50,
+          "required": true
+        }
+      },
+      "say": "What people say."
+    },
+    "proof": {
+      "layout": "layouts/evidence-card",
+      "scheme": "dark",
+      "beat": "proof",
+      "lengthS": [
+        1.2,
+        5
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "required": true
+        },
+        "card": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "cue": "tap",
+          "required": true
+        },
+        "quote": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 110,
+          "required": true
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 50,
+          "required": true
+        }
+      },
+      "say": "The card with the words and where they come from."
+    },
+    "number": {
+      "layout": "layouts/evidence-card",
+      "scheme": "dark",
+      "beat": "proof",
+      "lengthS": [
+        1.2,
+        5
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "required": true
+        },
+        "card": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "cue": "tap",
+          "required": true
+        },
+        "figure": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 14,
+          "required": true
+        },
+        "quote": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 70
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 50,
+          "required": true
+        }
+      },
+      "say": "One number on a card, with its source."
+    },
+    "picture": {
+      "layout": "layouts/evidence-card",
+      "scheme": "dark",
+      "beat": "proof",
+      "lengthS": [
+        1.2,
+        5
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "required": true
+        },
+        "card": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "cue": "tap",
+          "required": true
+        },
+        "picture": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "required": true
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 50
+        }
+      },
+      "say": "A picture on a card."
+    },
+    "doubt": {
+      "layout": "layouts/evidence-card",
+      "scheme": "dark",
+      "lengthS": [
+        0.9,
+        4
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 50,
+          "required": true
+        }
+      },
+      "say": "The question the viewer is asking."
+    },
+    "limit": {
+      "layout": "layouts/evidence-card",
+      "scheme": "dark",
+      "beat": "payoff",
+      "lengthS": [
+        1.2,
+        5
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 60,
+          "required": true
+        }
+      },
+      "say": "Where the answer stops being true."
+    },
+    "ask": {
+      "layout": "layouts/evidence-card",
+      "scheme": "dark",
+      "beat": "action",
+      "lengthS": [
+        1.2,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 50,
+          "required": true
+        }
+      },
+      "say": "One thing to do."
+    }
+  },
+  "captions": {
+    "show": "always",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 4,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "free",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 2
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

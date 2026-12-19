@@ -1,0 +1,8 @@
+/* pen: the look of a drawn stroke, whatever layout holds it. Its colour is the slot's own. */
+[data-fx="entrances/pen"] [data-stroke] {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: none;
+}

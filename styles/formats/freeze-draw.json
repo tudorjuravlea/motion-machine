@@ -1,0 +1,216 @@
+{
+  "name": "freeze-draw",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a person talks to camera; on the word that matters the picture stops and is drawn on: a ring, a pointer, a label",
+      "accent means look here, ink names a thing, muted is what to leave out, for the whole film; no music"
+    ],
+    "notLike": [
+      "a reel with a headline on every scene",
+      "a film whose picture never stops"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "the picture stops on the key word and is drawn on, while the voice goes on",
+        "pattern": "layouts/talking-freeze"
+      },
+      {
+        "what": "marks are drawn by a pen, one after the other",
+        "pattern": "entrances/pen"
+      },
+      {
+        "what": "accent for look here, ink for a name, muted for what to leave"
+      },
+      {
+        "what": "no music"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "none"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "freeze",
+        "talk"
+      ],
+      "count": [
+        2,
+        24
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-full",
+      "frame": "hero",
+      "beat": "hook",
+      "lengthS": [
+        1.2,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 48,
+          "required": true
+        }
+      },
+      "say": "The hook on its plate over the speaker."
+    },
+    "talk": {
+      "layout": "layouts/talking-full",
+      "frame": "hero",
+      "lengthS": [
+        0.9,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "word",
+          "maxChars": 44
+        }
+      },
+      "say": "The recording runs again, where the voice is."
+    },
+    "freeze": {
+      "layout": "layouts/talking-freeze",
+      "frame": "hero",
+      "beat": "proof",
+      "lengthS": [
+        1.2,
+        5
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "ring": {
+          "enter": "entrances/pen",
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        },
+        "note-1": {
+          "enter": "entrances/pen",
+          "enterParams": {
+            "tone": "accent",
+            "dur": "standard"
+          },
+          "at": "word",
+          "gapS": 0.35,
+          "cue": "tick",
+          "maxChars": 22
+        },
+        "note-2": {
+          "enter": "entrances/pen",
+          "enterParams": {
+            "tone": "ink",
+            "dur": "standard"
+          },
+          "at": "word",
+          "gapS": 0.35,
+          "cue": "tick",
+          "maxChars": 22
+        },
+        "note-3": {
+          "enter": "entrances/pen",
+          "enterParams": {
+            "tone": "muted",
+            "dur": "standard"
+          },
+          "at": "word",
+          "gapS": 0.35,
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "The picture stops; the marks land on their words."
+    },
+    "ask": {
+      "layout": "layouts/talking-full",
+      "frame": "hero",
+      "beat": "action",
+      "lengthS": [
+        1.2,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "word",
+          "maxChars": 40,
+          "required": true
+        }
+      },
+      "say": "The speaker, moving again, asks for one thing."
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "body"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 4
+    },
+    "music": {}
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

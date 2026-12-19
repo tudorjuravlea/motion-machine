@@ -1,0 +1,145 @@
+/* talking-board: the frame in two. A board (the surface role) fills the part above the speaker, edge to
+   edge, and what is said is written on it; the speaker (an <img data-footage>, the kit's `bottom` frame)
+   fills the part below; the caption stands on a strip across the seam between them. With a `side` frame
+   the board takes the rest of the frame beside the column and the strip runs along its foot. */
+.talking-board {
+  --mm-tb-seam: calc(var(--mm-size-h2) * 1.9);
+  position: absolute;
+  inset: 0;
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-body);
+  color: var(--mm-color-ink);
+}
+.talking-board__footage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.talking-board__footage:not([src]) { visibility: hidden; }
+.talking-board__board {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--mm-speaker-y, 46%);
+  padding: var(--mm-safe) var(--mm-safe) calc(var(--mm-tb-seam) / 2 + var(--mm-space-3));
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: flex-start;
+  gap: var(--mm-space-4);
+  background: var(--mm-color-surface);
+  color: var(--mm-color-surfaceInk);
+  overflow: hidden;
+}
+.talking-board [data-empty]:not(.talking-board__board) { display: none; }
+.talking-board__board[data-empty] { visibility: inherit; }   /* a board with no beat of its own is there from the first frame */
+[data-platform] .talking-board__board { padding-top: max(var(--mm-safe), calc(var(--mm-zone-top) + var(--mm-space-3))); }
+.talking-board__headline {
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h2) * var(--mm-headline-scale) * 1.15);
+  line-height: 1.08;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.talking-board__figure {
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: var(--mm-size-display);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  max-width: 100%;
+  text-wrap: balance;
+}
+.talking-board__picture { flex: 1 1 0; min-height: 0; width: 100%; }
+.talking-board__picture img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.talking-board__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mm-space-3);
+}
+.talking-board__items:not(:has(> li:not([data-empty]))) { display: none; }
+/* a line of the board: its text over a rule the same pen draws, in the accent */
+.talking-board__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mm-space-3);
+  padding-bottom: var(--mm-space-2);
+  border-bottom: calc(var(--mm-space-1) * 0.8) solid var(--mm-color-accent);
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: calc((var(--mm-size-h2) + var(--mm-size-body)) / 2);
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+.talking-board__item > .mm-mark {
+  flex: none;
+  align-self: center;
+  width: 0.9em;
+  height: 0.9em;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.talking-board__item > .mm-mark--tick { stroke: var(--mm-color-accent); }
+.talking-board__item > .mm-mark--cross { stroke: var(--mm-surface-muted); }
+/* the strip on the seam */
+.talking-board__seam {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: calc(var(--mm-speaker-y, 46%) - var(--mm-tb-seam) / 2);
+  height: var(--mm-tb-seam);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 var(--mm-safe);
+  background: var(--mm-color-canvas);
+}
+.talking-board__seam:has(> [data-empty]) { display: none; }
+.talking-board__caption {
+  margin: 0;
+  max-width: 100%;
+  font-size: var(--mm-size-body);
+  line-height: 1.2;
+  text-align: center;
+  will-change: opacity;
+}
+[data-frame="side"] .talking-board__board {
+  left: calc(var(--mm-panel-x) - var(--mm-safe));
+  width: calc(var(--mm-panel-w) + var(--mm-safe) * 2);
+  height: 100%;
+  padding-bottom: calc(var(--mm-tb-seam) + var(--mm-space-4));
+}
+[data-frame="side"] .talking-board__seam {
+  left: calc(var(--mm-panel-x) - var(--mm-safe));
+  right: auto;
+  width: calc(var(--mm-panel-w) + var(--mm-safe) * 2);
+  top: auto;
+  bottom: var(--mm-safe);
+}
+[data-frame="hero"] .talking-board__board, [data-frame="hidden"] .talking-board__board { height: 46%; }
+[data-frame="hero"] .talking-board__seam, [data-frame="hidden"] .talking-board__seam { top: calc(46% - var(--mm-tb-seam) / 2); }

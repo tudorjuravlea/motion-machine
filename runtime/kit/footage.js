@@ -182,12 +182,15 @@ export async function mountFootage(story, { stage, duration, kind }, warnings) {
  * Points every visible footage picture at the frame for t; `track` registers the decode for settle().
  * A decode that fails while the picture still asks for that frame is named through `warn`; one that
  * fails because a later seek moved the picture on (scrubbing aborts it) is not a broken frame.
+ * A picture a layout marks `data-footage-hold` stands still: it shows the frame of its scene's start
+ * (`startOf(scene id)`, seconds) for the whole scene, while the voice runs on.
  */
-export function paintFootage(f, t, track, warn) {
-  const i = Math.min(f.meta.frames - 1, sourceFrame(f.edit, t));
-  const src = frameFile(f.base, i);
+export function paintFootage(f, t, track, warn, startOf = null) {
   for (const el of f.els) {
-    if (el.closest('[data-scene]')?.style.visibility === 'hidden') continue;
+    const scene = el.closest('[data-scene]');
+    if (scene?.style.visibility === 'hidden') continue;
+    const at = el.hasAttribute('data-footage-hold') ? startOf?.(scene?.dataset.scene) ?? t : t;
+    const i = Math.min(f.meta.frames - 1, sourceFrame(f.edit, at)), src = frameFile(f.base, i);
     if (el.getAttribute('src') !== src) {
       el.setAttribute('src', src);
       track(el.decode().catch(() => { if (el.getAttribute('src') === src) warn?.(src); }), src);

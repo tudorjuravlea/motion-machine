@@ -1,0 +1,6 @@
+/* paper-land: the hard shadow of a piece of paper, down and to the right, no blur: a hair at rest,
+   far from the piece while it is in the air (--mm-paper-lift, written by pattern.js). */
+[data-fx="entrances/paper-land"] {
+  --mm-paper-cast: calc(var(--mm-space-1) * (0.75 + 6 * var(--mm-paper-lift, 0)));
+  filter: drop-shadow(var(--mm-paper-cast) var(--mm-paper-cast) 0 color-mix(in srgb, var(--mm-color-ink) 26%, transparent));
+}

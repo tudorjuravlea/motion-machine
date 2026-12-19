@@ -1,0 +1,134 @@
+{
+  "id": "demo-transitions-tear",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
+  "title": "transitions/tear demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "layout": "layouts/title-stack",
+      "duration": 2.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "A sheet of paper",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "The sheet before it tears."
+    },
+    {
+      "id": "hole",
+      "layout": "layouts/title-stack",
+      "duration": 2.2,
+      "cut": "transitions/tear",
+      "move": null,
+      "scheme": "inverse",
+      "cutParams": {
+        "shape": "hole"
+      },
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "A hole",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "A hole"
+    },
+    {
+      "id": "slit",
+      "layout": "layouts/title-stack",
+      "duration": 2.2,
+      "cut": "transitions/tear",
+      "move": null,
+      "scheme": "base",
+      "cutParams": {
+        "shape": "slit"
+      },
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "A slit",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "A slit"
+    },
+    {
+      "id": "band",
+      "layout": "layouts/title-stack",
+      "duration": 2.2,
+      "cut": "transitions/tear",
+      "move": null,
+      "scheme": "inverse",
+      "cutParams": {
+        "shape": "band"
+      },
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "A band",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "A band"
+    },
+    {
+      "id": "burst",
+      "layout": "layouts/title-stack",
+      "duration": 2.2,
+      "cut": "transitions/tear",
+      "move": null,
+      "scheme": "base",
+      "cutParams": {
+        "shape": "burst"
+      },
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "A burst",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "A burst"
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

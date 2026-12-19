@@ -68,3 +68,21 @@ for (const mode of MODES) {
     t.diagnostic(`${groups.length} groups over ${frames} frames; earliest appearance ${worst.toFixed(2)} frames before its word`);
   });
 }
+
+test('a film told by a voice, with no footage: the captions follow the words beside its track', async () => {
+  const piece = footagePiece('captions-voice', (edit) => {
+    const s = story('score')(edit);
+    delete s.footage;
+    s.id = 'voice-captions';
+    s.audio.track = 'assets/talk/voice.wav';
+    s.scenes[0].layout = 'layouts/evidence-card';
+    s.scenes[0].beats[0].slot = 'title';
+    return s;
+  });
+  const o = await openPiece(piece.dir, { server, browser, format: '9x16' });
+  try {
+    const { words } = piece.edit;
+    const shown = await o.page.evaluate((ts) => ts.map((t) => { window.mm.seek(t); return document.querySelector('[data-slot="caption"]').textContent; }), words.map((w) => (w.at + w.end) / 2));
+    words.forEach((w, i) => assert.ok(shown[i].includes(w.text), `"${w.text}" is on screen while it is said: "${shown[i]}"`));
+  } finally { await o.close(); piece.cleanup(); }
+});

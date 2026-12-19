@@ -5,9 +5,9 @@
 // stands in plain ink; a short opacity ramp opens each group. Give the beat a dur long enough to
 // read it at about 0.3 s per word.
 // mode words: the words of the story's footage (edit.json, on the film's clock, from
-// `mm footage cut --words`), read through ctx.footage: a group shows from `lead` seconds before its
+// `mm footage cut --words`), read through ctx.footage, or of its voice (`<track>.words.json`), through ctx.voice: a group shows from `lead` seconds before its
 // first word until the next group's turn, whole at once, and a word is lit while it is said. With no
-// footage words it falls back to mode even over the beat's text.
+// words it falls back to mode even over the beat's text.
 // Where the groups break: breaks score (the default) puts a break where a reader would breathe (a sentence end,
 // then strong punctuation, then a pause of 150 to 400 ms, then a phrase boundary), never leaves one word alone
 // and keeps a group within `chars` characters (wide scripts count two), around the `group` words asked for
@@ -17,13 +17,13 @@
 // the growth, and the caption's padding is widened by the room the lifted, grown word needs above it, so the word stays
 // inside its plate. `size` sets the type role of the caption (body, subhead or headline).
 // Writes colour on word spans it creates, opacity on the group and, with lift, grow or size, the type size and padding.
-import { captionGroups, countGroups } from '../../../runtime/kit/captions.js';
+import { groupsOf } from '../../../runtime/kit/captions.js';
 
 const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 
 const params = {
   group: { type: 'number', default: 4, meaning: 'words per group, clamped to 1 to 6 (1 is one word at a time)' },
-  mode: { type: 'enum(even|words)', default: 'even', meaning: 'even: the beat\'s text timed evenly over the entrance; words: the footage\'s words, timed to speech' },
+  mode: { type: 'enum(even|words)', default: 'even', meaning: 'even: the beat\'s text timed evenly over the entrance; words: the words of the footage, or of the voice, timed to speech' },
   lead: { type: 'number', default: 0.05, meaning: 'mode words: seconds a group shows before its first word is heard, clamped to 0 to 0.1' },
   breaks: { type: 'enum(score|count)', default: 'score', meaning: 'where groups break: score (at sentence ends, punctuation, pauses and phrase boundaries, never one word alone) or count (runs of group words)' },
   chars: { type: 'number', default: 30, meaning: 'breaks score: the most characters a group holds (wide scripts count two); 0 for no limit' },
@@ -69,10 +69,6 @@ function paint(el, words, colorOf, rampOf, prm) {
   if (grow > 1) el.style.paddingBottom = `${(parseFloat(cs.paddingBottom) + (grow - 1) * 0.25 * em).toFixed(2)}px`;
 }
 
-/** The groups of a list of items (strings or timed words) the way the beat asks: by score or by count. */
-// group 1 is one word at a time, whatever `breaks` says
-const groupsOf = (list, size, prm) => (size === 1 ? list.map((x) => [x]) : prm.breaks === 'count' ? countGroups(list, size) : captionGroups(list, { group: size, chars: Number(prm.chars) }));
-
 function spoken(el, list, size, prm, t) {
   const lead = Math.min(0.1, Math.max(0, Number(prm.lead) || 0));
   const groups = groupsOf(list, size, prm);
@@ -90,11 +86,12 @@ export default {
   group: 'text',
   dur: 'hold',
   params,
+  words: true,   // the kit loads the voice's words (`<track>.words.json`) for a piece that uses this pattern
   at(el, p, ctx) {
     const prm = { ...DEFAULTS, ...ctx.params };
     const size = Math.min(6, Math.max(1, Math.round(Number(prm.group))));
-    const said = ctx.footage?.words ?? [];
-    if (prm.mode === 'words' && said.length) return spoken(el, said, size, prm, ctx.footage.t);
+    const clock = ctx.footage?.words?.length ? ctx.footage : ctx.voice;
+    if (prm.mode === 'words' && clock?.words?.length) return spoken(el, clock.words, size, prm, clock.t);
     const words = (el.textContent || '').split(/\s+/).filter(Boolean);
     if (!words.length) return;
     const groups = groupsOf(words, size, prm);

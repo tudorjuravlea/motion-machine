@@ -1,0 +1,66 @@
+{
+  "id": "demo-entrances-paper-land",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/paper-land",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/paper-collage",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "entrances/paper-land",
+          "text": "Set down by hand"
+        },
+        {
+          "at": 0.8,
+          "slot": "card-1",
+          "fx": "entrances/paper-land",
+          "text": "From the left",
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "at": 1.3,
+          "slot": "card-2",
+          "fx": "entrances/paper-land",
+          "text": "From the right",
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "at": 1.8,
+          "slot": "card-3",
+          "fx": "entrances/paper-land",
+          "text": "From below",
+          "params": {
+            "from": "bottom"
+          }
+        }
+      ],
+      "say": "Pieces of paper carried in from each edge."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

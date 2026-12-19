@@ -983,7 +983,7 @@ export function seek(t) {
   if (S.ground && isAnimated(S.ground)) paintGrounds();
   if (S.style.finish?.misregister > 0) misregisterAt(S.t);
   runScreens();
-  if (S.footage) paintFootage(S.footage, S.t, trackDecode, decodeWarning);
+  if (S.footage) paintFootage(S.footage, S.t, trackDecode, decodeWarning, (id) => S.sched.scenes.find((x) => x.id === id)?.start);
   if (late.length) settle();   // a live preview gets its renders too; the renderer awaits the same settle
   freshLayers();
 }

@@ -58,10 +58,10 @@ export function applySpeaker(S, t) {
   S.face = null;
   if (!sp) return;
   const { w: W, h: H, safe } = S.spec;
-  const f = S.footage, k = clipAt(f.edit, t);
-  const matteFace = faceOfClip(f, k);
+  const f = S.footage;
   for (const o of sp.scenes) {
     if (!S.vis[o.i]) continue;
+    const matteFace = faceOfClip(f, clipAt(f.edit, o.els[0].hasAttribute('data-footage-hold') ? o.at : t));   // a frozen picture keeps the face it was frozen with
     const c = { W, H, safe, hero: o.hero, rec: { w: f.meta.w, h: f.meta.h }, ease: sp.ease, dur: sp.dur, lead: LEAD_S, clear: sp.clear };
     const contain = o.frame.mode === 'band' && o.frame.bandSize != null;   // a band of a set height shows the whole recording inside it
     const pose = sp.moves ? poseAt(sp.keys, t, c) : { ...o.hero, o: 1 };

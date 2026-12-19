@@ -1,0 +1,201 @@
+{
+  "name": "ladder",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "one question, then five to seven answers that climb the frame, each worse or larger than the last, landing as they are said",
+      "it reads with the sound off, and ends softly on what it means for the viewer"
+    ],
+    "notLike": [
+      "a list of equal tips",
+      "a chart of measured values"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the rungs climb from the foot of the frame and stay",
+        "pattern": "layouts/ladder"
+      },
+      {
+        "what": "each rung lands on its spoken word"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1"
+    ],
+    "lengthS": [
+      15,
+      60
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "climb",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "payoff",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "ask": {
+      "layout": "layouts/statement",
+      "beat": "hook",
+      "move": "moves/push-in",
+      "lengthS": [
+        1.2,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 60,
+          "required": true
+        }
+      },
+      "say": "The question."
+    },
+    "climb": {
+      "layout": "layouts/ladder",
+      "beat": "stake",
+      "lengthS": [
+        7,
+        45
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 40,
+          "required": true
+        },
+        "rung": {
+          "enter": "entrances/mask-reveal",
+          "at": "word",
+          "gapS": 0.6,
+          "cue": "tick",
+          "maxChars": 30,
+          "required": true
+        }
+      },
+      "say": "The rungs, the mildest first."
+    },
+    "payoff": {
+      "layout": "layouts/statement",
+      "scheme": "inverse",
+      "beat": "payoff",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 60,
+          "required": true,
+          "enterParams": {
+            "dur": "quick"
+          }
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 70
+        }
+      },
+      "say": "What it means."
+    },
+    "close": {
+      "layout": "layouts/endcard",
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "start",
+          "maxChars": 50,
+          "required": true
+        },
+        "body": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 70
+        }
+      },
+      "say": "A soft ask."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 7
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 6
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

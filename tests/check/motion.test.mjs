@@ -67,6 +67,15 @@ test('a constant-speed entrance on its own is not a dead stop either', async () 
   assert.equal(r.status, 'PASS');
 });
 
+test('a slow move placed on whole pixels is stepping; the same move placed by a transform is not', async () => {
+  const slow = (whole) => headline((b) => { b.at = 0.4; b.emphasis = 'emphasis/shift-slow'; b.params = { emphasis: { whole } }; });
+  const r = row(await run(slow(true), only), 'W-DEADSTOP');
+  assert.equal(r.status, 'WARN');
+  assert.ok(r.evidence.steppings[0].still >= 7, JSON.stringify(r.evidence.steppings));
+  assert.match(r.evidence.reason, /place it with a transform, not left and top/);
+  assert.equal(row(await run(slow(false), only), 'W-DEADSTOP').status, 'PASS');
+});
+
 test('a deck plays on presses: both rules are SKIP with a reason', async () => {
   const res = await run('_base/deck', only);
   for (const id of ['W-POP', 'W-DEADSTOP']) {

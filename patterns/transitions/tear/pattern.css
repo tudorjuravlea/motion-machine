@@ -1,0 +1,13 @@
+/* tear: the torn rim and its shadow. pattern.js appends one SVG (data-mm-overlay) to the outgoing
+   section, under the incoming one; the kit removes it on every seek. */
+.mm-tx-tear {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+/* the overlay stays inside its own section, so the incoming scene is drawn over it */
+.mm-scene:has(> .mm-tx-tear) { isolation: isolate; }

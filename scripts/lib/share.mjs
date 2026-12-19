@@ -3,7 +3,7 @@
 // listing title, the marked share block that a second run replaces, and the idea of a transcript
 // and a context file that an agent can read beside the film come from the presenter (NOTICE); the
 // code is written here, in MM's own idiom.
-import { captionGroups, countGroups } from '../../runtime/kit/captions.js';
+import { groupsOf } from '../../runtime/kit/captions.js';
 import { shareCopy } from '../export.mjs';
 import { UsageError } from './cli.mjs';
 import { isColor, isSafeFamily } from './style-values.mjs';
@@ -121,7 +121,7 @@ const scalarParams = (beat) => Object.fromEntries(Object.entries(beat?.params ??
 /**
  * The cues of every text/caption-karaoke beat of a film, as the pattern would show them: one group at a time, a group's words as one
  * line. `items` are the schedule's items (start and d in film seconds, `exit.start` for a beat that leaves), `scenes` the schedule's
- * scenes, `style` for the brand's defaults for the pattern, `words` the footage's words for `mode: words`. A group stands until the
+ * scenes, `style` for the brand's defaults for the pattern, `words` the footage's words, or the voice's, for `mode: words`. A group stands until the
  * next one begins; the last stands until the beat leaves or its scene ends. Sorted by start.
  */
 export function captionCues({ items, scenes, style = {}, words = [] }) {
@@ -132,19 +132,18 @@ export function captionCues({ items, scenes, style = {}, words = [] }) {
     const prm = { group: 4, mode: 'even', lead: 0.05, breaks: 'score', chars: 30, ...(style.patterns?.[KARAOKE] ?? {}), ...scalarParams(it.beat) };
     const asked = Math.round(Number(prm.group));
     const size = Math.min(6, Math.max(1, Number.isFinite(asked) ? asked : 4));
-    const groupsOf = (list) => (size === 1 ? list.map((x) => [x]) : prm.breaks === 'count' ? countGroups(list, size) : captionGroups(list, { group: size, chars: Number(prm.chars) }));
     const end = Math.min(it.exit?.start ?? Infinity, sceneEnd.get(it.scene) ?? Infinity);
     if (!(end > it.start)) continue;
     let starts, texts;
     if (prm.mode === 'words' && words.length) {
       const lead = Math.min(0.1, Math.max(0, Number(prm.lead) || 0));
-      const groups = groupsOf(words);
+      const groups = groupsOf(words, size, prm);
       starts = groups.map((g) => Math.max(it.start, g[0].at - lead));
       texts = groups.map((g) => g.map((w) => w.text).join(' '));
     } else {
       const list = String(it.beat.text ?? '').split(/\s+/).filter(Boolean);
       if (!list.length) continue;
-      const groups = groupsOf(list);
+      const groups = groupsOf(list, size, prm);
       const total = list.length;
       let before = 0;
       starts = groups.map((g, i) => {

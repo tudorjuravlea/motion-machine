@@ -123,3 +123,24 @@ test('prep makes an HDR (PQ) recording SDR: media.json says so and a PQ white st
   const px = spawnSync('ffmpeg', ['-v', 'error', '-i', join(work, 'assets', 'pq', 'f00001.jpg'), '-vf', 'scale=1:1,format=rgb24', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 });
   assert.ok(px.stdout[0] > 240, `white came out ${px.stdout[0]}`);
 });
+
+test('prep makes an HLG recording (a phone camera) SDR: reference white stays near white, grey stays grey, a highlight keeps its step', () => {
+  // three grey fields on BT.2020 HLG: 38 % signal (a mid grey), 75 % (reference white) and 100 % (the peak)
+  const at = (signal) => `color=c=0x${Math.round(signal * 255).toString(16).padStart(2, '0').repeat(3)}:s=160x320:d=0.4`;
+  const value = (signal, name) => {
+    const src = join(work, `${name}.mp4`);
+    const r0 = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', at(signal), '-c:v', 'libx264', '-crf', '4', '-pix_fmt', 'yuv420p',
+      '-bsf:v', 'h264_metadata=colour_primaries=9:transfer_characteristics=18:matrix_coefficients=9', src]);
+    assert.equal(r0.status, 0, String(r0.stderr));
+    const r = mm(['media', 'prep', src, '--name', name, '--piece', work]);
+    assert.equal(r.status, 0, r.out);
+    assert.equal(meta(name).hdr, 'hlg to bt709');
+    const px = spawnSync('ffmpeg', ['-v', 'error', '-i', join(work, 'assets', name, 'f00001.jpg'), '-vf', 'scale=1:1,format=rgb24', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 }).stdout;
+    assert.ok(Math.max(...px) - Math.min(...px) <= 4, `a grey is tinted: ${[...px]}`);
+    return px[0];
+  };
+  const grey = value(0.38, 'hlg-grey'), white = value(0.75, 'hlg-white'), peak = value(1, 'hlg-peak');
+  assert.ok(grey > 95 && grey < 130, `38 % signal came out ${grey}`);
+  assert.ok(white >= 238 && white <= 250, `reference white came out ${white}`);
+  assert.ok(peak > white + 3, `the peak (${peak}) keeps a step above reference white (${white})`);
+});

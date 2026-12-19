@@ -10,6 +10,7 @@
 //   loadFormat(arg)               the same for a clean one: { file, format }; a UsageError lists the problems of one that is not
 //   formatStory({ format, content, words, duration, grid, fps, id, platform, ... })   { story, notes }: the story a content file
 //        becomes in a format, and what the builder could not do exactly. Pure: it reads the pattern index and nothing else.
+//   fixedBroken(format, { style, scenes })   where a brand or a piece changes what the format keeps (`brandable.fixed`); pure
 //   formatText(format) / formatLine(format)   a format as plain text for `mm format show` and `mm format list`
 //
 // Timing, in this order of priority: a voice (`words`, `duration`: the film is the voice's length, a scene with `at` starts there,
@@ -132,6 +133,61 @@ export function matchOrder(parts, order) {
   return { ok: false, at: parts.length, expected: [...new Set(accepting(now).flatMap(([e]) => entries[e].parts))], got: null };
 }
 
+// ---- what stays whatever the brand ----
+
+/** A value by dotted path ("motion.frameHold"), undefined when the path stops short. */
+const valueAt = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+const sameValue = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/** Where a part uses a pattern, with the params it is given there: [{ where, params }]. */
+function usesOf(format, ref) {
+  const out = [];
+  for (const [name, p] of Object.entries(format.parts ?? {})) {
+    if (p.layout === ref) out.push({ where: `part ${name}`, params: {} });
+    if (p.move === ref) out.push({ where: `part ${name}`, params: p.moveParams ?? {} });
+    if (p.cut === ref) out.push({ where: `part ${name}`, params: p.cutParams ?? {} });
+    for (const [slot, d] of Object.entries(p.slots ?? {})) {
+      if (d.enter === ref) out.push({ where: `part ${name}, slot ${slot}`, params: d.enterParams ?? {} });
+      if (d.exit === ref || d.emphasis === ref) out.push({ where: `part ${name}, slot ${slot}`, params: d.enterParams?.[d.exit === ref ? 'exit' : 'emphasis'] ?? {} });
+    }
+  }
+  if (format.captions?.fx === ref) out.push({ where: 'captions', params: format.captions.params ?? {} });
+  return out;
+}
+
+/**
+ * Where a brand or a piece changes what the format keeps (`brandable.fixed`): [{ what, reason, scene?, slot? }]. `style` is the piece's
+ * style, `scenes` its story's scenes. A param left unset is not a change: the pattern's own default stands.
+ */
+export function fixedBroken(format, { style, scenes }) {
+  const out = [], show = (v) => JSON.stringify(v);
+  for (const f of format.brandable?.fixed ?? []) {
+    const add = (reason, extra = {}) => out.push({ what: f.what, reason: `${reason}; the format keeps it: ${f.what}`, ...extra });
+    for (const [path, want] of Object.entries(f.style ?? {})) {
+      const got = valueAt(style, path);
+      if (got !== undefined && !sameValue(got, want)) add(`the style sets ${path} to ${show(got)}, not ${show(want)}`);
+    }
+    for (const [k, want] of Object.entries(f.params ?? {})) {
+      const wrong = (bag) => bag?.[k] !== undefined && !sameValue(bag[k], want);
+      const own = style.patterns?.[f.pattern];
+      if (wrong(own)) add(`the style sets ${k} of ${f.pattern} to ${show(own[k])}, not ${show(want)}`);
+      for (const s of scenes) {
+        const said = (bag, slot) => { if (wrong(bag)) add(`scene ${s.id}${slot ? `, slot ${slot}` : ''} sets ${k} of ${f.pattern} to ${show(bag[k])}, not ${show(want)}`, { scene: s.id, ...(slot ? { slot } : {}) }); };
+        if (s.cut === f.pattern) said(s.cutParams);
+        if (s.move === f.pattern) said(s.moveParams);
+        for (const b of s.beats ?? []) {
+          if (b.fx === f.pattern) said(b.params, b.slot);
+          if (b.exit === f.pattern) said(b.params?.exit, b.slot);
+          if (b.emphasis === f.pattern) said(b.params?.emphasis, b.slot);
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** How much of the look a brand decides, in words. */
+const LEVELS = { 'nearly-all': 'nearly all of the look is the brand\'s', most: 'most of the look is the brand\'s', half: 'about half of the look is the brand\'s', least: 'little of the look is the brand\'s' };
+
 // ---- the lint ----
 
 const COLOUR = /^(#[0-9a-f]{3,8}|(rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color)\()/i;
@@ -161,6 +217,18 @@ export function formatProblems(format, { patterns }) {
   const takesNoVoice = 'and the format takes no voice or recording';
 
   if (format.fits?.lengthS?.[0] > format.fits?.lengthS?.[1]) out.push(`fits: lengthS ${JSON.stringify(format.fits.lengthS).replace(',', ', ')} has its first number above its second`);
+
+  // what stays whatever the brand
+  for (const f of format.brandable?.fixed ?? []) {
+    const at = `brandable.fixed "${f.what}"`;
+    if (f.params && !f.pattern) out.push(`${at}: params need the pattern they belong to`);
+    if (!f.pattern) continue;
+    if (!exists(f.pattern)) { out.push(`${at}: ${f.pattern} is not a pattern in patterns/`); continue; }
+    const uses = usesOf(format, f.pattern);
+    if (!uses.length) out.push(`${at}: no part uses ${f.pattern}`);
+    for (const n of namedLooks(f.params)) out.push(`${at}: params names ${n}; a format names palette roles and patterns, never a colour or a font`);
+    for (const [k, v] of Object.entries(f.params ?? {})) for (const u of uses) if (u.params[k] !== undefined && !sameValue(u.params[k], v)) out.push(`${u.where}: sets ${k} of ${f.pattern} to ${JSON.stringify(u.params[k])}, and brandable.fixed keeps ${JSON.stringify(v)}`);
+  }
 
   // the order
   const used = new Set();
@@ -404,13 +472,13 @@ export function formatStory({ format, content, words = [], duration = null, grid
       targets.forEach((tg, k) => {
         let at;
         const first = k === 0;
-        if (given.items) at = (def.at === 'word' && first ? null : base) + (def.at === 'word' && first ? 0 : k * (def.gapS ?? GAP));
+        if (given.items) at = def.at === 'word' && !first ? prevAt + (def.gapS ?? GAP) : base + k * (def.gapS ?? GAP);
         else if (def.at === 'stagger') at = (prevAt ?? 0) + (def.gapS ?? GAP);
         else if (def.at === 'after') at = cursor + (prevSlot ? def.gapS ?? 0 : 0);
         else at = 0;
-        if (def.at === 'word' && first) {   // the first word of the slot's text, said inside this scene
+        if (def.at === 'word') {   // the first word of the slot's text (or of each item's), said inside this scene and after the item before it
           const text = tg.text ?? '', want = text.toLowerCase().split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean);
-          const win = ws.map((w, j) => ({ ...w, j })).filter((w) => w.at >= sStart - 1e-9 && w.at < sStart + duration_ - 1e-9);
+          const win = ws.map((w, j) => ({ ...w, j })).filter((w) => w.at >= sStart - 1e-9 && w.at < sStart + duration_ - 1e-9 && (first || w.at - WORD_LEAD > sStart + prevAt + 1e-9));
           let best = null;
           for (const w of win) {
             if (w.t !== want[0]) continue;
@@ -420,8 +488,8 @@ export function formatStory({ format, content, words = [], duration = null, grid
           }
           if (best) at = Math.max(0, r3(best.w.at - WORD_LEAD - sStart));
           else {
-            at = cursor + (prevSlot ? def.gapS ?? 0 : 0);
-            notes.push(want.length ? `${where}: "${want[0]}" is not said in the scene; it arrives after ${prevSlot ? `the ${prevSlot}` : 'the start'}` : `${where}: has no text to find in the words; it arrives after ${prevSlot ? `the ${prevSlot}` : 'the start'}`);
+            if (first) at = cursor + (prevSlot ? def.gapS ?? 0 : 0);
+            notes.push(want.length ? `${where}: "${want[0]}" is not said in the scene; it arrives after ${!first ? 'the item before it' : prevSlot ? `the ${prevSlot}` : 'the start'}` : `${where}: has no text to find in the words; it arrives after ${prevSlot ? `the ${prevSlot}` : 'the start'}`);
           }
         }
         at = Math.max(0, r3(at));
@@ -472,11 +540,11 @@ const NEEDS = { required: 'required', optional: 'optional', none: 'none' };
 const fitsLine = (f) => `${f.fits.kind} for ${f.fits.formats.join(', ')}, ${range(f.fits.lengthS)}; recording ${NEEDS[f.fits.footage]}, voice ${NEEDS[f.fits.voice]}, music ${NEEDS[f.fits.music]}`;
 
 /** One line for `mm format list`. */
-export const formatLine = (f) => `${f.name.padEnd(14)}${(f.essence.traits[0] ?? '').padEnd(60)} (${f.fits.kind}, ${f.fits.formats.join(' ')}, ${range(f.fits.lengthS)})`;
+export const formatLine = (f) => `${f.name.padEnd(14)}${(f.essence.traits[0] ?? '').padEnd(60)} (${f.fits.kind}, ${f.fits.formats.join(' ')}, ${range(f.fits.lengthS)}; ${LEVELS[f.brandable.level]})`;
 
 /** A format as plain text for `mm format show`: the parts in order with their layout, entries, exits and cut, then captions, beats and sound. */
 export function formatText(f) {
-  const lines = [`${f.name} (version ${f.version})`, `fits: ${fitsLine(f)}`, ...f.essence.traits.map((t) => `  is: ${t}`), ...f.essence.notLike.map((t) => `  is not: ${t}`), '', 'order:'];
+  const lines = [`${f.name} (version ${f.version})`, `fits: ${fitsLine(f)}`, ...f.essence.traits.map((t) => `  is: ${t}`), ...f.essence.notLike.map((t) => `  is not: ${t}`), `brand: ${LEVELS[f.brandable.level]}`, ...f.brandable.fixed.map((x) => `  stays: ${x.what}`), '', 'order:'];
   f.order.forEach((e, i) => lines.push(`  ${i + 1}. ${e.part ?? `any of ${e.any.join(', ')}`}, ${e.count[0] === e.count[1] ? `${e.count[0]} time${e.count[0] === 1 ? '' : 's'}` : `${e.count[0]} to ${e.count[1]} times`}`));
   lines.push('', 'parts:');
   for (const [name, p] of Object.entries(f.parts)) {

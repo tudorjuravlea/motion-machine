@@ -50,7 +50,7 @@ test('the context carries the recording\'s size from media.json, for patterns th
 test('a decode cut short by the next seek is not reported; a frame that really fails is, once per seek', async () => {
   // a picture whose decode rejects (as an aborted or a broken one does) once its src has been set
   const el = { attrs: {}, getAttribute(k) { return this.attrs[k] ?? null; }, setAttribute(k, v) { this.attrs[k] = v; },
-    closest: () => null, decode() { return Promise.reject(new Error('aborted')); } };
+    hasAttribute: () => false, closest: () => null, decode() { return Promise.reject(new Error('aborted')); } };
   const f = { base: 'a/', meta: { frames: 400 }, edit, els: [el] }, warned = [], tracked = [];
   const track = (p) => { tracked.push(p); return p; };
   paintFootage(f, 0.5, track, (src) => warned.push(src));   // scrubbing: three seeks before any decode settles

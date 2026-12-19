@@ -5,6 +5,11 @@
     "traits": ["one claim, then a short list that builds", "text only: no voice, no recording"],
     "notLike": ["a talking film", "a film with a voice-over"]
   },
+  "brandable": { "level": "nearly-all", "fixed": [
+    { "what": "the list builds one item at a time" },
+    { "what": "the camera pushes in on the claim", "pattern": "moves/push-in", "params": { "to": 1.06 } },
+    { "what": "drawn on every frame", "style": { "motion.frameHold": 1 } }
+  ] },
   "fits": { "kind": "film", "formats": ["16x9", "9x16"], "lengthS": [8, 30], "footage": "none", "voice": "none", "music": "optional" },
   "order": [
     { "part": "claim", "count": [1, 1] },

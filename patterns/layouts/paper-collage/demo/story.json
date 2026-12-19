@@ -1,0 +1,72 @@
+{
+  "id": "demo-layouts-paper-collage",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/paper-collage",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/paper-collage",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "Every sheet lands by hand",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "entrances/paper-land",
+          "text": "Torn, not trimmed"
+        },
+        {
+          "at": 0.9,
+          "slot": "card-1",
+          "fx": "entrances/paper-land",
+          "text": "One idea a sheet",
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "at": 1.5,
+          "slot": "card-2",
+          "fx": "entrances/paper-land",
+          "text": "Ink round every edge",
+          "params": {
+            "from": "right"
+          }
+        },
+        {
+          "at": 2.3,
+          "slot": "sticker",
+          "fx": "entrances/pop",
+          "text": "New"
+        }
+      ],
+      "say": "A headline sheet, two cards and a sticker on a paper table."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

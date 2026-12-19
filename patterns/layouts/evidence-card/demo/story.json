@@ -1,0 +1,110 @@
+{
+  "id": "demo-layouts-evidence-card",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/evidence-card",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "proof",
+      "layout": "layouts/evidence-card",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "scheme": "dark",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "title",
+          "fx": "entrances/fade",
+          "text": "Does it hold up?",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0.3,
+          "slot": "card",
+          "fx": "entrances/rise"
+        },
+        {
+          "at": 0.3,
+          "slot": "quote",
+          "fx": "entrances/fade",
+          "text": "The claim, in the words it was made in.",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0.3,
+          "slot": "source",
+          "fx": "entrances/fade",
+          "text": "A named source, a year",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "Here is where it comes from",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "A claim and the card that proves it."
+    },
+    {
+      "id": "limit",
+      "layout": "layouts/evidence-card",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "scheme": "dark",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "title",
+          "fx": "entrances/fade",
+          "text": "Does it hold up?",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "Not for everyone."
+        },
+        {
+          "at": 0,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "And here is the limit",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "A line said with no card: the limit of the claim."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

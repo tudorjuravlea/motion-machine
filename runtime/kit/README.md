@@ -459,13 +459,14 @@ follows:
 
 `story.footage: { asset: "assets/<n>/" }` (film only) names a folder holding a frame sequence (`mm
 media prep`) and its edit (`mm footage cut`). The edit's output clock is the film's clock: at `t`
-every `<img data-footage>` a layout carries (`layouts/talking-full`, `layouts/talking-pitch`) shows the source frame the
-edit's picture clips map `t` to, held at either end, and the decode is awaited inside `settle()`.
+every `<img data-footage>` a layout carries (`layouts/talking-full`, `layouts/talking-pitch`, `layouts/talking-board`) shows the source frame the
+edit's picture clips map `t` to, held at either end, and the decode is awaited inside `settle()`. One that also carries
+`data-footage-hold` (`layouts/talking-freeze`) shows the frame of its scene's start for the whole scene.
 The footage runs on across scene cuts and transitions. The picture sits in the layout root, not in
 a slot, so a seek's restore never touches it; only scenes that are visible are painted. The cut
 voice goes in `audio.track` (`assets/<n>/voice.wav`). `moves/punch` scales the footage alone on
 every other clip of a scene (`count: film` counts the clips from the film's start instead, so scenes either side of a graphic keep alternating), and `text/caption-karaoke` with `mode: words` times its groups to the
-edit's words; both read `ctx.footage`. `ctx.footage` carries the recording's size (`w`, `h`), so
+edit's words; both read `ctx.footage` (the captions take `ctx.voice`, the voice's own words, in a film with no footage). `ctx.footage` carries the recording's size (`w`, `h`), so
 `moves/punch` maps its anchor through the footage's cover fit and the anchor holds in every format.
 
 A footage picture that also carries `data-footage-matte` (`layouts/talking-cutout`) shows only the person:
@@ -884,6 +885,7 @@ Pure, no DOM. `text/caption-karaoke` (and any caption pattern) cuts a word list 
 |---|---|---|---|
 | `countGroups` | `countGroups(list, size)` | groups | runs of `size` items; a one-item tail joins the run before it (`breaks: count`) |
 | `captionGroups` | `captionGroups(items, { group = 4, chars = 30 })` | groups | the partition of strings or `{ text, at, end }` into groups of `MIN_WORDS` (2) to `MAX_WORDS` (6) words with the lowest cost: `WEIGHT_SIZE` x ((words - group) / group)^2 per group, minus the `breakScore` of each break, plus `DANGLING` for a group ending on a word that wants the next (the, of, and). Never one word alone (one item alone is one group); a group stays within `chars` character units when any partition can (else it is grouped without the limit; 0 is no limit). Reused per list and settings |
+| `groupsOf` | `groupsOf(list, size, { breaks, chars })` | array of groups | the groups a caption beat asks for: one word each when `size` is 1, runs of `size` with `breaks: 'count'`, else `captionGroups` |
 | `breakScore` | `breakScore(prev, next)` | 0 to 1 | how good a break between two words is, the best that applies: a sentence end `BREAK_SCORE.sentence` (1), strong punctuation (, ; : a dash) `strong` (0.7), a pause (both words timed) from `pauseLow` (0.3) at `PAUSE_WEAK_S` (0.15 s) to `pauseHigh` (0.5) at `PAUSE_STRONG_S` (0.4 s), the next word opening a clause or phrase (and, but, because, with, the... English and Romanian) `phrase` (0.2) |
 | `charWidth` | `charWidth(text)` | number | width in character units: a Chinese, Japanese, Korean, fullwidth or emoji character is 2, any other 1 |
 | `lineWidth` | `lineWidth(texts)` | number | the width of words on one line: their widths plus a space between two (none between two wide characters) |

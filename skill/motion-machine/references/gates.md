@@ -65,7 +65,7 @@ advises: a direction may break a line on purpose, and the director decides.
 - the shape of the sound: a hook in the first 0.6 s, a spread of levels, no machine-gun, and five places to listen first (W-SOUND-SHAPE);
 - every ease the piece spells read as written: it parses, a custom curve is a function of x, steps are whole, `linear()` stops run 0 to 1 (W-EASE);
 - every deck step reached by a press, and one beat to a slot in a scene (W-DECK-STEP);
-- every motion eased through its whole duration, with no odd frame, no jump-then-stop and no stop between two motions of one element (W-POP, W-DEADSTOP: read from the frames).
+- every motion eased through its whole duration, with no odd frame, no jump-then-stop, no stop between two motions of one element and no stepping from whole pixel to whole pixel (W-POP, W-DEADSTOP: read from the frames).
 
 When a brief cannot be told legibly in its seconds, say so and offer the re-scope (fewer words,
 fewer scenes, more seconds); the director chooses (AXIOMS.md AXIOM 14).

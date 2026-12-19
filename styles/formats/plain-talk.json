@@ -11,6 +11,28 @@
       "a deck of slides"
     ]
   },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the recording is the picture: it is never replaced by a drawing of the speaker"
+      },
+      {
+        "what": "captions follow the spoken words, a few at a time",
+        "pattern": "text/caption-karaoke",
+        "params": {
+          "mode": "words"
+        }
+      },
+      {
+        "what": "the picture steps closer on every other cut",
+        "pattern": "moves/punch",
+        "params": {
+          "count": "film"
+        }
+      }
+    ]
+  },
   "fits": {
     "kind": "film",
     "formats": [

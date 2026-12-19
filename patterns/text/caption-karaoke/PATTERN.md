@@ -1,13 +1,14 @@
 # text/caption-karaoke
 
 ## Purpose
-Cuts a line into groups of 1 to 6 words (one word at a time with `group: 1`, otherwise 2 to 6), breaking where a reader would breathe, and lights the words of one group in turn: evenly over the beat (`mode: even`), or in time with the words of the story's footage (`mode: words`).
+Cuts a line into groups of 1 to 6 words (one word at a time with `group: 1`, otherwise 2 to 6), breaking where a reader would breathe, and lights the words of one group in turn: evenly over the beat (`mode: even`), or in time with the words of the story's footage or voice (`mode: words`).
 
 ## Use when / Do not use when
 **Use when**
 - captions for narration or music, one readable group at a time [H-INFO]
 - a sing-along or a read-along line
 - captions for talking-head footage (`layouts/talking-full`, `mode: words`): the words come from `mm footage cut --words`, on the film's clock
+- captions for a film told by a voice (`mode: words`): the words come from the voice's `<track>.words.json`
 
 **Do not use when**
 - with the beat's duration shorter than about 0.3 s per word (W-READ): the lighting runs faster than anyone reads
@@ -17,7 +18,7 @@ Cuts a line into groups of 1 to 6 words (one word at a time with `group: 1`, oth
 | name | type | default | meaning |
 |---|---|---|---|
 | `group` | number | 4 | words per group asked for, clamped to 1 to 6; 1 shows one word at a time, whatever `breaks` says (with `breaks: score` and 2 or more, a group holds 2 to 6 words around it) |
-| `mode` | enum(even\|words) | `even` | `even`: the beat's text timed evenly over the entrance; `words`: the footage's words (`story.footage`, edit.json `words`), timed to speech; the beat needs no text |
+| `mode` | enum(even\|words) | `even` | `even`: the beat's text timed evenly over the entrance; `words`: the footage's words (`story.footage`, edit.json `words`), or with no footage the voice's (`<audio.track>.words.json`), timed to speech; the beat needs no text |
 | `lead` | number | 0.05 | `mode: words`: seconds a group shows before its first word is heard, clamped to 0 to 0.1 |
 | `breaks` | enum(score\|count) | `score` | where groups break. `score`: at the best break points (a sentence end, then strong punctuation, then a pause of 150 to 400 ms in the speech, then a phrase boundary), never one word alone, never ending on a word that wants the next (the, of, and); `count`: runs of `group` words, as the pattern always cut them |
 | `chars` | number | 30 | `breaks: score`: the most characters a group holds, wide scripts (Chinese, Japanese, Korean) counted as two each; 0 for no limit |
@@ -44,9 +45,9 @@ Exactly one group is visible at any instant (W-CAPTION) and groups swap on a har
 - OpenChatCut, AGPL-3.0: caption line breaks chosen by a score (sentence ends, punctuation, pauses of 150 to 400 ms as weak breaks, no orphans, width in character units with wide scripts as two). Ideas only; no code taken.
 
 ## Known limits
-- `mode: even` is even across words; for captions synced to speech use `mode: words` with footage words (there is no transcriber: the word list is supplied to `mm footage cut --words`)
+- `mode: even` is even across words; for captions synced to speech use `mode: words` with footage or voice words (there is no transcriber: the word list is supplied to `mm footage cut --words`)
 - `breaks: score` knows punctuation, pauses and a short list of English and Romanian function words only; another language gets sentence ends, punctuation, pauses and the width, and falls back to the group size elsewhere
-- `mode: words` groups the footage's whole word list from its first word, so a group can run across a scene cut; with no footage words it falls back to `mode: even` over the beat's text
+- `mode: words` groups the whole word list from its first word, so a group can run across a scene cut; with no words it falls back to `mode: even` over the beat's text
 - the accent colour must read on the canvas at the highlight frames
 - a word grown by more than about 1.2 in a group of long words stands close to its neighbours (the room kept at its sides is less than its growth by the width of a space): use `group: 1` or a smaller `grow` for long words
 - `size: headline` on a long group wraps to many lines in a narrow format: keep `chars` low with it

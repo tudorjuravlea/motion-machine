@@ -1,0 +1,114 @@
+{
+  "id": "demo-layouts-talking-board",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "4x5",
+    "16x9"
+  ],
+  "title": "Demo: layouts/talking-board",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "footage": {
+    "asset": "assets/talk/"
+  },
+  "scenes": [
+    {
+      "id": "write",
+      "layout": "layouts/talking-board",
+      "duration": 3.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "frame": "bottom",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "What a cut costs",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0.5,
+          "slot": "item-1",
+          "fx": "entrances/pen",
+          "text": "A breath",
+          "params": {
+            "mark": "cross"
+          }
+        },
+        {
+          "at": 1.2,
+          "slot": "item-2",
+          "fx": "entrances/pen",
+          "text": "A pause",
+          "params": {
+            "mark": "cross"
+          }
+        },
+        {
+          "at": 1.9,
+          "slot": "item-3",
+          "fx": "entrances/pen",
+          "text": "Not a word",
+          "params": {
+            "mark": "tick"
+          }
+        },
+        {
+          "at": 0,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "Written as it is said",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "The board above the speaker fills as the words are said."
+    },
+    {
+      "id": "count",
+      "layout": "layouts/talking-board",
+      "duration": 3.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "frame": "bottom",
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "figure",
+          "fx": "entrances/pen",
+          "text": "3 cuts"
+        },
+        {
+          "at": 0.9,
+          "slot": "headline",
+          "fx": "entrances/pen",
+          "text": "and every one in the quiet"
+        },
+        {
+          "at": 0,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "The same board, wiped",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "The board is wiped and a figure is written on it."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

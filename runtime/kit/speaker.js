@@ -31,7 +31,7 @@ export const INSET_ASPECT = 1.25;
 /** A band that takes the recording's own height at the full width is never taller than this share of the frame's height. */
 export const BAND_MAX = 0.6;
 
-/** What a brand sets once for every talking layout (`style.patterns["layouts/talking-full"]`, and the same for talking-cutout and talking-pitch). */
+/** What a brand sets once for every talking layout (`style.patterns["layouts/talking-full"]`, and the same for talking-cutout, talking-pitch, talking-board and talking-freeze). */
 export const KNOBS = {
   frame: 'hero',        // the mode of a scene that names none and has no panel
   panelFrame: 'side',   // the mode of a scene that names none and has a panel beat
@@ -48,6 +48,8 @@ export const KNOBS = {
 /** What a layout sets differently from KNOBS before the brand does (a brand's `style.patterns["layouts/<name>"]` still wins). */
 export const LAYOUT_KNOBS = {
   'talking-pitch': { side: 'right', sideSize: 0.4, bottomSize: 0.62 },   // the column on the right of a wide film; a tall film's strip tall enough that the caption at its foot stands below the head
+  'talking-board': { frame: 'bottom', panelFrame: 'bottom', bottomSize: 0.54, drift: 0 },   // the board takes the upper half; a still seam between the two
+  'talking-freeze': { drift: 0 },   // a frozen picture does not breathe
 };
 
 /** The default face box as shares of the speaker's box, by format: where a head sits when no matte says. */

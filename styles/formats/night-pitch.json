@@ -11,6 +11,26 @@
       "a talking reel"
     ]
   },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the ground is dark, from the brand's own ink or canvas, whatever the brand"
+      },
+      {
+        "what": "headlines land on the voice, from large and blurred",
+        "pattern": "entrances/punch",
+        "params": {
+          "from": 1.5,
+          "blur": 12
+        }
+      },
+      {
+        "what": "scenes dissolve through blur",
+        "pattern": "transitions/blur-crossfade"
+      }
+    ]
+  },
   "fits": {
     "kind": "film",
     "formats": [

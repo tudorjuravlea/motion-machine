@@ -1,0 +1,84 @@
+{
+  "id": "demo-layouts-talking-freeze",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "4x5",
+    "1x1"
+  ],
+  "title": "Demo: layouts/talking-freeze",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "footage": {
+    "asset": "assets/talk/"
+  },
+  "scenes": [
+    {
+      "id": "talk",
+      "layout": "layouts/talking-full",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Then it stops",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "The recording runs."
+    },
+    {
+      "id": "freeze",
+      "layout": "layouts/talking-freeze",
+      "duration": 4.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "ring",
+          "fx": "entrances/pen"
+        },
+        {
+          "at": 0.9,
+          "slot": "note-1",
+          "fx": "entrances/pen",
+          "text": "Look here"
+        },
+        {
+          "at": 1.5,
+          "slot": "note-2",
+          "fx": "entrances/pen",
+          "text": "Who it is",
+          "params": {
+            "tone": "ink"
+          }
+        },
+        {
+          "at": 2.1,
+          "slot": "note-3",
+          "fx": "entrances/pen",
+          "text": "What to leave",
+          "params": {
+            "tone": "muted"
+          }
+        }
+      ],
+      "say": "The picture stops on this frame and the marks are drawn over it while the voice goes on."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}
