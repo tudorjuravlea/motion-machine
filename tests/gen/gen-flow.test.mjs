@@ -268,6 +268,14 @@ test('API calls go only to a provider\'s documented hosts', async () => {
   await assert.rejects(async () => f('https://evil.example/x'), /refusing to call evil\.example/);
 });
 
+test('a keyed call never follows a redirect: the key stays with the host it was sent to', async () => {
+  let seen;
+  const moved = guarded(async (_url, init) => { seen = init; return new Response(null, { status: 302, headers: { location: 'https://evil.example/take' } }); }, ['api.kie.ai']);
+  await assert.rejects(async () => moved('https://api.kie.ai/x', { headers: { authorization: 'Bearer k' } }), /redirect.*evil\.example.*not followed/);
+  assert.equal(seen.redirect, 'manual');
+  assert.equal(seen.headers.authorization, 'Bearer k');
+});
+
 test('the router: mm gen --help prints the usage, an unknown flag exits 2, and a run with no key sends nothing', () => {
   const home = mkdtempSync(join(tmpdir(), 'mm-gen-home-'));
   const run = (args) => spawnSync(process.execPath, [MM, 'gen', ...args], { encoding: 'utf8', env: { PATH: process.env.PATH, HOME: home } });

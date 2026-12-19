@@ -1,0 +1,166 @@
+{
+  "name": "word-cut",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "one or two words a cut, centred, light and dark grounds swapping on every cut",
+      "the cuts get quicker; the last word spells itself out"
+    ],
+    "notLike": [
+      "a film with sentences on screen",
+      "a film with a speaker or pictures"
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16"
+    ],
+    "lengthS": [
+      5,
+      15
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "word",
+      "count": [
+        4,
+        40
+      ]
+    },
+    {
+      "part": "last",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/statement",
+      "beat": "hook",
+      "scheme": "inverse",
+      "lengthS": [
+        0.26,
+        1.5
+      ],
+      "pace": {
+        "startS": 0.65,
+        "ratio": 0.96,
+        "minS": 0.26
+      },
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/slam",
+          "at": "start",
+          "maxChars": 18,
+          "maxLines": 1,
+          "required": true,
+          "enterParams": {
+            "align": "center"
+          }
+        }
+      },
+      "say": "The first word, already there at the first frame."
+    },
+    "word": {
+      "layout": "layouts/statement",
+      "scheme": "alternate",
+      "lengthS": [
+        0.26,
+        1.5
+      ],
+      "pace": {
+        "startS": 0.65,
+        "ratio": 0.96,
+        "minS": 0.26
+      },
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/punch",
+          "at": "start",
+          "maxChars": 18,
+          "maxLines": 1,
+          "required": true,
+          "enterParams": {
+            "from": 1.3,
+            "align": "center"
+          }
+        }
+      },
+      "say": "One or two words."
+    },
+    "last": {
+      "layout": "layouts/statement",
+      "beat": "payoff",
+      "scheme": "alternate",
+      "lengthS": [
+        1,
+        3
+      ],
+      "pace": {
+        "startS": 1.6,
+        "ratio": 1,
+        "minS": 1
+      },
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/typewriter",
+          "at": "start",
+          "maxChars": 18,
+          "maxLines": 1,
+          "required": true,
+          "enterParams": {
+            "align": "center"
+          }
+        }
+      },
+      "say": "The last word spells out and holds."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "beat",
+    "arrivals": "free",
+    "toleranceMs": 60,
+    "share": 0.8
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 1
+    },
+    "music": {
+      "gain": -12
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 1
+  },
+  "ending": {
+    "part": "last",
+    "loop": false
+  }
+}

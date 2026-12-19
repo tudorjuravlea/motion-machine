@@ -7,9 +7,10 @@ import { ease, cssEasing } from './ease.js';
 import { random, hash } from './random.js';
 import { schedule as buildSchedule, resolveStory, forFormat, selectorOf, eachParts, addImplicitPlays, screenIssues } from './schedule.js';
 import { asAction, initialState, fold, locate, mountLayer, paint, aimDevice } from './screen.js';
-import { footageCtx, mountFootage, paintFootage } from './footage.js';
+import { footageCtx, loadVoiceWords, mountFootage, paintFootage } from './footage.js';
 import { mountSpeaker, applySpeaker, placeFaceSafe } from './speaker-layer.js';
 import { seeded, seededImport } from './seeded.js';
+import { markSvg } from './glyphs.js';
 import { paramsOf as brandParams } from './params.js';
 import { boilFrame, BOIL_PERIOD } from './rough.js';
 import { fitHeadline, fitWords, bodyFloor, wantsWordFit } from './fit.js';
@@ -19,6 +20,8 @@ import { recipeModule } from './synth.js';
 import { fxFilter, needsFx, overTextShares, grainSeed } from './finish.js';
 import { rampUrl, warmRamp } from './lens.js';
 import { readTrack } from './cursor.js';
+import { BANDS, captionClear } from './zones.js';
+import { luminance, resolveScheme, schemeProps } from './scheme.js';
 import { nextRest, pressFromLocation, prevRest, reducedMotion } from './press.js';
 
 export { spring, track } from './springs.js';
@@ -109,6 +112,13 @@ async function mountInner({ story, style, root, patternsBase }) {
   const waits = [];
   if (html.hasAttribute('data-render')) waits.push(linkCss(new URL('./render.css', import.meta.url), warnings));
   setVariables(style, spec);
+  const clear = format === '9x16' ? captionClear(story.platform, spec) : null;   // a vertical film that names its app keeps captions above that app's buttons
+  if (clear) {
+    html.setAttribute('data-platform', story.platform);
+    html.style.setProperty('--mm-zone-bottom', px(clear.bottom));
+    html.style.setProperty('--mm-zone-side', px(clear.side));
+    html.style.setProperty('--mm-zone-top', px(BANDS[story.platform].top * spec.h / 1920));   // what the app covers at the top: a layout may keep its first line below it
+  }
   injectBase(style);
   const fontsP = loadFonts(style);
 
@@ -177,6 +187,11 @@ async function mountInner({ story, style, root, patternsBase }) {
     el.className = 'mm-scene';
     el.dataset.scene = sc.id;
     el.dataset.layout = sc.layout;
+    if (resolveScheme(sc.scheme, style.color) === 'inverse') {   // the scene wears the palette the other way round: its roles are its own, so every pattern in it follows
+      const root = getComputedStyle(document.documentElement);
+      for (const [k, v] of Object.entries(schemeProps((k) => root.getPropertyValue(k)))) el.style.setProperty(k, v);
+      el.dataset.scheme = 'inverse';
+    }
     if (sc === story.scenes[0]) el.dataset.hook = '';   // the first scene is the hook
     if (style.ground) el.append(groundOf(style.ground, spec, media));   // behind the camera, in every scene, so a cut carries it
     const camera = document.createElement('div');
@@ -204,6 +219,7 @@ async function mountInner({ story, style, root, patternsBase }) {
       if (fragments[b.fx]) instantiate(slot, fragments[b.fx], b, warnings);
       else if (each && b.text != null) splitInto(slot, eachParts(b.text, prm.sep));
       else if (b.text != null) (slot.querySelector(':scope > [data-text]') ?? slot).textContent = b.text;   // a slot holding a picture keeps its text in a [data-text] child
+      if (slot.hasAttribute('data-marks') && prm.mark) slot.insertAdjacentHTML('afterbegin', markSvg(String(prm.mark)));   // a tick or a cross before the item's text, drawn by runFx
       if (fragments[b.fx] && b.params?.frame) media.push(frameOf(slot, String(b.params.frame)));   // your own device frame
       if (b.value != null) slot.dataset.value = String(b.value);
       if (b.fact) slot.dataset.fact = b.fact;
@@ -240,6 +256,8 @@ async function mountInner({ story, style, root, patternsBase }) {
   for (const err of await Promise.all(media)) if (err) warnings.push(err);
   const screens = (await Promise.all(screenSpecs.map((x) => mountScreen(x, warnings)))).filter(Boolean);
   const footage = await mountFootage(story, { stage, duration: sched.duration, kind: story.kind }, warnings);   // story.footage on every <img data-footage>
+  // the words of a voice that is not footage, read only when a pattern of the piece asks for them (a pattern with `words: true`)
+  const voiceWords = footage?.edit.words?.length || !Object.values(modules).some((m) => m.words) ? [] : await loadVoiceWords(story, warnings);
   await document.fonts.ready;
 
   // Bind schedule items to elements and snapshot everything a pattern may write to.
@@ -280,7 +298,7 @@ async function mountInner({ story, style, root, patternsBase }) {
   });
 
   for (const x of screens) x.item = items.find((it) => !it.parent && it.scene === x.scene && it.beat?.slot === x.slot) ?? null;
-  Object.assign(S, { story, style, sched, format, spec, stage, scenes, items, keeps, modules, snapshots, warnings, fonts, screens, footage, cur: 0, t: 0, state: new Map(), vis: [], speaker: null, face: null, reduced: false });
+  Object.assign(S, { story, style, sched, format, spec, stage, scenes, items, keeps, modules, snapshots, warnings, fonts, screens, footage, voiceWords, cur: 0, t: 0, state: new Map(), vis: [], speaker: null, face: null, reduced: false });
   S.speaker = mountSpeaker(S, warnings);   // where the speaker stands scene by scene (scene.frame), read once the layouts have their boxes
   // a bloom ground rises over each scene's first beat (at least a standard duration); graph-paper drifts with the piece
   S.ground = style.ground ? groundSpec(style.ground) : null;
@@ -596,8 +614,7 @@ function setVariables(style, spec) {
   // look (AXIOM 2), and always one that stands apart from the canvas (contrast 1.3 or more):
   // ink; canvas (the surface, else the role nearest the canvas that clears it); graphite (the darkest
   // role that clears it); silver (the lightest). The phone's island is the darkest role.
-  const lin = (v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
-  const lum = (hex) => { const n = parseInt(String(hex).slice(1, 7), 16); return 0.2126 * lin(n >> 16 & 255) + 0.7152 * lin(n >> 8 & 255) + 0.0722 * lin(n & 255); };
+  const lum = luminance;
   const roles = Object.entries(style.color).filter(([, v]) => /^#[0-9a-f]{6}/i.test(v)).map(([k, v]) => ({ k, L: lum(v) })).sort((a, b) => a.L - b.L);
   const canvasL = lum(style.color.canvas ?? '#ffffff');
   const apart = roles.filter((r) => (Math.max(r.L, canvasL) + 0.05) / (Math.min(r.L, canvasL) + 0.05) >= 1.3);
@@ -820,8 +837,15 @@ function ctxFor(selector, extra = {}) {
     style: S.style, format: S.format, deck: S.story?.kind === 'deck', unit: S.spec.base, t: S.t, random: random(hash(selector)), spring: springCtx(S.style),
     boil: (n = 3) => boilFrame(S.t, { period: S.style.motion?.boil ?? BOIL_PERIOD, n, deck: S.story?.kind === 'deck' }),
     ease: (name, p) => ease(name, p, S.style), afterSettle, seeded: (fn) => seeded(hash(selector), fn),
-    ...(S.footage ? { footage: footageCtx(S.footage, S.t) } : {}), ...extra,
+    ...(S.footage ? { footage: footageCtx(S.footage, S.t) } : {}), ...(S.voiceWords?.length ? { voice: { t: S.t, words: S.voiceWords } } : {}),
+    ...(extra.scene && S.sched?.kind === 'film' ? { span: spanOf(extra.scene) } : {}), ...extra,
   };
+}
+
+// The seconds a scene lasts on the film's clock, [start, end), for a pattern that reads the words said inside it.
+function spanOf(id) {
+  const sc = S.sched.scenes.find((s) => s.id === id);
+  return sc ? [sc.start, sc.end] : null;
 }
 
 // SPEC §15: type never overshoots. A beat that sets type (text, a value, or a text/ or
@@ -882,6 +906,13 @@ function runFx(it, p, u) {
   // there; past the end u runs on (a 3D device keeps turning after its entrance)
   mod.at(it.el, p, ctxFor(it.selector, { params: paramsOf(mod, shared(it.beat)), u: u >= it.d - TOL && u < it.d ? it.d : u, d: it.d, scene: it.scene, type: !!it.type }));   // type: the beat sets type, which never bounces or overshoots
   shineGlass(it.el, it.d > 0 ? clamp01(u / it.d) : 1);
+  drawMark(it.el, p);
+}
+
+// A mark (tick or cross) before an item's text draws itself over the item's arrival and is whole at rest.
+function drawMark(el, p) {
+  const path = el.querySelector(':scope > .mm-mark > path');
+  if (path) path.style.strokeDashoffset = String(Math.round((1 - clamp01(p)) * 1e4) / 1e4);
 }
 
 // A glass card's one shine sweep on arrival: the bar crosses the card over the last 70 % of the entrance and is off

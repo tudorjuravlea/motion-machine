@@ -130,7 +130,7 @@ test('a style\'s gate.anchor sets the window and the evidence says what was used
 });
 
 test('fixtures/negatives/W-ANCHOR warns W-ANCHOR and nothing else', async () => {
-  const r = warnsOnly(await run('W-ANCHOR'), 'W-ANCHOR');
+  const r = warnsOnly(await run('W-ANCHOR'), 'W-ANCHOR', { inherent: ['W-OPEN-LINE'] });   // its voice starts at 1.8 s, which W-OPEN-LINE also reads
   assert.equal(r.evidence.status, 'late');
   assert.equal(r.evidence.measured, 3);
   assert.match(r.evidence.reason, /`at` 0/);

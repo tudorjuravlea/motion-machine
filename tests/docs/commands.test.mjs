@@ -12,6 +12,7 @@ import { GROUP_USAGE, USAGE } from '../../scripts/lib/cli.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 // ---- what a verb is ----
+const BEATS_SUBS = new Set(['fit']);   // `mm beats <sub>`; the first word of plain `mm beats` is a track
 const SOUND_SUBS = new Set(['mine', 'clone', 'find', 'fetch', 'suggest']);   // `mm sound <sub>`; the first word of plain `mm sound` is a piece
 const usageFlags = (key) => new Set(USAGE[key][0].match(/--[a-z][a-z0-9-]*/g) ?? []);
 
@@ -24,6 +25,7 @@ function resolveKey(words) {
     return GROUP_USAGE[v].includes(s) ? { key: `${v} ${s}` } : { bad: `${v} ${s}` };
   }
   if (v === 'sound' && SOUND_SUBS.has(s)) return { key: `sound ${s}` };
+  if (v === 'beats' && BEATS_SUBS.has(s)) return { key: `beats ${s}` };
   if (v === 'help') return { key: v };
   return USAGE[v] ? { key: v } : { bad: v };
 }

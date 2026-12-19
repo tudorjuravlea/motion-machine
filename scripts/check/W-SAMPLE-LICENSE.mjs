@@ -15,7 +15,7 @@ export default async function (ctx) {
   const entries = Object.entries(map);
   if (!entries.length) return rule('W-SAMPLE-LICENSE', 'SKIP', { reason: 'no cue is mapped to a sample (sound.samples, audio.samples)' });
   const bad = [
-    ...entries.flatMap(([cue, e]) => sampleProblems(e).map((p) => ({ cue, file: e.rel, from: e.from, problem: p }))),
+    ...entries.flatMap(([cue, e]) => sampleProblems(e, { story: ctx.story }).map((p) => ({ cue, file: e.rel, from: e.from, problem: p }))),
     ...openverseProblems(entries, { story: ctx.story, style: ctx.style, dir: ctx.dir }),
   ];
   if (!bad.length) return rule('W-SAMPLE-LICENSE', 'PASS', { measured: entries.length, files: entries.map(([cue, e]) => ({ cue, file: e.rel })) });

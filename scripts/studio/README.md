@@ -25,8 +25,9 @@ gesture ─▶ edit ops ─▶ JSON patch ─▶ story.json (only the edited byt
 | `geometry.js` | Time and pixels, zoom anchored under the pointer, snap targets in priority order (playhead, music beat, scene edge, clip edge, frame) within 8 px, never to the dragged thing's own edges | Node, browser |
 | `../check/timing.mjs` | The live gate: the rules `mm check` runs whose verdict needs only the schedule (W-DEAD, W-LENGTH, W-QUIET, W-READ, W-PACE, W-HOLD, W-CUE, W-FADE-ONLY, W-ASK), from the same rule files, plus `floors()`: the shortest each scene may be, and the dead windows | Node, browser |
 | `../lib/story-edit.mjs` | The one writer of `story.json` for the studio and `mm timeline`: version check, story-schema check, a cross-process lock, the receipt appended to `out/studio/journal.jsonl` before an atomic rename; undo by receipt while the file is still that receipt's result; every write refused while an export holds `out/export.lock` (`../lib/export-lock.mjs`: one export of a piece at a time, across processes) | Node |
-| `server.mjs` | `mm studio`'s local server: the repo's files by GET and a small JSON API over one piece (`/api/piece`, `/api/edit`, `/api/undo`, `/api/events` SSE, `/api/selection`, `/api/check`, `/api/export`, `/api/export/cancel`, `/api/versions` and its `restore`, `diff` and `film`, `/api/comments` and its `close`); files with Range support, so a `<video>` seeks. 127.0.0.1 only; foreign Host or Origin refused; writes only the story, `out/studio/`, the gate's `out/check.json`, and `.versions/` through the versions and comments routes; Export holds the piece's export lock and runs `mm check`, `mm export`, `mm sound` and, after the mix, `mm check` again, which write under `out/` | Node |
+| `server.mjs` | `mm studio`'s local server: the repo's files by GET and a small JSON API over one piece (`/api/piece`, `/api/edit`, `/api/undo`, `/api/events` SSE, `/api/selection`, `/api/check`, `/api/export`, `/api/export/cancel`, `/api/score`, `/api/versions` and its `restore`, `diff` and `film`, `/api/comments` and its `close`); files with Range support, so a `<video>` seeks. 127.0.0.1 only; foreign Host or Origin refused; writes only the story, `out/studio/`, the gate's `out/check.json`, and `.versions/` through the versions and comments routes; Export holds the piece's export lock and runs `mm check`, `mm export`, `mm sound` and, after the mix, `mm check` again, which write under `out/` | Node |
 | `../lib/piece-versions.mjs`, `../lib/piece-comments.mjs` | A piece's versions and the comments on its film, kept in `<piece>/.versions/`: every file and exported film under its hash, a record per version with the request that made it, restore as a new version with every check before the first write; comments at an instant with a drawing in fractions of the frame, closed by the version that answers them (SPEC §16.8) | Node |
+| `ui/review.js` | The Review panel: the score, six areas, the fixes in order (each seeks the film as a gate row does), what is already good, what no check can say; Run the gate and Refresh | browser |
 | `ui/versions.js`, `ui/comments.js` | The Versions panel (save, list, watch a kept film, restore), the compare view (two versions' films on one playhead), and comments typed in the side panel and drawn on the stage | browser |
 | `ui/` | The studio page: stage, transport, timeline, inspector, a key legend under the timeline that shows only the keys that work now (`keybar.js`), the format switch with every film format side by side, named by platform (`formats.js`), and Export (`export.js`), which adds a format to the piece when it renders it. Plain ESM, no framework, no build | browser |
 | `../timeline.mjs` | `mm timeline`: the model as a table or JSON, and `move`, `trim`, `out`, `set`, `apply`, `undo`, `check`, `selection`, with a time grammar (`4.5`, `+0.5`, `30f`, `beat:12`, `bar:3`, `end`), `--plan` diffs and receipts; a refusal exits 2 with its hint | Node |
@@ -64,6 +65,16 @@ A read-only story exports too (export does not edit the story); its formats cann
 `out/studio/server.json` (`scripts/lib/studio-link.mjs`), so `mm export` ends with the live link; when no
 studio is serving, the export starts one, which keeps running (not in CI, in a test run, or with
 `MM_STUDIO=off`: there the line is the command that starts one).
+
+## Review
+
+**Review** (beside Versions) opens the scored review of the piece for the current format, read from
+`out/check.json` and `out/export-qa.json` as they are when the panel opens (`GET /api/score`, the
+same score `mm score` prints). It shows the score and the verdict, six areas with a bar and the worst
+line of each (an area nothing was scored in says "not checked"), **Fix first** as a numbered list, what
+is already good, and what no check can say. Pressing a fix closes the panel and goes to its instant and
+element, as a row of the gate does. **Run the gate** runs the full gate for this format and reads the
+score again; **Refresh** reads it again. Esc closes the panel and puts focus back on the button.
 
 ## Versions, compare and comments
 

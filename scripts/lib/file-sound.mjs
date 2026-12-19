@@ -108,3 +108,19 @@ export function phoneGapLu(file) {
   const whole = loudnessThrough(file, ''), high = loudnessThrough(file, 'highpass=f=300:poles=2,highpass=f=300:poles=2,');
   return whole == null || high == null ? null : Math.round((whole - high) * 10) / 10;
 }
+
+/** The seconds of 50 ms windows under `underDb` from the start of the sound, as many as run unbroken: how long a film is silent before it sounds. */
+export function leadSilenceS(L, R, rate, underDb = -50) {
+  const n = Math.min(L.length, R.length), w = Math.round(WINDOW_S * rate);
+  let quiet = 0;
+  for (let i = 0; i + w <= n; i += w) { if (db((powerOf(L, i, i + w) + powerOf(R, i, i + w)) / 2) < underDb) quiet++; else break; }
+  return (quiet * w) / rate;
+}
+
+/** The same from the end of the sound backwards: how long a film is silent after it last sounds. */
+export function tailSilenceS(L, R, rate, underDb = -50) {
+  const n = Math.min(L.length, R.length), w = Math.round(WINDOW_S * rate);
+  let quiet = 0;
+  for (let i = n - w; i >= 0; i -= w) { if (db((powerOf(L, i, i + w) + powerOf(R, i, i + w)) / 2) < underDb) quiet++; else break; }
+  return (quiet * w) / rate;
+}

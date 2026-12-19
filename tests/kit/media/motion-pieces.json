@@ -1,0 +1,138 @@
+{
+  "id": "kit-motion-pieces",
+  "kind": "film",
+  "formats": [
+    "9x16"
+  ],
+  "title": "Kit motion pieces",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "cta": {
+    "text": "",
+    "url": ""
+  },
+  "scenes": [
+    {
+      "id": "punch",
+      "layout": "layouts/title-stack",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.3,
+          "slot": "headline",
+          "fx": "entrances/punch",
+          "text": "Decided",
+          "params": {
+            "from": 1.5,
+            "blur": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "plain-punch",
+      "layout": "layouts/title-stack",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.3,
+          "slot": "headline",
+          "fx": "entrances/punch",
+          "text": "Decided"
+        }
+      ]
+    },
+    {
+      "id": "straight",
+      "layout": "layouts/title-stack",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Only 3 steps",
+          "params": {
+            "instant": true,
+            "wobble": 0
+          },
+          "emphasis": "emphasis/underline"
+        }
+      ]
+    },
+    {
+      "id": "wobbly",
+      "layout": "layouts/title-stack",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Only 3 steps",
+          "params": {
+            "instant": true,
+            "wobble": 1,
+            "weight": 0.15
+          },
+          "emphasis": "emphasis/underline"
+        }
+      ]
+    },
+    {
+      "id": "marks",
+      "layout": "layouts/list-reveal",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Does it fit?",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0.5,
+          "slot": "item-1",
+          "fx": "entrances/rise",
+          "text": "A story",
+          "params": {
+            "mark": "tick"
+          }
+        },
+        {
+          "at": 1,
+          "slot": "item-2",
+          "fx": "entrances/rise",
+          "text": "A second opinion",
+          "params": {
+            "mark": "cross"
+          }
+        },
+        {
+          "at": 1.5,
+          "slot": "item-3",
+          "fx": "entrances/rise",
+          "text": "A plain item"
+        }
+      ]
+    }
+  ]
+}

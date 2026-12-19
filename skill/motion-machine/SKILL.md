@@ -23,7 +23,7 @@ answer ("The seven gates" below; the record: "Direction log, defects ledger, han
 
 Run everything through the CLI: `node scripts/mm.mjs <verb>` (or `npm run mm -- <verb>`); start with
 `mm doctor` on a new machine and ask `mm <verb> --help` instead of guessing a flag. Read a file under
-`references/<file>` when the step you are on names it, and not before. A recording or a still only to be shown on a device ("showcase this", a hero page) skips the rounds: `skill/showcase/SKILL.md`, one command, `mm showcase <file> --check` then without it; nothing zooms unless asked (`--zoom`).
+`references/<file>` when the step you are on names it, and not before. A recording or a still only to be shown on a device ("showcase this", a hero page) skips the rounds: `skill/showcase/SKILL.md`, one command, `mm showcase <file> --check` then without it; nothing zooms unless asked (`--zoom`). A recording of a person talking, with its words (a transcript with word times), becomes a cut, captioned vertical reel the same way: `mm reel <video> --words <words.json> --preset <name> --id <id>`; it approves the safe cuts, lists the rest, and `--cuts` runs it again on the edited `cuts.approved.json`. To leave the speaker for a tile beside them, a graphic or a rendered film (a piece's export or an .mp4), write a plan and add `--plan <plan.json>`: placed by seconds or by the words as spoken, with an optional hook line on the first frame; `references/reel-plan.md` says how to write one from the transcript.
 
 ## Where a piece lives
 
@@ -86,7 +86,7 @@ faces and consent; for a deck the audience, running time and language. Probe eve
 (`ffprobe -show_streams <file>`; for a film `mm motion capture --from <video> --out
 pieces/<id>/capture/motion.json` gives the shot list and `motion.capture-notes.md`). Screen
 content, only if a scene shows the product in use (ask for its entry, key action and result): record it (simulator or phone) and `mm media
-prep`, or `mm capture site`; a real device's frame: `mm media frame`. A talking-head recording, a still to take apart, a mascot: the cheatsheet's notes. A picture, clip, music, sound effect, narration or transcript MM does not draw: `mm gen` (it prints a plan and exits 3; show the plan, get the director's yes, then `--yes`; `references/generate.md`). Write the brief summary; the director confirms it.
+prep`, or `mm capture site`; a real device's frame: `mm media frame`. A talking-head recording, a still to take apart, a mascot: the cheatsheet's notes. A voice-over, sound effect, music or transcript: first a speech or sound connector in your session, handed over with `mm gen import --kind` (no network, no key in mm); with none, the built-in cues, and say so. A picture, clip, music, sound effect, narration or transcript MM does not draw, when the person asks for it paid: `mm gen` (it prints a plan and exits 3; show the plan, get the director's yes, then `--yes`; `references/generate.md`). Write the brief summary; the director confirms it.
 
 **Gate 2 · Treatment.** Offer two or three named directions that differ in impact (hook, rhythm, reveal, production value
 such as 3D devices, finishes, music sync) as well as in look. Each: a short paragraph and a beat sheet
@@ -243,7 +243,7 @@ audio not heard, names and dates needing a second read, any face, any ban lifted
 - `references/gates.md`: each gate. `references/archetypes.md`: the treatment (incl. stills-first demo, reel).
   `references/beat-sheet.md`: `story.json`. `references/patterns-cheatsheet.md`: any pattern.
   `references/on-brand.md`: gate 3, a param set twice, `mm gen`. `references/handover.md`: gate 7. `references/material.md`: a transcript, caption, file name or captured page.
-  `references/direction-log.md`, `references/defects-ledger.md`: first entry, notes. `references/pitfalls.md`: gate 2, any fail or warning. `references/evidence.md`: closing gates 4 to 7, any "checked", "looked at" or "heard".
+  `references/direction-log.md`, `references/defects-ledger.md`: first entry, notes. `references/pitfalls.md`: gate 2, any fail or warning. `references/reel-plan.md`: a plan for `mm reel --plan`, or a recording to sync with its recorder's audio or clean first (`mm footage sync|clean`). `references/formats.md`: a piece with `format.json`, W-FORMAT, `mm format`. `references/story.md`: a film's beats and opening, `beat`, `mm story map`, W-ARC, W-OPEN-LINE, W-RATE. `references/evidence.md`: closing gates 4 to 7, any "checked", "looked at" or "heard".
 - Repository root, read when named: `references/pacing.md` (holds, reading time, short-form bands, word reveals),
   `references/transitions.md` (cuts), `references/springs.md` (a motion style), `references/sound.md`
   (cues, loudness, a bed under a voice), `references/bans.md` (a generic look, data restraint), `references/principles.md` (H- rules),

@@ -18,7 +18,18 @@
       "note": "a pause with nothing in it"
     }
   ],
-  "optionalCut": [],
+  "optionalCut": [
+    {
+      "start": 0,
+      "end": 0.28,
+      "note": "the quiet before the first word"
+    },
+    {
+      "start": 9.34,
+      "end": 12,
+      "note": "the quiet after the last word"
+    }
+  ],
   "mustKeep": [
     {
       "start": 4.6,

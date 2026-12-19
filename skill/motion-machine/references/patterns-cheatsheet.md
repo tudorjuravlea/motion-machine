@@ -21,8 +21,8 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `layouts/comparison` | A headline over two equal sides, for a this-versus-that point. | headline, left, right | `align=left` |
 | `layouts/desktop` | The whole frame is a laptop screen: a menu bar with a notch (an island), a two-colour wallpaper, one caption under the notch. | desk (screen), menu, caption, headline | `wall=accent` |
 | `layouts/endcard` | The sign-off: a centred wordmark with an optional closing line above it and one unbroken line (a URL) below, the last frame of a film or a deck. | line, headline, body | `align=center` |
-| `layouts/media` | One picture from the piece's `assets/`, framed at its own proportions or full bleed, with an optional headline above and caption below. | headline, image (asset), caption | `frame=framed` (image beat: `bleed`) `align=left` |
-| `layouts/list-reveal` | A headline and up to six items that arrive one after another. | headline, item-1, item-2, item-3, item-4, item-5, item-6 | `align=left` |
+| `layouts/media` | One picture from the piece's `assets/`, framed at its own proportions or full bleed, with an optional headline above and caption below. | headline, image (asset), caption, film (a prepared folder asset: plays full frame) | `frame=framed` (image beat: `bleed`) `fit=cover` (film beat: `contain`) `align=left` |
+| `layouts/list-reveal` | A headline and up to six items that arrive one after another. | headline, item-1, item-2, item-3, item-4, item-5, item-6 (an item may take the beat param `mark=tick\|cross`: a glyph drawn before it as it arrives) | `align=left` |
 | `layouts/quote` | A pulled line with an accent bar above it and an attribution beneath. | headline, attribution | `align=left` |
 | `layouts/split` | A headline and body on one side and a figure with its caption on the other (16x9), stacked in 9x16 and 1x1. | headline, figure, body, caption | `align=left` |
 | `layouts/stat-hero` | One figure as the whole picture, with a headline and a line of body beneath. | figure, headline, body | `align=center` |
@@ -32,8 +32,9 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `layouts/grid-break` | A headline over identical tiles, then one tile that breaks the pattern: accent fill, larger, lifted. | headline, tile-1, tile-2, tile-3, tile-4, tile-5, odd | `align=left` |
 | `layouts/paper-cards` | A headline over up to three torn-edge paper cards at staggered heights, like notes on a board. | headline, card-1, card-2, card-3 | `align=left` |
 | `layouts/fan-stack` | A headline over a stack of up to four cards, each in front of and below the last, every label readable: a pile of notifications. | headline, card-1, card-2, card-3, card-4 | `align=left` |
-| `layouts/talking-full` | The story's footage (a talking-head recording cut by `mm footage cut`) fills the frame, with an optional headline in the top band and a caption low in the frame. | headline, panel, caption, overlay (an area over the footage for `text/lower-third` and `text/annotate`; the footage is not a slot) | scene `frame` (`hero\|side\|inset\|bottom\|hidden`, or `{ mode, side, corner, size }`) |
+| `layouts/talking-full` | The story's footage (a talking-head recording cut by `mm footage cut`) fills the frame, with an optional headline in the top band and a caption low in the frame. | headline, panel, caption, call (a short line in a filled band at the foot of the frame), overlay (an area over the footage for `text/lower-third` and `text/annotate`; the footage is not a slot) | scene `frame` (`hero\|side\|inset\|bottom\|band\|hidden`, or `{ mode, side, corner, size }`; `band` shows the recording whole across the middle, headline above and caption below) |
 | `layouts/talking-cutout` | The speaker, cut out by the person matte (`mm footage matte`), stands in the brand's background in front of one or two huge backdrop words, with a headline and a caption on plates in front. One backdrop beat per scene; the backdrop is decoration (`data-decor`): never a fact or the call to action. | backdrop, headline, panel, caption (the footage is not a slot) | `lines=1` (backdrop beat); scene `frame` as on talking-full |
+| `layouts/talking-pitch` | The speaker with a column of sales content: a headline, a sub line, up to four items that may wear a tick or a cross (`mark`), a large figure, a body line and a call, in the region the speaker leaves (left-aligned beside a `side` column, centred above a `bottom` strip, centred and larger with the speaker hidden), and the caption on a plate along the foot. The speaker's frame per shape: `variants` on the scene, or a format part's `frame` keyed by shape. | headline, sub, item-1..item-4, figure, body, call, caption (the footage is not a slot) | scene `frame` as on talking-full; brand knobs as talking-full, starting with `side: right` |
 | `layouts/social-card` | A generic post card or follow card: an avatar disc, a handle line, the words and a row of counters that tick from one fact figure to another (`entrances/count` beats); an emphasis on `stat-1` presses the like. No platform marks. | avatar, handle, sub, action (follow only), body, stat-1, stat-2, stat-3 | `variant=post` (any slot's param) `align=left` |
 | `layouts/shortlist` | Up to six candidates arrive, then the field collapses to the one picked when the `result` beat arrives, with the result card under it. Exactly one item beat carries `pick: true`; with none nothing collapses and the result sits under the grid, with two the first wins. | headline, item-1 … item-6, result | `pick=false` (item beat) `align=center` |
 | `layouts/pile-up` | Up to 14 cards land one at a time, overlapping, newest on top, until the pile is the message; an opaque panel over it carries the line to read. The first four cards sit clear of the panel; deal them `instant: true` on whole frames, quickening, with a pause before the panel. | card-1 … card-14, headline, sub | `align=center` |
@@ -57,7 +58,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `entrances/line-reveal` | Brings a headline in line by line, word by word or letter by letter from behind a clip edge; the lines are the real wrapping in the brand's face at this format, and `mode: roll` turns each letter over like a drum. | `unit=line` `from=bottom` `mode=rise` `mask=true` `travel=1` |
 | `entrances/mask-reveal` | Uncovers an element with a clip-path wipe along one side, without moving or scaling it. | `side=left` |
 | `entrances/pop` | Scales an element up from 0.9 to 0.97 of its size to full size on the ui spring, never from zero and never past full size. | `from=0.94` `origin=center` |
-| `entrances/punch` | Lands a short line from slightly large with one fast ease-out, like a stamp. | `from=1.15` `origin=auto` |
+| `entrances/punch` | Lands a short line from slightly large with one fast ease-out, like a stamp. | `from=1.15` (1.05 to 1.5) `blur=0` (px at the start, 0 to 24) `origin=auto` |
 | `entrances/rise` | Slides an element in a short distance along one side while it fades up. | `d=40` `side=up` |
 | `entrances/scatter-settle` | Starts the letters or words of a line at seeded random positions and angles and settles them into place together. | `d=90` `turn=14` `unit=char` |
 | `entrances/sketch` | Draws the slot as a wireframe: a pen goes round its box and over itself, the label arrives as it closes, and at rest the line shivers. | `shape=box` `roughness=1` `pen=plain` `fill=none` `tint=accent` |
@@ -96,6 +97,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `emphasis/shine` | Sweeps one band of the accent across the element's text and leaves, like light crossing a surface. | `angle=100` `width=18` |
 | `emphasis/spotlight` | Dims everything else toward the canvas and then releases it, so the eye lands on one element. | `dim=0.8` |
 | `emphasis/marker-circle` | A hand-drawn ring around the text, traced, held, then lifted away. | `color=accent` `pad=0.18` |
+| `emphasis/underline` | A hand-drawn stroke that writes itself under a word or phrase in the accent role, held, then lifted away: one stroke per line of the phrase. | `weight=0.08` `wobble=0.5` `drawMs=360` |
 | `emphasis/stretch-pill` | A pill slides in behind the words with its leading edge ahead, holds, then leaves with its trailing edge catching up. | `strength=0.28` |
 | `emphasis/brackets` | Four corner brackets snap in around the words, the element lifts a little, then everything settles. | `lift=0.04` |
 | `emphasis/lens` | The other items soften and dim while this one grows a little under a thin lens rim, then everything clears. | `blur=0.06` `zoom=0.06` |
@@ -161,14 +163,15 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `moves/reframe` | The camera re-centres on a data-focus element while pushing in a little. | `focus=empty` `to=1.12` `amount=1` `end=scene` |
 | `moves/explode-layers` | Mid-scene the camera tips back while the layers part in depth toward one vanishing point, then folds flat again. | `tilt=22` `gap=260` |
 | `moves/depth-parallax` | A still picture becomes a dolly shot through a lens that settles: the layers of its pack start off their places by how far their depth lies from the focus (the nearest layer) and slide home, the far layers discreetly soft; the rest is the settled picture (`aperture=0`: the plain picture). | `path=dolly-right` `amount=0.12` `focus=auto` `aperture=0.35` `bands=10` `end=settle` |
-| `moves/punch` | Hides jump cuts in talking-head footage: every other clip of the scene is framed closer, scaled about the speaker's eye line. | `scale=1.15` `x=50` `y=35` |
+| `moves/punch` | Hides jump cuts in talking-head footage: every other clip of the scene is framed closer, scaled about the speaker's eye line. | `scale=1.15` `x=50` `y=35` `count=scene` (`film`: count clips from the film's start) `flip=false` |
 | `moves/shake` | An impact jolt on the camera (a landing, a slam, a stamp) that decays to a still rest; `hits` in seconds from the scene's start; never in a deck. | `hits=0.5` `amp=14` `decay=0.45` `seed=0` |
 
 ## text (17)
 
 | id | what it does | key params |
 |---|---|---|
-| `text/caption-karaoke` | Cuts a line into groups of 1 to 6 words (`group=1` is one word at a time), breaking at sentence ends, punctuation, pauses and phrase boundaries, and lights the words of one group in turn; `mode: words` times the groups to the footage's spoken words. | `group=4` `mode=even` `lead=0.05` `breaks=score` `chars=30` |
+| `text/caption-karaoke` | Cuts a line into groups of 1 to 6 words (`group=1` is one word at a time), breaking at sentence ends, punctuation, pauses and phrase boundaries, and lights the words of one group in turn; `mode: words` times the groups to the footage's spoken words. | `group=4` `mode=even` `lead=0.05` `breaks=score` `chars=30` `lift=0` `grow=1` `size=body\|subhead\|headline` |
+| `text/spoken` | The words of a line each appear at the moment they are said (the footage's words or the voice's words file), whole by the end of the scene. | `enter=pop\|rise\|fade` `leadMs=60` `scale=1.15` |
 | `text/fit-headline` | Sizes a headline to the measure its layout gives it, then brings it in with a short rise. | `grow=false` `minRatio=0.5` `d=32` |
 | `text/handwrite` | The line is written: each line's outline is traced in turn, then the fill comes in. | `stroke=ink` |
 | `text/highlight` | Sweeps a marker behind a line of text from left to right while the words fade in. | `strength=0.35` |
@@ -394,7 +397,7 @@ Each line in `ui/annotate` and `ui/exchange` means one thing: a thin solid leade
   the brand, run `mm footage matte --name <n>` (Vision on macOS, or `--masks <dir>` from any tool) and use
   `layouts/talking-cutout`: one phrase per scene, one big word from it on the `backdrop` slot. There is no
   transcription and no split audio and picture cut: the words come from a supplied list.
-  A talking scene may give `frame` (`hero`, `side`, `inset`, `bottom`, `hidden`): the speaker moves between
+  A talking scene may give `frame` (`hero`, `side`, `inset`, `bottom`, `band`, `hidden`): the speaker moves between
   modes at scene seams, a `panel` slot holds a tile beside or above them, and the kit keeps the headline,
   caption and tile clear of the face (`--mm-face-*`, from the matte's head); W-FACE warns for text still over it.
   A brand sets the defaults under `style.patterns["layouts/talking-full"]`.

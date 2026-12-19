@@ -33,7 +33,7 @@ import { materialNote, readWordsFile, storyLanguageOf } from './lib/footage-word
 const fail = (message, exitCode) => Object.assign(new Error(message), { exitCode });
 const r2 = (x) => Math.round(x * 100) / 100;
 
-export async function reviewFile({ words: wordsFile, out = '.', piece = null, language = null, maxPause = DEFAULTS.maxPause, audio = null, scenes = null, screencast = false }) {
+export async function reviewFile({ words: wordsFile, out = '.', piece = null, language = null, maxPause = DEFAULTS.maxPause, audio = null, scenes = null, screencast = false, spoken = false }) {
   const lang = language ?? (piece ? storyLanguageOf(resolve(piece)) : null);
   const read = readWordsFile(wordsFile, { storyLanguage: lang });
   const sound = audio ? await soundOf(audio) : null;
@@ -44,7 +44,7 @@ export async function reviewFile({ words: wordsFile, out = '.', piece = null, la
     // the scenes are on the picture's clock; the words count from the sound's first sample
     try { times = sceneTimes(j, -(Number(j.offset) || 0)); } catch (e) { throw fail(`--scenes: ${e.message}`, 2); }
   }
-  const proposal = review(read.words, { language: lang ?? read.language, maxPause, sound, scenes: times, screencast });
+  const proposal = review(read.words, { language: lang ?? read.language, maxPause, sound, scenes: times, screencast, spoken });
   const warnings = [...read.warnings, ...(proposal.sound?.note ? [proposal.sound.note] : [])];
   const doc = { ...proposal, source: { words: basename(wordsFile), ...(audio ? { audio: basename(audio) } : {}), ...(scenes ? { scenes: basename(scenes) } : {}) }, material: materialNote(['cuts[].words', 'cuts[].reason', 'gaps.tight[].note']), ...(warnings.length ? { warnings } : {}) };
   const dir = resolve(out);

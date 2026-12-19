@@ -17,9 +17,10 @@ const ROOT = dirname(HERE);
 const VERBS = {
   doctor: 'doctor.mjs', new: 'new.mjs', serve: 'serve.mjs', stills: 'stills.mjs', export: 'export.mjs', review: 'review.mjs',
   check: 'check.mjs', beats: 'beats.mjs', sound: 'sound.mjs', 'sound-listen': 'sound-listen.mjs', 'release-check': 'release-check.mjs',
-  studio: 'studio.mjs', timeline: 'timeline.mjs', gen: 'gen.mjs', 'verify-export': 'verify-export.mjs', credits: 'credits.mjs', share: 'share.mjs', post: 'post.mjs', showcase: 'showcase.mjs', 'say-lint': 'say-lint.mjs', distance: 'distance.mjs',
+  studio: 'studio.mjs', timeline: 'timeline.mjs', gen: 'gen.mjs', 'verify-export': 'verify-export.mjs', credits: 'credits.mjs', share: 'share.mjs', post: 'post.mjs', showcase: 'showcase.mjs', reel: 'reel.mjs', score: 'score.mjs', 'say-lint': 'say-lint.mjs', distance: 'distance.mjs',
 };
 const SOUND_SUBS = { mine: 'sound-mine.mjs', clone: 'sound-clone.mjs', find: 'sound-find.mjs', fetch: 'sound-fetch.mjs', suggest: 'sound-suggest.mjs' };   // subcommands of `sound`, whose first word is otherwise a piece
+const BEATS_SUBS = { fit: 'beats-fit.mjs' };   // `mm beats fit`; the first word of plain `mm beats` is a track, so one named fit is reached by path (./fit)
 const GROUPS = {
   pattern: { lint: 'pattern-lint.mjs', stills: 'pattern-stills.mjs' },   // `list` is built in
   brand: { init: 'brand-init.mjs', onboard: 'brand-onboard.mjs', sheet: 'brand-sheet.mjs', set: 'brand-onboard.mjs', font: 'brand-onboard.mjs', logo: 'brand-onboard.mjs', capture: 'capture-brand.mjs', mascot: 'mascot-import.mjs' },   // onboard, set, font and logo are one script
@@ -27,11 +28,13 @@ const GROUPS = {
   style: { compose: 'compose.mjs', 'export-designmd': 'export-designmd.mjs', 'export-motion': 'export-motion.mjs' },
   skill: { new: 'skill-new.mjs' },
   media: { prep: 'media-prep.mjs', grade: 'media-grade.mjs', trim: 'media-trim.mjs', frame: 'media-frame.mjs', layers: 'media-layers.mjs' },
-  footage: { cut: 'footage-cut.mjs', review: 'footage-review.mjs', transcript: 'footage-transcript.mjs', clips: 'footage-clips.mjs', dub: 'footage-dub.mjs', format: 'footage-format.mjs', scenes: 'footage-scenes.mjs', audit: 'footage-audit.mjs', verify: 'footage-verify.mjs', matte: 'footage-matte.mjs', reframe: 'footage-reframe.mjs' },
+  footage: { cut: 'footage-cut.mjs', review: 'footage-review.mjs', transcript: 'footage-transcript.mjs', clips: 'footage-clips.mjs', dub: 'footage-dub.mjs', format: 'footage-format.mjs', scenes: 'footage-scenes.mjs', audit: 'footage-audit.mjs', verify: 'footage-verify.mjs', matte: 'footage-matte.mjs', reframe: 'footage-reframe.mjs', sync: 'footage-sync.mjs', clean: 'footage-clean.mjs' },
   capture: { site: 'capture-site.mjs' },
   stock: { find: 'stock-find.mjs', fetch: 'stock-fetch.mjs' },
   project: { new: 'project.mjs', make: 'project.mjs', path: 'project.mjs' },   // one script; the subcommand is its first argument
   version: { save: 'version.mjs', log: 'version.mjs', restore: 'version.mjs', comments: 'version.mjs' },   // the same
+  story: { map: 'story-map.mjs' },
+  format: { lint: 'format.mjs', list: 'format.mjs', show: 'format.mjs', build: 'format-build.mjs' },   // lint, list and show are one script; build takes the flags only
 };
 
 const HELP = `mm: Motion Machine  (mm <verb> --help for a verb's flags; mm --version)
@@ -95,7 +98,7 @@ export function plan(argv) {
     let out = args;
     if (verb === 'pattern') out = qualify(args[0], args);
     if (verb === 'motion' && sub === 'capture') out = withDefaultName(args);
-    if (verb === 'project' || verb === 'version' || (verb === 'brand' && ['onboard', 'set', 'font', 'logo'].includes(sub))) out = [sub, ...args];
+    if (verb === 'project' || verb === 'version' || (verb === 'format' && sub !== 'build') || (verb === 'brand' && ['onboard', 'set', 'font', 'logo'].includes(sub))) out = [sub, ...args];
     return { script, args: out, label: `${verb} ${sub}` };
   }
   if (verb === 'sound' && SOUND_SUBS[rest[0]]) {       // `mm sound mine|clone|find|fetch …`; a piece named mine, clone, find or fetch is reached by path (./mine)
@@ -104,6 +107,13 @@ export function plan(argv) {
     const bad = unknownFlag(key, args);
     if (bad) return badFlag(key, bad);
     return { script: SOUND_SUBS[rest[0]], args, label: key };
+  }
+  if (verb === 'beats' && BEATS_SUBS[rest[0]]) {
+    const key = `beats ${rest[0]}`, args = rest.slice(1);
+    if (wantsHelp) return { help: usageText(key), code: 0 };
+    const bad = unknownFlag(key, args);
+    if (bad) return badFlag(key, bad);
+    return { script: BEATS_SUBS[rest[0]], args, label: key };
   }
   if (VERBS[verb]) {
     if (wantsHelp) return { help: usageText(verb), code: 0 };

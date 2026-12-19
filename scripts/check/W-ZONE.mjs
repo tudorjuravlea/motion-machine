@@ -7,20 +7,12 @@
 // ink box, `data-bleed` skipped. A text whose ink box enters a band by more than 0.5 px is a finding.
 import { rule } from '../lib/report.mjs';
 import { auditInstants, round, settledTexts } from './_lib.mjs';
+import { BANDS } from '../../runtime/kit/zones.js';
+export { BANDS };   // the bands live with the kit, which keeps captions clear of them
 
 export const scope = 'format';
 export const TOL = 0.5;
 const BASE = { w: 1080, h: 1920 };
-const STRICT = { top: 288, bottom: 672, left: 120, right: 192 };
-/** The bands in pixels on a 1080 by 1920 frame; `column` is a box on the right edge, `w` wide, from y = `fromY` down. */
-export const BANDS = {
-  reels: { top: 269, bottom: 672, left: 65, right: 65 },
-  tiktok: { top: 240, bottom: 660, left: 120, right: 120, column: { w: 300, fromY: 840 } },
-  shorts: { top: 288, bottom: 672, left: 48, right: 192 },
-  stories: { top: 269, bottom: 384, left: 65, right: 65 },
-  linkedin: { ...STRICT },   // no published map: the strictest of the others
-  all: { ...STRICT, column: { w: 300, fromY: 840 } },
-};
 
 /** The worst band a box enters, as { band, into } (into in px), or null. `box` is { x, y, w, h }, `frame` { w, h }; `bands` as in BANDS. */
 export function zoneHit(box, frame, bands) {

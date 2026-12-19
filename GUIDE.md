@@ -32,10 +32,10 @@ rm -rf tour/golden/out
 node scripts/mm.mjs check tour/golden
 ```
 
-The gate runs 69 rules and prints one line each: `PASS`, `FAIL`, `WARN` or `SKIP` (a rule that
+The gate runs 73 rules and prints one line each: `PASS`, `FAIL`, `WARN` or `SKIP` (a rule that
 could not run says so; it never passes silently). Fourteen rules are hard: they guard what breaks a
 piece or the brand, a `FAIL` makes the check exit 1, and `mm export` refuses the piece. The other
-45 advise on craft: a `WARN` never changes the exit code and never blocks an export. A report is
+59 advise on craft: a `WARN` never changes the exit code and never blocks an export. A report is
 written to `tour/golden/out/check.json`. This piece exits 0 and prints two warnings:
 
 ```

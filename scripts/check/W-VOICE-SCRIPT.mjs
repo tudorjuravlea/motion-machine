@@ -5,6 +5,8 @@
 // the round tens), and aligns them word by word. A word error rate above 0.1, or any figure said as another figure or word,
 // warns. No generated voice, or no transcript beside one, is SKIP with the reason; a piece where some voices have a
 // transcript and some do not is `partial: true`, never PASS for the voice nobody heard back.
+// A voice handed over with `mm gen import --kind voice --text … --words …` counts as a generated one: its record keeps the script as
+// request.text, and the words it came with (a transcript of that audio) are the transcript beside it.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { rule } from '../lib/rule.mjs';
@@ -18,19 +20,23 @@ export const WER_MAX = 0.1;
 const json = (file) => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; } };
 const norm = (p) => String(p ?? '').replace(/^\.\//, '');
 
-/** The pieces' generated voices and the transcripts of their audio: [{ file, text, transcript }] (transcript: the words file or null). */
+/** A generated voice, or one handed over with `mm gen import --kind voice`. */
+const isVoice = (r) => r.kind === 'voice' || (r.kind === 'import' && r.role === 'voice');
+
+/** The pieces' voices (generated, or handed over) and the transcripts of their audio: [{ file, text, transcript }] (transcript: the words file or null). */
 export function voicesOf(dir) {
   const gen = join(dir, 'assets/gen');
   if (!existsSync(gen)) return [];
   const records = readdirSync(gen).filter((f) => f.endsWith('.gen.json')).sort().map((f) => json(join(gen, f))).filter(Boolean);
   const heardOf = (file) => records.find((r) => r.kind === 'transcribe' && norm(r.request?.audio) === norm(file) && r.words && existsSync(join(dir, r.words)));
-  return records.filter((r) => r.kind === 'voice' && typeof r.request?.text === 'string' && r.file)
-    .map((r) => ({ file: r.file, text: r.request.text, transcript: heardOf(r.file)?.words ?? null }));
+  const handed = (r) => (r.kind === 'import' && r.words && existsSync(join(dir, r.words)) ? r.words : null);   // the words a handed-over voice came with are what was heard in it
+  return records.filter((r) => isVoice(r) && typeof r.request?.text === 'string' && r.file)
+    .map((r) => ({ file: r.file, text: r.request.text, transcript: heardOf(r.file)?.words ?? handed(r) }));
 }
 
 export default async function (ctx) {
   const voices = voicesOf(ctx.dir);
-  if (!voices.length) return rule('W-VOICE-SCRIPT', 'SKIP', { reason: 'the piece has no generated voice (no assets/gen/*.gen.json of kind voice)' });
+  if (!voices.length) return rule('W-VOICE-SCRIPT', 'SKIP', { reason: 'the piece has no generated voice (no assets/gen/*.gen.json of kind voice, or of an import with role voice)' });
   const heard = voices.filter((v) => v.transcript);
   if (!heard.length) return rule('W-VOICE-SCRIPT', 'SKIP', { reason: `no transcript beside ${voices.map((v) => v.file).join(', ')}: mm gen transcribe --audio <voice> (a paid call) writes the words the voice says, and this rule compares them with its script` });
   const lexicon = ctx.style?.voice?.lexicon ?? {};

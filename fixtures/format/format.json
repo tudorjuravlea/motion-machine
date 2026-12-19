@@ -1,0 +1,45 @@
+{
+  "name": "fixture-two-parts",
+  "version": 1,
+  "essence": {
+    "traits": ["one claim, then a short list that builds", "text only: no voice, no recording"],
+    "notLike": ["a talking film", "a film with a voice-over"]
+  },
+  "fits": { "kind": "film", "formats": ["16x9", "9x16"], "lengthS": [8, 30], "footage": "none", "voice": "none", "music": "optional" },
+  "order": [
+    { "part": "claim", "count": [1, 1] },
+    { "part": "list", "count": [1, 3] }
+  ],
+  "parts": {
+    "claim": {
+      "layout": "layouts/statement",
+      "scheme": "base",
+      "lengthS": [2, 4],
+      "move": "moves/push-in",
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": { "enter": "entrances/rise", "at": "start", "maxChars": 40, "maxLines": 2, "required": true },
+        "sub": { "enter": "entrances/fade", "at": "after", "gapS": 0.1, "maxChars": 60 }
+      },
+      "say": "One claim, said plainly."
+    },
+    "list": {
+      "layout": "layouts/list-reveal",
+      "scheme": "alternate",
+      "lengthS": [3, 6],
+      "pace": { "startS": 5, "ratio": 0.8, "minS": 3 },
+      "cut": "transitions/crossfade",
+      "slots": {
+        "headline": { "enter": "entrances/rise", "at": "start", "maxChars": 30, "required": true },
+        "item": { "enter": "entrances/rise", "at": "stagger", "gapS": 0.2, "maxChars": 36, "cue": "pop-in" }
+      },
+      "say": "A short list, one point at a time."
+    }
+  },
+  "captions": { "show": "never" },
+  "cuts": { "allow": ["transitions/hard-cut", "transitions/crossfade"] },
+  "beat": { "cuts": "free", "arrivals": "free", "toleranceMs": 80, "share": 0.5 },
+  "sound": { "cues": { "perSceneMax": 3 }, "music": {} },
+  "opening": { "wordsAtFirstFrame": true, "changeByS": 3 },
+  "ending": { "part": "list", "loop": false }
+}

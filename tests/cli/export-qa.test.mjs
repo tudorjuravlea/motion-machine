@@ -5,7 +5,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ROOT, launchBrowser } from '../../scripts/lib/browser.mjs';
@@ -34,6 +34,8 @@ before(async () => {
   tmp = mkdtempSync(join(tmpdir(), 'mm-qa-'));
   cpSync(join(ROOT, 'fixtures', 'kit-smoke'), COPY, { recursive: true, filter: (p) => !p.includes('/out') });
   browser = await launchBrowser();
+  const sp = join(PIECE, 'story.json');
+  writeFileSync(sp, JSON.stringify({ ...JSON.parse(readFileSync(sp, 'utf8')), platform: 'linkedin' }, null, 2));   // a film for a feed, so the opening is read
   const { manifest } = await exportPiece(PIECE, { fps: FPS, formats: ['16x9'], force: true });
   good = manifest.files[0].file;
 });
@@ -110,7 +112,7 @@ test('mm export reads the finished MP4 back: every check passes or says why it s
   assert.equal(report.ok, true);
   const f = report.files[0];
   assert.equal(f.phase, 'export');
-  assert.deepEqual(f.checks.map((c) => c.id), ['QA-STREAM', 'QA-DURATION', 'QA-FRAMES', 'QA-SIZE', 'QA-FPS', 'QA-COLOUR', 'QA-KEYFRAMES', 'QA-BITRATE', 'QA-AUDIO', 'QA-SILENCE', 'QA-LEVEL', 'QA-SYNC', 'QA-MONO', 'QA-END', 'QA-PHONE', 'QA-QUIET', 'QA-BLACK', 'QA-FROZEN', 'QA-FLASH', 'QA-STILL', 'QA-SLIDESHOW', 'QA-DECODE', 'QA-SEAM']);
+  assert.deepEqual(f.checks.map((c) => c.id), ['QA-STREAM', 'QA-DURATION', 'QA-FRAMES', 'QA-SIZE', 'QA-FPS', 'QA-COLOUR', 'QA-KEYFRAMES', 'QA-BITRATE', 'QA-AUDIO', 'QA-SILENCE', 'QA-LEVEL', 'QA-SYNC', 'QA-MONO', 'QA-END', 'QA-PHONE', 'QA-QUIET', 'QA-LEAD', 'QA-TAIL', 'QA-BLACK', 'QA-FROZEN', 'QA-FLASH', 'QA-OPEN', 'QA-STILL', 'QA-SLIDESHOW', 'QA-DECODE', 'QA-SEAM']);
   for (const id of ['QA-STREAM', 'QA-DURATION', 'QA-FRAMES', 'QA-SIZE', 'QA-FPS', 'QA-COLOUR', 'QA-KEYFRAMES', 'QA-BITRATE', 'QA-BLACK', 'QA-FROZEN', 'QA-FLASH', 'QA-DECODE', 'QA-SEAM']) assert.equal(row(f, id).status, 'PASS', `${id}: ${JSON.stringify(row(f, id).evidence)}`);
   for (const id of ['QA-AUDIO', 'QA-SILENCE', 'QA-LEVEL']) assert.equal(row(f, id).status, 'SKIP', id);
   assert.equal(row(f, 'QA-AUDIO').evidence.unread, undefined);
@@ -263,7 +265,7 @@ test('a piece with sound: the export phase skips the checks of the mix and names
   const dir = await variant('qa-sounding');
   const mp4 = await withPicture(dir, 'kit-smoke-cues-16x9.mp4');
   const early = await verifyFile(mp4, { dir, phase: 'export', fps: 10 });
-  for (const id of ['QA-AUDIO', 'QA-SILENCE', 'QA-LEVEL']) { assert.equal(row(early, id).status, 'SKIP', id); assert.match(row(early, id).evidence.reason, /mm sound/); }
+  for (const id of ['QA-AUDIO', 'QA-SILENCE', 'QA-LEVEL', 'QA-LEAD', 'QA-TAIL']) { assert.equal(row(early, id).status, 'SKIP', id); assert.match(row(early, id).evidence.reason, /mm sound/); }
   const silent = await verifyFile(mp4, { dir, phase: 'final', fps: 10 });
   assert.equal(row(silent, 'QA-AUDIO').status, 'FAIL');
   assert.match(row(silent, 'QA-AUDIO').evidence.reason, /the piece has sound but the MP4 has none/);
@@ -272,4 +274,49 @@ test('a piece with sound: the export phase skips the checks of the mix and names
   assert.equal(row(mixed, 'QA-AUDIO').status, 'PASS', JSON.stringify(row(mixed, 'QA-AUDIO').evidence));
   assert.equal(row(mixed, 'QA-LEVEL').status, 'PASS', JSON.stringify(row(mixed, 'QA-LEVEL').evidence));
   assert.equal(row(mixed, 'QA-SILENCE').status, 'PASS', JSON.stringify(row(mixed, 'QA-SILENCE').evidence));
+  for (const id of ['QA-LEAD', 'QA-TAIL']) assert.notEqual(row(mixed, id).status, 'SKIP', id);
+});
+
+// ---- the opening, the start of the sound and its end (warn only) ----
+
+test('QA-OPEN passes when the picture changes by frame 5 and warns, never fails, when it holds longer; a film that holds a whole second says so', async () => {
+  const ok = await verifyFile(good, { dir: PIECE, fps: FPS, phase: 'export', browser });
+  assert.equal(row(ok, 'QA-OPEN').status, 'PASS', JSON.stringify(row(ok, 'QA-OPEN').evidence));
+  assert.ok(row(ok, 'QA-OPEN').evidence.firstChangeS <= 5 / FPS + 1e-9);
+  const late = await check(broken('open-late', 'tpad=start_duration=0.4:start_mode=clone'));
+  assert.equal(row(late, 'QA-OPEN').status, 'WARN');
+  const base = row(ok, 'QA-OPEN').evidence.firstChangeS, at = Math.round((base + 0.4) * 1000) / 1000;   // four frames of the first one are held in front
+  assert.match(row(late, 'QA-OPEN').evidence.reason, new RegExp(`the picture first changes at ${String(at).replace('.', '\\.')} s`));
+  assert.equal(row(late, 'QA-OPEN').evidence.instant, at);
+  const held = await check(broken('open-held', 'tpad=start_duration=1.5:start_mode=clone'));
+  assert.equal(row(held, 'QA-OPEN').status, 'WARN');
+  assert.match(row(held, 'QA-OPEN').evidence.reason, /nothing changes in the first second/);
+});
+
+test('QA-LEAD and QA-TAIL warn on silence at the start (0.3 s or more) and at the end (1 s or more) of a sounding file, and pass otherwise', async () => {
+  const ok = await verifyFile(tone('lead-ok', 0.28), { phase: 'final' });
+  assert.equal(row(ok, 'QA-LEAD').status, 'PASS', JSON.stringify(row(ok, 'QA-LEAD').evidence));
+  assert.equal(row(ok, 'QA-TAIL').status, 'PASS', JSON.stringify(row(ok, 'QA-TAIL').evidence));
+  const lead = await verifyFile(tone('lead-late', 0.28, { gapAt: 0, gapS: 0.6 }), { phase: 'final' });
+  assert.equal(row(lead, 'QA-LEAD').status, 'WARN');
+  assert.ok(row(lead, 'QA-LEAD').evidence.leadS >= 0.5, JSON.stringify(row(lead, 'QA-LEAD').evidence));
+  assert.match(row(lead, 'QA-LEAD').evidence.reason, /silent for 0\.\d+ s before the sound starts/);
+  assert.equal(row(lead, 'QA-LEAD').evidence.instant, 0);
+  assert.equal(row(lead, 'QA-TAIL').status, 'PASS');
+  const tail = await verifyFile(tone('tail-long', 0.28, { seconds: 12, gapAt: 10.6, gapS: 2 }), { phase: 'final' });
+  assert.equal(row(tail, 'QA-TAIL').status, 'WARN');
+  assert.ok(row(tail, 'QA-TAIL').evidence.tailS >= 1.2, JSON.stringify(row(tail, 'QA-TAIL').evidence));
+  assert.match(row(tail, 'QA-TAIL').evidence.reason, /silent for the last 1\.\d+ s/);
+  assert.ok(Math.abs(row(tail, 'QA-TAIL').evidence.instant - 10.6) < 0.2);
+  assert.equal(row(tail, 'QA-LEAD').status, 'PASS');
+});
+
+test('QA-LEAD and QA-TAIL are skipped for a file with no sound, QA-OPEN is still read; a film that names no platform skips QA-OPEN', async () => {
+  const r = await check(good);
+  assert.notEqual(row(r, 'QA-OPEN').status, 'SKIP');
+  const plain = join(tmp, 'plain'); cpSync(PIECE, plain, { recursive: true, filter: (p) => !p.includes('/out') });
+  const st = JSON.parse(readFileSync(join(plain, 'story.json'), 'utf8')); delete st.platform; writeFileSync(join(plain, 'story.json'), JSON.stringify(st, null, 2));
+  const off = row(await check(good, { dir: plain }), 'QA-OPEN');
+  assert.equal(off.status, 'SKIP'); assert.match(off.evidence.reason, /names no platform/);
+  for (const id of ['QA-LEAD', 'QA-TAIL']) { assert.equal(row(r, id).status, 'SKIP', id); assert.match(row(r, id).evidence.reason, /no sound/, id); }
 });

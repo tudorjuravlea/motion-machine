@@ -6,7 +6,10 @@
 // The anchor is a point of the recording, not of the picture's box: the footage covers its box
 // (object-fit: cover, centred), so the point is mapped through that fit to px of the box, and it
 // holds whatever the recording's shape and the frame's shape are.
-// Each scene starts the alternation again (a section scene resets it). Reads ctx.footage (the
+// Each scene starts the alternation again (a section scene resets it), unless `count` is `film`: then the clips are
+// counted from the film's start, so scenes on either side of a graphic keep alternating, and `flip` swaps which
+// clips are punched (a scene that follows a graphic is flipped when counting would give it the size the scene
+// before the graphic ended on). Reads ctx.footage (the
 // kit's footage clock); without footage, or in a deck, it writes nothing. Runs on .mm-camera.
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
@@ -28,6 +31,8 @@ const MOVE = {
     scale: { type: 'number', default: 1.15, meaning: 'the punched clip\'s scale, clamped to 1.05 to 1.3' },
     x: { type: 'number', default: 50, meaning: 'the anchor across the recording, in percent of its width (the eye line), wherever the frame crops it' },
     y: { type: 'number', default: 35, meaning: 'the anchor down the recording, in percent of its height (the eye line), wherever the frame crops it' },
+    count: { type: 'enum(scene|film)', default: 'scene', meaning: 'scene: each scene starts the alternation again; film: clips are counted from the film\'s start, so the alternation runs on across scenes' },
+    flip: { type: 'boolean', default: false, meaning: 'with count film: punch the clips the film count leaves as shot, and the reverse' },
   },
   at(camera, p, ctx) {
     const f = ctx?.footage;
@@ -35,7 +40,7 @@ const MOVE = {
     const prm = { scale: MOVE.params.scale.default, x: MOVE.params.x.default, y: MOVE.params.y.default, ...ctx.params };
     // the clip on the scene's first frame: a scene that starts a hair before a cut opens on the clip after it
     const first = f.clipAt(f.t - ctx.u + 0.5 / f.fps);
-    const on = (f.clip - first) % 2 === 1;
+    const on = prm.count === 'film' ? (f.clip + (prm.flip === true ? 1 : 0)) % 2 === 1 : (f.clip - first) % 2 === 1;
     const s = clamp(Number(prm.scale), 1.05, 1.3), ax = clamp(Number(prm.x), 0, 100) / 100, ay = clamp(Number(prm.y), 0, 100) / 100;
     for (const el of camera.querySelectorAll('[data-footage]')) {
       el.style.transformOrigin = on ? originOf(el, f, ax, ay) : '';

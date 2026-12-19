@@ -48,6 +48,16 @@
       "start": 15,
       "end": 15.4,
       "note": "a pause just over the maximum"
+    },
+    {
+      "start": 0,
+      "end": 0.78,
+      "note": "the quiet before the first word"
+    },
+    {
+      "start": 20.59,
+      "end": 22,
+      "note": "the quiet after the last word"
     }
   ],
   "mustKeep": [

@@ -24,6 +24,7 @@ import { createKeybar } from './keybar.js';
 import { atBounds, frameStep, minDuration, outBounds, rawAt } from './gestures.js';
 import { FORMAT_ORDER, formatShort, formatTitle } from './formats.js';
 import { createExport } from './export.js';
+import { createReview } from './review.js';
 import { createVersions } from './versions.js';
 import { createComments } from './comments.js';
 
@@ -98,6 +99,12 @@ const exporter = createExport({ panel: $('#export'), button: $('#export-btn'), g
     return commit([{ op: 'story.formats', value: list }], { label: `add the ${added.join(', ')} format${added.length > 1 ? 's' : ''}${moved}` });
   },
 });
+
+// the scored review reads the two reports on disk; a fix seeks as a gate row does
+const review = createReview({ panel: $('#review'), button: $('#review-btn'), onGo: go, getFormat: () => S.format, runGate: () => gate.runFull(), onOpen: () => { versions.close(); exporter.close(); } });
+
+// the panels share one corner: opening Versions or Export puts Review away (capture: before their own toggles run)
+for (const id of ['#versions-btn', '#export-btn']) $(id).addEventListener('click', () => review.close(), true);
 
 // versions keep the piece's files and films; a restore rewrites them on disk, so the page reads everything again
 const versions = createVersions({ panel: $('#versions'), button: $('#versions-btn'), overlay: $('#compare'), toast, getComments: () => comments.open, afterSaves: (fn) => afterSaves(fn),
@@ -637,7 +644,8 @@ function setSnap(on) {
 document.addEventListener('keydown', (e) => {
   if (!keysEl.hidden) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeKeys(); } return; }
   if (versions.compareKey(e)) return;
-  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'e') { e.preventDefault(); versions.close(); exporter.toggle(); return; }
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'e') { e.preventDefault(); versions.close(); review.close(); exporter.toggle(); return; }
+  if (e.key === 'Escape' && review.isOpen) { e.preventDefault(); review.close(); return; }
   if (e.key === 'Escape' && versions.isOpen) { e.preventDefault(); versions.close(); return; }
   if (e.key === 'Escape' && exporter.isOpen) { e.preventDefault(); exporter.close(); return; }
   if (!S.view || timeline.dragging) return;
@@ -716,6 +724,7 @@ async function setFormat(f) {
   select(null);
   reloadStage();
   comments.onFormat();
+  review.onFormat();
   await recompute();
 }
 
@@ -785,6 +794,7 @@ async function boot() {
   document.title = `${S.story.id} · studio`;
   $('#title').textContent = S.story.id;
   $('#title').title = S.piece;
+  if (S.info.format) { $('#format-name').textContent = S.info.format; $('#format-name').hidden = false; }
   if (S.readOnly) { $('#banner-text').textContent = S.readOnly; $('#banner').hidden = false; document.body.classList.add('is-readonly'); $('#snap').disabled = true; }
   formatButtons();
   if (!S.readOnly) await seedHistory();

@@ -1,0 +1,382 @@
+{
+  "name": "page-turn",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "an explainer in short lines: each word arrives as it is said, and a slow push runs through every scene",
+      "once or twice the whole page turns over into the brand's colours the other way round, and later turns back"
+    ],
+    "notLike": [
+      "a talking reel",
+      "a film that cuts on every word"
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "16x9"
+    ],
+    "lengthS": [
+      15,
+      45
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "line",
+        "list",
+        "cards",
+        "number",
+        "picture",
+        "turn",
+        "back"
+      ],
+      "count": [
+        2,
+        10
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/statement",
+      "beat": "hook",
+      "scheme": "base",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "pace": {
+        "startS": 3.5,
+        "ratio": 1,
+        "minS": 2
+      },
+      "move": "moves/push-in",
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 70,
+          "maxLines": 3,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/blur-fade",
+          "at": "after",
+          "gapS": 0.15,
+          "maxChars": 70
+        }
+      },
+      "say": "The opening line, on screen from the first frame."
+    },
+    "line": {
+      "layout": "layouts/statement",
+      "scheme": "base",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "pace": {
+        "startS": 3.5,
+        "ratio": 1,
+        "minS": 2
+      },
+      "move": "moves/push-in",
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "text/spoken",
+          "enterParams": {
+            "enter": "rise"
+          },
+          "at": "word",
+          "maxChars": 70,
+          "maxLines": 3,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/blur-fade",
+          "at": "after",
+          "gapS": 0.15,
+          "maxChars": 70
+        }
+      },
+      "say": "One line, said plainly."
+    },
+    "turn": {
+      "layout": "layouts/statement",
+      "beat": "turn",
+      "scheme": "inverse",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "pace": {
+        "startS": 3.5,
+        "ratio": 1,
+        "minS": 2
+      },
+      "move": "moves/push-in",
+      "cut": "transitions/flip",
+      "slots": {
+        "headline": {
+          "enter": "text/spoken",
+          "enterParams": {
+            "enter": "rise"
+          },
+          "at": "word",
+          "maxChars": 70,
+          "maxLines": 3,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/blur-fade",
+          "at": "after",
+          "gapS": 0.15,
+          "maxChars": 70
+        }
+      },
+      "say": "The page turns over: the line that changes the story."
+    },
+    "back": {
+      "layout": "layouts/statement",
+      "scheme": "base",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "pace": {
+        "startS": 3.5,
+        "ratio": 1,
+        "minS": 2
+      },
+      "move": "moves/push-in",
+      "cut": "transitions/flip",
+      "slots": {
+        "headline": {
+          "enter": "text/spoken",
+          "enterParams": {
+            "enter": "rise"
+          },
+          "at": "word",
+          "maxChars": 70,
+          "maxLines": 3,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/blur-fade",
+          "at": "after",
+          "gapS": 0.15,
+          "maxChars": 70
+        }
+      },
+      "say": "The page turns back."
+    },
+    "list": {
+      "layout": "layouts/list-reveal",
+      "scheme": "base",
+      "lengthS": [
+        3,
+        9
+      ],
+      "pace": {
+        "startS": 5,
+        "ratio": 1,
+        "minS": 3
+      },
+      "move": "moves/push-in",
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "start",
+          "maxChars": 40,
+          "required": true
+        },
+        "item": {
+          "enter": "entrances/rise",
+          "at": "stagger",
+          "gapS": 0.35,
+          "maxChars": 40,
+          "cue": "pop-in"
+        }
+      },
+      "say": "A short list, one point at a time."
+    },
+    "cards": {
+      "layout": "layouts/bento-3",
+      "scheme": "base",
+      "lengthS": [
+        3,
+        9
+      ],
+      "pace": {
+        "startS": 5,
+        "ratio": 1,
+        "minS": 3
+      },
+      "move": "moves/push-in",
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "start",
+          "maxChars": 40
+        },
+        "tile": {
+          "enter": "entrances/rise",
+          "at": "stagger",
+          "gapS": 0.3,
+          "maxChars": 60
+        }
+      },
+      "say": "Three cards."
+    },
+    "number": {
+      "layout": "layouts/stat-hero",
+      "scheme": "base",
+      "lengthS": [
+        1.8,
+        8
+      ],
+      "pace": {
+        "startS": 4,
+        "ratio": 1,
+        "minS": 2.5
+      },
+      "move": "moves/push-in",
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "figure": {
+          "enter": "entrances/count",
+          "at": "start",
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "after",
+          "gapS": 0.1,
+          "maxChars": 50
+        },
+        "body": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.1,
+          "maxChars": 70
+        }
+      },
+      "say": "One number, counting up."
+    },
+    "picture": {
+      "layout": "layouts/media",
+      "scheme": "base",
+      "lengthS": [
+        2,
+        8
+      ],
+      "pace": {
+        "startS": 3.5,
+        "ratio": 1,
+        "minS": 2
+      },
+      "move": "moves/push-in",
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "image": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "required": true
+        },
+        "caption": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 60
+        }
+      },
+      "say": "A picture."
+    },
+    "close": {
+      "layout": "layouts/endcard",
+      "beat": "action",
+      "scheme": "base",
+      "lengthS": [
+        2.5,
+        6
+      ],
+      "pace": {
+        "startS": 3.5,
+        "ratio": 1,
+        "minS": 2.5
+      },
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "start",
+          "maxChars": 50,
+          "required": true
+        },
+        "body": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 70
+        }
+      },
+      "say": "The closing line and what to do next."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut",
+      "transitions/flip"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 3
+    },
+    "music": {
+      "gain": -16
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

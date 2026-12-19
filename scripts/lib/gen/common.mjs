@@ -79,12 +79,18 @@ export const audioExt = (head) => (head.length >= 12 && head.toString('latin1', 
 export const isPng = (head) => head.length >= 8 && head.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
 export const isMp4 = (head) => head.length >= 12 && head.toString('latin1', 4, 8) === 'ftyp';
 
-/** `fetchFn` that refuses any host not in `hosts`: the API calls of a provider go only to its documented hosts. */
+/** `fetchFn` that refuses any host not in `hosts`: the API calls of a provider go only to its documented hosts. A redirect is never followed, so a key in a header is not carried to another address. */
 export function guarded(fetchFn, hosts) {
-  return (url, init) => {
+  return async (url, init) => {
     const host = new URL(url).hostname;
     if (!hosts.includes(host)) throw new ProviderError(`refusing to call ${host}: not one of this provider's documented hosts (${hosts.join(', ')})`);
-    return fetchFn(url, init);
+    const res = await fetchFn(url, { ...init, redirect: 'manual' });
+    if (res.status >= 300 && res.status < 400) {
+      let to = res.headers.get('location') ?? '';
+      try { to = new URL(to, url).hostname; } catch { to = 'an unreadable address'; }
+      throw new ProviderError(`${host} answered with a redirect to ${to}: not followed, so the key is not sent on`);
+    }
+    return res;
   };
 }
 

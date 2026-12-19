@@ -113,7 +113,7 @@ export async function buildDeckSprite(pieceDir, { codec = 'wav', patterns = null
     const profile = style.sound?.profile ? loadProfile(style.sound.profile, dir) : null;
     const samples = sampleMap(story, style, dir);
     const mods = await loadCueModules(cues.map((c) => c.name), patternsBase, profile, { strict: true, samples });
-    for (const n of Object.keys(samples)) if (mods[n]) for (const p of sampleProblems(samples[n])) notes.push(`sample ${samples[n].rel} (cue ${n}): ${p}`);
+    for (const n of Object.keys(samples)) if (mods[n]) for (const p of sampleProblems(samples[n], { story })) notes.push(`sample ${samples[n].rel} (cue ${n}): ${p}`);
     const missing = [...new Set(cues.map((c) => c.name))].filter((n) => !mods[n]);
     if (missing.length) throw new Error(`sound pattern(s) not found under ${join(patternsBase, 'sound')}: ${missing.join(', ')}`);
 

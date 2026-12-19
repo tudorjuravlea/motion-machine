@@ -19,6 +19,9 @@
 //   QA-PHONE     (warns) the film stays audible with little under 300 Hz, as on a phone speaker
 //   QA-QUIET     (warns) most of the film is not quiet: integrated loudness gates quiet out and cannot say so; `sound.sparse` declares it
 //   QA-FLASH     a sweep of every frame: no frame stepping away and back (warns), none more than FLASH_RATE_MAX times in a second (fails)
+//   QA-OPEN      (warns) a film made for a feed (the story names its platform) changes early: the first frame that differs from frame 0 is frame OPEN_FRAME_MAX or sooner
+//   QA-LEAD      (warns) a sounding film does not start silent: under LEAD_WARN_S of silence before the first sound
+//   QA-TAIL      (warns) a sounding film does not end silent: under TAIL_WARN_S of silence after the last sound
 //   QA-STILL     (warns) no span of STILL_WARN_S or more where nothing changes, the ending aside
 //   QA-SLIDESHOW (warns) the picture is not nearly all held frames
 //   QA-SEAM      every cut of a film: no black, duplicated or offset frame (./seams.mjs, with its evidence sheet)
@@ -42,8 +45,8 @@ import { bin, probe } from './ffmpeg.mjs';
 import { detectRate, exactFps, fractionOf, nameOfRate, sameRate } from './frame-rate.mjs';
 import { rule } from './rule.mjs';
 import { filmSeams } from './seams.mjs';
-import { flashRate, flashes, lumaSweep, slideshowShare, stillSpans } from './file-picture.mjs';
-import { SYNC_RATE, decodePcm, monoLossDb, phoneGapLu, quietShare, syncReading, tailDb } from './file-sound.mjs';
+import { firstChange, flashRate, flashes, lumaSweep, slideshowShare, stillSpans } from './file-picture.mjs';
+import { SYNC_RATE, decodePcm, leadSilenceS, monoLossDb, phoneGapLu, quietShare, syncReading, tailDb, tailSilenceS } from './file-sound.mjs';
 import { addImplicitPlays, forFormat, resolveStory, schedule as buildSchedule } from '../../runtime/kit/schedule.js';
 import { parseColor } from '../check/_lib.mjs';
 
@@ -56,6 +59,9 @@ export const MONO_MAX_LOSS_DB = 6;      // measured: a clean film loses 0.0 to 0
 export const TAIL_MAX_DB = -45;         // the last 50 ms stay under this
 export const PHONE_WARN_LU = 10;        // measured: films read -0.1 to 10.2
 export const QUIET_WARN_SHARE = 0.5;    // measured: films with a bed read 0, films of cues alone 0.65 to 0.82
+export const OPEN_FRAME_MAX = 5;        // the picture changes by this frame, or the opening reads as a held title
+export const LEAD_WARN_S = 0.3;         // silence before the first sound of a sounding film
+export const TAIL_WARN_S = 1;           // silence after the last sound of a sounding film
 export const FLASH_RATE_MAX = 3;        // flashes in any one second, a safety line
 export const STILL_WARN_S = 4;          // measured: authored films reach 3.0 to 4.5 s
 export const SLIDESHOW_WARN = 0.97;     // measured: films with motion 0.83 to 0.96, a real slideshow 0.997
@@ -359,7 +365,7 @@ export async function verifyFile(file, o = {}) {
   const add = (id, status, evidence) => rows.push(rule(id, status, evidence));
   const skipRest = (reason, ids) => { for (const id of ids) add(id, 'SKIP', { reason }); };
   const unread = (id, reason) => add(id, 'SKIP', { reason, unread: true });
-  const ALL = ['QA-DURATION', 'QA-FRAMES', 'QA-SIZE', 'QA-FPS', 'QA-COLOUR', 'QA-KEYFRAMES', 'QA-BITRATE', 'QA-AUDIO', 'QA-BLACK', 'QA-FROZEN', 'QA-FLASH', 'QA-STILL', 'QA-SLIDESHOW', 'QA-SILENCE', 'QA-LEVEL', 'QA-SYNC', 'QA-MONO', 'QA-END', 'QA-PHONE', 'QA-QUIET', 'QA-DECODE', 'QA-SEAM'];
+  const ALL = ['QA-DURATION', 'QA-FRAMES', 'QA-SIZE', 'QA-FPS', 'QA-COLOUR', 'QA-KEYFRAMES', 'QA-BITRATE', 'QA-AUDIO', 'QA-BLACK', 'QA-FROZEN', 'QA-FLASH', 'QA-OPEN', 'QA-STILL', 'QA-SLIDESHOW', 'QA-SILENCE', 'QA-LEVEL', 'QA-SYNC', 'QA-MONO', 'QA-END', 'QA-PHONE', 'QA-QUIET', 'QA-LEAD', 'QA-TAIL', 'QA-DECODE', 'QA-SEAM'];
 
   let info;
   try { info = probe(file); } catch (e) { add('QA-STREAM', 'FAIL', { reason: `the file cannot be read: ${e.message.split('\n')[0]}` }); skipRest('the file cannot be read', ALL); return finish(file, null, rows); }
@@ -457,7 +463,7 @@ export async function verifyFile(file, o = {}) {
   const sounding = story ? story.kind !== 'deck' && mixable(story, style) : null;
   const videoS = Number(video.duration ?? info.format?.duration);
   const muxed = 'mm export writes a silent placeholder track; `mm sound` muxes the mix: run `mm verify-export` after it';
-  const MIX_ROWS = ['QA-SILENCE', 'QA-LEVEL', 'QA-SYNC', 'QA-MONO', 'QA-END', 'QA-PHONE', 'QA-QUIET'];
+  const MIX_ROWS = ['QA-SILENCE', 'QA-LEVEL', 'QA-SYNC', 'QA-MONO', 'QA-END', 'QA-PHONE', 'QA-QUIET', 'QA-LEAD', 'QA-TAIL'];
   if (phase === 'export' && sounding) {
     for (const id of ['QA-AUDIO', ...MIX_ROWS]) rest(id, muxed);
   } else {
@@ -482,7 +488,7 @@ export async function verifyFile(file, o = {}) {
       else add('QA-LEVEL', bad ? 'FAIL' : 'PASS', { lufs, truePeak: peak, lra: m.lra ?? null, threshold: `${target} LUFS ±${TOLERANCE_LU}, true peak ≤ ${TRUE_PEAK_MAX} dBTP`, ...(bad ? { reason: `${lufs} LUFS and ${peak} dBTP against ${target} LUFS ±${TOLERANCE_LU} and ${TRUE_PEAK_MAX} dBTP` } : {}) });
       // the sound against the mix it was made from, then the readings of the sound alone
       let got = null;
-      try { got = decodePcm(file); } catch (e) { for (const id of ['QA-SYNC', 'QA-MONO', 'QA-END', 'QA-QUIET']) unread(id, e.message.split('\n')[0]); }
+      try { got = decodePcm(file); } catch (e) { for (const id of ['QA-SYNC', 'QA-MONO', 'QA-END', 'QA-QUIET', 'QA-LEAD', 'QA-TAIL']) unread(id, e.message.split('\n')[0]); }
       if (got) {
         const mix = dir ? join(dir, 'out', 'mix.wav') : null;
         if (!mix) rest('QA-SYNC', why ?? 'no piece given: there is no mix to compare with');
@@ -503,6 +509,9 @@ export async function verifyFile(file, o = {}) {
         add('QA-END', tail > TAIL_MAX_DB ? 'FAIL' : 'PASS', { tailDb: Math.max(tail, -120), threshold: `${TAIL_MAX_DB} dBFS in the last 50 ms`, ...(tail > TAIL_MAX_DB ? { reason: `the sound is still at ${tail} dBFS in the last 50 ms: it stops, it does not end` } : {}) });
         const share = r3(quietShare(got.L, got.R, SYNC_RATE)), declared = Boolean(style?.sound?.sparse);
         add('QA-QUIET', share > QUIET_WARN_SHARE && !declared ? 'WARN' : 'PASS', { share, threshold: QUIET_WARN_SHARE, declared, ...(share > QUIET_WARN_SHARE && !declared ? { reason: `${Math.round(share * 100)} % of the film is under -50 dB; loudness cannot see that. Add a bed, or declare sound.sparse` } : {}) });
+        const leadS = r3(leadSilenceS(got.L, got.R, SYNC_RATE, SILENCE_DB)), tailS = r3(tailSilenceS(got.L, got.R, SYNC_RATE, SILENCE_DB)), lengthS = got.n / SYNC_RATE;
+        add('QA-LEAD', leadS >= LEAD_WARN_S ? 'WARN' : 'PASS', { leadS, threshold: LEAD_WARN_S, ...(leadS >= LEAD_WARN_S ? { instant: 0, reason: `silent for ${leadS} s before the sound starts`, fix: 'Start the first sound with the picture: move the first cue or the track to the start, or trim the quiet at the head' } : {}) });
+        add('QA-TAIL', tailS >= TAIL_WARN_S ? 'WARN' : 'PASS', { tailS, threshold: TAIL_WARN_S, ...(tailS >= TAIL_WARN_S ? { instant: r3(Math.max(0, lengthS - tailS)), reason: `silent for the last ${tailS} s`, fix: 'Let the sound run to the end of the film, or cut the film where the sound stops' } : {}) });
       }
       const gap = phoneGapLu(file);
       if (gap == null) unread('QA-PHONE', 'the loudness above 300 Hz could not be measured');
@@ -535,6 +544,15 @@ export async function verifyFile(file, o = {}) {
     const sweep = lumaSweep(file), f = flashes(sweep.mean), all = [...f.single, ...f.double].sort((a, b) => a - b);
     const most = flashRate(all, rate), seconds = all.slice(0, 12).map((k) => r3(k / rate));
     add('QA-FLASH', most > FLASH_RATE_MAX ? 'FAIL' : all.length ? 'WARN' : 'PASS', { framesRead: sweep.mean.length, flashes: all.length, perSecond: most, at: seconds, threshold: `no flash; never over ${FLASH_RATE_MAX} a second`, ...(all.length ? { reason: `${all.length} frame${all.length > 1 ? 's step' : ' steps'} away and straight back, first at ${seconds[0]} s, up to ${most} a second` } : {}) });
+    // QA-OPEN: the first frame that differs from the one before it (every frame before it is frame 0)
+    if (walkthrough) rest('QA-OPEN', 'a walkthrough holds every rest on purpose');
+    else if (!story?.platform) rest('QA-OPEN', 'the story names no platform: outside a feed a held opening is a choice');
+    else {
+      const k = firstChange(sweep.pair), s = k == null ? null : r3(k / rate), early = k != null && k <= OPEN_FRAME_MAX;
+      const within = s != null && s <= 1;
+      add('QA-OPEN', early ? 'PASS' : 'WARN', { framesRead: sweep.pair.length, firstChangeFrame: k, firstChangeS: s, threshold: OPEN_FRAME_MAX,
+        ...(early ? {} : { instant: within ? s : 0, reason: within ? `the picture first changes at ${s} s (frame ${k})` : 'nothing changes in the first second', fix: 'Move the first change of the picture to the first few frames: start the first beat at 0, or cut the held start' }) });
+    }
     if (walkthrough) { rest('QA-STILL', 'a walkthrough holds every rest on purpose'); rest('QA-SLIDESHOW', 'a walkthrough holds every rest on purpose'); } else {
       const longest = stillSpans(sweep.pair, rate)[0] ?? null, still = longest?.seconds ?? 0;
       add('QA-STILL', still >= STILL_WARN_S ? 'WARN' : 'PASS', { framesRead: sweep.pair.length, measured: r3(still), threshold: STILL_WARN_S, ...(still >= STILL_WARN_S ? { instant: r3(longest.start), reason: `nothing changes for ${r3(still)} s from ${r3(longest.start)} s` } : {}) });

@@ -65,3 +65,9 @@ export function slideshowShare(pair) {
   for (let k = 1; k <= n; k++) if (pair[k] < SLIDESHOW_PAIR) low++;
   return low / n;
 }
+
+/** The first frame that differs from the one before it (as QA-STILL reads a change), or null when no frame does. */
+export function firstChange(pair) {
+  for (let k = 1; k < pair.length; k++) if (pair[k] >= STILL_PAIR) return k;
+  return null;
+}

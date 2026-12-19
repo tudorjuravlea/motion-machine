@@ -3,7 +3,7 @@
 // repeat exactly every cycle, and a ground with no block reads its defaults.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BLOOM_FROM, GROUND_DEFAULTS, GROUND_KINDS, bloomScale, firstBeatWindow, gridOffset, groundSpec, heldTime, isAnimated, phaseOf, scanTop } from '../../runtime/kit/ground.js';
+import { BLOB_DEFAULTS, BLOOM_FROM, DRIFT_REACH, blobOffset, GROUND_DEFAULTS, GROUND_KINDS, bloomScale, firstBeatWindow, gridOffset, groundSpec, heldTime, isAnimated, phaseOf, scanTop } from '../../runtime/kit/ground.js';
 import { ease } from '../../runtime/kit/ease.js';
 
 const style = { motion: { easings: { enter: 'cubic-bezier(0.16, 1, 0.3, 1)', exit: 'ease-in', move: 'ease-in-out' } } };
@@ -84,4 +84,40 @@ test('a ground reads its kind\'s defaults for any block the brand left out; the 
   assert.deepEqual(gp.grid.scan, GROUND_DEFAULTS.scan);
   assert.equal(groundSpec({ kind: 'graph-paper' }).grid.scan, undefined, 'the scan band is optional');
   assert.equal(groundSpec({ kind: 'graph-paper' }).grid.cycle, GROUND_DEFAULTS.grid.cycle);
+});
+
+const BLOBS = [{ color: '#2a9d8f', x: 0, y: 0, w: 0.5, h: 0.5, alpha: 0.8 }];
+
+test('a blobs ground with no drift is the ground as it was: no new field, not animated', () => {
+  assert.deepEqual(BLOB_DEFAULTS, { drift: 0, periodS: 12 });
+  const still = groundSpec({ blobs: BLOBS, blur: 0.1 });
+  assert.equal('drift' in still, false); assert.equal('periodS' in still, false);
+  assert.equal(isAnimated(still), false);
+  assert.equal(isAnimated(groundSpec({ blobs: BLOBS, blur: 0.1, drift: 0 })), false);
+});
+
+test('drift moves the blobs on closed paths: the authored picture at 0 and at every whole lap, a different place between', () => {
+  const spec = groundSpec({ blobs: BLOBS, blur: 0.1, drift: 0.5, periodS: 10 });
+  assert.equal(spec.drift, 0.5); assert.equal(spec.periodS, 10); assert.ok(isAnimated(spec));
+  const W = 1000;
+  for (const i of [0, 1, 2]) {
+    const at0 = blobOffset(0, i, spec, W);
+    assert.deepEqual([at0.x + 0, at0.y + 0], [0, 0], 'the authored place at t = 0');
+    for (const lap of [10, 20, 100]) { const o = blobOffset(lap, i, spec, W); assert.ok(Math.abs(o.x) < 1e-9 && Math.abs(o.y) < 1e-9, `lap ${lap}`); }
+    const mid = blobOffset(5, i, spec, W);
+    assert.ok(Math.hypot(mid.x, mid.y) > 0.5 * spec.drift * DRIFT_REACH * W, 'half a lap away it is far from its place');
+    assert.ok(Math.hypot(mid.x, mid.y) <= 2 * spec.drift * DRIFT_REACH * W + 1e-9, 'and never farther than the circle\'s width');
+  }
+  assert.notDeepEqual(blobOffset(3, 0, spec, W), blobOffset(3, 1, spec, W), 'each blob goes its own way round');
+  assert.deepEqual(blobOffset(3.3, 0, spec, W), blobOffset(3.3, 0, spec, W), 'pure');
+  const back = blobOffset(-7, 0, spec, W), fwd = blobOffset(3, 0, spec, W);
+  assert.ok(Math.abs(back.x - fwd.x) < 1e-9 && Math.abs(back.y - fwd.y) < 1e-9, 'a negative t is the same lap');
+});
+
+test('drift and periodS are held to their ranges', () => {
+  assert.equal(groundSpec({ blobs: BLOBS, blur: 0.1, drift: 4 }).drift, 1);
+  assert.equal(groundSpec({ blobs: BLOBS, blur: 0.1, drift: 0.3, periodS: 0.2 }).periodS, 1);
+  assert.equal(groundSpec({ blobs: BLOBS, blur: 0.1, drift: 0.3, periodS: 0 }).periodS, 12, 'no period: the default');
+  assert.equal(groundSpec({ blobs: BLOBS, blur: 0.1, drift: 0.3, periodS: 9999 }).periodS, 120);
+  assert.equal(groundSpec({ blobs: BLOBS, blur: 0.1, drift: 0.3 }).periodS, 12);
 });

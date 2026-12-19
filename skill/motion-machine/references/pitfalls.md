@@ -245,3 +245,7 @@ goes in the handover with its numbers, never under a looser `--tolerance`. Times
 each film's first frame and nothing is slid or rescaled, so a film of another length, or one with
 an added opening, differs on every row after it: compare the part that was remade, cut to the same
 start. A stagger finer than 0.15 s, how far things travel and the kind of ease are not compared.
+
+W-FORMAT warns that a piece has drifted from its `format.json` (a scene whose part, layout, cut, length, entrances or captions differ from what the format asks, cuts off the beat, too many cues). It names the scene and what the format asks: bring the scene back, or edit or remove `format.json` when the piece leaves the format on purpose (`references/formats.md`).
+
+W-ARC reads a film whose scenes name their `beat` against the story map for its length: beats out of order, the first scene not the hook, the payoff after 85 % of the film, a hook that runs on, a call to action on screen with the last scene not the action. W-OPEN-LINE warns when the voice's first sentence has more than 10 words or its first word starts after 1 s, and W-RATE when the voice speaks outside 2 to 4 words a second. All three only advise, and the windows are a working model, not measured data: reorder the scenes or cut the first line, or keep the film as it is on purpose (`references/story.md`, `mm story map`).

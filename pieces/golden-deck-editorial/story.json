@@ -14,7 +14,7 @@
     },
     {
       "id": "f2",
-      "text": "The gate checks 69 rules: 14 errors and 55 warnings.",
+      "text": "The gate checks 73 rules: 14 errors and 59 warnings.",
       "source": "SPEC §7"
     },
     {
@@ -194,7 +194,7 @@
           "step": 1,
           "slot": "figure",
           "fx": "style:figure",
-          "value": 69, "text": "69 rules",
+          "value": 73, "text": "73 rules",
           "fact": "f2",
           "params": {
             "suffix": " rules"

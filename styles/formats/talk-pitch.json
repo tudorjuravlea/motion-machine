@@ -1,0 +1,257 @@
+{
+  "name": "talk-pitch",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a sales script said to camera, laid out wide and tall: the presenter in a column beside the points in a wide film, in a strip below them in a tall one",
+      "the same scenes and voice in both shapes, neither cropped from the other; captions on the spoken words"
+    ],
+    "notLike": [
+      "a talking reel with one headline over the picture",
+      "a sales film with no presenter"
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "16x9",
+      "9x16"
+    ],
+    "lengthS": [
+      20,
+      240
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "point",
+        "chips",
+        "steps",
+        "price"
+      ],
+      "count": [
+        2,
+        40
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-full",
+      "frame": "hero",
+      "beat": "hook",
+      "lengthS": [
+        2,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 48,
+          "required": true
+        }
+      },
+      "say": "The hook on its plate over the presenter, on screen from the first frame."
+    },
+    "point": {
+      "layout": "layouts/talking-pitch",
+      "frame": {
+        "16x9": "side",
+        "9x16": "bottom"
+      },
+      "lengthS": [
+        2,
+        10
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "word",
+          "maxChars": 48,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "maxChars": 70
+        }
+      },
+      "say": "One claim in the column, landing on the word."
+    },
+    "chips": {
+      "layout": "layouts/talking-pitch",
+      "frame": {
+        "16x9": "side",
+        "9x16": "bottom"
+      },
+      "lengthS": [
+        2,
+        10
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "word",
+          "maxChars": 48,
+          "required": true
+        },
+        "item": {
+          "enter": "entrances/pop",
+          "at": "stagger",
+          "gapS": 0.25,
+          "maxChars": 30,
+          "cue": "pop-in"
+        }
+      },
+      "say": "Up to four short items, each with a tick or a cross."
+    },
+    "steps": {
+      "layout": "layouts/talking-pitch",
+      "frame": {
+        "16x9": "side",
+        "9x16": "bottom"
+      },
+      "lengthS": [
+        2,
+        10
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "word",
+          "maxChars": 48,
+          "required": true
+        },
+        "item": {
+          "enter": "entrances/rise",
+          "at": "stagger",
+          "gapS": 0.4,
+          "maxChars": 30
+        }
+      },
+      "say": "The steps, in order."
+    },
+    "price": {
+      "layout": "layouts/talking-pitch",
+      "frame": {
+        "16x9": "side",
+        "9x16": "bottom"
+      },
+      "beat": "payoff",
+      "lengthS": [
+        2,
+        10
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "figure": {
+          "enter": "entrances/count",
+          "at": "start",
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.1,
+          "maxChars": 48
+        },
+        "body": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.1,
+          "maxChars": 70
+        }
+      },
+      "say": "The price, exactly as the offer states it."
+    },
+    "ask": {
+      "layout": "layouts/talking-pitch",
+      "frame": {
+        "16x9": "side",
+        "9x16": "bottom"
+      },
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        10
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "word",
+          "maxChars": 40,
+          "required": true
+        },
+        "call": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 40
+        }
+      },
+      "say": "One action. The film ends on it."
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut",
+      "transitions/crossfade"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "free",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 3
+    },
+    "music": {
+      "gain": -16
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

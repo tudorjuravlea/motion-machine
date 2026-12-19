@@ -9,7 +9,7 @@ receives, where a story's params end up, and every function the kit modules expo
 - [What each pattern kind receives](#what-each-pattern-kind-receives) · [Units of travel](#units-of-travel) · [Param routing](#param-routing) · [Cascades](#cascades-data-each--paramseach)
 - [Fragments](#fragments-patternhtml-for-text-data-and-devices) · [Assets](#assets) · [Overlays](#overlays) · [Sound cues](#sound-cues) · [Schedule output](#schedule-output) · [Warnings](#warnings)
 - [Screen actions](#screen-actions) · [3D devices](#3d-devices) · [Footage](#footage)
-- [Module reference](#module-reference): `kit.js` · `params.js` · `schedule.js` · `springs.js` · `ease.js` · `curve.js` · `stagger.js` · `inertia.js` · `component.js` · `maths.js` · `random.js` · `seeded.js` · `fit.js` · `count.js` · `room.js` · `glyphs.js` · `rough.js` · `points.js` · `emit.js` · `bounce.js` · `trail.js` · `screen.js` · `cursor.js` · `camera.js` · `demoframe.js` · `footage.js` · `captions.js` · `press.js` · `speaker.js` · `speaker-layer.js` · `device3d.js` · `look3d.js` · `dof3d.js` · `floor3d.js` · `hairline.js` · `drawn.js` · `synth.js` · `modes.js` · `aim.js` · `rig.js` · `diagram.js` · `pathkit.js` · `morph.js` · `dash.js` · `projection.js` · `ground.js` · `surface.js` · `finish.js` · `lens.js` · `split.js` · `scramble.js` · `code.js`
+- [Module reference](#module-reference): `kit.js` · `params.js` · `schedule.js` · `springs.js` · `ease.js` · `curve.js` · `stagger.js` · `inertia.js` · `component.js` · `maths.js` · `random.js` · `seeded.js` · `fit.js` · `count.js` · `room.js` · `glyphs.js` · `rough.js` · `points.js` · `emit.js` · `bounce.js` · `trail.js` · `screen.js` · `cursor.js` · `camera.js` · `demoframe.js` · `footage.js` · `scheme.js` · `captions.js` · `press.js` · `speaker.js` · `speaker-layer.js` · `device3d.js` · `look3d.js` · `dof3d.js` · `floor3d.js` · `hairline.js` · `drawn.js` · `synth.js` · `modes.js` · `aim.js` · `rig.js` · `diagram.js` · `pathkit.js` · `morph.js` · `dash.js` · `projection.js` · `ground.js` · `surface.js` · `finish.js` · `lens.js` · `split.js` · `scramble.js` · `code.js`
 
 ## Mount and seek
 
@@ -64,7 +64,7 @@ bento-3, stat-hero, list-reveal, quote) set theirs at h1.
 
 | `kind` | Draws | Moves |
 |---|---|---|
-| `blobs` (default) | blurred blobs in the brand's own colours, and a faint mark | never |
+| `blobs` (default) | blurred blobs in the brand's own colours, and a faint mark | never, unless `drift` is above 0: each blob then goes round a closed path (a circle of `drift` x 12 % of the frame's width through its own place) once per `periodS` seconds (12), a function of the film clock, so the picture at 0 s and at every whole lap is the authored one; a deck draws it still |
 | `bloom` | a radial light rising from the bottom centre (`bloom`: `role`, `width`, `height` as shares of the frame, `strength`), with an optional faint dot grid (`dots`) | on each scene it scales 0.9 to 1 with the style's enter ease over the scene's first beat (at least one `standard` duration); a deck draws it full size |
 | `graph-paper` | a fine and a heavy grid (`grid`: `role`, `spacing`, `every`, `weight`, `strength`) and an optional scan band (`grid.scan`) | the grid drifts out and back and the band sweeps once per `grid.cycle` seconds, exactly: the frame at `t` is the frame at `t + cycle`; a style animating on twos or threes steps it on that grid; a deck draws it still |
 | `dots` | the dot grid alone (`dots`: `role`, `spacing`, `size`, `strength`) | never |
@@ -170,6 +170,7 @@ Common fields, on every call:
 - `ctx.footage` (only when the story has footage, in a film): `{ t, fps, duration, clip, clipAt, words }`:
   the film second, the edit's frame rate and length, the index of the picture clip showing now,
   `clipAt(t)` for any instant, and the supplied words on the output clock (`[{ text, at, end }]`).
+- `ctx.voice` and `ctx.span` (only when a pattern of the piece exports `words: true`, a film with no footage words): `ctx.voice` is `{ t, words }`, the words of the voice (`<audio.track>.words.json` beside the track, a list of `{ text, start, end }` or `{ words }`) on the film clock; `ctx.span` is `[start, end]`, the seconds the pattern's scene lasts. `text/spoken` reads them with `ctx.footage.words`.
 - `ctx.spring(t, role)`: the style's spring `role` (`ui`, `type`, `heavy`, …, or `{k, c, m}`) at
   `t` **seconds**. Seconds first, role second, matching the kit's exported `spring(t, params)`. To
   drive it from your own progress, map it onto the settle time: `ctx.spring(x * ctx.spring.settle('type'), 'type')`.
@@ -276,7 +277,7 @@ as `--mm-asset-ratio` (width / height, four decimals), before the mount snapshot
 frame a picture at its own shape (`layouts/media`).
 
 Where a picture goes: `layouts/media` (its `image` slot), the screen of `devices/phone`,
-`browser` and `laptop` (a nested `data-slot="asset"` `<img>`), and each `layouts/bento-3` tile. Each
+`browser` and `laptop` (a nested `data-slot="asset"` `<img>`), and each `layouts/bento-3` tile. A prepared film (a folder asset) plays full frame in the `film` slot of `layouts/media`, drawn by the screen layer like a device's screen. Each
 is an `<img data-media>` leaf, so the gate's pixel rules mask it. A slot that holds a picture and
 text keeps its text in a `[data-text]` child: the kit writes a beat's `text` there instead of over
 the slot (a bento tile's label). `moves/push-in`, `ken-burns` and `pan` with `moveParams:
@@ -458,12 +459,12 @@ follows:
 
 `story.footage: { asset: "assets/<n>/" }` (film only) names a folder holding a frame sequence (`mm
 media prep`) and its edit (`mm footage cut`). The edit's output clock is the film's clock: at `t`
-every `<img data-footage>` a layout carries (`layouts/talking-full`) shows the source frame the
+every `<img data-footage>` a layout carries (`layouts/talking-full`, `layouts/talking-pitch`) shows the source frame the
 edit's picture clips map `t` to, held at either end, and the decode is awaited inside `settle()`.
 The footage runs on across scene cuts and transitions. The picture sits in the layout root, not in
 a slot, so a seek's restore never touches it; only scenes that are visible are painted. The cut
 voice goes in `audio.track` (`assets/<n>/voice.wav`). `moves/punch` scales the footage alone on
-every other clip of a scene, and `text/caption-karaoke` with `mode: words` times its groups to the
+every other clip of a scene (`count: film` counts the clips from the film's start instead, so scenes either side of a graphic keep alternating), and `text/caption-karaoke` with `mode: words` times its groups to the
 edit's words; both read `ctx.footage`. `ctx.footage` carries the recording's size (`w`, `h`), so
 `moves/punch` maps its anchor through the footage's cover fit and the anchor holds in every format.
 
@@ -679,7 +680,7 @@ function returns `null` without a laid-out DOM; the caller then applies no bound
 Pure functions of a glyph's binary mask (one cell per letter, drawn at `EM` pixels per em, origin on the
 baseline at `(ox, oy)`); no DOM. A pattern rasterises the letter itself (it declares `canvasText: true`)
 and reads it here. Anchors are in em from the glyph origin, so a reflow roots them at the same places.
-Imported by `text/garden` and `transitions/flood`.
+Imported by `text/garden` and `transitions/flood`; the kit also draws `layouts/list-reveal`'s marks with `MARKS` and `markSvg`.
 
 | Name | Signature | Returns | Note |
 |---|---|---|---|
@@ -687,6 +688,8 @@ Imported by `text/garden` and `transitions/flood`.
 | `INSET` | 0.02 | em | how far inside the ink an anchor sits |
 | `maskOf` | `maskOf(rgba, w, h, threshold = 128)` | `Uint8Array` | 1 where alpha reaches the threshold |
 | `distanceField` | `distanceField(mask, w, h)` | `Float32Array` | signed px to the ink edge, negative inside (chamfer 3-4) |
+| `MARKS` | `{ tick, cross }` | object | the path of each hand-drawn mark, in a 24-unit box |
+| `markSvg` | `markSvg(kind)` | string | the SVG of a mark (`class="mm-mark mm-mark--<kind>"`, `data-chrome`, the path `pathLength="1"`, for the kit to draw by dash offset); empty for a kind that is not in `MARKS` |
 | `skeleton` | `skeleton(mask, w, h)` | `Uint8Array` | Zhang–Suen thinning |
 | `terminals` | `terminals(skel, w, h, reach = 6)` | `[{ x, y, dx, dy }]` | stroke ends with their outward direction |
 | `analyse` | `analyse({ mask, w, h, ox, oy })` | `{ sdf, skel, terminals, outline, area, box, … }` | the field, the skeleton with spurs pruned, outline normals, ink area in em² |
@@ -866,6 +869,9 @@ The pure half runs in Node; the DOM half points the layout's footage pictures at
 | `matteFile` | `matteFile(base, i)` | path | a source frame's matte, `matte/f{i+1}.png` (`mm footage matte`) |
 | `matteAspect` | `matteAspect(fit, position)` | string | the SVG `preserveAspectRatio` that lays a matte over a picture drawn with that object-fit and object-position |
 | `faceOfClip` | `faceOfClip(f, k)` | `[x0, y0, x1, y1] \| null` | the face of picture clip `k`: the median of its source frames' head boxes (shares of the recording, `face.json`), steady in a shot and different at a cut |
+| `foldWord` | `foldWord(text)` | string | a word as it is matched: no accents, lower case, letters and digits only |
+| `spokenTimes` | `spokenTimes(text, words, [from, to], first = from)` | seconds per word | the second each word of `text` is said: the phrase found whole among the words that start in the span, else each word in order within six words of the last; a word not found takes the one before it, the first takes `first` |
+| `loadVoiceWords` | `async loadVoiceWords(story, warnings)` | `[{ text, at, end }]` | the words of `audio.track`'s file (`<name>.words.json`, a bare list or `{ words }`); `[]` with a `warnings` entry when it cannot be read |
 | `footageCtx` | `footageCtx(f, t)` | `{ t, fps, duration, clip, clipAt, words }` | what a pattern reads as `ctx.footage` |
 | `mountFootage` | `async mountFootage(story, { stage, duration, kind }, warnings)` | `{ base, meta, edit, els } \| null` | reads `media.json` and `edit.json` of `story.footage.asset` and finds every `img[data-footage]` (and masks each `data-footage-matte` one with its matte); `null`, with a `footage: ` warning, when something is wrong |
 | `paintFootage` | `paintFootage(f, t, track, warn)` | nothing | points every footage picture in a visible scene at the frame for `t`; `track` registers each decode for `settle()`, `warn(src)` names one that failed |
@@ -914,12 +920,13 @@ scene's start is computed, never remembered), the drift, the face box and the mo
 
 | Name | Signature | Returns | Note |
 |---|---|---|---|
-| `MODES`, `SIDES`, `CORNERS` | | arrays | `hero`, `side`, `inset`, `bottom`, `hidden`; `left`, `right`; `tl`, `tr`, `bl`, `br` |
-| `LEAD_S`, `MOVE_S`, `DRIFT_PERIOD_S`, `FACE_PAD`, `INSET_ASPECT` | | numbers | 0.15 s before the scene; the move's length when the style has no `standard` duration; one breath of the drift; 12 % pad on the face box; a card's height over its width |
-| `KNOBS` | | object | the brand's defaults: `frame`, `panelFrame`, `side`, `corner`, `sideSize`, `insetSize`, `bottomSize`, `drift`, `face` |
+| `MODES`, `SIDES`, `CORNERS` | | arrays | `hero`, `side`, `inset`, `bottom`, `band`, `hidden`; `left`, `right`; `tl`, `tr`, `bl`, `br` |
+| `LEAD_S`, `MOVE_S`, `DRIFT_PERIOD_S`, `FACE_PAD`, `INSET_ASPECT`, `BAND_MAX` | | numbers | 0.15 s before the scene; the move's length when the style has no `standard` duration; one breath of the drift; 12 % pad on the face box; a card's height over its width; the tallest a band's default box may be, as a share of the frame's height (0.6) |
+| `KNOBS` | | object | the brand's defaults: `frame`, `panelFrame`, `side`, `corner`, `sideSize`, `insetSize`, `bottomSize`, `bandSize`, `drift`, `face` |
+| `LAYOUT_KNOBS` | | object | what a layout starts with in place of `KNOBS` (the brand's values still win): `talking-pitch` is `side: right`, `sideSize: 0.4`, `bottomSize: 0.62` |
 | `FACE_DEFAULT` | | object | the default face box as shares of the speaker's box, by format |
 | `parseFace` | `parseFace(s)` | `[x, y, w, h] \| null` | a brand's `face` knob |
-| `resolveFrame` | `resolveFrame(raw, knobs, hasPanel)` | `{ mode, side, corner, sideSize, insetSize, bottomSize, drift, bad }` | a scene's `frame` over the brand's knobs |
+| `resolveFrame` | `resolveFrame(raw, knobs, hasPanel)` | `{ mode, side, corner, sideSize, insetSize, bottomSize, bandSize, drift, bad }` | a scene's `frame` over the brand's knobs (`bandSize` is the band's share of the height, `null` outside `band`, 0 for the recording's own shape) |
 | `modeBox` | `modeBox(frame, { W, H, safe, hero })` | `{ x, y, w, h, o }` | the speaker's box for a mode (`o` = opacity; hidden is 0) |
 | `panelBox` | `panelBox(frame, { W, H, safe })` | `{ x, y, w, h }` | the region the panel slot fills |
 | `poseAt` | `poseAt(keys, t, { W, H, safe, hero, ease, dur, lead })` | `{ x, y, w, h, o }` | the pose at `t` over `keys = [{ at, frame }]`; a move still running when the next starts hands its pose over |
@@ -1197,9 +1204,12 @@ parts on every seek.
 | `GROUND_ROLES` | `['canvas', …, 'accentInk']` | string[] | the palette roles a ground may be drawn in |
 | `GROUND_KINDS` | `['blobs', 'bloom', 'graph-paper', 'dots']` | string[] | |
 | `GROUND_DEFAULTS` | `{ bloom, dots, grid, scan }` | object | every param a newer kind reads, with its default |
+| `BLOB_DEFAULTS` | `{ drift: 0, periodS: 12 }` | object | the blobs' drift (0 to 1, 0 is still) and the seconds of one lap |
+| `DRIFT_REACH` | `0.12` | number | the radius of a blob's path at `drift` 1, as a share of the frame's width |
 | `BLOOM_FROM` | `0.9` | number | the bloom's scale at the start of its scene |
 | `groundSpec` | `groundSpec(ground)` | `{ kind, mark, … }` | the brand's ground with the kind's blocks filled from the defaults (a missing block reads them; the old blobs ground is `blobs`) |
-| `isAnimated` | `isAnimated(spec)` | boolean | true for a bloom and a graph-paper |
+| `isAnimated` | `isAnimated(spec)` | boolean | true for a bloom, a graph-paper and a blobs ground with `drift` above 0 |
+| `blobOffset` | `blobOffset(t, i, { drift, periodS }, frameW)` | `{ x, y }` px | where blob `i` is moved from its place at `t`: a circle through the origin, so `t = 0` and every whole lap are the authored picture |
 | `firstBeatWindow` | `firstBeatWindow(beats, sceneStart, floorS)` | seconds | the bloom's rise: from the scene's start to the end of its first beat's arrival, at least `floorS` |
 | `bloomScale` | `bloomScale(u, windowS, enter)` | 0.9 to 1 | the bloom's scale `u` seconds into its scene, through the enter ease `enter(p)` |
 | `phaseOf` | `phaseOf(t, cycle)` | 0 up to 1 | where `t` falls in the cycle; exact, negative `t` included |
@@ -1380,3 +1390,22 @@ Pure. The model behind `text/code`: code on a character grid, edited by steps, d
 | `stepTimes` | `stepTimes(model, d, { intro, morph })` | `[{ start, len }]` | when each step runs in the beat's `d` seconds |
 | `frameAt` | `frameAt(model, u, times, { ease, intro })` | `{ cells, call, calls, rows, cols }` | the ink at second `u`: cells `{ text, role, row, col, alpha }` (a token that stays slides, an old token fades out over the first 0.4 of the morph, a new one in over the last 0.4, what a select leaves out is drawn at 0.2) and the call-out showing |
 | `tintOf` | `tintOf(spec)` | css or `null` | a role spec (`accent`, `muted/70`) as a `--c-*` variable or a tint of one; anything but `ink`, `muted`, `accent`, `line` is `null` |
+
+### `zones.js`: the bands a platform draws over a vertical film
+
+| Name | Signature | Returns | Note |
+|---|---|---|---|
+| `BANDS` | `BANDS[platform]` | `{ top, bottom, left, right, column? }` | pixels on a 1080 by 1920 frame, for reels, tiktok, shorts, stories, linkedin and all; `column` is a box on the right edge, `w` wide, from `fromY` down. Provisional: the platforms' guides disagree and change |
+| `captionClear` | `captionClear(platform, frame)` | `{ bottom, side }` \| null | what a caption low in a `frame` (`{ w, h }`) must clear, in frame pixels; `side` is the widest of the left band, the right band and the button column; null for a platform with no bands. The kit writes it as `--mm-zone-bottom` and `--mm-zone-side` on a 9x16 film that names its platform |
+
+A vertical film that names its app also gets `--mm-zone-top` on the page: the height of the app's top band in frame pixels (`BANDS[platform].top` scaled), for a layout that keeps its first line below it (`layouts/talking-pitch`).
+
+### `scheme.js`: a scene's own ground
+
+| Name | Signature | Returns | Note |
+|---|---|---|---|
+| `SCHEMES` | `SCHEMES` | `['base','inverse','light','dark']` | the names a scene's `scheme` takes (SPEC §4) |
+| `SWAP` | `SWAP` | `{ canvas: 'ink', ink: 'canvas', muted: 'surface', surface: 'muted', line: 'muted' }` | which role each role is drawn as on an inverse scene; the same swap `transitions/re-ink` makes |
+| `luminance` | `luminance(hex)` | number 0 to 1 | the WCAG relative luminance of a `#rrggbb` colour; `setVariables` uses it to find the accent's text colour |
+| `resolveScheme` | `resolveScheme(name, color)` | `'base'` \| `'inverse'` | `undefined` and `base` are `base`; `inverse` is `inverse`; `light` and `dark` are `base` when the style's canvas already is that, else `inverse`; any other name throws a `RangeError` |
+| `schemeProps` | `schemeProps(read)` | `{ '--mm-color-canvas': …, … }` | the custom properties an inverse scene's root takes, from `read(name)` (the root's value of a property): the swapped roles, and `--mm-color-surfaceInk`, `--mm-accent-text` and `--mm-surface-muted` again, each mapped back to the role it equals |

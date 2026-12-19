@@ -11,6 +11,7 @@
 <header class="topbar">
   <div class="tb-group tb-piece">
     <h1 id="title" class="title">studio</h1>
+    <span id="format-name" class="fmt-name" title="The format this piece was made in (format.json)" hidden></span>
     <div id="formats" class="seg" role="group" aria-label="Format"></div>
   </div>
   <div class="tb-group tb-tools">
@@ -21,6 +22,10 @@
     <button id="copy" class="btn" type="button" title="Copy the piece, format, time, selection and live verdicts as JSON for an agent">Copy<span class="long"> for agent</span></button>
     <button id="comment-btn" class="btn" type="button" aria-pressed="false" title="Comment on the film at this instant, and draw on the frame (C)">Comment</button>
     <button id="keys-btn" class="icon-btn" type="button" aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)" aria-haspopup="dialog">?</button>
+    <div class="menu-anchor">
+      <button id="review-btn" class="btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="review" title="The scored review: what is ready, what to fix first, and what no check can say">Review</button>
+      <section id="review" class="export-panel review-panel" role="dialog" aria-modal="false" aria-labelledby="review-h" hidden></section>
+    </div>
     <div class="menu-anchor">
       <button id="versions-btn" class="btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="versions" title="Save this piece as a version, watch or restore an earlier one, compare two">Versions</button>
       <section id="versions" class="export-panel versions-panel" role="dialog" aria-modal="false" aria-labelledby="versions-h" hidden></section>

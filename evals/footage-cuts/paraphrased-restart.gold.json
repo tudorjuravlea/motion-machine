@@ -13,7 +13,18 @@
       "note": "the pause before the second take"
     }
   ],
-  "optionalCut": [],
+  "optionalCut": [
+    {
+      "start": 0,
+      "end": 0.78,
+      "note": "the quiet before the first word"
+    },
+    {
+      "start": 6.64,
+      "end": 10,
+      "note": "the quiet after the last word"
+    }
+  ],
   "mustKeep": [
     {
       "start": 4,

@@ -3,7 +3,8 @@
 // A talking-head recording, prepared first with `mm media prep <video> --name <n>` (its frames), becomes
 // an edit beside those frames: <piece>/assets/<n>/edit.json (the picture clips in whole frames, the
 // cuts, the measured levels, words on the output clock when a word list is supplied) and voice.wav
-// (the cut voice, 48 kHz mono, one static gain toward the piece's loudness). Cuts are placed by
+// (the cut voice, 48 kHz mono, one static gain toward the piece's loudness) and, when words were supplied, voice.words.json (the words on the
+// output clock as [{ text, start, end }]: the voice's own words file, so W-VOICE-END, W-ANCHOR and `mm sound` read it as a voice). Cuts are placed by
 // measurement only (scripts/lib/footage.mjs); there is no transcriber, so words, when wanted, come from
 // the user as JSON: [{ text, start, end }] in seconds of the sound (as a transcriber of the file
 // counts them, from its first sound sample), { words: [...] }, or the output of an
@@ -135,6 +136,10 @@ export async function cut({ file, name, piece = '.', words: wordsFile = null, ma
   };
   writeFileSync(join(dir, 'voice.wav'), wav16(voice, RATE));
   writeFileSync(join(dir, 'edit.json'), `${JSON.stringify(edit, null, 2)}\n`);
+  // the words of the cut voice, beside it in the bare shape every reader of `<track>.words.json` takes, so the voice is a voice to the gate and the mix alike
+  const voiceWords = join(dir, 'voice.words.json');
+  if (plan.words) writeFileSync(voiceWords, `${JSON.stringify(plan.words.map((w) => ({ text: w.text, start: w.at, end: w.end })), null, 2)}\n`);
+  else rmSync(voiceWords, { force: true });   // a cut with no words must not leave an earlier cut's words beside it
   for (const f of readdirSync(dir)) if (/^seams(-\d+)?\.png$/.test(f)) rmSync(join(dir, f));   // a sheet of an earlier edit
   const seams = await footageSeams(dir, edit, { sheetBase: join(dir, 'seams') });
   writeFileSync(join(dir, 'seams.json'), `${JSON.stringify({ version: 1, joins: seams.seams, issues: seams.issues, sheets: seams.sheets.map((f) => basename(f)) }, null, 2)}\n`);
@@ -154,7 +159,7 @@ export async function main(argv) {
     for (const s of edit.settings.scenes?.snapped ?? []) console.log(`scene: the join at source ${s.at} s moved its ${s.edge} from ${s.from} s to ${s.to} s, onto a scene change`);
     for (const s of edit.settings.scenes?.held ?? []) console.log(`scene: the join at source ${s.at} s keeps its ${s.edge}: a scene change at ${s.scene} s falls inside "${s.word}"`);
     for (const s of edit.onSound) console.log(`listen: the cut at ${s.at} s leaves its quiet on the ${s.side} side (source ${s.source} s)`);
-    console.log(`wrote edit.json and voice.wav to ${dir}`);
+    console.log(`wrote edit.json and voice.wav${edit.words ? ' and voice.words.json' : ''} to ${dir}`);
     if (seams.seams.length) console.log(`seams: ${seams.seams.length} join${seams.seams.length === 1 ? '' : 's'} drawn in ${seams.sheets.map((f) => basename(f)).join(', ')} beside the edit`);
     for (const i of seams.issues) console.error(`seam: join ${i.clip - 1}-${i.clip} at ${i.at} s: ${i.reason}`);
     return seams.issues.length ? 1 : 0;

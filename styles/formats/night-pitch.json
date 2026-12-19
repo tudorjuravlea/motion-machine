@@ -1,0 +1,353 @@
+{
+  "name": "night-pitch",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a sales film in dark scenes of two to eight seconds: the problem, why it lasts, what changes, what you get, the price, one action",
+      "headlines land on the voice; scenes dissolve through blur; the ground is never quite still"
+    ],
+    "notLike": [
+      "a light explainer",
+      "a talking reel"
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "16x9",
+      "9x16"
+    ],
+    "lengthS": [
+      20,
+      240
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "headline",
+        "cards",
+        "chips",
+        "price",
+        "steps",
+        "quote",
+        "picture"
+      ],
+      "count": [
+        2,
+        40
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/statement",
+      "beat": "hook",
+      "scheme": "dark",
+      "lengthS": [
+        2,
+        8
+      ],
+      "move": "moves/idle-breathe",
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/punch",
+          "enterParams": {
+            "from": 1.5,
+            "blur": 12
+          },
+          "at": "start",
+          "instant": true,
+          "maxChars": 60,
+          "maxLines": 3,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/blur-fade",
+          "at": "after",
+          "gapS": 0.15,
+          "maxChars": 70
+        }
+      },
+      "say": "The problem in the viewer's words, on screen from the first frame."
+    },
+    "headline": {
+      "layout": "layouts/statement",
+      "scheme": "dark",
+      "lengthS": [
+        2,
+        8
+      ],
+      "move": "moves/idle-breathe",
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/punch",
+          "enterParams": {
+            "from": 1.5,
+            "blur": 12
+          },
+          "at": "word",
+          "maxChars": 60,
+          "maxLines": 3,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/blur-fade",
+          "at": "after",
+          "gapS": 0.15,
+          "maxChars": 70
+        }
+      },
+      "say": "A headline that lands on the voice."
+    },
+    "cards": {
+      "layout": "layouts/bento-3",
+      "scheme": "dark",
+      "lengthS": [
+        2,
+        8
+      ],
+      "move": "moves/idle-breathe",
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/punch",
+          "enterParams": {
+            "from": 1.5,
+            "blur": 12
+          },
+          "at": "word",
+          "maxChars": 40
+        },
+        "tile": {
+          "enter": "entrances/rise",
+          "at": "stagger",
+          "gapS": 0.3,
+          "maxChars": 60,
+          "cue": "pop-in"
+        }
+      },
+      "say": "Three cards."
+    },
+    "chips": {
+      "layout": "layouts/list-reveal",
+      "scheme": "dark",
+      "lengthS": [
+        2,
+        8
+      ],
+      "move": "moves/idle-breathe",
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/punch",
+          "enterParams": {
+            "from": 1.5,
+            "blur": 12
+          },
+          "at": "word",
+          "maxChars": 40,
+          "required": true
+        },
+        "item": {
+          "enter": "entrances/pop",
+          "at": "stagger",
+          "gapS": 0.25,
+          "maxChars": 36,
+          "cue": "pop-in"
+        }
+      },
+      "say": "Up to six short items, each with a tick or a cross."
+    },
+    "steps": {
+      "layout": "layouts/list-reveal",
+      "scheme": "dark",
+      "lengthS": [
+        2,
+        8
+      ],
+      "move": "moves/idle-breathe",
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/punch",
+          "enterParams": {
+            "from": 1.5,
+            "blur": 12
+          },
+          "at": "word",
+          "maxChars": 40,
+          "required": true
+        },
+        "item": {
+          "enter": "entrances/rise",
+          "at": "stagger",
+          "gapS": 0.4,
+          "maxChars": 40
+        }
+      },
+      "say": "The steps, in order."
+    },
+    "price": {
+      "layout": "layouts/stat-hero",
+      "beat": "payoff",
+      "scheme": "dark",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "move": "moves/idle-breathe",
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "figure": {
+          "enter": "entrances/count",
+          "at": "start",
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "after",
+          "gapS": 0.1,
+          "maxChars": 50
+        },
+        "body": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.1,
+          "maxChars": 70
+        }
+      },
+      "say": "The price, exactly as the page states it."
+    },
+    "quote": {
+      "layout": "layouts/quote",
+      "beat": "proof",
+      "scheme": "dark",
+      "lengthS": [
+        2,
+        8
+      ],
+      "move": "moves/idle-breathe",
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "start",
+          "maxChars": 140,
+          "required": true
+        },
+        "attribution": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 50
+        }
+      },
+      "say": "What a customer said, word for word."
+    },
+    "picture": {
+      "layout": "layouts/media",
+      "scheme": "dark",
+      "lengthS": [
+        2,
+        8
+      ],
+      "move": "moves/idle-breathe",
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "image": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "required": true
+        },
+        "caption": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 60
+        }
+      },
+      "say": "A picture."
+    },
+    "ask": {
+      "layout": "layouts/endcard",
+      "beat": "action",
+      "scheme": "dark",
+      "lengthS": [
+        1.8,
+        8
+      ],
+      "move": "moves/idle-breathe",
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/punch",
+          "enterParams": {
+            "from": 1.5,
+            "blur": 12
+          },
+          "at": "word",
+          "maxChars": 50,
+          "required": true
+        },
+        "body": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 70
+        }
+      },
+      "say": "One action. The film ends on it."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/blur-crossfade",
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 3
+    },
+    "music": {
+      "gain": -16
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

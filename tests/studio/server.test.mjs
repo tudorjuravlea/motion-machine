@@ -105,6 +105,23 @@ test('GET /api/piece: the piece, its text, story, version, generator, kind and f
   assert.deepEqual(r.json.style, JSON.parse(readFileSync(join(w.film, 'style.json'), 'utf8')));
 });
 
+test('GET /api/piece: format is the name in the piece\'s format.json, null without one', async () => {
+  assert.equal((await call('GET', '/api/piece')).json.format, null);
+  const file = join(w.film, 'format.json');
+  writeFileSync(file, readFileSync(join(ROOT, 'fixtures/format/format.json')));
+  try { assert.equal((await call('GET', '/api/piece')).json.format, 'fixture-two-parts'); } finally { rmSync(file, { force: true }); }
+  writeFileSync(file, 'not json');
+  try { assert.equal((await call('GET', '/api/piece')).json.format, null, 'a file that cannot be read names nothing'); } finally { rmSync(file, { force: true }); }
+});
+
+test('the studio page shows the format name beside the piece id, with no colour of its own', () => {
+  const html = readFileSync(join(ROOT, 'scripts/studio/ui/index.html'), 'utf8'), css = readFileSync(join(ROOT, 'scripts/studio/ui/studio.css'), 'utf8'), app = readFileSync(join(ROOT, 'scripts/studio/ui/app.js'), 'utf8');
+  assert.match(html, /<h1 id="title"[^>]*>studio<\/h1>\s*<span id="format-name" class="fmt-name"[^>]* hidden><\/span>/);
+  assert.match(css, /\.fmt-name \{[^}]*color: var\(--ink-3\)[^}]*\}/);
+  assert.doesNotMatch(css.match(/\.fmt-name \{[^}]*\}/)[0], /#|oklch|rgb/);
+  assert.match(app, /S\.info\.format/);
+});
+
 test('POST /api/edit: 200 with the receipt (who defaults to studio); 409 stale; 422 refused; 422 schema', async () => {
   const { version, text } = readStory(w.film);
   const ok = await call('POST', '/api/edit', { body: { version, edits: [at(0.3)], label: 'drag' } });
@@ -490,6 +507,33 @@ test('GET /api/journal answers 200 with the receipts, an empty list when the pie
   assert.equal(r.status, 200);
   assert.ok(Array.isArray(r.json.receipts));
   assert.ok(r.json.receipts.every((x) => typeof x.id === 'string'));
+});
+
+test('GET /api/score: the scored review of the two reports on disk now, for the story\'s first format or the one asked for', async () => {
+  const out = join(w.film, 'out');
+  mkdirSync(out, { recursive: true });
+  rmSync(join(out, 'check.json'), { force: true });
+  rmSync(join(out, 'export-qa.json'), { force: true });
+  const none = await call('GET', '/api/score');
+  assert.equal(none.status, 200);
+  assert.equal(none.json.verdict, 'not-checked');
+  assert.equal(none.json.format, '16x9');
+  assert.deepEqual(none.json.notChecked.map((n) => n.id), ['file', 'gate', 'listening']);
+  const row = (id, status, evidence = {}) => ({ id, status, evidence });
+  writeFileSync(join(out, 'check.json'), JSON.stringify({ formats: ['16x9', '9x16'], complete: true, rules: [row('W-HOOK', 'PASS'), row('G-EDGE', 'FAIL', { reason: 'off the edge', instant: 2.5, selector: '.t' })] }));
+  writeFileSync(join(out, 'export-qa.json'), JSON.stringify({ version: 1, files: [{ format: '16x9', checks: [row('QA-SIZE', 'PASS')] }, { format: '9x16', checks: [row('QA-SIZE', 'FAIL', { reason: 'wrong size' })] }] }));
+  const first = await call('GET', '/api/score');
+  assert.equal(first.status, 200);
+  assert.deepEqual([first.json.format, first.json.got, first.json.of, first.json.verdict, first.json.stops], ['16x9', 4, 6, 'not-ready', ['G-EDGE']]);
+  assert.deepEqual(first.json.fixes.map((f) => [f.id, f.at, f.selector]), [['G-EDGE', 2.5, '.t']]);
+  const other = await call('GET', '/api/score?format=9x16');
+  assert.deepEqual([other.json.format, other.json.got, other.json.of], ['9x16', 2, 6]);
+  const unknown = await call('GET', '/api/score?format=4x5');
+  assert.equal(unknown.status, 400);
+  assert.equal(unknown.json.error, 'bad-request');
+  assert.equal((await call('POST', '/api/score', { body: {} })).status, 405);
+  rmSync(join(out, 'check.json'), { force: true });
+  rmSync(join(out, 'export-qa.json'), { force: true });
 });
 
 test('GET /api/piece without style.json is 409 unreadable, naming style.json, as the header says', async () => {

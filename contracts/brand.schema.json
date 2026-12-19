@@ -77,8 +77,8 @@
       "description": "what sits behind every scene; optional, a flat canvas by default. `kind` picks one: `blobs` (the default: blurred shapes in the brand's own colours, added to the palette G-BRAND checks, placed and sized by shares of the frame; needs `blobs` and `blur`), `bloom` (a radial light rising from the bottom centre, with an optional dot grid), `graph-paper` (a fine and a heavy grid that drift and loop, with an optional scan band) or `dots` (the dot grid alone). The three newer kinds draw only in palette roles, with sizes as shares of the frame, and need no other field: every block is optional and reads its defaults. The mark is a picture centred and scaled past the frame, faint, on any kind",
       "allOf": [
         { "if": { "properties": { "kind": { "const": "blobs" } } },
-          "then": { "required": ["blobs", "blur"], "properties": { "blobs": true, "blur": true, "bloom": false, "dots": false, "grid": false } },
-          "else": { "properties": { "blobs": false, "blur": false } } },
+          "then": { "required": ["blobs", "blur"], "properties": { "blobs": true, "blur": true, "drift": true, "periodS": true, "bloom": false, "dots": false, "grid": false } },
+          "else": { "properties": { "blobs": false, "blur": false, "drift": false, "periodS": false } } },
         { "if": { "required": ["kind"], "properties": { "kind": { "const": "bloom" } } }, "then": { "properties": { "grid": false } } },
         { "if": { "required": ["kind"], "properties": { "kind": { "const": "graph-paper" } } }, "then": { "properties": { "bloom": false, "dots": false } } },
         { "if": { "required": ["kind"], "properties": { "kind": { "const": "dots" } } }, "then": { "properties": { "bloom": false, "grid": false } } }
@@ -142,6 +142,8 @@
           }
         },
         "blur": { "type": "number", "minimum": 0, "maximum": 0.5, "description": "blur radius, share of the frame width" },
+        "drift": { "type": "number", "minimum": 0, "maximum": 1, "description": "kind blobs: how far each blob wanders on its own closed path, back where it began every `periodS`; 1 is a circle of 12 % of the frame width, 0 (the default) keeps the blobs still. A pure function of the film's time, so the film seeks and a loop closes; a deck draws the blobs still" },
+        "periodS": { "type": "number", "minimum": 1, "maximum": 120, "description": "kind blobs with a `drift`: seconds for one lap; 12 by default. A film whose length is a whole number of laps closes its loop" },
         "mark": {
           "type": "object", "additionalProperties": false, "required": ["src", "width", "alpha"],
           "properties": {

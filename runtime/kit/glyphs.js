@@ -379,3 +379,15 @@ export function dotOf({ mask, w, h, ox, oy, alpha }, { char = '', em = EM } = {}
   const round = reach <= 1 + 0.75 / Math.min(rx, ry) && (Math.max(rx, ry) / Math.min(rx, ry) <= 1.05 || tilt <= 0.15);
   return { x: r4((cx - ox) / em), y: r4((cy - oy) / em), r: r4(r / em), rx: r4(rx / em), ry: r4(ry / em), round };
 }
+
+/**
+ * The marks an item may carry before its text (`mark: tick | cross`): one open stroke each on a 24 by 24
+ * box, drawn along its length (pathLength 1), so a dash offset of 1 - p draws it. The colour is the
+ * layout's: a tick in the accent role, a cross in the muted role.
+ */
+export const MARKS = Object.freeze({ tick: 'M4.5 12.5 L9.5 17.5 L19.5 6.5', cross: 'M6 6 L18 18 M18 6 L6 18' });
+
+/** The markup of a mark, or '' for a name that is not one. */
+export const markSvg = (kind) => (Object.hasOwn(MARKS, kind)
+  ? `<svg class="mm-mark mm-mark--${kind}" viewBox="0 0 24 24" aria-hidden="true" data-chrome><path d="${MARKS[kind]}" pathLength="1"/></svg>`
+  : '');

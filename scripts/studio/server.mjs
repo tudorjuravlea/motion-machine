@@ -13,7 +13,7 @@
 // (409 exporting), and a second exporter, here or in a shell, is refused.
 //
 // API (all JSON):
-//   GET  /api/piece      → { piece, text, story, version, generator, kind, formats, style, patternsBase, patterns, invalid, sound }
+//   GET  /api/piece      → { piece, text, story, version, generator, kind, formats, format (the name in the piece's format.json, or null), style, patternsBase, patterns, invalid, sound }
 //                        (patterns: the refs the patterns folder offers, by group, for the inspector's lists;
 //                        invalid: the story-schema problems [{ path, message }] of a story that parses, or null;
 //                        sound: whether `mm sound` would mix anything, by its own predicate)
@@ -57,6 +57,10 @@
 //   GET  /api/export     → the last export event of this server's life, or null
 //   POST /api/export/cancel {} → 200 { cancelled: true } | 409 { error: 'idle' }: SIGTERM to the running step
 //                        (a step not yet started never starts)
+//   GET  /api/score?format=<f> → the scored review of the piece (scripts/lib/score.mjs): { format, percent, got, of, verdict,
+//                        stops, areas, fixes, good, notChecked }, computed from out/check.json and out/export-qa.json as
+//                        they are on disk at that moment (a missing one is listed under notChecked); format defaults to
+//                        the story's first, one the story does not ship is a 400
 //   GET  /api/versions   → { versions: [{ version, title, notes, saved_at, restored?, changes, films: [{ file, format,
 //                        bytes, url }] }] (newest first), unsaved: { added, modified, removed } }: the piece's
 //                        versions (scripts/lib/piece-versions.mjs) and what no version holds yet
@@ -93,6 +97,7 @@ import { byteRange, hostAllowed, isWithin, loopbackHosts, staticFiles } from '..
 
 export { byteRange } from '../lib/static.mjs';
 import { patternsBaseOf } from '../lib/patterns-base.mjs';
+import { scoreReview } from '../lib/score.mjs';
 import { mixable } from '../sound.mjs';
 import { ChangedSince, EditRefused, ExportBusy, ExportRunning, NoReceipt, SchemaRefused, StaleVersion, Unreadable, Unwritable, editStory, holdForExport, readJournal, readStory, readStyle, storyErrors, undoReceipt } from '../lib/story-edit.mjs';
 
@@ -402,6 +407,9 @@ export async function startStudio({ piece, port = 0, exportFps, codeRoots = CODE
     films: Object.keys(files).filter((f) => /^out\/[^/]+\.mp4$/.test(f)).sort().map((f) => ({ file: f, format: /-(\d+x\d+)\.mp4$/.exec(f)?.[1] ?? null, bytes: files[f].bytes, url: `/api/versions/film?v=${v.version}&file=${encodeURIComponent(f)}` })),
   });
 
+  /** The name in the piece's format.json (a piece made with `mm new --format` or `mm format build`), or null: the studio shows it beside the piece. */
+  const formatNameOf = (d) => { try { const n = JSON.parse(readFileSync(join(d, 'format.json'), 'utf8')).name; return typeof n === 'string' ? n : null; } catch { return null; } };
+
   async function api(req, res, path) {
     const route = `${req.method} ${path}`;
     switch (route) {
@@ -409,7 +417,7 @@ export async function startStudio({ piece, port = 0, exportFps, codeRoots = CODE
         const { text, story, version } = readStory(dir);
         const style = readStyle(dir);   // 409 unreadable when missing or not JSON
         const base = patternsBaseOf(dir);
-        return send(res, 200, { piece: rel, text, story, version, generator: story.generator ?? null, kind: story.kind, formats: story.formats, style, patternsBase: relative(ROOT, base).split(sep).join('/'), patterns: listPatterns(base), invalid: storyErrors(story), sound: mixable(story, style), codeStale: codeStale() });
+        return send(res, 200, { piece: rel, text, story, version, generator: story.generator ?? null, kind: story.kind, formats: story.formats, format: formatNameOf(dir), style, patternsBase: relative(ROOT, base).split(sep).join('/'), patterns: listPatterns(base), invalid: storyErrors(story), sound: mixable(story, style), codeStale: codeStale() });
       }
       case 'GET /api/journal': return send(res, 200, { receipts: journal() });
       case 'POST /api/edit': {
@@ -495,6 +503,12 @@ export async function startStudio({ piece, port = 0, exportFps, codeRoots = CODE
         return send(res, 200, { cancelled: true });
       }
 
+      case 'GET /api/score': {
+        const { story } = readStory(dir), want = new URL(req.url, 'http://x').searchParams.get('format') ?? story.formats[0];
+        if (!story.formats.includes(want)) throw bad(`format is one of ${story.formats.join(', ')}, not ${want}`);
+        const read = (name) => { try { return JSON.parse(readFileSync(join(dir, 'out', name), 'utf8')); } catch { return null; } };
+        return send(res, 200, scoreReview({ check: read('check.json'), qa: read('export-qa.json'), format: want }));
+      }
       case 'GET /api/versions': {
         const versions = listVersions(dir);
         return send(res, 200, { versions: versions.map(versionView), unsaved: unsavedChanges(dir, { versions }) });
@@ -562,7 +576,7 @@ export async function startStudio({ piece, port = 0, exportFps, codeRoots = CODE
         return undefined;
       }
     }
-    const known = ['/api/piece', '/api/edit', '/api/undo', '/api/events', '/api/selection', '/api/check', '/api/export', '/api/export/cancel', '/api/versions', '/api/versions/restore', '/api/versions/diff', '/api/versions/film', '/api/comments', '/api/comments/close'];
+    const known = ['/api/piece', '/api/edit', '/api/undo', '/api/events', '/api/selection', '/api/check', '/api/export', '/api/export/cancel', '/api/score', '/api/versions', '/api/versions/restore', '/api/versions/diff', '/api/versions/film', '/api/comments', '/api/comments/close'];
     throw known.includes(path) ? new HttpError(405, { error: 'method-not-allowed' }) : new HttpError(404, { error: 'not-found' });
   }
 

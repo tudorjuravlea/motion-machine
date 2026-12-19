@@ -8,6 +8,8 @@ import { join } from 'node:path';
 import { ROOT, ensurePiece, variant, ctxFor } from '../../fixtures/sound/setup.mjs';
 import { runCheck } from '../../scripts/check.mjs';
 import { buildSound } from '../../scripts/sound.mjs';
+import { main as gen } from '../../scripts/gen.mjs';
+import { fingerprint, fingerprintDiff } from './fingerprint.mjs';
 import { decodeStereo } from '../../scripts/lib/audio-decode.mjs';
 import * as M from '../../scripts/lib/audio-measure.mjs';
 import { loadProfile } from '../../scripts/lib/sound-profile.mjs';
@@ -158,4 +160,54 @@ test('through the composer: both rules are found by name, W-SAMPLE-LICENSE reads
   const bare = rows(await runCheck(await piece('sample-composer-bare', { record: null, style: { sound: { profile: 'glass' } } }), { rulesDir, only }));
   assert.equal(bare['W-SAMPLE-LICENSE'].status, 'WARN');
   for (const x of [...Object.values(good), ...Object.values(bare)]) assert.ok(!x.evidence.crash, JSON.stringify(x.evidence));
+});
+
+/** A piece whose `tick` cue is mapped (in the story) to a sound handed over with `mm gen import --kind sfx`; its only record is the .licence.json the import wrote. */
+async function handedOver(name, { provider = 'elevenlabs', accepted } = {}) {
+  const dir = await piece(name, { record: null, mapped: {} });
+  const tone = join(dir, 'assets', 'sounds', 'tone.wav');
+  const out = [], err = [];
+  const code = await gen(['import', '--piece', dir, '--name', 'ping', '--file', tone, '--kind', 'sfx', ...(provider ? ['--provider', provider] : []), '--via', 'a sound connector'], { cwd: dir, out: (x) => out.push(x), err: (x) => err.push(x) });
+  assert.equal(code, 0, err.join('\n'));
+  const file = join(dir, 'story.json'), story = JSON.parse(readFileSync(file, 'utf8'));
+  story.audio.samples = { tick: 'assets/gen/ping.wav' };
+  if (accepted) story.licences = { accepted };
+  writeFileSync(file, `${JSON.stringify(story, null, 2)}\n`);
+  return dir;
+}
+
+test('a sound handed over with `mm gen import --kind sfx` stands in for a cue: its .licence.json is the record, no second one is written', async () => {
+  const dir = await handedOver('sample-handover');
+  assert.equal(readRecord(join(dir, 'assets/gen/ping.wav')).ok, true);
+  assert.deepEqual(sampleProblems({ rel: 'assets/gen/ping.wav', file: join(dir, 'assets/gen/ping.wav') }), []);
+  const pass = await wSample(await ctxFor(dir));
+  assert.equal(pass.status, 'PASS', JSON.stringify(pass.evidence));
+  const res = await buildSound(dir);
+  assert.equal(res.code, 0);
+  assert.ok(!res.notes.some((n) => /W-SAMPLE-LICENSE/.test(n)), res.notes.join(' | '));
+  assert.equal(JSON.parse(readFileSync(join(dir, 'out', 'cues.json'), 'utf8')).cues[0].sample, 'assets/gen/ping.wav');
+});
+
+test('a .licence.json is judged as the asset audit judges it: unknown warns, unless the story accepts the file or the licence', async () => {
+  const unknown = await handedOver('sample-handover-unknown', { provider: null });
+  const w = await wSample(await ctxFor(unknown));
+  assert.equal(w.status, 'WARN');
+  assert.match(w.evidence.reason, /"unknown".*outside/);
+  for (const accepted of [['assets/gen/ping.wav'], ['unknown']]) {
+    const ok = await handedOver(`sample-handover-accepted-${accepted[0].length}`, { provider: null, accepted });
+    assert.equal((await wSample(await ctxFor(ok))).status, 'PASS', accepted.join());
+  }
+  const own = await piece('sample-handover-record-wins', { record: RECORD });
+  writeFileSync(join(own, 'assets', 'sounds', 'tone.licence.json'), JSON.stringify({ licence: 'unknown' }));
+  assert.equal((await wSample(await ctxFor(own))).status, 'PASS', 'the sample record x.json is read first');
+});
+
+test('a cue with no mapping is synthesised exactly as before samples could be handed over', async () => {
+  const dir = await variant('sample-unmapped-pin', { cues: ['tick', 'hit', 'tick', 'tick'], track: null, beats: null });
+  const res = await buildSound(dir, { patterns: join(ROOT, 'patterns') });
+  assert.equal(res.code, 0);
+  assert.ok(res.cues.every((c) => c.sample === undefined), 'no cue is a sample');
+  // the cue stem's fingerprint, taken before .licence.json records were read
+  const WANT = [[0.01914393626424516, 0.03842891724400499, 0.00025471265350222264, 0, 0.01914582073337934, 0.019142051609591475, 0, 0, 0.34998753666877747], [0.01914393626424516, 0.03842891724400499, 0.00025471265350222264, 0, 0.01914582073337934, 0.019142051609591475, 0, 0, 0.34998753666877747]];
+  assert.equal(fingerprintDiff(fingerprint({ channels: await decodeStereo(join(dir, 'out', 'stems', 'cues.wav'), SR) }), WANT), null);
 });

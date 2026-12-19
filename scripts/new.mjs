@@ -13,6 +13,7 @@ import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import { ROOT } from './lib/browser.mjs';
 import { compose, resolveHalf } from './compose.mjs';
+import { loadFormat } from './lib/format.mjs';
 import { UsageError, findMarkSrc, fontFiles, resolveFontSrc, resolveStyle, runMain } from './lib/cli.mjs';
 
 /** The skeleton's kit import, as written in runtime/skeletons/<kind>/piece.js. */
@@ -134,7 +135,7 @@ function composeBrand(brand, motion, root) {
   return { out, tmp };
 }
 
-export function newPiece({ kind, style: styleArg, id, dir: dirArg, root = ROOT, hookLayout = null, brand = null, motion = null }) {
+export function newPiece({ kind, style: styleArg, id, dir: dirArg, root = ROOT, hookLayout = null, brand = null, motion = null, format = null }) {
   if (!['film', 'deck'].includes(kind)) throw new UsageError('--kind must be film or deck');
   if (!id && dirArg) id = basename(resolve(dirArg)).toLowerCase();
   if (!id || !/^[a-z0-9][a-z0-9-]*$/.test(id)) throw new UsageError(dirArg ? `--id is required when the folder name is not lowercase letters, digits and hyphens: ${basename(resolve(dirArg))}` : '--id is required: lowercase letters, digits and hyphens');
@@ -149,6 +150,7 @@ export function newPiece({ kind, style: styleArg, id, dir: dirArg, root = ROOT, 
   }
   if (existsSync(dir)) throw new UsageError(dirArg ? `${dirArg} already exists; pick another --dir` : `pieces/${id} already exists; pick another --id`);
 
+  const formatFile = format ? loadFormat(format).file : null;   // a format that is not there stops before anything is written
   const composed = brand ? composeBrand(brand, motion, root) : null;
   let plan;
   try { plan = planStyle(composed ? composed.out : resolveStyle(styleArg), root); } finally { if (composed) rmSync(composed.tmp, { recursive: true, force: true }); }   // fails before anything is written
@@ -163,11 +165,12 @@ export function newPiece({ kind, style: styleArg, id, dir: dirArg, root = ROOT, 
   story.id = id;
   if (hookLayout) story.scenes[0].layout = hookLayout;
   writeFileSync(storyFile, JSON.stringify(story, null, 2) + '\n');
+  if (formatFile) copyFileSync(formatFile, join(dir, 'format.json'));   // the piece carries its format; the story is not changed by it
   return dir;
 }
 
 runMain(import.meta, async () => {
-  const { values } = parseArgs({ options: { kind: { type: 'string' }, style: { type: 'string' }, preset: { type: 'string' }, brand: { type: 'string' }, motion: { type: 'string' }, id: { type: 'string' }, dir: { type: 'string' } } });
+  const { values } = parseArgs({ options: { kind: { type: 'string' }, style: { type: 'string' }, preset: { type: 'string' }, brand: { type: 'string' }, motion: { type: 'string' }, format: { type: 'string' }, id: { type: 'string' }, dir: { type: 'string' } } });
   const { preset, ...rest } = values;
   if (preset && rest.style) throw new UsageError('--style and --preset name the same thing; give one');
   if (preset) rest.style = preset;

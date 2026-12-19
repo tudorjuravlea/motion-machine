@@ -104,6 +104,21 @@ Seen in finished short films; data to start from, not rules the gate reads.
 - **Blind A/B.** `mm sound-listen --ab <a.wav|cue> <b.wav|cue> [--trials 20]` builds a page that plays the two sounds in random order, equally loud and trimmed alike, keeps each verdict in the browser and exports `verdicts.json`; it says the score and its p-value. A pair it refuses (a steady tone, a silent sound) comes with the reason.
 - Measurements are not ears. The mined numbers and the clone's search are set by measurement; a person listens before a brand adopts a sound
 
+## Voice, music and sound handed over
+
+A voice-over, an effect or a track made outside mm (a connector in the agent's session) comes in with `mm gen import
+--kind voice|sfx|music` (`references/generate.md`). Without one, the built-in synthesised cues and bed play as before.
+
+- **An effect for a cue.** Map the cue to the file (`audio.samples`); with no `<stem>.json` the file's `<stem>.licence.json`
+  stands in as its record. A cue with no mapping stays synthesised.
+- **Music under a voice.** `audio.music` `{track, gain?, from?}` mixes the file under `audio.track` (a voice with its words beside
+  it): about 14 dB of loudness under it, ducked 9 dB under words, faded in 0.3 s and out 1 s, never louder than the voice, and
+  no synthesised bed with it. `mm reel --music <file>` sets it up.
+- **Music of the right length.** `mm beats fit <track> --to <seconds>` makes whole bars of the track the film's length (opening kept,
+  bars dropped or repeated in the middle, joined on downbeats, ending on one); the fitted grid goes in `audio.beats`. A
+  track whose grid is not usable is refused: `--fade-only` cuts and fades it instead.
+- **Several takes.** `mm gen pick --script <text|file> <take>...` ranks them by word error rate, then changed figures, then length.
+
 ## What "no music composition" means for a brief
 
 - Motion Machine does not compose a score. A brief may supply a track (used unchanged, with an optional bpm), or choose cues plus a bed, or choose silence [SPEC §9]

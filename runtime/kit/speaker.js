@@ -4,7 +4,8 @@
 // remembered (AXIOM 1).
 //
 // A scene names a mode (`scene.frame`): hero (the layout's own full pose), side (a column left or
-// right), inset (a picture in one corner), bottom (the lower part, a panel above) or hidden (parked
+// right), inset (a picture in one corner), bottom (the lower part, a panel above), band (the recording
+// whole across the middle of the frame, the headline above it and the caption below) or hidden (parked
 // below the frame, drawn at no opacity). The footage moves from the previous footage scene's mode to
 // this one's on the style's move ease, starting LEAD_S before the scene (the panel) lands. A transition
 // that is still running when the next one starts is the next one's starting pose, so the pose at any t
@@ -14,7 +15,7 @@ const lerp = (a, b, p) => a + (b - a) * p;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const r2 = (x) => Math.round(x * 100) / 100;
 
-export const MODES = ['hero', 'side', 'inset', 'bottom', 'hidden'];
+export const MODES = ['hero', 'side', 'inset', 'bottom', 'band', 'hidden'];
 export const SIDES = ['left', 'right'];
 export const CORNERS = ['tl', 'tr', 'bl', 'br'];
 /** The footage starts moving this long before the scene that changes its mode lands (s). */
@@ -27,8 +28,10 @@ export const DRIFT_PERIOD_S = 9;
 export const FACE_PAD = 0.12;
 /** An inset card's height over its width. */
 export const INSET_ASPECT = 1.25;
+/** A band that takes the recording's own height at the full width is never taller than this share of the frame's height. */
+export const BAND_MAX = 0.6;
 
-/** What a brand sets once for every talking layout (`style.patterns["layouts/talking-full"]`, and the same for talking-cutout). */
+/** What a brand sets once for every talking layout (`style.patterns["layouts/talking-full"]`, and the same for talking-cutout and talking-pitch). */
 export const KNOBS = {
   frame: 'hero',        // the mode of a scene that names none and has no panel
   panelFrame: 'side',   // the mode of a scene that names none and has a panel beat
@@ -37,8 +40,14 @@ export const KNOBS = {
   sideSize: 0.42,       // the column's share of the frame's width
   insetSize: 0.42,      // the card's width as a share of the frame's shorter side
   bottomSize: 0.5,      // the speaker's share of the frame's height in bottom
+  bandSize: 0,          // the band's share of the frame's height; 0 = the recording's own height at the full width
   drift: 0.03,          // how far the held box breathes, as a share of its size (0 = still)
   face: '',             // "x,y,w,h" shares of the speaker's box; empty = the format's default
+};
+
+/** What a layout sets differently from KNOBS before the brand does (a brand's `style.patterns["layouts/<name>"]` still wins). */
+export const LAYOUT_KNOBS = {
+  'talking-pitch': { side: 'right', sideSize: 0.4, bottomSize: 0.62 },   // the column on the right of a wide film; a tall film's strip tall enough that the caption at its foot stands below the head
 };
 
 /** The default face box as shares of the speaker's box, by format: where a head sits when no matte says. */
@@ -58,7 +67,7 @@ export function parseFace(s) {
 /**
  * The frame a scene asks for, resolved over the brand's knobs: `raw` is the scene's `frame` (a mode, or
  * an object `{ mode, side, corner, size }`), `knobs` the brand's, `hasPanel` whether the scene has a
- * panel beat. Returns { mode, side, corner, sideSize, insetSize, bottomSize, drift }. An unknown mode is
+ * panel beat. Returns { mode, side, corner, sideSize, insetSize, bottomSize, bandSize, drift }. An unknown mode is
  * hero, named in `bad`.
  */
 export function resolveFrame(raw, knobs = {}, hasPanel = false) {
@@ -70,18 +79,21 @@ export function resolveFrame(raw, knobs = {}, hasPanel = false) {
   const side = SIDES.includes(o.side) ? o.side : SIDES.includes(k.side) ? k.side : 'left';
   const corner = CORNERS.includes(o.corner) ? o.corner : CORNERS.includes(k.corner) ? k.corner : 'br';
   const size = Number.isFinite(Number(o.size)) && o.size != null ? clamp(Number(o.size), 0.15, 0.9) : null;
+  const brandBand = Number(k.bandSize) > 0 ? clamp(Number(k.bandSize), 0.15, 0.9) : null;
   return {
     mode, side, corner, bad,
     sideSize: mode === 'side' && size != null ? size : clamp(Number(k.sideSize), 0.15, 0.9),
     insetSize: mode === 'inset' && size != null ? size : clamp(Number(k.insetSize), 0.15, 0.9),
     bottomSize: mode === 'bottom' && size != null ? size : clamp(Number(k.bottomSize), 0.15, 0.9),
-    drift: clamp(Number(k.drift) || 0, 0, 0.2),
+    bandSize: mode === 'band' ? (size ?? brandBand) : null,   // null: the recording's own height
+    drift: mode === 'band' ? 0 : clamp(Number(k.drift) || 0, 0, 0.2),   // a band is shown whole: breathing would crop it at the frame's edges
   };
 }
 
 /**
- * The speaker's box for a mode in frame px { x, y, w, h, o } (o = opacity). `c` = { W, H, safe, hero }
- * where hero is the layout's own pose { x, y, w, h }.
+ * The speaker's box for a mode in frame px { x, y, w, h, o } (o = opacity). `c` = { W, H, safe, hero, rec }
+ * where hero is the layout's own pose { x, y, w, h } and rec the recording's size { w, h }, which a band follows;
+ * `clear` is the height an app covers at the bottom of the frame (0 without one), which a band stands above.
  */
 export function modeBox(f, c) {
   const { W, H, safe } = c;
@@ -92,6 +104,14 @@ export function modeBox(f, c) {
   if (f.mode === 'bottom') {
     const h = r2(H * f.bottomSize);
     return { x: 0, y: r2(H - h), w: W, h, o: 1 };
+  }
+  if (f.mode === 'band') {
+    // across the middle of the frame, the recording whole: its own height at the full width (never over BAND_MAX of the frame),
+    // or the share of the frame's height the brand or the scene asks for, the recording centred in it (the picture is fitted, never cropped)
+    const ratio = c.rec?.w > 0 && c.rec?.h > 0 ? c.rec.h / c.rec.w : 9 / 16;
+    const h = f.bandSize != null ? r2(H * f.bandSize) : r2(Math.min(W * ratio, H * BAND_MAX));
+    const w = f.bandSize != null ? W : r2(Math.min(W, h / ratio));
+    return { x: r2((W - w) / 2), y: r2(Math.max(0, (H - (c.clear ?? 0) - h) / 2)), w, h, o: 1 };   // centred in what an app's bottom band leaves
   }
   if (f.mode === 'inset' || f.mode === 'hidden') {
     const w = r2(f.insetSize * Math.min(W, H));
@@ -157,14 +177,14 @@ export function widest(b, drift, { W = Infinity, H = Infinity } = {}) {
 /**
  * The face box in frame px, padded. `box` = the speaker's drawn box; `rec` = { w, h } the recording's
  * size, with `face` = the head's box in shares of the recording [x0, y0, x1, y1] (from the matte), maps
- * through the cover fit the picture is drawn with; with no matte (`face` null) `shares` = [x, y, w, h]
+ * through the cover fit the picture is drawn with (the contain fit with `contain`, for a band of a set height); with no matte (`face` null) `shares` = [x, y, w, h]
  * are shares of the box. Null when the speaker is not drawn (o under 0.5).
  */
-export function faceRect(box, { rec = null, face = null, shares }, pad = FACE_PAD) {
+export function faceRect(box, { rec = null, face = null, shares, contain = false }, pad = FACE_PAD) {
   if (!box || box.o < 0.5) return null;
   let x, y, w, h;
   if (face && rec?.w > 0 && rec?.h > 0) {
-    const k = Math.max(box.w / rec.w, box.h / rec.h);
+    const k = (contain ? Math.min : Math.max)(box.w / rec.w, box.h / rec.h);
     const ox = box.x + (box.w - rec.w * k) / 2, oy = box.y + (box.h - rec.h * k) / 2;
     x = ox + face[0] * rec.w * k; y = oy + face[1] * rec.h * k;
     w = (face[2] - face[0]) * rec.w * k; h = (face[3] - face[1]) * rec.h * k;

@@ -1,5 +1,5 @@
 // The speaker-frame layer of the kit (the DOM half of speaker.js). A talking layout carries an
-// `<img data-footage>`; a scene may give a `frame` (hero, side, inset, bottom, hidden). On every seek the
+// `<img data-footage>`; a scene may give a `frame` (hero, side, inset, bottom, band, hidden). On every seek the
 // kit puts each visible footage picture where speaker.js says the speaker stands at t, writes the
 // scene's custom properties, and moves the elements a layout marks `data-face-safe` clear of the face.
 // Nothing here keeps state between seeks: the pose is poseAt() over the scene list, and every value it
@@ -15,10 +15,11 @@
 import { ease } from './ease.js';
 import { paramsOf } from './params.js';
 import { faceOfClip, clipAt } from './footage.js';
-import { KNOBS, FACE_DEFAULT, LEAD_S, MOVE_S, resolveFrame, modeBox, panelBox, poseAt, drifted, widest, faceRect, clearFace, parseFace } from './speaker.js';
+import { captionClear } from './zones.js';
+import { KNOBS, LAYOUT_KNOBS, FACE_DEFAULT, LEAD_S, MOVE_S, resolveFrame, modeBox, panelBox, poseAt, drifted, widest, faceRect, clearFace, parseFace } from './speaker.js';
 
 const px = (v) => `${Math.round(v * 100) / 100}px`;
-const LAYOUT_CARD = (ref) => ({ group: 'layouts', name: ref.split('/')[1], params: KNOBS });
+const LAYOUT_CARD = (ref) => ({ group: 'layouts', name: ref.split('/')[1], params: { ...KNOBS, ...LAYOUT_KNOBS[ref.split('/')[1]] } });
 
 /**
  * Finds the scenes that show the footage and resolves each one's frame. Returns null for a deck or when
@@ -45,6 +46,7 @@ export function mountSpeaker(S, warnings) {
   const dur = style.motion?.durations?.standard ? style.motion.durations.standard / 1000 : MOVE_S;
   return {
     scenes: own, moves, dur, keys: own.map((o) => ({ at: o.at, frame: o.frame })),
+    clear: (S.format === '9x16' && captionClear(story.platform, S.spec)?.bottom) || 0,   // what the film's app covers at the bottom: a band stands above it
     ease: (p) => ease('move', p, style),
     shares: parseFace(own[0].knobs.face) ?? FACE_DEFAULT[S.format] ?? FACE_DEFAULT['9x16'],
   };
@@ -60,7 +62,8 @@ export function applySpeaker(S, t) {
   const matteFace = faceOfClip(f, k);
   for (const o of sp.scenes) {
     if (!S.vis[o.i]) continue;
-    const c = { W, H, safe, hero: o.hero, ease: sp.ease, dur: sp.dur, lead: LEAD_S };
+    const c = { W, H, safe, hero: o.hero, rec: { w: f.meta.w, h: f.meta.h }, ease: sp.ease, dur: sp.dur, lead: LEAD_S, clear: sp.clear };
+    const contain = o.frame.mode === 'band' && o.frame.bandSize != null;   // a band of a set height shows the whole recording inside it
     const pose = sp.moves ? poseAt(sp.keys, t, c) : { ...o.hero, o: 1 };
     const box = sp.moves ? drifted(pose, t, o.frame.drift, { W, H }) : pose;
     if (sp.moves) {
@@ -68,11 +71,12 @@ export function applySpeaker(S, t) {
       for (const el of o.els) {
         el.style.left = px(box.x); el.style.top = px(box.y); el.style.width = px(box.w); el.style.height = px(box.h);
         el.style.opacity = box.o < 1 ? String(Math.round(box.o * 1000) / 1000) : '';
+        el.style.objectFit = contain ? 'contain' : '';
       }
       const panel = panelBox(o.frame, c);
       for (const [n, v] of [['x', panel.x], ['y', panel.y], ['w', panel.w], ['h', panel.h]]) o.sec.style.setProperty(`--mm-panel-${n}`, px(v));
     }
-    const face = faceRect(widest(pose, sp.moves ? o.frame.drift : 0, { W, H }), { rec: { w: f.meta.w, h: f.meta.h }, face: matteFace, shares: sp.shares });
+    const face = faceRect(widest(pose, sp.moves ? o.frame.drift : 0, { W, H }), { rec: { w: f.meta.w, h: f.meta.h }, face: matteFace, shares: sp.shares, contain });
     for (const [n, v] of [['x', box.x], ['y', box.y], ['w', box.w], ['h', box.h]]) o.sec.style.setProperty(`--mm-speaker-${n}`, px(v));
     if (face) {
       for (const [n, v] of [['x', face.x], ['y', face.y], ['w', face.w], ['h', face.h], ['cx', face.x + face.w / 2], ['cy', face.y + face.h / 2]]) o.sec.style.setProperty(`--mm-face-${n}`, px(v));

@@ -3,7 +3,7 @@
 // the frame at a scene's start comes from the previous scene's mode.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LEAD_S, MOVE_S, MODES, KNOBS, resolveFrame, modeBox, panelBox, poseAt, drifted, widest, faceRect, clearFace, parseFace, median } from '../../runtime/kit/speaker.js';
+import { LEAD_S, MOVE_S, BAND_MAX, MODES, KNOBS, resolveFrame, modeBox, panelBox, poseAt, drifted, widest, faceRect, clearFace, parseFace, median } from '../../runtime/kit/speaker.js';
 
 const W = 1080, H = 1920, safe = 72, hero = { x: 0, y: 0, w: W, h: H };
 const c = { W, H, safe, hero, ease: (p) => p };   // a linear ease makes the arithmetic plain
@@ -11,7 +11,7 @@ const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} vs ${b}`)
 const key = (at, mode, o = {}) => ({ at, frame: resolveFrame({ mode, ...o }) });
 
 test('every mode has a box; hero is the layout\'s own pose, side a column, bottom the lower part, hidden below the frame at no opacity', () => {
-  assert.deepEqual(MODES, ['hero', 'side', 'inset', 'bottom', 'hidden']);
+  assert.deepEqual(MODES, ['hero', 'side', 'inset', 'bottom', 'band', 'hidden']);
   assert.deepEqual(modeBox(resolveFrame('hero'), c), { ...hero, o: 1 });
   const left = modeBox(resolveFrame('side'), c), right = modeBox(resolveFrame({ mode: 'side', side: 'right' }), c);
   near(left.w, W * KNOBS.sideSize); assert.equal(left.x, 0); assert.equal(left.h, H);
@@ -20,6 +20,27 @@ test('every mode has a box; hero is the layout\'s own pose, side a column, botto
   near(bottom.y + bottom.h, H); near(bottom.h, H * KNOBS.bottomSize); assert.equal(bottom.w, W);
   const gone = modeBox(resolveFrame('hidden'), c);
   assert.equal(gone.o, 0); assert.ok(gone.y >= H, 'parked below the frame');
+});
+
+test('band: the recording\'s own shape at the full width (never over BAND_MAX), or a share of the height with the recording fitted whole inside', () => {
+  const wide = modeBox(resolveFrame('band'), { ...c, rec: { w: 1920, h: 1080 } });
+  near(wide.w, W); near(wide.h, W * 9 / 16); near(wide.y + wide.h / 2, H / 2); assert.equal(wide.x, 0);
+  const tall = modeBox(resolveFrame('band'), { ...c, rec: { w: 360, h: 640 } });
+  near(tall.h, H * BAND_MAX); near(tall.w / tall.h, 360 / 640, 0.01); near(tall.x + tall.w / 2, W / 2);
+  assert.deepEqual(modeBox(resolveFrame('band'), c), modeBox(resolveFrame('band'), { ...c, rec: { w: 1920, h: 1080 } }), 'no recording named: a 16 by 9 one');
+  const sized = resolveFrame({ mode: 'band', size: 0.3 });
+  assert.equal(sized.bandSize, 0.3); assert.equal(resolveFrame('hero').bandSize, null);
+  const b = modeBox(sized, { ...c, rec: { w: 360, h: 640 } });
+  near(b.h, H * 0.3); assert.equal(b.w, W);
+  assert.equal(resolveFrame('band').drift, 0, 'a band does not breathe');
+  assert.equal(resolveFrame({ mode: 'band', size: 2 }).bandSize, 0.9, 'a size is held between 0.15 and 0.9');
+});
+
+test('a face is mapped through a contained fit when the recording is fitted whole', () => {
+  const box = { x: 0, y: 600, w: 1080, h: 720, o: 1 }, opt = { rec: { w: 360, h: 640 }, face: [0.4, 0.1, 0.6, 0.3], shares: [0, 0, 1, 1] };
+  const cover = faceRect(box, opt, 0), contain = faceRect(box, { ...opt, contain: true }, 0);
+  near(contain.h, 0.2 * 640 * (720 / 640)); assert.ok(contain.h < cover.h);
+  near(contain.x + contain.w / 2, 540);
 });
 
 test('inset: the corner is a param and the card stays inside the safe area', () => {
@@ -162,4 +183,13 @@ test('parseFace and median', () => {
   assert.equal(median([]), null);
   assert.equal(median([3, 1, 2]), 2);
   assert.equal(median([1, 2, 3, 4]), 2.5);
+});
+
+test('a band stands above what an app covers at the bottom of the frame, and is centred without one', async () => {
+  const { modeBox, resolveFrame, KNOBS } = await import('../../runtime/kit/speaker.js');
+  const f = resolveFrame('band', KNOBS, false), c = { W: 1080, H: 1920, safe: 72, rec: { w: 1920, h: 1080 } };
+  const free = modeBox(f, c), under = modeBox(f, { ...c, clear: 672 });
+  assert.equal(free.y, (1920 - free.h) / 2);
+  assert.equal(under.y, (1920 - 672 - under.h) / 2);
+  assert.ok(under.y + under.h <= 1920 - 672);
 });

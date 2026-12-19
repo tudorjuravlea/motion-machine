@@ -1,0 +1,155 @@
+{
+  "name": "plain-talk",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a person talking to camera, cut and captioned for a vertical feed",
+      "graphics cut in while the voice goes on: a panel beside the speaker, a full graphic, or a film"
+    ],
+    "notLike": [
+      "a film with no speaker",
+      "a deck of slides"
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16"
+    ],
+    "lengthS": [
+      3,
+      180
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "any": [
+        "talk",
+        "panel",
+        "full",
+        "film"
+      ],
+      "count": [
+        1,
+        200
+      ]
+    }
+  ],
+  "parts": {
+    "talk": {
+      "layout": "layouts/talking-full",
+      "lengthS": [
+        0.1,
+        60
+      ],
+      "move": "moves/punch",
+      "moveParams": {
+        "scale": 1.06,
+        "count": "film"
+      },
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "enterParams": {},
+          "exit": "exits/fade-out",
+          "holdS": 2.5,
+          "at": "start",
+          "instant": true
+        }
+      },
+      "say": "The speaker, talking to camera."
+    },
+    "panel": {
+      "layout": "layouts/talking-full",
+      "frame": "side",
+      "lengthS": [
+        1.2,
+        60
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "panel": {
+          "enter": "data/stat-tile",
+          "at": "start"
+        },
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start"
+        }
+      },
+      "say": "The speaker steps aside; a tile or picture sits beside them."
+    },
+    "full": {
+      "layout": "layouts/statement",
+      "lengthS": [
+        1.2,
+        60
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start"
+        }
+      },
+      "say": "A full graphic while the voice goes on."
+    },
+    "film": {
+      "layout": "layouts/media",
+      "lengthS": [
+        1.2,
+        60
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "film": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true
+        }
+      },
+      "say": "A rendered film fills the frame while the voice goes on."
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut",
+      "transitions/crossfade",
+      "transitions/blur-crossfade",
+      "transitions/wipe",
+      "transitions/iris",
+      "transitions/color-dip",
+      "transitions/cover"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "free",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": "none",
+    "music": {}
+  },
+  "opening": {
+    "wordsAtFirstFrame": false,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "talk",
+    "loop": false
+  }
+}

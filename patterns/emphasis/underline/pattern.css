@@ -1,0 +1,9 @@
+/* emphasis/underline: the stroke sits over the slot's box and draws under the text, outside the box if the line is last. */
+.mm-underline { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.mm-underline path {
+  fill: none;
+  stroke: var(--mm-color-accent);
+  stroke-width: var(--mm-underline-weight, 4px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

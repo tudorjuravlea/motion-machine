@@ -82,3 +82,10 @@ test('a deck and a film that is not 9x16 are a SKIP', async () => {
   assert.equal(wide.status, 'SKIP');
   assert.match(wide.evidence.reason, /16x9 is not a vertical film/);
 });
+
+test('a caption clears the bottom band and the widest side band of its platform, scaled to the frame', async () => {
+  const { captionClear } = await import('../../runtime/kit/zones.js');
+  assert.deepEqual(captionClear('reels', { w: 1080, h: 1920 }), { bottom: 672, side: 65 });
+  assert.deepEqual(captionClear('tiktok', { w: 540, h: 960 }), { bottom: 330, side: 150 });   // the button column is the widest
+  assert.equal(captionClear(undefined, { w: 1080, h: 1920 }), null);
+});

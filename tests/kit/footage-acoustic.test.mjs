@@ -97,12 +97,13 @@ test('dead air: 0.5 s minimum of non-speech, 0.15 s padding either side', () => 
   const words = W(['one', 0.5, 0.5], ['two', 2.0, 0.5]);   // a 1.0 s gap
   const fixture = { duration: 3.5, words };
   const a = analyse(synthesize(fixture), RATE);
-  const [c] = review(words, { sound: a }).cuts;
+  const pauses = (r) => r.cuts.filter((x) => x.kind === 'long-pause');   // the quiet at either end is a head and a tail
+  const [c] = pauses(review(words, { sound: a }));
   assert.equal(c.kind, 'long-pause');
   assert.ok(c.start >= 1.0 + DEAD_AIR_PAD_S - 1e-9 && c.end <= 2.0 - DEAD_AIR_PAD_S + 1e-9, `${c.start}-${c.end}`);
   // a 0.45 s gap is below the minimum, a 0.55 s gap above it
   const short = W(['one', 0.5, 0.5], ['two', 1.45, 0.5]);
-  assert.deepEqual(review(short, { sound: analyse(synthesize({ duration: 3, words: short }), RATE) }).cuts, []);
+  assert.deepEqual(pauses(review(short, { sound: analyse(synthesize({ duration: 3, words: short }), RATE) })), []);
   const quiet = { stretches: [{ a: 0, b: 10, kind: 'silence' }] };
   assert.deepEqual(deadAirIn(quiet, { a: 1, b: 1.45 }), []);
   assert.equal(deadAirIn(quiet, { a: 1, b: 1.5 }).length, 1, 'exactly 0.5 s is enough');

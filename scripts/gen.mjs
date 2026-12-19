@@ -15,17 +15,25 @@
 // Text that came from outside (a script file, a recorded prompt, a file name) is shown fenced (scripts/lib/fence.mjs).
 // A provider call retries a 429 or a 5xx twice (Retry-After up to 30 s, else 250 x 2^n ms), carries one idempotency key per POST, and
 // a refused key, a spent quota or a rate limit is one line with a stable code and never the provider's body (scripts/lib/http.mjs).
-// Exit 0 done (or --plan), 1 a provider failed, 2 setup or usage, 3 a plan waits for --yes.
-import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readFileSync, readSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+// `import --kind voice|sfx|music` hands over a file fetched outside this tool, through a connector (mm never holds that key): a voice
+// comes with its script (--text or --text-file, kept as the record's request.text) and the words heard in it (--words, any shape
+// `mm footage cut --words` reads, written beside the asset as <name>.words.json in the bare [{ text, start, end }] shape); --via names the
+// route it came by and never changes the licence. W-VOICE-SCRIPT reads the imported voice as it reads a generated one.
+// `pick --script <text|file> <take>…` ranks takes of one voice-over by how well the words heard in each (<take>.words.json beside it) read the
+// script: word error rate, then a changed figure, then the shorter take; a take with no words is not heard and cannot win. No network.
+// Exit 0 done (or --plan), 1 a provider failed (pick: no take could win), 2 setup or usage, 3 a plan waits for --yes.
+import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readFileSync, readSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { UsageError, isArgsError, usageText } from './lib/cli.mjs';
 import { resilientFetch } from './lib/http.mjs';
-import { KIND_NAMES, alignDisplay, cueAnchors, lintSay } from './lib/say.mjs';
+import { KIND_NAMES, alignDisplay, cueAnchors, lintSay, parseSay } from './lib/say.mjs';
 import { fence, fenceLine } from './lib/fence.mjs';
-import { runFfmpeg } from './lib/ffmpeg.mjs';
+import { probe, runFfmpeg } from './lib/ffmpeg.mjs';
 import { generatedRecord, writeLicence } from './lib/licence.mjs';
+import { compareScript } from './lib/voice-script.mjs';
+import { readWordsFile, storyLanguageOf } from './lib/footage-words.mjs';
 import { SteerError, brandHash, steer } from './lib/brand-prompt.mjs';
 import { CACHE_VERSION, findCached, requestKey } from './lib/gen/cache.mjs';
 import { ProviderError, audioExt, describeFile, download, isMp4, isPng, promote, sleepMs } from './lib/gen/common.mjs';
@@ -36,7 +44,8 @@ import * as higgsfield from './lib/gen/higgsfield.mjs';
 import * as kie from './lib/gen/kie.mjs';
 
 export const PROVIDERS = { kie, elevenlabs, higgsfield };
-export const KINDS = ['image', 'video', 'replace', 'music', 'sfx', 'voice', 'transcribe', 'import', 'credit'];
+export const KINDS = ['image', 'video', 'replace', 'music', 'sfx', 'voice', 'transcribe', 'import', 'pick', 'credit'];
+const ROLES = ['voice', 'sfx', 'music'];   // what `import --kind` says a handed-over audio file is
 /** The default provider of a kind (the first that can make it). */
 export const DEFAULT_PROVIDER = { image: 'higgsfield', video: 'higgsfield', replace: 'higgsfield', music: 'elevenlabs', sfx: 'elevenlabs', voice: 'elevenlabs', transcribe: 'elevenlabs' };
 const NEEDS_PROMPT = new Set(['image', 'video', 'replace', 'music', 'sfx']);
@@ -48,7 +57,7 @@ const OPTIONS = {
   ref: { type: 'string', multiple: true }, image: { type: 'string' }, video: { type: 'string' }, audio: { type: 'string' }, character: { type: 'string' },
   aspect: { type: 'string' }, duration: { type: 'string' }, instrumental: { type: 'string' }, text: { type: 'string' }, script: { type: 'string' },
   voice: { type: 'string' }, language: { type: 'string' }, file: { type: 'string' }, url: { type: 'string' }, job: { type: 'string' },
-  scene: { type: 'string' }, 'say-ok': { type: 'boolean' },
+  scene: { type: 'string' }, 'say-ok': { type: 'boolean' }, kind: { type: 'string' }, 'text-file': { type: 'string' }, words: { type: 'string' }, via: { type: 'string' },
   brand: { type: 'string' }, again: { type: 'string' }, raw: { type: 'boolean' }, fresh: { type: 'boolean' }, plan: { type: 'boolean' }, yes: { type: 'boolean' }, json: { type: 'boolean' },
 };
 
@@ -413,6 +422,11 @@ async function importAsset(opts, ctx, scene) {
   const { pieceDir, genDir, name } = scene;
   if (!opts.file === !opts.url) throw fail('mm gen import takes --file <path> or --url <https url>, one of them');
   if (opts.provider && !PROVIDERS[opts.provider]) throw fail(`--provider must be kie, elevenlabs or higgsfield, not ${opts.provider}`);
+  const role = opts.kind;
+  if (role !== undefined && !ROLES.includes(role)) throw fail(`--kind takes voice, sfx or music, not ${role}`);
+  if (role !== 'voice' && (opts.text !== undefined || opts['text-file'] !== undefined || opts.words !== undefined)) throw fail(`--text, --text-file and --words describe a voice: add --kind voice${role ? ` (this file is ${role})` : ''}`);
+  if (opts.text !== undefined && opts['text-file'] !== undefined) throw fail('give the script as --text or --text-file, not both');
+  if (opts.via !== undefined && (!opts.via.trim() || opts.via.length > 200)) throw fail('--via takes a few words naming the route the file came by (at most 200 characters)');
   let source, ext;
   if (opts.file) { source = existing(ctx, opts.file, '--file'); ext = extname(source).slice(1).toLowerCase(); } else {
     let u;
@@ -423,8 +437,18 @@ async function importAsset(opts, ctx, scene) {
   }
   const media = MEDIA_BY_EXT[ext];
   if (!media) throw fail(`cannot tell what ${ext ? `.${ext}` : 'this'} is: --file or --url must end in ${Object.keys(MEDIA_BY_EXT).join(', ')}`);
+  if (role && media !== 'audio') throw fail(`--kind ${role} takes an audio file, and .${ext} is a ${media}`);
+  const script = opts.text ?? (opts['text-file'] !== undefined ? readFileSync(existing(ctx, opts['text-file'], '--text-file'), 'utf8').trim() : undefined);
+  if (script !== undefined && !script.trim()) throw fail('the script is empty: --text and --text-file take the words the voice was asked to say');
+  let heard = null;
+  if (opts.words !== undefined) {
+    const read = readWordsFile(existing(ctx, opts.words, '--words'), { flag: '--words', storyLanguage: storyLanguageOf(pieceDir) });
+    for (const w of read.warnings) ctx.err(`warning: ${w}`);
+    heard = read.words.map(({ text, start, end }) => ({ text, start, end }));
+  }
   const target = `assets/gen/${name}.${ext}`;
-  const p = { kind: 'import', provider: opts.provider ?? null, model: opts.model ?? null, writes: target, from: opts.file ? rel(pieceDir, source) : `${source.origin}${source.pathname}`, job: opts.job ?? null };
+  const wordsTarget = heard ? `assets/gen/${name}.words.json` : null;
+  const p = { kind: 'import', ...(role ? { role } : {}), provider: opts.provider ?? null, model: opts.model ?? null, writes: target, ...(wordsTarget ? { words: wordsTarget } : {}), from: opts.file ? rel(pieceDir, source) : `${source.origin}${source.pathname}`, job: opts.job ?? null };
   if (opts.plan) { ctx.out(opts.json ? JSON.stringify({ plan: p }) : `mm gen import: would write ${target} from ${p.from} (copies a result made elsewhere; nothing is sent)`); return 0; }
   mkdirSync(genDir, { recursive: true });
   const dest = join(pieceDir, target);
@@ -432,28 +456,72 @@ async function importAsset(opts, ctx, scene) {
   if (opts.file) { copyFileSync(source, `${dest}.partial`); } else { await download(source.href, dest, ctx.fetch); }
   renameSync(`${dest}.partial`, dest);
   sha = (await describeFile(dest)).sha256;
+  if (heard) writeJson(join(pieceDir, wordsTarget), heard);
   const prepared = media === 'video' && !opts.raw ? await prepVideo({ name }, dest, pieceDir, ctx) : null;
   const sidecar = {
     version: 1, kind: 'import', media, name, file: target, provider: opts.provider ?? null, model: opts.model ?? null, brand: 'n/a', brandHash: null,
     prompt: { typed: opts.prompt ?? null, sent: opts.prompt ?? null }, negative: null,
     inputs: [{ name: basename(opts.file ?? source.pathname), role: 'source', ...(opts.file ? { path: rel(pieceDir, source) } : { url: `${source.origin}${source.pathname}` }), sha256: sha }],
-    parameters: {}, job: opts.job ?? null, cost: null, created: new Date().toISOString(), post: null, prepared, words: null,
+    parameters: {}, job: opts.job ?? null, cost: null, created: new Date().toISOString(), post: null, prepared, words: wordsTarget,
+    ...(role ? { role } : {}), ...(opts.via ? { via: opts.via.trim() } : {}), ...(script ? { request: { text: script } } : {}),
   };
   writeJson(join(genDir, `${name}.gen.json`), sidecar);
   // a result made by a named provider is generated work; anything else is unknown until a person writes where it came from
   writeLicence(pieceDir, `assets/gen/${name}.licence.json`, opts.provider ? generatedRecord({ provider: opts.provider, model: opts.model ?? null }) : { source: opts.file ? 'unknown' : `${source.origin}${source.pathname}`, licence: 'unknown', licenceUrl: null, author: null, credit: null, providerPage: null, retrieved: new Date().toISOString().slice(0, 10) });
-  const summary = { ok: true, kind: 'import', name, file: target, record: `assets/gen/${name}.gen.json`, ...(prepared ? { prepared } : {}) };
-  ctx.out(opts.json ? JSON.stringify(summary) : `wrote ${target}${prepared ? ` and the frame sequence ${prepared}` : ''}; record assets/gen/${name}.gen.json`);
+  const summary = { ok: true, kind: 'import', ...(role ? { role } : {}), name, file: target, record: `assets/gen/${name}.gen.json`, ...(prepared ? { prepared } : {}), ...(wordsTarget ? { words: wordsTarget } : {}) };
+  ctx.out(opts.json ? JSON.stringify(summary) : `wrote ${target}${prepared ? ` and the frame sequence ${prepared}` : ''}${wordsTarget ? ` and ${wordsTarget}` : ''}; record assets/gen/${name}.gen.json`);
   return 0;
 }
+
+const WER_PCT = (x) => `${(Math.round(x * 1000) / 10).toFixed(1)} %`;
+
+/**
+ * `pick`: the takes ranked by how well the words heard in each read the script. Reads files only. Rank: word error rate, then a
+ * changed figure (worse), then the shorter take; a take with no words file (or none that can be read) is not heard, ranks last and cannot win.
+ */
+function pick(opts, takes, ctx) {
+  if (opts.script === undefined) throw fail('mm gen pick needs --script "<the script>" or --script <file>');
+  if (!takes.length) throw fail('mm gen pick needs the takes: audio files, each with its <name>.words.json beside it');
+  const file = resolve(ctx.cwd, opts.script);
+  const script = existsSync(file) && statSync(file).isFile() ? readFileSync(file, 'utf8').trim() : opts.script;
+  const spoken = parseSay(script).spoken;
+  const rows = takes.map((t) => {
+    const abs = existing(ctx, t, 'take');
+    const wordsFile = join(dirname(abs), `${basename(abs, extname(abs))}.words.json`);
+    let durationS = null;
+    try { durationS = Math.round(Number(probe(abs).format?.duration) * 1000) / 1000; } catch { /* a file ffprobe cannot read has no length here */ }
+    const row = { file: t, heard: false, durationS: Number.isFinite(durationS) ? durationS : null };
+    if (!existsSync(wordsFile)) return { ...row, why: `no ${basename(wordsFile)} beside it` };
+    try {
+      const { words } = readWordsFile(wordsFile, { flag: basename(wordsFile) });
+      const c = compareScript(spoken, words);
+      return { ...row, heard: true, words: c.words, wer: Math.round(c.wer * 1000) / 1000, errors: c.errors, missing: c.missing, extra: c.extra, changed: c.changed, numbers: c.numbers, durationS: row.durationS ?? (words.length ? Math.max(...words.map((w) => w.end)) : null) };
+    } catch (e) { return { ...row, why: e.message }; }
+  });
+  const by = (a, b) => (a.wer - b.wer) || (a.numbers.length - b.numbers.length) || ((a.durationS ?? Infinity) - (b.durationS ?? Infinity));
+  const ranked = [...rows.filter((r) => r.heard).sort(by), ...rows.filter((r) => !r.heard)].map((r, i) => ({ rank: i + 1, ...r }));
+  const winner = ranked.find((r) => r.heard)?.file ?? null;
+  if (opts.json) { ctx.out(JSON.stringify({ script: spoken, winner, takes: ranked })); return winner ? 0 : 1; }
+  const L = [`mm gen pick: ${ranked.length} take${ranked.length === 1 ? '' : 's'} against a script of ${tokensIn(ranked)} words (read from the words beside each take; nothing was transcribed)`];
+  for (const r of ranked) {
+    if (!r.heard) { L.push(`  ${r.rank}. ${fenceLine(r.file, 'file name')}  not heard: ${r.why}`); continue; }
+    const bits = [WER_PCT(r.wer), r.numbers.length ? `figures changed: ${r.numbers.map((x) => `"${x.meant}" said "${x.said}"`).join(', ')}` : 'figures kept', r.durationS == null ? null : `${r.durationS} s`].filter(Boolean);
+    L.push(`  ${r.rank}. ${fenceLine(r.file, 'file name')}  ${bits.join('; ')}${r.errors ? ` (${[r.changed.length && `${r.changed.length} changed`, r.missing.length && `${r.missing.length} missing`, r.extra.length && `${r.extra.length} extra`].filter(Boolean).join(', ')})` : ''}`);
+  }
+  L.push(winner ? `winner: ${fenceLine(winner, 'file name')}` : 'no winner: no take has words beside it, so none was heard');
+  ctx.out(L.join('\n'));
+  return winner ? 0 : 1;
+}
+const tokensIn = (ranked) => ranked.find((r) => r.heard)?.words ?? 0;
 
 export async function main(argv, io = {}) {
   const ctx = contextFrom(io);
   try {
     const { values: v, positionals } = parseArgs({ args: argv, allowPositionals: true, strict: true, options: OPTIONS });
     const kind = positionals[0];
-    if (positionals.length !== 1 || !KINDS.includes(kind)) throw fail(`mm gen takes one kind: ${KINDS.join(', ')}\n${usageText('gen')}`);
+    if ((kind === 'pick' ? positionals.length < 1 : positionals.length !== 1) || !KINDS.includes(kind)) throw fail(`mm gen takes one kind: ${KINDS.join(', ')}\n${usageText('gen')}`);
     if (kind === 'credit') return await credit(v, ctx);
+    if (kind === 'pick') return pick(v, positionals.slice(1), ctx);
     if (!v.piece) throw fail('mm gen needs --piece <dir>');
     const pieceDir = resolve(ctx.cwd, v.piece);
     if (!existsSync(pieceDir)) throw fail(`no such piece folder: ${v.piece}`);

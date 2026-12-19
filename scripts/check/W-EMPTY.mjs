@@ -1,10 +1,12 @@
 // W-EMPTY: a film run of more than 6 frames (at 30 fps) whose rendered ink, the
 // pixels farther than ΔE 2 from the canvas colour, is under 0.5 % of the frame. Frames are captured
 // at quarter scale; every third frame is read first (any run of 7 holds two of them) and the
-// candidates are then read frame by frame.
+// candidates are then read frame by frame. A scene drawn with the palette turned round (`scheme`) is read against its own
+// canvas, the brand's ink, not the page's.
 import { rule } from '../lib/report.mjs';
 import { cdpOf, parseColor, round } from './_lib.mjs';
 import { countPixels, decodePng, deltaE, rgbToLab } from './_pixels.mjs';
+import { resolveScheme } from '../../runtime/kit/scheme.js';
 
 export const scope = 'format';
 export const FPS = 30;
@@ -15,15 +17,22 @@ const DE = 2;
 export default async function (ctx) {
   if (ctx.kind === 'deck') return rule('W-EMPTY', 'SKIP', { reason: 'a deck has rests, not a run of frames (W-HOOK covers rest 0)' });
   const cdp = await cdpOf(ctx);
-  const canvas = rgbToLab(...parseColor(ctx.style.color.canvas).slice(0, 3));
+  const lab = (hex) => rgbToLab(...parseColor(hex).slice(0, 3));
+  const canvases = { base: lab(ctx.style.color.canvas), inverse: lab(ctx.style.color.ink) };
+  const schemeAt = (t) => {   // the scene on screen at t (the one that began last) and the way round it is drawn
+    const sc = ctx.schedule.scenes.filter((s) => s.start <= t + 1e-9).at(-1);
+    return resolveScheme(ctx.story.scenes.find((x) => x.id === sc?.id)?.scheme, ctx.style.color);
+  };
   const { width, height } = ctx.page.viewportSize();
   const frames = Math.floor(ctx.schedule.duration * FPS + 1e-6) + 1;
   const ink = new Map();
   const inkAt = async (n) => {
     if (ink.has(n)) return ink.get(n);
-    await ctx.mm.seek(Math.min(n / FPS, ctx.schedule.duration));
+    const t = Math.min(n / FPS, ctx.schedule.duration);
+    await ctx.mm.seek(t);
     const { data } = await cdp.send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width, height, scale: 0.25 } });
     const img = decodePng(Buffer.from(data, 'base64'));
+    const canvas = canvases[schemeAt(t)];
     const { counted, total } = countPixels(img, (r, g, b) => deltaE(rgbToLab(r, g, b), canvas) > DE);
     const v = counted / total;
     ink.set(n, v);

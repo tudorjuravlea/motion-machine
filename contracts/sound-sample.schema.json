@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:motion-machine:contracts:sound-sample",
   "title": "Motion Machine sound sample record (SPEC §9): where a sound file came from",
-  "description": "Every sample a style or story maps to a cue (`sound.samples`, `audio.samples`) has a record beside it: `assets/sounds/x.wav` has `assets/sounds/x.json`. A sample with no valid record is warned by W-SAMPLE-LICENSE. `mm sound mine` writes the same three fields for every sound it cuts out of a recording, so a mined sound that is kept as a sample already has its record (copy records/<id>.json beside the wav; the other fields are measurements, which a record may carry).",
+  "description": "Every sample a style or story maps to a cue (`sound.samples`, `audio.samples`) has a record beside it: `assets/sounds/x.wav` has `assets/sounds/x.json`. A sample with no valid record is warned by W-SAMPLE-LICENSE. With no `x.json`, the file's `x.licence.json` (written by `mm gen import`) is read as its record. `mm sound mine` writes the same three fields for every sound it cuts out of a recording, so a mined sound that is kept as a sample already has its record (copy records/<id>.json beside the wav; the other fields are measurements, which a record may carry).",
   "type": "object",
   "required": ["source", "licence", "author"],
   "properties": {

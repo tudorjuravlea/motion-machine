@@ -80,6 +80,51 @@ export function footageCtx(f, t) {
   return { t, fps: edit.fps, duration: edit.duration, clip: clipAt(edit, t), clipAt: (x) => clipAt(edit, x), words: edit.words ?? [], w: f.meta?.w, h: f.meta?.h };
 }
 
+/** A word without case, accents or punctuation: what a spoken word and a written one are compared by. */
+export const foldWord = (text) => String(text).normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+/**
+ * When each word of a written line is said. `text` is the line's words, `words` the spoken ones ({ text, at }), `span` the
+ * [from, to) seconds of the scene: only words that start inside it are read. The whole line is looked for as a run of spoken
+ * words; failing that each word is looked for in order a few words on from the last found. A word that is not found takes the
+ * time of the word before it, the first one `first` (the line's own start). Returns one number of seconds for each word.
+ */
+export function spokenTimes(text, words, [from, to], first = from) {
+  const want = text.map(foldWord), real = want.map((w, k) => (w ? k : -1)).filter((k) => k >= 0);
+  const have = words.filter((w) => w.at >= from - 1e-6 && w.at < to).map((w) => ({ at: w.at, n: foldWord(w.text) }));
+  const out = text.map(() => null);
+  let run = -1;
+  for (let i = 0; run < 0 && real.length && i + real.length <= have.length; i++) if (real.every((k, m) => have[i + m].n === want[k])) run = i;
+  if (run >= 0) real.forEach((k, m) => { out[k] = have[run + m].at; });
+  else {
+    let ptr = 0;
+    for (const k of real) {
+      const j = have.findIndex((h, x) => x >= ptr && x < ptr + 6 && h.n === want[k]);
+      if (j >= 0) { out[k] = have[j].at; ptr = j + 1; }
+    }
+  }
+  let prev = first;
+  return out.map((x) => (prev = x ?? prev));
+}
+
+/**
+ * The words of a voice that is not footage: `<name>.words.json` beside `audio.track`, in the bare shape `mm gen` and
+ * `mm footage cut` write ([{ text, start, end }], or { words }), as the edit's own words ({ text, at, end }). [] when the
+ * track has no words file or it cannot be read; a piece with footage reads the edit's words instead.
+ */
+export async function loadVoiceWords(story, warnings = []) {
+  const track = story.audio?.track;
+  if (!track) return [];
+  const side = `${track.replace(/\.[^./]+$/, '')}.words.json`;
+  try {
+    const r = await fetch(new URL(side, location.href));
+    if (!r.ok) throw new Error(`${side} is missing`);
+    const j = await r.json(), list = Array.isArray(j) ? j : j?.words;
+    if (!Array.isArray(list) || !list.every((w) => typeof w?.text === 'string' && Number.isFinite(w.start) && Number.isFinite(w.end))) throw new Error(`${side} is not a list of { text, start, end }`);
+    return list.map((w) => ({ text: w.text, at: w.start, end: w.end })).sort((a, b) => a.at - b.at);
+  } catch (e) { warnings.push(`voice words: ${e.message}`); return []; }
+}
+
 async function getJson(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url.pathname.split('/').pop()} is missing (mm media prep, then mm footage cut)`);
@@ -107,7 +152,7 @@ export async function mountFootage(story, { stage, duration, kind }, warnings) {
     return null;
   }
   if (duration > edit.duration + 1 / edit.fps) warnings.push(`footage: the film runs ${r3(duration - edit.duration)} s past the edit (${edit.duration} s); its last frame holds`);
-  if (!els.length) warnings.push('footage: story.footage is set but no layout shows it (layouts/talking-full)');
+  if (!els.length) warnings.push('footage: story.footage is set but no layout shows it (layouts/talking-full, layouts/talking-pitch)');
   const matted = els.filter((el) => el.hasAttribute('data-footage-matte'));
   const matte = meta.matte?.frames === meta.frames ? meta.matte : null;
   if (matted.length && !matte) warnings.push(`footage: ${base}: a layout cuts the speaker out (data-footage-matte) but the folder holds no matte for every frame; run mm footage matte --name ${base.replace(/\/$/, '').split('/').pop()}. The whole picture shows`);

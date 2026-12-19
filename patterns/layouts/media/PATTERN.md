@@ -20,6 +20,8 @@ One picture from the piece's `assets/`, framed at its own proportions or full bl
 | `image` | slot (asset) | none | the picture: the beat's `asset` goes to the `<img data-media>` inside the frame; give the beat an entrance (`entrances/mask-reveal`, `entrances/rise`, `entrances/fade`) like any slot; `data-focus="image"` |
 | `caption` | slot (text) | none | one line under the picture at body size in the muted colour (beside it, under the headline, for a portrait or square picture in 16x9); removed when it has no beat |
 | `frame` | enum(framed|bleed) | `framed` | a param on the `image` beat (`params: { "frame": "bleed" }`, read as `data-p-frame`): `framed` sizes the frame to the picture (`--mm-asset-ratio`) inside the safe box; `bleed` lets the picture cover the whole frame and puts headline and caption on canvas plates under the top row |
+| `film` | slot (a frame sequence) | none | a prepared film (`mm media prep`: the beat's `asset` is its folder, ending in `/`) plays full frame from the scene's start, to its last frame, then holds; the kit's screen layer draws it with the implicit `screen/play`, so each frame depends on `t` alone and nothing is a `<video>`; give the beat `entrances/fade` with `instant: true`; removed when it has no beat. `mm reel` writes it for a plan's film insert |
+| `fit` | enum(cover\|contain) | `cover` | a param on the `film` beat (`data-p-fit`): `cover` fills the frame and crops what does not fit; `contain` shows the whole film on the brand's canvas |
 | `data-format` | html attribute | set by the kit | Reflows by `<html data-format>` for 9x16, 1x1 and 16x9. |
 | `align` | enum(left|center) | the brand's `composition.align` | the layout's default comes from `--mm-align`; a beat param on any slot (`params: { "align": "center" }` or `"left"`, read as `data-p-align`) or `data-align` on the layout root overrides it either way |
 
@@ -62,4 +64,5 @@ original
 - The reserved text room is two headline lines and two caption lines (one each in 16x9), with slack for the display face's ascenders. A longer headline or caption pushes the block past the bottom of the safe box (G-EDGE fails at the rest): shorten it.
 - `object-fit: cover` crops a picture whose shape differs from its frame; in framed mode that happens only before `--mm-asset-ratio` is known, in bleed mode whenever the picture is not the frame's shape. Put the important part in the middle.
 - Text inside the picture is never measured by the gate (legibility, contrast and facts are on you): a fact the viewer must read goes in the headline or caption too.
-- Pictures only: the markup holds an `<img>`, so a video asset is not drawn here.
+- A video file is not drawn here: the picture slot holds an `<img>`. A film is a frame sequence in the `film` slot (`mm media prep` makes it from an .mp4), with no sound of its own.
+- The `film` slot plays from the scene's start and holds its last frame; trim it to the scene when it is prepared (`--trim`).

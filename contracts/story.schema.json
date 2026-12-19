@@ -152,6 +152,17 @@
           "additionalProperties": { "type": "string", "pattern": "^(?!https?:)[^\\s]+\\.(wav|mp3|m4a|flac|ogg)$" },
           "description": "cue name -> a sound file in the piece (assets/sounds/x.wav) that `mm sound` mixes in place of the cue's synthesis, trimmed and gain-matched to the style's sound profile; wins over the style's `sound.samples`. Every file needs a record beside it (assets/sounds/x.json: source, licence, author): W-SAMPLE-LICENSE"
         },
+        "music": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["track"],
+          "properties": {
+            "track": { "type": "string", "pattern": "^(?!https?:)[^\\s]+\\.(wav|mp3|m4a|flac|ogg)$", "description": "a music file in the piece; it needs a licence record like any asset (the asset audit reads it)" },
+            "gain": { "type": "number", "minimum": -24, "maximum": 0, "description": "dB of the music's loudness against the voice's (default -14); the music is never louder than the voice's peak" },
+            "from": { "type": "number", "minimum": 0, "description": "seconds into the music file where the film starts (default 0); audio.bpm and audio.beats then describe this file, and the grid is read from that point" }
+          },
+          "description": "music under a voice: allowed only when audio.track is a voice (a <track>.words.json beside it, or footage). `mm sound` mixes it under the voice for the film's length, ducked while words are spoken by the style's sound.duck, faded in over 0.3 s and out over the last 1.0 s; the piece then has no synthesised bed"
+        },
         "acceptLicences": {
           "type": "array",
           "maxItems": 10,
@@ -159,7 +170,8 @@
           "items": { "enum": ["cc0", "pdm", "by", "by-sa", "by-nd", "by-nc", "by-nc-sa", "by-nc-nd", "sampling+", "nc-sampling+"] },
           "description": "Openverse licence codes the person accepts for the sounds of this piece beyond the free ones (CC0, public domain, CC BY 2.0 to 4.0): `mm sound find` offers them and `mm sound fetch` and W-SAMPLE-LICENSE allow them. A licence is accepted only by being named here; the style's `sound.licences` can narrow the free ones"
         }
-      }
+      },
+      "dependentSchemas": { "music": { "properties": { "track": { "type": "string" } }, "description": "audio.music is music under a voice: it needs audio.track, the voice" } }
     },
     "scenes": {
       "type": "array",
@@ -418,6 +430,19 @@
           "say": {
             "type": "string",
             "maxLength": 1200
+          },
+          "part": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,40}$",
+            "description": "the part of the piece's format (format.json) this scene plays; free text to the engine, read by W-FORMAT"
+          },
+          "beat": {
+            "enum": ["hook", "stake", "turn", "proof", "payoff", "action"],
+            "description": "the story beat this scene plays; free to the engine, read by W-ARC against the story map for the film's length (mm story map)"
+          },
+          "scheme": {
+            "enum": ["base", "inverse", "light", "dark"],
+            "description": "which way round the brand's palette the scene is drawn: base (the default), or inverse (canvas and ink swapped, surface and muted swapped, the line taking the muted colour: the swap transitions/re-ink prints with); light and dark are whichever of the two has the lighter or the darker canvas. The scene sets the new roles as custom properties on its own element, so every pattern in it follows, and a cut between two schemes shows each scene in its own"
           }
         }
       }
@@ -551,14 +576,14 @@
       }
     },
     "speakerFrame": {
-      "description": "film only, on a scene whose layout shows the story's footage (layouts/talking-full, layouts/talking-cutout): where the speaker stands in the frame, a mode or an object that also gives the column's side, the card's corner or the mode's size",
+      "description": "film only, on a scene whose layout shows the story's footage (layouts/talking-full, layouts/talking-cutout, layouts/talking-pitch): where the speaker stands in the frame, a mode or an object that also gives the column's side, the card's corner or the mode's size",
       "oneOf": [
-        { "type": "string", "enum": ["hero", "side", "inset", "bottom", "hidden"] },
+        { "type": "string", "enum": ["hero", "side", "inset", "bottom", "band", "hidden"] },
         {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "mode": { "type": "string", "enum": ["hero", "side", "inset", "bottom", "hidden"] },
+            "mode": { "type": "string", "enum": ["hero", "side", "inset", "bottom", "band", "hidden"] },
             "side": { "type": "string", "enum": ["left", "right"] },
             "corner": { "type": "string", "enum": ["tl", "tr", "bl", "br"] },
             "size": { "type": "number", "minimum": 0.15, "maximum": 0.9 }

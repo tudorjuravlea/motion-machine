@@ -1,0 +1,62 @@
+{
+  "id": "demo-text-spoken",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "text/spoken demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "footage": {
+    "asset": "assets/talk/"
+  },
+  "scenes": [
+    {
+      "id": "pop",
+      "layout": "layouts/talking-full",
+      "duration": 4.3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "text/spoken",
+          "text": "Every frame comes from time"
+        }
+      ],
+      "say": "enter pop (the default): each word arrives on its spoken word, from a little large."
+    },
+    {
+      "id": "rise",
+      "layout": "layouts/talking-full",
+      "duration": 4.3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "text/spoken",
+          "text": "The voice carries straight through",
+          "params": {
+            "enter": "rise",
+            "leadMs": 80
+          }
+        }
+      ],
+      "say": "enter rise: each word travels up a little as it arrives."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

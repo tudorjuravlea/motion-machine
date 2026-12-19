@@ -2,7 +2,7 @@
    it at the frame the edit maps t to, and the gate masks it); a headline on a canvas plate in the top
    band and a caption on a canvas plate low in the frame sit over it, so their contrast is the brand's
    ink on canvas whatever the footage shows.
-   A scene may give a speaker frame (hero, side, inset, bottom, hidden): the kit then sets the footage's
+   A scene may give a speaker frame (hero, side, inset, bottom, band, hidden): the kit then sets the footage's
    box inline and writes --mm-panel-* (the rest of the frame beside the speaker) and --mm-face-* on the
    scene; the plates keep to the panel's columns and, like the panel's content, stand clear of the face. */
 .talking-full {
@@ -86,8 +86,51 @@
 }
 .talking-full__headline[data-empty],
 .talking-full__tile[data-empty],
-.talking-full__caption[data-empty] { display: none; }
+.talking-full__caption[data-empty],
+.talking-full__call[data-empty] { display: none; }
+/* the call: a short line to act on, in a filled band (the accent role, its own ink on it) at the foot of the frame */
+.talking-full__call {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  margin: var(--mm-space-3) 0 0;
+  max-width: 100%;
+  padding: var(--mm-space-3) var(--mm-space-4);
+  border-radius: var(--mm-radius-2);
+  background: var(--mm-color-accent);
+  color: var(--mm-color-accentInk);
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: var(--mm-size-body);
+  line-height: 1.2;
+  text-wrap: balance;
+  will-change: opacity;
+}
 [data-format="16x9"] .talking-full__caption { max-width: 70%; }
+/* a vertical film that names its app: the caption ends above that app's buttons and stays between its side bands */
+[data-platform] .talking-full__caption {
+  margin-bottom: max(0px, calc(var(--mm-zone-bottom) - var(--mm-safe) * 1.5));
+  max-width: calc(var(--mm-frame-w) - var(--mm-zone-side) * 2);
+}
+[data-platform] .talking-full__call { margin-bottom: max(0px, calc(var(--mm-zone-bottom) - var(--mm-safe) * 1.5)); max-width: calc(var(--mm-frame-w) - var(--mm-zone-side) * 2); }
+/* band: the recording stands whole across the middle of the frame (--mm-speaker-y and -h), so the layout is three rows
+   round it: the headline ends at the band's top, the caption starts at its foot, the call sits at the bottom */
+[data-frame="band"] .talking-full {
+  display: grid;
+  grid-template-rows: max(0px, calc(var(--mm-speaker-y, 0px) - var(--mm-safe))) var(--mm-speaker-h, 0px) 1fr auto;
+  justify-items: center;
+  gap: 0;
+}
+/* a film that names its app: the rows end above that app's buttons, so the caption and the call need no margin of their own */
+[data-platform] [data-frame="band"] .talking-full { padding-bottom: max(calc(var(--mm-safe) * 1.5), var(--mm-zone-bottom)); }
+[data-platform] [data-frame="band"] .talking-full__caption,
+[data-platform] [data-frame="band"] .talking-full__call { margin-bottom: 0; }
+/* and the headline stays clear of the app's buttons down the right edge (a ninth of the width, the zone the gate keeps) */
+[data-platform] [data-frame="band"] .talking-full__headline { max-width: calc(var(--mm-frame-w) - 2 * max(var(--mm-zone-side), calc(var(--mm-frame-w) / 9)) - var(--mm-space-3)); }
+[data-frame="band"] .talking-full__headline { grid-row: 1; align-self: end; margin-bottom: var(--mm-space-3); }
+[data-frame="band"] .talking-full__caption { grid-row: 3; align-self: start; margin-top: var(--mm-space-3); }
+[data-frame="band"] .talking-full__call { grid-row: 4; align-self: end; justify-self: stretch; text-align: center; margin-top: var(--mm-space-3); }
 /* overlay: the safe box itself (the footage fills the frame, the layout is padded by the safe margin), a
    positioned area for what is drawn over the speaker and not in the text flow: a lower third, an annotation. */
 .talking-full__overlay {

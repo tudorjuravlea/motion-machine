@@ -174,3 +174,25 @@ test('a style animating on threes steps the grid\'s drift on its 10 fps grid', a
     assert.notEqual(await pos(1.09), await pos(1.11), 'the next step');
   } finally { await o.close(); }
 });
+
+const blobBoxes = (page) => page.evaluate(() => [...document.querySelectorAll('.mm-scene')[0].querySelectorAll(':scope > .mm-ground > .mm-ground__blob')].map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.x * 100) / 100, Math.round(r.y * 100) / 100]; }));
+const DRIFTING = { blobs: [{ color: '#2a9d8f', x: -0.1, y: -0.1, w: 0.6, h: 0.5, alpha: 0.8 }, { color: '#e9c46a', x: 0.5, y: 0.4, w: 0.7, h: 0.5, alpha: 0.5 }], blur: 0.1, drift: 0.8, periodS: 10 };
+
+test('drifting blobs: the authored place at 0 s and at a whole lap, elsewhere between, the same in any seek order; no drift writes nothing', async () => {
+  const o = await open(ground(DRIFTING), '16x9', 'film');
+  try {
+    await o.mm.seek(0); const at0 = await blobBoxes(o.page);
+    await o.mm.seek(3.3); const a = await blobBoxes(o.page);
+    await o.mm.seek(5); const mid = await blobBoxes(o.page);
+    await o.mm.seek(3.3); assert.deepEqual(await blobBoxes(o.page), a, 'a seek back draws the same frame');
+    assert.notDeepEqual(a, at0, 'it has moved');
+    assert.ok(mid.some(([x, y], i) => Math.hypot(x - at0[i][0], y - at0[i][1]) > 20), 'half a lap away it is far from where it began');
+    await o.mm.seek(10); const lap = await blobBoxes(o.page);
+    lap.forEach(([x, y], i) => assert.ok(Math.hypot(x - at0[i][0], y - at0[i][1]) < 0.1, 'a whole lap closes the path'));
+  } finally { await o.close(); }
+  const still = await open(ground({ ...DRIFTING, drift: 0 }), '16x9', 'film');
+  try {
+    await still.mm.seek(3.3);
+    assert.equal(await still.page.evaluate(() => [...document.querySelectorAll('.mm-ground__blob')].every((b) => !b.style.transform)), true, 'with no drift no blob carries a transform');
+  } finally { await still.close(); }
+});

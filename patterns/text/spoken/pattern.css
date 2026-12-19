@@ -1,0 +1,2 @@
+/* text/spoken: each word is an inline-block so it can scale or travel without moving its neighbours; the line breaks where the plain text does. */
+.mm-spoken__w { display: inline-block; }

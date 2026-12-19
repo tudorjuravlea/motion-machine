@@ -41,6 +41,24 @@ Keys: `KIE_API_KEY` and `ELEVENLABS_API_KEY` in the environment or in `$HOME/.co
 login: when `mm gen` says it is missing or logged out, give the person the one command it names; never run
 `higgsfield auth login`, `workspace set` or the installer yourself.
 
+## First, a connector in your session
+
+For a voice-over, a sound effect, music or a transcript, first look for a speech or sound connector in your own
+session. If there is one, make the file there (the key stays with the connector, never in mm), save it, and hand it
+over; this needs no plan, no `--yes` and no network:
+
+```
+mm gen import --piece pieces/my-piece --name vo --file vo.mp3 --kind voice --text-file script.txt --words vo.words.json --via "<connector>"
+mm gen import --piece pieces/my-piece --name whoosh --file whoosh.wav --kind sfx --via "<connector>"
+mm gen import --piece pieces/my-piece --name bed --file bed.mp3 --kind music --via "<connector>"
+```
+
+`--text`, `--text-file` and `--words` (the transcript, `[{text,start,end}]`) belong to `--kind voice` only. A voice
+handed over is checked against its script like a generated one (W-VOICE-SCRIPT). Several takes of one script: `mm gen
+pick --script script.txt a.mp3 b.mp3` names the one that reads it best. Fill in the licence record beside the file
+(`.licence.json`). With no connector, use the built-in cues and bed, and tell the person that is what they hear. The
+keyed commands below (`mm gen voice|sfx|music|transcribe`) run only when the person asks for them.
+
 ## Which provider
 
 | kind | default | others |

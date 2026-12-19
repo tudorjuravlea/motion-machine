@@ -68,3 +68,20 @@ test('the anchor is a point of the recording, mapped through the cover fit, so i
   const [sx, sy] = sq.footage.style.transformOrigin.split(' ').map(parseFloat);
   assert.ok(Math.abs(sx - 432) < 0.01 && Math.abs(sy - 806.4) < 0.01, sq.footage.style.transformOrigin);
 });
+
+// count: 'film' counts clips from the film's start, so a scene that follows a graphic keeps alternating; flip: true swaps which clips are punched
+test("count: 'film' punches the film's odd clips whichever scene they are in; the default is the scene's own count, as before", () => {
+  assert.equal(at(4, 7, { count: 'film' }).footage.style.transform, '', 'clip 2 of the film (index 2) is not punched, though it is the scene\'s second clip');
+  assert.equal(at(4, 7).footage.style.transform, 'scale(1.15)', 'the default counts from the scene');
+  assert.equal(at(4, 5, { count: 'film' }).footage.style.transform, 'scale(1.15)', 'index 1 is punched');
+  assert.equal(at(4, 5, { count: 'scene' }).footage.style.transform, '', 'a scene that starts inside clip 1 opens on it unpunched');
+  assert.equal(at(0, 1, { count: 'film' }).footage.style.transform, '');
+  assert.equal(at(0, 3, { count: 'film' }).footage.style.transform, 'scale(1.15)');
+});
+
+test("flip: true punches the clips the film count leaves as shot, and the reverse; it does nothing without count: 'film'", () => {
+  assert.equal(at(4, 7, { count: 'film', flip: true }).footage.style.transform, 'scale(1.15)');
+  assert.equal(at(4, 5, { count: 'film', flip: true }).footage.style.transform, '');
+  assert.equal(at(0, 1, { count: 'film', flip: true }).footage.style.transform, 'scale(1.15)');
+  assert.equal(at(0, 3, { flip: true }).footage.style.transform, 'scale(1.15)', 'the scene count ignores flip');
+});

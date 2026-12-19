@@ -21,6 +21,8 @@ export const postCheck = (format) => call('POST', '/api/check', { format });
 export const postExport = ({ formats, force, sound }) => call('POST', '/api/export', { formats, force: Boolean(force), sound: Boolean(sound) });
 export const getExport = () => call('GET', '/api/export');
 export const cancelExport = () => call('POST', '/api/export/cancel', {});
+/** The scored review of the piece for `format`, from the two reports on disk now. */
+export const getScore = (format) => call('GET', `/api/score?format=${encodeURIComponent(format)}`);
 /** The piece's versions, newest first, and what no version holds yet. */
 export const getVersions = () => call('GET', '/api/versions');
 /** Save the piece as its next version: 422 `refused` without a title or a request. */

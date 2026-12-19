@@ -12,8 +12,8 @@ export function validators() {
   const ajv = new Ajv2020({ allErrors: true, strict: true, allowUnionTypes: true });
   addFormats(ajv);
   const brandS = schema('brand'), motionS = schema('motion'), styleS = schema('style'), storyS = schema('story'), opsS = schema('edit-ops');
-  const recipeS = schema('sound-recipe'), profileS = schema('sound-profile'), sampleS = schema('sound-sample');
-  ajv.addSchema(brandS).addSchema(motionS).addSchema(styleS).addSchema(storyS).addSchema(opsS).addSchema(recipeS).addSchema(profileS).addSchema(sampleS);
+  const recipeS = schema('sound-recipe'), profileS = schema('sound-profile'), sampleS = schema('sound-sample'), planS = schema('reel-plan'), formatS = schema('format'), contentS = schema('format-content');
+  ajv.addSchema(brandS).addSchema(motionS).addSchema(styleS).addSchema(storyS).addSchema(opsS).addSchema(recipeS).addSchema(profileS).addSchema(sampleS).addSchema(planS).addSchema(formatS).addSchema(contentS);
   return {
     brand: ajv.getSchema(brandS.$id),
     motion: ajv.getSchema(motionS.$id),
@@ -23,5 +23,8 @@ export function validators() {
     soundRecipe: ajv.getSchema(recipeS.$id),
     soundProfile: ajv.getSchema(profileS.$id),
     soundSample: ajv.getSchema(sampleS.$id),
+    reelPlan: ajv.getSchema(planS.$id),
+    format: ajv.getSchema(formatS.$id),
+    formatContent: ajv.getSchema(contentS.$id),
   };
 }

@@ -1,0 +1,567 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:motion-machine:contracts:format",
+  "title": "Motion Machine format (SPEC \u00a73a): the third layer of a piece's look, after the brand and the motion feel",
+  "description": "A format is how a kind of film is built: which parts it has and in what order, which layout, entrance, exit and cut each part uses, whether captions show, where beats fall, what sound it takes and how it opens and ends. It names only pattern refs and palette roles, never a colour or a font, so any brand and any motion feel combine with any format. A piece carries a copy as format.json beside style.json; `mm format build` writes a story from a format and a content file, and W-FORMAT says where a story drifted from it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "version",
+    "essence",
+    "fits",
+    "order",
+    "parts",
+    "captions",
+    "cuts",
+    "beat",
+    "sound",
+    "opening",
+    "ending"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,40}$",
+      "description": "the format's name; styles/formats/<name>.json"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "essence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "traits",
+        "notLike"
+      ],
+      "description": "what the format is and is not, in plain words, for the person or agent choosing one",
+      "properties": {
+        "traits": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": "what a film in this format is like"
+        },
+        "notLike": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": "what it is not, so it is not chosen for the wrong film"
+        }
+      }
+    },
+    "fits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "formats",
+        "lengthS",
+        "footage",
+        "voice",
+        "music"
+      ],
+      "description": "what the format fits; a build refuses content that does not fit, and W-FORMAT warns about a film that drifted out of it",
+      "properties": {
+        "kind": {
+          "enum": [
+            "film",
+            "loop"
+          ],
+          "description": "film, or loop (a story of kind loop whose last frame is its first)"
+        },
+        "formats": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "9x16",
+              "1x1",
+              "4x5",
+              "16x9"
+            ]
+          },
+          "description": "the frame shapes the format is made for"
+        },
+        "lengthS": {
+          "$ref": "#/$defs/range",
+          "description": "the film's length, seconds: [shortest, longest]"
+        },
+        "footage": {
+          "$ref": "#/$defs/need",
+          "description": "a recording of a person talking: required, optional or none"
+        },
+        "voice": {
+          "$ref": "#/$defs/need",
+          "description": "a voice track with its words: required, optional or none"
+        },
+        "music": {
+          "$ref": "#/$defs/need",
+          "description": "a music track: required, optional or none"
+        }
+      }
+    },
+    "order": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "description": "the scene order: the entries in sequence, each repeated as often as its count says. An entry is one part, or a group of parts that may come in any mix",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "part",
+              "count"
+            ],
+            "properties": {
+              "part": {
+                "$ref": "#/$defs/name",
+                "description": "a part named in `parts`"
+              },
+              "count": {
+                "$ref": "#/$defs/count"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "any",
+              "count"
+            ],
+            "properties": {
+              "any": {
+                "type": "array",
+                "minItems": 2,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/name"
+                },
+                "description": "parts that may come in any mix"
+              },
+              "count": {
+                "$ref": "#/$defs/count",
+                "description": "how many scenes in all the group takes"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "parts": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "description": "the parts a film is made of, by name",
+      "additionalProperties": {
+        "$ref": "#/$defs/part"
+      }
+    },
+    "captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "show"
+      ],
+      "description": "words lit on screen as they are said",
+      "properties": {
+        "show": {
+          "enum": [
+            "never",
+            "speaker",
+            "always"
+          ],
+          "description": "never; speaker (only in parts whose layout shows the speaker); always (in every part)"
+        },
+        "fx": {
+          "type": "string",
+          "pattern": "^text/[a-z][a-z0-9-]*$",
+          "description": "the caption pattern, on the layout's caption slot"
+        },
+        "params": {
+          "$ref": "#/$defs/params"
+        }
+      }
+    },
+    "cuts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allow"
+      ],
+      "properties": {
+        "allow": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ref-transition"
+          },
+          "description": "the cuts a film in this format may use; every part's cut is one of them"
+        }
+      }
+    },
+    "beat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cuts",
+        "arrivals",
+        "toleranceMs",
+        "share"
+      ],
+      "description": "where beats fall: with a usable beat grid, `share` of the cuts (or arrivals) must land within `toleranceMs` of a beat (or a bar line)",
+      "properties": {
+        "cuts": {
+          "enum": [
+            "free",
+            "beat",
+            "bar"
+          ],
+          "description": "free: cuts go where the words are; beat or bar: cuts land on the grid, a bar line being a downbeat"
+        },
+        "arrivals": {
+          "enum": [
+            "free",
+            "beat",
+            "word"
+          ],
+          "description": "free; beat (entrances land on a beat); word (entrances land on a spoken word)"
+        },
+        "toleranceMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500,
+          "description": "how far from the grid line still counts as on it, milliseconds"
+        },
+        "share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "the share of cuts (or arrivals) that must be on the grid"
+        }
+      }
+    },
+    "sound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cues",
+        "music"
+      ],
+      "properties": {
+        "cues": {
+          "oneOf": [
+            {
+              "const": "none"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "perSceneMax"
+              ],
+              "properties": {
+                "perSceneMax": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 24,
+                  "description": "the most sound cues in one scene"
+                }
+              }
+            }
+          ],
+          "description": "none (no cue at all), or the most cues a scene may carry"
+        },
+        "music": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gain": {
+              "type": "number",
+              "minimum": -24,
+              "maximum": 0,
+              "description": "the music's level under the voice, dB"
+            }
+          }
+        }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wordsAtFirstFrame",
+        "changeByS"
+      ],
+      "properties": {
+        "wordsAtFirstFrame": {
+          "type": "boolean",
+          "description": "the first scene's first text is finished from the first frame (no entrance)"
+        },
+        "changeByS": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "description": "the picture changes (a cut or a new arrival) by this second at the latest"
+        }
+      }
+    },
+    "ending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "part",
+        "loop"
+      ],
+      "properties": {
+        "part": {
+          "$ref": "#/$defs/name",
+          "description": "the part the film ends on; the last entry of `order`"
+        },
+        "loop": {
+          "type": "boolean",
+          "description": "the last frame is the first: the story is of kind loop, and the ending part is one that can match the first frame"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,40}$",
+      "description": "a part name, or a slot name"
+    },
+    "range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "[min, max], the first no more than the second"
+    },
+    "count": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 200
+      },
+      "description": "[min, max] times, the first no more than the second"
+    },
+    "need": {
+      "enum": [
+        "required",
+        "optional",
+        "none"
+      ]
+    },
+    "params": {
+      "type": "object",
+      "description": "pattern params, as a beat's `params` takes them",
+      "additionalProperties": true
+    },
+    "ref-transition": {
+      "type": "string",
+      "pattern": "^transitions/[a-z][a-z0-9-]*$"
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layout",
+        "lengthS",
+        "cut",
+        "slots",
+        "say"
+      ],
+      "properties": {
+        "layout": {
+          "type": "string",
+          "pattern": "^layouts/[a-z][a-z0-9-]*$",
+          "description": "the layout every scene of this part uses"
+        },
+        "frame": {
+          "description": "where the speaker stands, for a layout that shows the speaker: one speaker frame for every shape, or an object keyed by shape (\"16x9\", \"9x16\", \"1x1\", \"4x5\") with a speaker frame for each; the story's first format takes the scene's own `frame`, the others `variants[shape].frame`",
+          "anyOf": [
+            { "$ref": "urn:motion-machine:contracts:story#/$defs/speakerFrame" },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": { "enum": ["9x16", "1x1", "4x5", "16x9"] },
+              "additionalProperties": { "$ref": "urn:motion-machine:contracts:story#/$defs/speakerFrame" }
+            }
+          ]
+        },
+        "beat": {
+          "enum": ["hook", "stake", "turn", "proof", "payoff", "action"],
+          "description": "the story beat every scene of this part plays (story scene `beat`); a content scene may name another"
+        },
+        "scheme": {
+          "enum": [
+            "base",
+            "inverse",
+            "light",
+            "dark",
+            "alternate"
+          ],
+          "description": "the scene's colour scheme (story scene `scheme`); alternate is base, inverse, base ... on successive scenes of this part, and exists only here"
+        },
+        "lengthS": {
+          "$ref": "#/$defs/range",
+          "description": "how long a scene of this part lasts: [shortest, longest] seconds"
+        },
+        "pace": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "startS",
+            "ratio",
+            "minS"
+          ],
+          "description": "for a film with no voice to time the scenes: the nth scene of this part lasts startS * ratio^n seconds, never under minS",
+          "properties": {
+            "startS": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "seconds the first scene of the part lasts"
+            },
+            "ratio": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "what each later scene of the part is multiplied by, so 0.8 makes each 20% shorter"
+            },
+            "minS": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "seconds no scene of the part goes under"
+            }
+          }
+        },
+        "move": {
+          "type": "string",
+          "pattern": "^moves/[a-z][a-z0-9-]*$",
+          "description": "the camera move; none when absent"
+        },
+        "moveParams": {
+          "$ref": "#/$defs/params"
+        },
+        "cut": {
+          "$ref": "#/$defs/ref-transition",
+          "description": "the cut INTO a scene of this part"
+        },
+        "cutParams": {
+          "$ref": "#/$defs/params"
+        },
+        "slots": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "description": "the layout's slots this part fills, in the order they arrive. A name may be a numbered family (`item` for item-1, item-2 ...), filled from a content slot's `items`",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "enter"
+            ],
+            "properties": {
+              "enter": {
+                "type": "string",
+                "pattern": "^(entrances|text|data|devices|3d|ui)/[a-z][a-z0-9-]*$",
+                "description": "the entrance pattern (the beat's fx)"
+              },
+              "enterParams": {
+                "$ref": "#/$defs/params"
+              },
+              "exit": {
+                "type": "string",
+                "pattern": "^exits/[a-z][a-z0-9-]*$",
+                "description": "the exit pattern"
+              },
+              "holdS": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "with an exit: seconds after its arrival the slot leaves (kept when the scene is not much longer)"
+              },
+              "emphasis": {
+                "type": "string",
+                "pattern": "^emphasis/[a-z][a-z0-9-]*$",
+                "description": "the emphasis pattern, played once the slot has arrived"
+              },
+              "at": {
+                "enum": [
+                  "start",
+                  "after",
+                  "stagger",
+                  "word"
+                ],
+                "description": "when it arrives: start (at 0); after (once the slot before it has settled); stagger (items gapS apart); word (when its first word is spoken: needs a voice)"
+              },
+              "gapS": {
+                "type": "number",
+                "minimum": 0,
+                "description": "seconds between arrivals, for after and stagger"
+              },
+              "instant": {
+                "const": true,
+                "description": "the slot is finished from its arrival (no entrance)"
+              },
+              "cue": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-z][a-z0-9-]{0,30}$",
+                "description": "the sound cue on this slot's arrival; null for none"
+              },
+              "maxChars": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2000,
+                "description": "the most characters the slot's text may have"
+              },
+              "maxLines": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12,
+                "description": "the most lines the slot's text may have (lines are separated by a newline in the content)"
+              },
+              "required": {
+                "type": "boolean",
+                "description": "content must fill this slot"
+              }
+            }
+          }
+        },
+        "say": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "one sentence, used as the scene's say when the content gives none"
+        }
+      }
+    }
+  }
+}

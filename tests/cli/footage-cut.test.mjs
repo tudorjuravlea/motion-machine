@@ -6,7 +6,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, mm, readJson } from './cli-helpers.mjs';
 
@@ -98,6 +98,23 @@ test('supplied words land on the output clock; a word inside a pause keeps that 
   const w = readJson(join(dir, 'assets/talk/edit.json'));
   assert.equal(w.cuts.length, 1);
   assert.ok(Math.abs(w.frames - (EXPECTED_S + 1.65) * 30) <= 1, `${w.frames}`);
+});
+
+test('with words, the cut voice has its words beside it (voice.words.json, bare shape), so every reader agrees it is a voice; with none there is no file', async () => {
+  const dir = piece('voicewords');
+  assert.equal(mm(['footage', 'cut', VIDEO, '--name', 'talk', '--piece', dir]).status, 0);
+  assert.equal(existsSync(join(dir, 'assets/talk/voice.words.json')), false, 'no words, no file');
+  assert.equal(mm(['footage', 'cut', VIDEO, '--name', 'talk', '--piece', dir, '--words', WORDS]).status, 0);
+  const e = readJson(join(dir, 'assets/talk/edit.json')), v = readJson(join(dir, 'assets/talk/voice.words.json'));
+  assert.deepEqual(v, e.words.map((w) => ({ text: w.text, start: w.at, end: w.end })), 'the edit\'s words, re-timed, as { text, start, end }');
+  // every reader agrees: the track is a voice, its words are the edit's, counted once
+  const { voicedTrack, wordsOf } = await import('../../scripts/check/W-ANCHOR.mjs');
+  const story = { audio: { track: 'assets/talk/voice.wav' }, footage: { asset: 'assets/talk/' } };
+  assert.equal(voicedTrack(dir, story), true);
+  assert.equal(wordsOf(dir, story).words.length, e.words.length);
+  // a later cut without words must not leave the earlier words beside a voice that no longer has them
+  assert.equal(mm(['footage', 'cut', VIDEO, '--name', 'talk', '--piece', dir]).status, 0);
+  assert.equal(existsSync(join(dir, 'assets/talk/voice.words.json')), false, 'a cut with no words removes the old words file');
 });
 
 test('a WhisperX result is read as words: word_segments, or segments[].words when there are none', () => {

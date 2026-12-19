@@ -124,6 +124,19 @@
   background: var(--mm-color-canvas);
 }
 .media:has(> .media__area > [data-p-frame="bleed"]) .media__caption { color: var(--mm-color-ink); }
+/* film: a frame sequence (a folder asset from `mm media prep`) plays full frame from the scene's start, drawn by the kit's screen layer,
+   so every frame is a function of t alone. cover (default) fills the frame; contain (param fit) keeps the whole film on the brand's canvas.
+   The slot is a screen (data-screen): the beat's asset is the folder, and the implicit screen/play runs it. */
+.media__film {
+  position: absolute;
+  z-index: 0;
+  inset: calc(var(--mm-safe) * -1) calc((var(--mm-safe) + (var(--mm-frame-w) / 2 - var(--mm-safe)) * 0.04 * var(--mm-density)) * -1) calc(var(--mm-safe) * -1.5);
+  overflow: hidden;
+  background: var(--mm-color-canvas);
+}
+.media__film[data-empty] { display: none; }
+.media__film .mm-screen { background: var(--mm-color-canvas); }
+.media__film[data-p-fit="contain"] .mm-screen__media { object-fit: contain; }
 /* align: the brand's composition (--mm-align) by default; `left` or `center` with a beat param on any slot (data-p-align) or data-align on the layout root. */
 .media[data-align="center"],
 .media:has([data-p-align="center"]) { align-items: center; text-align: center; }

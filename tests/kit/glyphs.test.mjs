@@ -4,7 +4,7 @@
 // rasterised letters. The masks here are drawn at the analysis size (EM pixels per em).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EM, INSET, analyse, anchors, bridge, candidates, distanceField, sdfAt, skeleton, terminals } from '../../runtime/kit/glyphs.js';
+import { EM, INSET, MARKS, markSvg, analyse, anchors, bridge, candidates, distanceField, sdfAt, skeleton, terminals } from '../../runtime/kit/glyphs.js';
 
 // A glyph cell: w x h pixels, origin (left edge, baseline) at (ox, oy), shapes filled by predicate.
 function cell(w, h, ox, oy, inside) {
@@ -128,4 +128,15 @@ test('an empty mask has no terminals, no anchors and no bridge', () => {
   assert.equal(a.terminals.length, 0);
   assert.deepEqual(anchors(a, { seed: 1 }), []);
   assert.equal(bridge(a, a, 0.3, { seed: 1 }), null);
+});
+
+test('marks: a tick and a cross are single-path drawings the kit draws by dash offset; any other kind is nothing', () => {
+  assert.deepEqual(Object.keys(MARKS), ['tick', 'cross']);
+  for (const kind of ['tick', 'cross']) {
+    const svg = markSvg(kind);
+    assert.match(svg, new RegExp(`class="mm-mark mm-mark--${kind}"`));
+    assert.match(svg, /data-chrome/); assert.match(svg, /pathLength="1"/); assert.ok(svg.includes(MARKS[kind]));
+    assert.doesNotMatch(svg, /#[0-9a-f]{3,8}\b|rgb\(/i, 'no colour of its own: the layout paints it in a palette role');
+  }
+  assert.equal(markSvg('star'), ''); assert.equal(markSvg(undefined), ''); assert.equal(markSvg('toString'), '');
 });

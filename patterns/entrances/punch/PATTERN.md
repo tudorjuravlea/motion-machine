@@ -15,8 +15,11 @@ Lands a short line from slightly large with one fast ease-out, like a stamp.
 ## Params
 | name | type | default | meaning |
 |---|---|---|---|
-| `from` | number | 1.15 | start scale, clamped to 1.05 to 1.3, then capped so the text stays inside the safe area (it may then start below 1.05) |
+| `from` | number | 1.15 | start scale, clamped to 1.05 to 1.5, then capped so the text stays inside the safe area (it may then start below 1.05) |
+| `blur` | number | 0 | blur in px at the start, 0 to 24; it clears with the scale and is gone at rest; 0 writes no filter |
 | `origin` | enum(auto|center) | `auto` | pivot: the text edge for left or right aligned text, else the centre |
+
+Brand knobs: from, blur
 
 Params arrive as `data-p-*` attributes and as `ctx.params`; the kit casts them from the beat's `params` object.
 
@@ -27,7 +30,7 @@ Params arrive as `data-p-*` attributes and as `ctx.params`; the kit casts them f
 - `--mm-safe`, `--mm-frame-w`, `--mm-frame-h` (through the kit's `room.js`) bound the start scale
 
 ## Legibility and rest notes
-At p = 1 scale is `none` and opacity is removed. Start scale is clamped to 1.05 to 1.3 and then capped, from the layout geometry, so the text's ink scaled about the pivot stays inside the safe area on every frame (a full-measure line punched past the frame edge for 2-3 frames). A line that already fills the measure therefore punches gently (about 1.04 to 1.05). No overshoot.
+At p = 1 scale is `none`, the filter is cleared and opacity is removed. Start scale is clamped to 1.05 to 1.5 and then capped, from the layout geometry, so the text's ink scaled about the pivot stays inside the safe area on every frame (a full-measure line punched past the frame edge for 2-3 frames). A line that already fills the measure therefore punches gently (about 1.04 to 1.05). No overshoot.
 
 ## Provenance
 original

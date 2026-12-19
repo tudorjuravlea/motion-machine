@@ -32,6 +32,21 @@ export const GROUND_DEFAULTS = {
   scan: { role: 'accent', size: 0.18, strength: 0.1 },
 };
 
+/**
+ * `blobs` may drift (ground `drift` 0 to 1, `periodS` seconds a lap, 12 by default): each blob goes round
+ * a small closed path, its own phase, back to where it began every `periodS`. `drift` 1 is a circle of
+ * DRIFT_REACH of the frame width. Zero keeps the blobs where the brand put them.
+ */
+export const BLOB_DEFAULTS = { drift: 0, periodS: 12 };
+export const DRIFT_REACH = 0.12;
+const BLOB_PHASE = 2.4;   // radians between one blob's phase and the next's
+
+/** The blobs' drift as { drift, periodS } with the bounds the schema gives (0 to 1; 1 to 120 s), or nothing when the blobs stay still. */
+function blobDrift(ground) {
+  const d = Number(ground?.drift), p = Number(ground?.periodS);
+  return d > 0 ? { drift: Math.min(1, d), periodS: p > 0 ? Math.min(120, Math.max(1, p)) : BLOB_DEFAULTS.periodS } : {};
+}
+
 /** The bloom starts this share of its size and grows to 1 over the scene's first beat. */
 export const BLOOM_FROM = 0.9;
 
@@ -44,7 +59,7 @@ const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 export function groundSpec(ground) {
   const kind = ground?.kind ?? 'blobs';
   const out = { kind, mark: ground?.mark ?? null };
-  if (kind === 'blobs') return { ...out, blobs: ground?.blobs ?? [], blur: ground?.blur ?? 0 };
+  if (kind === 'blobs') return { ...out, blobs: ground?.blobs ?? [], blur: ground?.blur ?? 0, ...blobDrift(ground) };
   if (kind === 'bloom') {
     out.bloom = { ...GROUND_DEFAULTS.bloom, ...(ground.bloom ?? {}) };
     if (ground.dots) out.dots = { ...GROUND_DEFAULTS.dots, ...ground.dots };
@@ -57,8 +72,17 @@ export function groundSpec(ground) {
   return out;
 }
 
-/** True when the ground moves with the piece's time (the bloom grows per scene; graph-paper drifts). */
-export const isAnimated = (spec) => spec.kind === 'bloom' || spec.kind === 'graph-paper';
+/** True when the ground moves with the piece's time (the bloom grows per scene; graph-paper and drifting blobs wander). */
+export const isAnimated = (spec) => spec.kind === 'bloom' || spec.kind === 'graph-paper' || (spec.kind === 'blobs' && spec.drift > 0);
+
+/**
+ * Where blob `i` stands at piece time `t`, as an offset from its place in px: a circle through the origin,
+ * so t = 0 (and every whole lap) is the authored picture and the loop closes. Pure in t.
+ */
+export function blobOffset(t, i, { drift, periodS }, frameW) {
+  const a = BLOB_PHASE * i, th = 2 * Math.PI * (t / periodS) + a, r = drift * DRIFT_REACH * frameW;
+  return { x: r * (Math.cos(th) - Math.cos(a)), y: r * (Math.sin(th) - Math.sin(a)) };
+}
 
 /**
  * The seconds a scene's bloom takes to rise: from the scene's start to the end of its first beat's
@@ -188,6 +212,15 @@ export function groundOf(ground, spec, media) {
  * the bloom full size (a rest is finished), the grid at its origin, the scan band off the frame.
  */
 export function paintGround(g, spec, frame, at) {
+  if (spec.kind === 'blobs') {
+    if (!(spec.drift > 0)) return;
+    const t = at.deck ? 0 : heldTime(at.t, at.hold);
+    g.querySelectorAll(':scope > .mm-ground__blob').forEach((b, i) => {
+      const o = blobOffset(t, i, spec, frame.w);
+      b.style.transform = `translate(${px(o.x)}, ${px(o.y)})`;
+    });
+    return;
+  }
   const bloom = g.querySelector(':scope > .mm-ground__bloom');
   if (bloom) bloom.style.transform = `scale(${Math.round(bloomScale(at.deck ? Infinity : at.u, at.windowS, at.enter) * 1e5) / 1e5})`;
   const grid = g.querySelector(':scope > .mm-ground__grid');

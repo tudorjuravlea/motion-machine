@@ -19,6 +19,8 @@ Hides jump cuts in talking-head footage: every other clip of the scene is framed
 | `scale` | number | 1.15 | the punched clip's scale, clamped to 1.05 to 1.3 |
 | `x` | number | 50 | the anchor across the recording, in percent of its width (the eye line), wherever the frame crops it |
 | `y` | number | 35 | the anchor down the recording, in percent of its height (the eye line), wherever the frame crops it |
+| `count` | enum(scene\|film) | `scene` | `scene`: each scene starts the alternation again; `film`: clips are counted from the film's start, so scenes either side of a graphic keep alternating |
+| `flip` | boolean | false | with `count: film`: punch the clips the film count leaves as shot, and the reverse; `mm reel` sets it on a scene that follows a graphic when counting would give it the size the scene before the graphic ended on |
 
 Params arrive as `ctx.params` from the scene's `moveParams`.
 
@@ -26,6 +28,7 @@ Params arrive as `ctx.params` from the scene's `moveParams`.
 None: the move writes `transform` and `transform-origin` on the footage picture only. No colour, family, size or duration is read, and the style's `travel` does not scale it (the punch is a framing, not travel).
 
 ## Legibility and rest notes
+- With `count: film` the clip's number is its place in the whole film (0, 1, 2 …): odd clips are punched wherever a scene starts, and `flip` reverses that. Returning from a graphic to the framing the speaker left reads as no cut, so a scene that follows one starts on the other size.
 - The scene's first clip (the clip on its first frame) stays as shot; the second is scaled by `scale` about (`x` %, `y` %) of the footage; the third is back as shot; and so on. Each scene starts again, so a section scene resets the alternation.
 - The scale is one step for the whole clip, a function of which clip `t` is in (`ctx.footage`, from the kit), never animated, so any seek order gives the same frame and a rest inside a clip is still.
 - Only `[data-footage]` moves: the camera, the headline and caption plates and their text stay where the layout put them, so G-EDGE, G-LEGIBLE and W-AMBIENT read the same text either side of a punch. The footage frame clips the enlarged picture.

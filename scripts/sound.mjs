@@ -23,6 +23,9 @@
 // (`sound.duck`, keyed by its words or its envelope), tonal cues may shift up to 2 semitones to the music's key (`sound.tonalFit`), and
 // W-AUDIBLE's margins are measured in the finished mix and recorded per cue. `--trace` writes out/sound-trace.json: every add (bus,
 // start sample, length, gain, pan, cue, the rule that placed it) and every gain curve.
+// Music under a voice: `audio.music` { track, gain?, from? } beside a voice `audio.track` is one more stem (out/stems/music.wav): the file
+// from `from` seconds for the film's length, set `gain` dB (default MUSIC_UNDER_VOICE_DB) under the voice's loudness and never over its
+// peak, ducked with the bed's duck, faded in over 0.3 s and out over the last 1.0 s; the piece then has no synthesised bed.
 // It holds the piece's export lock (scripts/lib/export-lock.mjs) for its run, since it rewrites the
 // MP4s: beside another `mm export` or `mm sound` it exits 2 at once.
 import { spawn } from 'node:child_process';
@@ -58,13 +61,15 @@ export const BED_BAND_DB = [6, 8];
 const BED_TARGET_DB = 7;
 const BED_UNDER_TRACK_DB = 6;
 const CUE_UNDER_TRACK_PEAK_DB = 4;
-const LOUDNORM_TP = -1.5;
+export const LOUDNORM_TP = -1.5;
 const TOLERANCE_LU = 1;           // W-LOUDNESS's band (target ± 1 LU) and G-PEAK's ceiling (true peak ≤ -1 dBTP), on the shipped file
 const TRUE_PEAK_MAX = -1;
 const STAGE2_UNDER_LU = 0.5;      // stage 2 runs when stage 1 lands more than this under the target
 const STAGE2_TRIES = 4;
 const STAGE2_MAX_GAIN_DB = 40;
 const TAIL_S = 0.5;
+export const MUSIC_UNDER_VOICE_DB = -14;   // a story's audio.music sits this far under the voice's loudness unless it says its own gain
+export const MUSIC_FADE_IN_S = 0.3, MUSIC_FADE_OUT_S = 1;
 export const VARY_SEEDS = 4;             // a recipe that varies (taps) is rendered with this many seeds in turn
 
 // --------------------------------------------------------------------------------------------
@@ -130,7 +135,9 @@ export function loadGrid(dir, story) {
   const json = JSON.parse(readFileSync(file, 'utf8'));
   // `mm beats` writes `usable: false` when under half of the grid's beats land on a kick: cues are not snapped to such a grid
   if (json && !Array.isArray(json) && json.usable === false) return { beats: null, declared: true, file, unusable: true, kickShare: json.kickCheck?.share ?? null };
-  return { beats: beatsOf(json), declared: true, file };
+  // with `audio.music` the grid describes the music file: the film starts `from` seconds into it
+  const from = Number(story?.audio?.music?.from) || 0;
+  return { beats: from ? beatsOf(json).map((b) => b - from).filter((b) => b >= 0) : beatsOf(json), declared: true, file };
 }
 
 /** Where the sound patterns live: explicit, else the piece's own base, then `<dir>/patterns`, `<dir>/../patterns`, then the repo's. */
@@ -365,6 +372,13 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
   const trackRel = story.audio?.track ?? null;
   const track = trackRel ? resolve(dir, trackRel) : null;
   if (track && !existsSync(track)) throw new Error(`audio.track ${trackRel} does not exist`);
+  // A voice track (words beside it, or footage): the bed and the cues duck under it.
+  const voice = voiceOf(dir, story);
+  const musicCfg = story.audio?.music ?? null;
+  if (musicCfg) {
+    if (!track || !voice) throw Object.assign(new Error(`audio.music is music under a voice, and ${trackRel ? `${trackRel} is not a voice (no ${basename(trackRel).replace(/\.[^.]+$/, '')}.words.json beside it, and the story has no footage)` : 'the story has no audio.track'}: give the voice's words, or put the music in audio.track`), { setup: true });
+    if (!existsSync(resolve(dir, musicCfg.track))) throw Object.assign(new Error(`audio.music.track ${musicCfg.track} does not exist`), { setup: true });
+  }
   const storyHasCues = story.scenes.some((sc) => sc.beats.some((b) => b.cue));
   const wantCues = storyHasCues && palette !== 'none';
   if (storyHasCues && palette === 'none') notes.push('style.sound.palette is "none": the story names cues but they are not rendered');
@@ -391,7 +405,7 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
       const names = [...new Set(cuePlanList.map((c) => c.name))];
       const samples = sampleMap(story, style, dir);
       mods = await loadCueModules(names, patternsBase, profile, { strict: true, samples });
-      for (const n of names.filter((x) => samples[x])) for (const p of sampleProblems(samples[n])) notes.push(`sample ${samples[n].rel} (cue ${n}): ${p} (W-SAMPLE-LICENSE will warn)`);
+      for (const n of names.filter((x) => samples[x])) for (const p of sampleProblems(samples[n], { story })) notes.push(`sample ${samples[n].rel} (cue ${n}): ${p} (W-SAMPLE-LICENSE will warn)`);
       const missing = names.filter((n) => !mods[n]);
       if (missing.length) throw new Error(`sound pattern(s) not found under ${join(patternsBase, 'sound')}: ${missing.join(', ')}`);
       // One render per distinct cue and params (gain, seed, emphasis: the pattern's, the brand's, then the beat's). A recipe that
@@ -429,9 +443,6 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
   const stems = join(out, 'stems');
   mkdirSync(stems, { recursive: true });
 
-  // A voice track (words beside it, or footage): the bed and the cues duck under it.
-  const voice = voiceOf(dir, story);
-
   // Tonal fit: a tonal cue moves up to ±2 semitones onto a note of the music's key (style.sound.tonalFit), unless the music has no tonal centre.
   const tonalFit = {};
   const tfCfg = style.sound?.tonalFit === true ? {} : style.sound?.tonalFit && typeof style.sound.tonalFit === 'object' ? style.sound.tonalFit : null;
@@ -455,7 +466,8 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
     return [n, { ...b, channels, peakDb: toDb(peakOf(channels)), anchors: cueAnchors(channels, SR) }];
   }));
   const plain = cuePlanList.filter((c) => c.name !== 'bed' && c.at < D);
-  const beds = cuePlanList.filter((c) => c.name === 'bed' && c.at < D);
+  const beds = musicCfg ? [] : cuePlanList.filter((c) => c.name === 'bed' && c.at < D);   // the music is the bed under a voice
+  if (musicCfg && cuePlanList.some((c) => c.name === 'bed')) notes.push('audio.music is the bed: the story\'s "bed" cue is not played');
   for (const c of cuePlanList) if (c.at >= D) notes.push(`${c.name} at ${round(c.at)} s is past the picture end and is dropped`);
 
   // Exact placement: the cue's anchor (onset, apex or end, as its role says) meets its picture event plus the role's offset.
@@ -489,6 +501,27 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
     const pcm = await decodePcm(track);
     let p = 0; for (let i = 0; i < pcm.length; i++) { const a = Math.abs(pcm[i]); if (a > p) p = a; }
     trackInfo = { lufs: lu.lufs, peakDb: toDb(p) };
+  }
+
+  const trackStereo = track ? await decodeStereo(track) : null;
+  // The music stem: the file from `from`, set under the voice's loudness (gain dB) and never over the voice's peak.
+  let musicStem = null, musicRecord = null;
+  if (musicCfg) {
+    const raw = await decodeStereo(resolve(dir, musicCfg.track)), start = Math.round((musicCfg.from ?? 0) * SR);
+    musicStem = raw.map((ch) => { const o = new Float32Array(total); for (let i = 0; i < total && start + i < ch.length; i++) o[i] = ch[start + i]; return o; });
+    const want = musicCfg.gain ?? MUSIC_UNDER_VOICE_DB;
+    // both measured as the mix hears them (decoded to stereo at the mix's rate), the voice's loudness and peak against the music's
+    writeFileSync(join(stems, 'music.wav'), floatWav(musicStem));
+    writeFileSync(join(stems, 'voice.wav'), floatWav(trackStereo.map((ch) => ch.subarray(0, total))));
+    const musicLufs = (await measureLoudness(join(stems, 'music.wav'))).lufs, voiceLufs = (await measureLoudness(join(stems, 'voice.wav'))).lufs;
+    rmSync(join(stems, 'voice.wav'), { force: true });
+    const musicPeakDb = toDb(peakOf(musicStem)), voicePeakDb = toDb(peakOf(trackStereo));
+    let gainDb = Number.isFinite(musicLufs) && Number.isFinite(voiceLufs) ? voiceLufs + want - musicLufs : 0;
+    const peakLimited = Number.isFinite(musicPeakDb) && musicPeakDb + gainDb > voicePeakDb;
+    if (peakLimited) gainDb = voicePeakDb - musicPeakDb;
+    for (const ch of musicStem) for (let i = 0; i < total; i++) ch[i] *= fromDb(gainDb);
+    musicRecord = { track: musicCfg.track, from: musicCfg.from ?? 0, gainDb: want, appliedDb: round(gainDb), peakLimited, fadeInS: MUSIC_FADE_IN_S, fadeOutS: MUSIC_FADE_OUT_S };
+    traceAdd('music', 0, total / SR, fromDb(gainDb), 'music', `audio.music ${musicCfg.track}`);
   }
 
   let bedGain = 0, bedLufs = null;
@@ -532,7 +565,6 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
   // The stop-down: before a hit (or a whoosh marked `big`) the bed dips and returns on it (style.sound.stopDown: on, db, lengthS, track).
   const sdRaw = style.sound?.stopDown;
   const stopDown = sdRaw === false || sdRaw?.on === false ? null : { ...STOP_DOWN, ...(sdRaw && typeof sdRaw === 'object' ? sdRaw : {}) };
-  const trackStereo = track ? await decodeStereo(track) : null;
   let trackFile = track;
   if (stopDown) {
     const hits = plain.filter((c) => nat[c.key].anchors && (roleNameOf(c.name) === 'hit' || roleNameOf(c.name) === 'drop' || (roleNameOf(c.name) === 'whoosh' && c.extra.big === true)))
@@ -562,13 +594,19 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
     speechSpans = voice.words ? speechSpansFromWords(voice.words) : speechSpansFromAudio(trackStereo, SR);
     if (duck && speechSpans.length) {
       duckC = duckCurve(total, SR, speechSpans, duck);
-      for (const st of [bedStem, cueStem]) for (const ch of st) for (let i = 0; i < total; i++) ch[i] *= duckC[i];
-      curves.push({ bus: 'bed+cues', rule: `duck ${duck.name}`, db: duck.db, attackMs: duck.attackMs, releaseMs: duck.releaseMs, spans: speechSpans.map((x) => ({ from: round(x.from, 3), to: round(x.to, 3) })) });
+      for (const st of musicStem ? [bedStem, cueStem, musicStem] : [bedStem, cueStem]) for (const ch of st) for (let i = 0; i < total; i++) ch[i] *= duckC[i];
+      curves.push({ bus: musicStem ? 'music+cues' : 'bed+cues', rule: `duck ${duck.name}`, db: duck.db, attackMs: duck.attackMs, releaseMs: duck.releaseMs, spans: speechSpans.map((x) => ({ from: round(x.from, 3), to: round(x.to, 3) })) });
     }
   }
 
+  if (musicStem) {                                          // faded after the duck, so a fade is not lifted by the duck's release
+    const fi = Math.min(Math.round(MUSIC_FADE_IN_S * SR), total >> 1), fo = Math.min(Math.round(MUSIC_FADE_OUT_S * SR), total >> 1);
+    for (const ch of musicStem) for (let k = 0; k < fi || k < fo; k++) { if (k < fi) ch[k] *= k / fi; if (k < fo) ch[total - 1 - k] *= k / fo; }
+    writeFileSync(join(stems, 'music.wav'), floatWav(musicStem));
+  }
   const inputs = [];
   if (track) inputs.push(trackFile);
+  if (musicStem) inputs.push(join(stems, 'music.wav'));
   if (beds.length) { writeFileSync(join(stems, 'bed.wav'), floatWav(bedStem)); inputs.push(join(stems, 'bed.wav')); }
   if (plain.length) { writeFileSync(join(stems, 'cues.wav'), floatWav(cueStem)); inputs.push(join(stems, 'cues.wav')); }
 
@@ -588,8 +626,8 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
 
   // W-AUDIBLE's measures, in the finished mix: each cue against the music (the bed, and the track unless it is the voice) and the voice, as it ships.
   const gMaster = mixInfo.stage === 'silent' || !Number.isFinite(mixInfo.attempts[0]?.inputLufs) ? 0 : loudness.lufs - mixInfo.attempts[0].inputLufs;
-  const musicAll = beds.length || (trackStereo && !voice)
-    ? [0, 1].map((k) => { const m = Float32Array.from(bedStem[k]); if (trackStereo && !voice) for (let i = 0; i < total && i < trackStereo[k].length; i++) m[i] += trackStereo[k][i]; return m; })
+  const musicAll = beds.length || musicStem || (trackStereo && !voice)
+    ? [0, 1].map((k) => { const m = Float32Array.from(bedStem[k]); if (trackStereo && !voice) for (let i = 0; i < total && i < trackStereo[k].length; i++) m[i] += trackStereo[k][i]; if (musicStem) for (let i = 0; i < total; i++) m[i] += musicStem[k][i]; return m; })
     : null;
   const harshRef = musicAll ? musicHarshDb(musicAll, SR) : null;
   for (const c of plain) {
@@ -626,6 +664,7 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
   const mixRecord = {
     ...(stopDown ? { stopDown: { db: -Math.abs(stopDown.db), lengthS: stopDown.lengthS, track: Boolean(stopDown.track) } } : {}),
     ...(duck ? { duck: { name: duck.name, db: duck.db, attackMs: duck.attackMs, releaseMs: duck.releaseMs, voice: relative(dir, voice.file), speech: voice.words ? 'words' : 'envelope', spans: speechSpans.length } } : {}),
+    ...(musicRecord ? { music: musicRecord } : {}),
     ...(tfCfg ? { tonalFit: { maxSemitones: Math.min(2, Number(tfCfg.maxSemitones ?? 2)) } } : {}),
     ...(aloneDb != null ? { cueOverBedDb: Number(cueOverBed) } : {}),
   };
@@ -635,7 +674,7 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
   const muxed = [];
   for (const v of videos) { await mux(v, mixPath, Math.round((await streamSeconds(v, 'video')) * 1000) / 1000); muxed.push(v); }
   if (!videos.length) notes.push('no MP4 in out/: wrote out/mix.wav and out/cues.json only (run `mm export` first to mux)');
-  log(`sound: ${plain.length} cue${plain.length === 1 ? '' : 's'}${beds.length ? ' + bed' : ''}${track ? ' + track' : ''} -> ${relative(process.cwd(), mixPath)} ${round(loudness.lufs, 1)} LUFS, ${round(loudness.truePeak, 1)} dBTP (${mixInfo.stage}); muxed ${muxed.length} MP4`);
+  log(`sound: ${plain.length} cue${plain.length === 1 ? '' : 's'}${beds.length ? ' + bed' : ''}${track ? ' + track' : ''}${musicCfg ? ' + music' : ''} -> ${relative(process.cwd(), mixPath)} ${round(loudness.lufs, 1)} LUFS, ${round(loudness.truePeak, 1)} dBTP (${mixInfo.stage}); muxed ${muxed.length} MP4`);
   return { code: 0, mix: mixPath, cues: cuesJson, loudness, stage: mixInfo.stage, muxed, notes, picture: D, trackInfo };
 }
 

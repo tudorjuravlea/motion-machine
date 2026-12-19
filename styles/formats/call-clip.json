@@ -1,0 +1,100 @@
+{
+  "name": "call-clip",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a clip cut from a long call or talk: the wide picture shown whole as a band across a vertical frame",
+      "one headline held from the first frame to the last, captions under the picture three words at a time, one hand-drawn underline"
+    ],
+    "notLike": [
+      "a reel filmed upright for the feed",
+      "a clip with stickers or a progress bar"
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16"
+    ],
+    "lengthS": [
+      8,
+      90
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "none"
+  },
+  "order": [
+    {
+      "part": "talk",
+      "count": [
+        1,
+        200
+      ]
+    }
+  ],
+  "parts": {
+    "talk": {
+      "layout": "layouts/talking-full",
+      "frame": "band",
+      "lengthS": [
+        0.1,
+        60
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "emphasis": "emphasis/underline",
+          "maxChars": 60,
+          "maxLines": 3,
+          "required": true
+        },
+        "call": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 32,
+          "maxLines": 1
+        }
+      },
+      "say": "The speaker, the whole wide picture, the headline above and the words below."
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "lift": 0.08,
+      "grow": 1.06,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "free",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": "none",
+    "music": {}
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "talk",
+    "loop": false
+  }
+}

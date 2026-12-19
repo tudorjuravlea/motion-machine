@@ -2,8 +2,8 @@
 // (scripts/lib/file-sound.mjs, scripts/lib/file-picture.mjs).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { alignLag, monoLossDb, quietShare, syncReading, tailDb } from '../../scripts/lib/file-sound.mjs';
-import { flashes, flashRate, slideshowShare, stillSpans } from '../../scripts/lib/file-picture.mjs';
+import { alignLag, leadSilenceS, monoLossDb, quietShare, syncReading, tailDb, tailSilenceS } from '../../scripts/lib/file-sound.mjs';
+import { firstChange, flashes, flashRate, slideshowShare, stillSpans } from '../../scripts/lib/file-picture.mjs';
 
 const RATE = 6000;
 /** Noise bursts at the given seconds, seeded, over `seconds`. */
@@ -100,4 +100,25 @@ test('stillSpans lists spans of unchanging frames, longest first, and leaves out
 test('slideshowShare is the share of frame pairs that barely change', () => {
   const pair = [0, ...new Array(90).fill(0.1), ...new Array(10).fill(5)];
   assert.ok(Math.abs(slideshowShare(pair) - 0.9) < 0.001);
+});
+
+test('leadSilenceS and tailSilenceS: the seconds of 50 ms windows under -50 dB at the start and at the end', () => {
+  const x = new Float32Array(RATE * 10);
+  x.fill(0.1, Math.round(0.6 * RATE), Math.round(8 * RATE));
+  assert.ok(Math.abs(leadSilenceS(x, x, RATE) - 0.6) < 0.001, String(leadSilenceS(x, x, RATE)));
+  assert.ok(Math.abs(tailSilenceS(x, x, RATE) - 2) < 0.001, String(tailSilenceS(x, x, RATE)));
+  const loud = new Float32Array(RATE * 4).fill(0.1);
+  assert.equal(leadSilenceS(loud, loud, RATE), 0);
+  assert.equal(tailSilenceS(loud, loud, RATE), 0);
+  const none = new Float32Array(RATE * 3);
+  assert.equal(leadSilenceS(none, none, RATE), 3);
+  assert.equal(tailSilenceS(none, none, RATE), 3);
+});
+
+test('firstChange: the first frame that differs from the one before, by the threshold QA-STILL uses; null when nothing does', () => {
+  assert.equal(firstChange([0, 0, 0, 0, 3, 0]), 4);
+  assert.equal(firstChange([0, 5, 0]), 1);
+  assert.equal(firstChange([0, 0.01, 0.04, 0.2]), 3);
+  assert.equal(firstChange([0, 0, 0]), null);
+  assert.equal(firstChange([]), null);
 });

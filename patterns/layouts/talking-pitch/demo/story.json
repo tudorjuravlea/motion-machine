@@ -1,0 +1,60 @@
+{
+  "id": "demo-layouts-talking-pitch",
+  "kind": "film",
+  "formats": ["16x9", "9x16"],
+  "title": "Demo: layouts/talking-pitch",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "footage": { "asset": "assets/talk/" },
+  "scenes": [
+    {
+      "id": "claim",
+      "layout": "layouts/talking-pitch",
+      "duration": 2.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "frame": { "mode": "side", "side": "right" },
+      "variants": { "9x16": { "frame": "bottom" } },
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "entrances/fade", "text": "Cuts land in the quiet", "params": { "instant": true } },
+        { "at": 0.4, "slot": "item-1", "fx": "entrances/rise", "text": "Pauses go", "params": { "mark": "tick" } },
+        { "at": 0.7, "slot": "item-2", "fx": "entrances/rise", "text": "Words stay", "params": { "mark": "tick" } },
+        { "at": 1.0, "slot": "item-3", "fx": "entrances/rise", "text": "Retakes", "params": { "mark": "cross" } },
+        { "at": 0.2, "slot": "caption", "fx": "entrances/fade", "text": "Every frame comes from the edit." }
+      ],
+      "say": "The speaker is a column on the right in a wide film and a strip along the foot in a tall one; the same items, ticks and a cross, in the rest of the frame."
+    },
+    {
+      "id": "price",
+      "layout": "layouts/talking-pitch",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "frame": { "mode": "side", "side": "right" },
+      "variants": { "9x16": { "frame": "bottom" } },
+      "beats": [
+        { "at": 0, "slot": "figure", "fx": "entrances/fade", "text": "49" },
+        { "at": 0.3, "slot": "headline", "fx": "entrances/fade", "text": "a month, all in" },
+        { "at": 0.6, "slot": "body", "fx": "entrances/fade", "text": "No set-up fee." },
+        { "at": 0.9, "slot": "call", "fx": "entrances/fade", "text": "Start today" },
+        { "at": 0.2, "slot": "caption", "fx": "entrances/fade", "text": "One price, nothing else." }
+      ],
+      "say": "A figure, a headline, a body line and a call."
+    },
+    {
+      "id": "away",
+      "layout": "layouts/talking-pitch",
+      "duration": 2.0,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "frame": "hidden",
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "entrances/fade", "text": "Hidden: centred, larger" },
+        { "at": 0.4, "slot": "sub", "fx": "entrances/fade", "text": "The speaker steps out." }
+      ],
+      "say": "With the speaker away the block is centred in the safe area and the headline is larger."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

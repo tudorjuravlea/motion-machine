@@ -1,0 +1,9 @@
+{
+  "title": "Two ways to say it",
+  "language": "en",
+  "scenes": [
+    { "part": "claim", "lengthS": 3, "slots": { "headline": "Say less, show more", "sub": "A claim, then the proof" } },
+    { "part": "list", "slots": { "headline": "What changes", "item": { "items": ["Fewer words", "More room to look", "One idea a scene"] } } },
+    { "part": "list", "lengthS": 4, "slots": { "headline": "What stays", "item": { "items": ["The brand", "The voice"] } } }
+  ]
+}
