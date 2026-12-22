@@ -18,7 +18,7 @@ Do not use when:
 | name | type | default | meaning |
 |---|---|---|---|
 | gain | number | 0.35 | peak of the cue gain envelope (0 to 1) |
-| seed | number | 37 | seed for the noise component; the same seed renders the same samples |
+| seed | number | 37 | seed for the noise and the take; the same seed renders the same samples |
 
 ## Style variables consumed
 None of the `--mm-*` variables: a sound pattern has no CSS. The `feel` argument comes from `style.sound.palette`; the style's `loudnessLufs` is applied by the mix, not here. Feels:
@@ -36,5 +36,5 @@ mulberry32, public domain: the seeded noise generator in `runtime/kit/synth.js`,
 ## Known limits
 - Synthesis is deliberately plain; a brand that wants a signature sound points cues at CC0 samples shipped in the piece instead.
 - Mono output; the mix decides placement.
-- Length is fixed by the module; the pipeline does not stretch it.
+- Length is set by the module, 0.3 s at most; the pipeline does not stretch it. Every swipe in a film is a new take: up to 0.4 octave higher or lower, up to a quarter shorter, its rise quicker or slower; seed 37 is the sound as written.
 - Rendered peaks can differ by one 16-bit step between runs in Chromium; the module itself has no random state.

@@ -53,8 +53,8 @@ test('the listen page: a player and numbers for every cue, profile and emphasis,
     assert.doesNotMatch(html, /<script/, 'and no script');
     const nums = JSON.parse(readFileSync(join(out, 'numbers.json'), 'utf8'));
     assert.ok(nums.every((r) => Number.isFinite(r.lufs100ms) && Number.isFinite(r.peakDbfs) && Array.isArray(r.peaks)));
-    // every shipped cue meets every band of both profiles, but the two the cards say cannot (tests/sound/engine-cues.test.mjs): a key's noise sits at 9 kHz, a sub-drop is 2 dB hot in soft-ui
-    assert.ok(nums.filter((r) => !r.code && !['key', 'sub-drop'].includes(r.cue)).every((r) => Object.values(r.verdict).every(Boolean)), 'every shipped cue meets every band of both profiles');
+    // every shipped cue meets every band of both profiles, but the ones the cards say cannot (tests/sound/engine-cues.test.mjs): a key's noise sits at 9 kHz, a keyboard's key is a few ms and peaks high for its loudness, a sub-drop is 2 dB hot in soft-ui
+    assert.ok(nums.filter((r) => !r.code && !/^(key|sub-drop|click-(crisp|clack|firm))/.test(r.cue)).every((r) => Object.values(r.verdict).every(Boolean)), 'every shipped cue meets every band of both profiles');
     const w = readFileSync(join(out, 'wav', 'ready-glass.wav'));
     assert.equal(w.toString('ascii', 0, 4), 'RIFF');
     assert.equal(w.readUInt16LE(22), 2, 'stereo');

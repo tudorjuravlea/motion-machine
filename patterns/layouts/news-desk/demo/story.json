@@ -1,0 +1,82 @@
+{
+  "id": "demo-layouts-news-desk",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: layouts/news-desk",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "sting",
+      "layout": "layouts/news-desk",
+      "duration": 1.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "mark", "fx": "entrances/desk-sting", "text": "Town Desk" }
+      ],
+      "say": "The title stands between two bars, then shrinks to the corner."
+    },
+    {
+      "id": "report",
+      "layout": "layouts/news-desk",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": "moves/push-in",
+      "moveParams": { "target": "media", "to": 1.08 },
+      "beats": [
+        { "at": 0, "slot": "photo", "fx": "entrances/fade", "asset": "assets/library.svg", "params": { "instant": true } },
+        { "at": 0, "slot": "mark", "fx": "entrances/fade", "text": "Town Desk", "params": { "instant": true } },
+        { "at": 0.3, "slot": "topic", "fx": "entrances/mask-reveal", "text": "Late hours" },
+        { "at": 0.5, "slot": "headline", "fx": "entrances/mask-reveal", "text": "The library now stays open until ten" },
+        { "at": 0.85, "slot": "deck", "fx": "entrances/mask-reveal", "text": "Five nights a week, from next month" },
+        { "at": 0.2, "slot": "ticker-tag", "fx": "entrances/fade", "text": "Latest", "params": { "instant": true } },
+        { "at": 0.2, "slot": "ticker", "fx": "text/ticker-roll", "text": "Example story, not news|Doors stay open until ten|Example data throughout", "params": { "span": 4 } }
+      ],
+      "say": "A picture with a slow push, a lower third and a ticker that rolls."
+    },
+    {
+      "id": "document",
+      "layout": "layouts/news-desk",
+      "duration": 4.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "page", "fx": "entrances/fade", "params": { "instant": true } },
+        { "at": 0, "slot": "mark", "fx": "entrances/fade", "text": "Town Desk", "params": { "instant": true } },
+        { "at": 0, "slot": "page-title", "fx": "entrances/fade", "text": "Notice of opening hours", "params": { "instant": true } },
+        { "at": 0.2, "slot": "phrase", "fx": "text/marker-sweep", "text": "Late hours begin on the first of next month.", "params": { "strength": 0.5 } },
+        { "at": 0.4, "slot": "source", "fx": "entrances/mask-reveal", "text": "Source: example notice" }
+      ],
+      "say": "A page, a highlighter sweeping the line that matters, and its source."
+    },
+    {
+      "id": "figure",
+      "layout": "layouts/news-desk",
+      "duration": 3.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "mark", "fx": "entrances/fade", "text": "Town Desk", "params": { "instant": true } },
+        { "at": 0.1, "slot": "figure", "fx": "entrances/count", "value": 400 },
+        { "at": 0.7, "slot": "figure-label", "fx": "entrances/mask-reveal", "text": "readers signed the petition" },
+        { "at": 1.1, "slot": "source", "fx": "entrances/mask-reveal", "text": "Source: example data" }
+      ],
+      "say": "One large number, what it counts and where it comes from."
+    },
+    {
+      "id": "close",
+      "layout": "layouts/news-desk",
+      "duration": 3.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "mark", "fx": "entrances/desk-sting", "text": "Town Desk", "params": { "dir": "close", "fill": 0.62 } },
+        { "at": 0.9, "slot": "closer", "fx": "entrances/mask-reveal", "text": "Open late. Read on." }
+      ],
+      "say": "The mark grows back and the film's one sentence stands by it."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

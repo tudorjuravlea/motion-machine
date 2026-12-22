@@ -1,0 +1,13 @@
+{
+  "name": "check",
+  "meaning": "a checkmark is drawn: two light notes, up, one for each stroke",
+  "durationS": 0.34,
+  "layers": [
+    {"kind": "tone", "f": 784, "attackS": 0.002, "t60": 0.13, "partials": [[1, 0], [3.99, -28]], "peak": 1},
+    {"kind": "tone", "f": 1046.5, "attackS": 0.002, "t60": 0.24, "partials": [[1, 0], [3.99, -28]], "peak": 0.85, "offsetS": 0.085},
+    {"kind": "noise", "filter": {"type": "bandpass", "f": 2300, "q": 0.9}, "envelope": [[0, -40], [0.03, -6], [0.085, -12], [0.16, 0], [0.22, -60]], "peak": 0.05, "from": 1},
+    {"kind": "tone", "f": 2093, "attackS": 0.002, "t60": 0.16, "peak": 0.12, "offsetS": 0.085, "from": 2}
+  ],
+  "room": {"send": -20, "predelayS": 0.006, "sizeS": 0.25, "lowpassHz": 3500},
+  "masterGain": 0.0766
+}

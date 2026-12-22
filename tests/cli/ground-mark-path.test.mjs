@@ -29,3 +29,13 @@ test('a mark relative to the style file is rewritten relative to the scaffolded 
   const out = relativiseFonts(style, skillStyle, join(ROOT, 'pieces/x'));
   assert.equal(out.ground.mark.src, '../../styles/grounds/draftline-grid.svg');
 });
+
+test('a style whose ground mark is nowhere to be found is refused before a piece is made, with the path in the message', async () => {
+  const { planStyle } = await import('../../scripts/new.mjs');
+  const { mkdtempSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const dir = mkdtempSync(join(tmpdir(), 'mm-mark-'));
+  const file = join(dir, 'style.json');
+  writeFileSync(file, JSON.stringify({ type: {}, ground: { blobs: [], blur: 0, mark: { src: 'assets/missing.svg', width: 1, alpha: 0.1 } } }));
+  assert.throws(() => planStyle(file), /assets\/missing\.svg/);
+});

@@ -1,7 +1,7 @@
 // ui/cascade: one choice is pressed and the values that depend on it follow in hierarchy order. The
 // thumb slides by transform alone; each value then rolls, only the span that differs, inside a
 // feathered mask. Every box is laid out at its final size first, so nothing reflows.
-import { arrive, cursorAt, drawCursor, elapsed, listOf, panel, part, pointIn, pressAt, scaleOf, timeline } from '../../../runtime/kit/ui.js';
+import { arrive, cursorAt, drawCursor, elapsed, enters, heard, listOf, panel, part, pointIn, pressAt, scaleOf, timeline } from '../../../runtime/kit/ui.js';
 import { glass } from '../../../runtime/kit/surface.js';
 
 const ROLL = 0.5;
@@ -27,6 +27,7 @@ export default {
   group: 'ui',
   dur: TL.total,
   steps: ['press', 'v1', 'v2', 'v3'].map(TL.start),
+  contactsOf: () => heard(enters(), { t: TL.start('press') }, { t: TL.start('thumb') + 0.08, cue: 'slide', levelDb: -5 }),   // what is heard: the press, and the thumb sliding over
   params: {
     options: { type: 'string', default: '', meaning: 'the choices of the selector, separated by |; the first is on at the start, the last is pressed' },
     from: { type: 'string', default: '', meaning: 'the three dependent values before, as Label:value separated by |' },

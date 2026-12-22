@@ -1,0 +1,230 @@
+{
+  "name": "cursor-story",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "light cards with a few words alternate with the app at work on a dark ground",
+      "a visible cursor arrives first, waits a beat, presses, and only then does the thing change; the result holds long enough to see",
+      "it ends on before and after side by side"
+    ],
+    "notLike": [
+      "a screen recording with a caption over it",
+      "a feature tour that never shows a press",
+      "cards and app on the same ground"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the visible cursor that arrives first and presses before anything changes"
+      },
+      {
+        "what": "two grounds: a light card for the few words, a dark ground for the app at work"
+      },
+      {
+        "what": "the ending: before and after side by side",
+        "pattern": "layouts/comparison"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "16x9",
+      "1x1",
+      "9x16"
+    ],
+    "lengthS": [
+      14,
+      45
+    ],
+    "footage": "none",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "card",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "card",
+        "switch",
+        "handoff",
+        "form"
+      ],
+      "count": [
+        3,
+        10
+      ]
+    },
+    {
+      "part": "after",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "card": {
+      "layout": "layouts/statement",
+      "scheme": "light",
+      "beat": "hook",
+      "lengthS": [
+        1.6,
+        3.5
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 40,
+          "maxLines": 3,
+          "required": true,
+          "enterParams": {
+            "dur": "quick"
+          },
+          "cue": "pop-in"
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 50
+        }
+      },
+      "say": "A few words that set up the next press."
+    },
+    "switch": {
+      "layout": "layouts/stage",
+      "scheme": "dark",
+      "beat": "action",
+      "lengthS": [
+        3.5,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "stage": {
+          "enter": "ui/widget",
+          "at": "start",
+          "required": true,
+          "cue": "click"
+        }
+      },
+      "say": "A switch, a button or a count: the cursor presses and the figure changes."
+    },
+    "handoff": {
+      "layout": "layouts/stage",
+      "scheme": "dark",
+      "beat": "action",
+      "lengthS": [
+        4,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "stage": {
+          "enter": "ui/handoff",
+          "at": "start",
+          "required": true,
+          "cue": "click"
+        }
+      },
+      "say": "A button is pressed and something moves from one place to another."
+    },
+    "form": {
+      "layout": "layouts/stage",
+      "scheme": "dark",
+      "beat": "action",
+      "lengthS": [
+        5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "stage": {
+          "enter": "ui/form-fix",
+          "at": "start",
+          "required": true,
+          "cue": "click"
+        }
+      },
+      "say": "A form refuses a value, the cursor corrects it and presses save."
+    },
+    "after": {
+      "layout": "layouts/comparison",
+      "scheme": "light",
+      "beat": "payoff",
+      "lengthS": [
+        3,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 36,
+          "required": true,
+          "enterParams": {
+            "dur": "quick"
+          }
+        },
+        "left": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.3,
+          "maxChars": 40,
+          "required": true
+        },
+        "right": {
+          "enter": "entrances/rise",
+          "at": "after",
+          "gapS": 0.5,
+          "cue": "tick",
+          "maxChars": 40,
+          "required": true
+        }
+      },
+      "say": "Before on the left, after on the right."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "free",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 2
+    },
+    "music": {
+      "gain": -14
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 1.5
+  },
+  "ending": {
+    "part": "after",
+    "loop": false
+  }
+}

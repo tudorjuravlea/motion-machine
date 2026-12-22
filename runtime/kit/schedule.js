@@ -72,6 +72,12 @@ const sceneSelector = (scene) => `[data-scene="${scene}"]`;
 // a scene may be drawn differently in one format (`variants: { "9x16": { layout, beats, … } }`).
 // Returns the story as that format draws it, with no variants field left; duration, cut and id stay
 // shared, so every format runs the same length. The input is not changed.
+/** The params of a contact's sound: the beat's own `params.cue`, whose variant is the beat's cue's and never that of a contact with a cue of its own, and the contact's variant. */
+function cueParams(k, own) {
+  const { variant, ...rest } = own ?? {}, v = k.variant ?? (k.cue ? undefined : variant), params = { ...rest, ...(v != null ? { variant: v } : {}) };
+  return Object.keys(params).length ? { params } : {};
+}
+
 export function forFormat(story, format) {
   return { ...story, scenes: story.scenes.map(({ variants, ...sc }) => (variants?.[format] ? { ...sc, ...variants[format] } : sc)) };
 }
@@ -263,13 +269,13 @@ function filmSchedule(story, style, meta, eachOpts) {
         for (const s of inner.stepsOf(beat.params ?? {})) if (s > 0 && s < it.d) events.push({ t: ms(it.start + s), kind: 'step', selector: it.selector, scene: sc.id, fx: beat.fx });
       }
       // a pattern that keeps moving after it arrives (a 3D turn) is a move until its scene ends; it does not move the rest
-      if (meta(beat.fx).ambient && beat.params?.move !== 'still' && end > it.start) events.push({ t: it.start, kind: 'move', selector: it.selector, scene: sc.id, pattern: beat.fx, d: ms(end - it.start), ambient: true });
+      if (meta(beat.fx).ambient && beat.params?.move !== 'still' && end > it.start) events.push({ t: it.start, kind: 'move', selector: it.selector, scene: sc.id, pattern: beat.fx, d: ms(end - it.start), ambient: true, ...(meta(beat.fx).music === true ? { music: true } : {}) });
       // an entrance that touches down more than once (a bounce) marks each contact as a visible event, and a cue
-      // sounds on every contact, each a little quieter
-      const touches = it.d > 0 && typeof meta(beat.fx).contactsOf === 'function' ? meta(beat.fx).contactsOf(beat.params ?? {}) : null;
+      // sounds on every contact, each a little quieter; an interface pattern's contact may name its own cue (a key, a click)
+      const touches = it.d > 0 && typeof meta(beat.fx).contactsOf === 'function' ? meta(beat.fx).contactsOf(beat.params ?? {}, { text: beat.text, d: it.d, cue: beat.cue }) : null;
       for (const k of touches ?? []) events.push({ t: ms(it.start + k.t), kind: 'contact', selector: it.selector, scene: sc.id, fx: beat.fx, n: k.n });
       if (beat.cue) {
-        if (touches?.length) for (const k of touches) events.push({ t: ms(it.start + k.t), kind: 'cue', selector: it.selector, scene: sc.id, cue: beat.cue, d: 0, anchor: null, contact: k.n, ...(k.levelDb ? { levelDb: k.levelDb } : {}), ...(beat.params?.cue ? { params: beat.params.cue } : {}) });
+        if (touches?.length) for (const k of touches) events.push({ t: ms(it.start + k.t), kind: 'cue', selector: it.selector, scene: sc.id, cue: k.cue ?? beat.cue, d: 0, anchor: null, contact: k.n, ...(k.cue ? { own: true } : {}), ...(k.levelDb ? { levelDb: k.levelDb } : {}), ...cueParams(k, beat.params?.cue) });
         else {
           const c = cueTiming(beat, it.start, it.d, meta);
           events.push({ t: c.at, kind: 'cue', selector: it.selector, scene: sc.id, cue: beat.cue, d: c.d, anchor: c.anchor, ...(beat.params?.cue ? { params: beat.params.cue } : {}) });
@@ -413,8 +419,8 @@ function deckSchedule(story, style, meta, eachOpts) {
         at: it.at, ...span(it, it.at, it.d) });
     }
     if (it.beat.cue && !it.parent) {
-      const touches = it.d > 0 && typeof meta(it.fx).contactsOf === 'function' ? meta(it.fx).contactsOf(it.beat.params ?? {}) : null;
-      if (touches?.length) for (const k of touches) { const at = ms(it.at + k.t); events.push({ press: it.press, kind: 'cue', selector: it.selector, scene: it.scene, cue: it.beat.cue, d: 0, anchor: null, contact: k.n, ...(k.levelDb ? { levelDb: k.levelDb } : {}), ...(it.beat.params?.cue ? { params: it.beat.params.cue } : {}), at, ...span(it, at, 0) }); }
+      const touches = it.d > 0 && typeof meta(it.fx).contactsOf === 'function' ? meta(it.fx).contactsOf(it.beat.params ?? {}, { text: it.beat.text, d: it.d, cue: it.beat.cue }) : null;
+      if (touches?.length) for (const k of touches) { const at = ms(it.at + k.t); events.push({ press: it.press, kind: 'cue', selector: it.selector, scene: it.scene, cue: k.cue ?? it.beat.cue, d: 0, anchor: null, contact: k.n, ...(k.cue ? { own: true } : {}), ...(k.levelDb ? { levelDb: k.levelDb } : {}), ...cueParams(k, it.beat.params?.cue), at, ...span(it, at, 0) }); }
       else {
         const c = cueTiming(it.beat, it.at, it.d, meta);
         events.push({ press: it.press, kind: 'cue', selector: it.selector, scene: it.scene, cue: it.beat.cue, d: c.d, anchor: c.anchor, ...(it.beat.params?.cue ? { params: it.beat.params.cue } : {}), at: c.at, ...span(it, c.at, 0) });

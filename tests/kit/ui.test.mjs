@@ -1,7 +1,7 @@
 // The authored-UI core: the clock, the script of steps, cursor travel and the press. All pure.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { elapsed, timeline, travelS, cursorAt, pressAt, shownOf, cutAt, leaderRoute, lengthOf } from '../../runtime/kit/ui.js';
+import { elapsed, timeline, travelS, cursorAt, pressAt, shownOf, cutAt, leaderRoute, lengthOf, FEEL, feel, swapAt, keysAt } from '../../runtime/kit/ui.js';
 import { spreadKinds, cutFiller } from '../../patterns/ui/bento/pattern.js';
 import { keyframes } from '../../scripts/check/W-DEAD.mjs';
 import { paceWindows } from '../../scripts/check/W-PACE.mjs';
@@ -107,4 +107,74 @@ test('cutFiller cuts only filler, only a third or more of the grid, and only whe
   assert.equal(cutFiller(tiles('figure', 'filler', 'bars', 'filler', 'chip', 'list'), '9x16').length, 4);
   assert.equal(cutFiller(tiles('figure', 'filler', 'bars', 'chip'), '9x16').length, 4, 'one of four is under a third');
   assert.equal(cutFiller(tiles('figure', 'filler', 'bars', 'filler'), '16x9').length, 4);
+});
+
+test('each job has its spring: it ends on its place, the calm one never goes past it', () => {
+  for (const job of Object.keys(FEEL)) {
+    assert.equal(feel(0, job), 0);
+    assert.ok(Math.abs(feel(3, job) - 1) < 0.005, `${job} settles`);
+    for (let t = 0; t < 2; t += 0.01) assert.ok(feel(t, job, true) <= 1 + 1e-9, `${job} calm goes past at ${t}`);
+  }
+  const past = (job) => Math.max(...Array.from({ length: 200 }, (_, i) => feel(i / 100, job))) - 1;
+  assert.ok(past('track') < 0.01, 'a part under a finger does not swing');
+  assert.ok(past('pop') > past('land') && past('land') > past('panel'), 'the smaller the part, the livelier');
+  assert.ok(feel(0.12, 'lead') > feel(0.12, 'trail') + 0.2, 'the front edge is well ahead, so the shape stretches');
+});
+
+test('two states cross: neither is cut, and they are never both plain to read', () => {
+  assert.deepEqual(swapAt(0), { out: 1, in: 0 });
+  assert.deepEqual(swapAt(9), { out: 0, in: 1 });
+  let before = swapAt(0);
+  for (let t = 0; t <= 0.3; t += 1 / 60) {
+    const s = swapAt(t);
+    assert.ok(Math.abs(s.out - before.out) < 0.5 && Math.abs(s.in - before.in) < 0.5, 'no jump from frame to frame');
+    assert.ok(Math.min(s.out, s.in) < 0.2);
+    before = s;
+  }
+});
+
+test('a cue on an interface beat sounds at each press and answer, and once as the component arrives', async () => {
+  const load = async (n) => (await import(`../../patterns/ui/${n}/pattern.js`)).default;
+  const [widget, handoff, formFix] = await Promise.all(['widget', 'handoff', 'form-fix'].map(load));
+  const times = (m, prm = {}, of = undefined) => m.contactsOf(prm).filter((c) => c.cue === of && c.variant !== 'window').map((c) => c.t);   // a press takes the beat's own cue
+  assert.deepEqual(times(widget, { kind: 'plan' }), [1.4]);
+  assert.deepEqual(times(widget, { kind: 'confirm' }), [1.1]);
+  assert.deepEqual(times(widget, { kind: 'wallet' }), [2]);
+  for (const kind of ['confirm', 'submit', 'copy', 'code', 'streak']) assert.equal(times(widget, { kind, label: '12' }, 'check').length, 1, `${kind}: its checkmark is heard`);
+  assert.equal(times(widget, { kind: 'wallet', rows: 'a|b|c' }, 'slide').length, 3, 'the cards rising and the one taken are heard');
+  const code = times(widget, { kind: 'code', label: '12 34 56' }, 'key-desktop');
+  assert.equal(times(widget, { kind: 'code', label: '123456', keyboard: 'phone' }, 'key-phone').length, 6);
+  assert.equal(code.length, 6, 'one sound a digit, the spaces are not digits');
+  assert.ok(Math.abs(code[0] - 0.7) < 1e-9 && Math.abs(code[5] - 1.8) < 1e-9);
+  assert.equal(times(formFix).length, 2);
+  assert.deepEqual([times(handoff).length, times(handoff, {}, 'slide').length, times(handoff, {}, 'pop-in').length], [1, 1, 1], 'pressed, on its way, landed');
+});
+
+test('typing is heard key by key, and every press; where nothing is pressed no press is heard', async () => {
+  const load = async (n) => (await import(`../../patterns/ui/${n}/pattern.js`)).default;
+  const said = {
+    'form-fix': { wrong: 'BETA12', right: 'BETA2026' }, answer: { ask: 'When can we ship?', sources: 'Plan' }, 'table-edit': { to: 3000 }, presence: { typed: 'Agreed' }, cascade: {},
+    component: { kind: 'menu', steps: '0.8 open\n1.4 highlight 1\n2.7 press 1' }, status: {}, exchange: {}, skeleton: { rows: 'a|b' }, bento: { tiles: 'chip:Plan:Pro|filler' }, annotate: { notes: '0:x|1:y' },
+  };
+  const count = {};
+  for (const [n, prm] of Object.entries(said)) {
+    const c = (await load(n)).contactsOf(prm);
+    count[n] = [c.filter((x) => !x.cue).length, c.filter((x) => x.cue === 'key-desktop').length];
+    assert.deepEqual(c.map((x) => x.n), c.map((_, i) => i), n);
+    c.slice(1).forEach((x, i) => assert.ok(x.t > c[i].t, `${n}: in time order`));
+    for (const cue of ['key-desktop', 'pop-in', 'slide']) { const t = c.filter((x) => x.cue === cue).map((x) => x.t); t.slice(1).forEach((x, i) => assert.ok(x - t[i] >= 0.045, `${n}: ${cue} not faster than its cooldown`)); }
+  }
+  assert.deepEqual(count, { 'form-fix': [2, 12], answer: [1, 9], 'table-edit': [2, 5], presence: [2, 6], cascade: [1, 0], component: [2, 0], status: [0, 0], exchange: [0, 0], skeleton: [0, 0], bento: [0, 0], annotate: [0, 0] });
+  const [k] = keysAt(1, 2, 4);
+  assert.deepEqual(k, { t: 1.125, cue: 'key-desktop', levelDb: -5 });
+  assert.equal(keysAt(1, 2, 4, 'phone')[0].cue, 'key-phone');
+  assert.deepEqual(keysAt(0, 2, 'a b', 'phone').map((x) => x.variant), [undefined, 'space', undefined], 'the space bar sounds like one');
+  assert.ok(keysAt(0, 2, 'a b').every((x) => !x.variant), 'a desk keyboard has one sound');
+  for (const n of ['annotate', 'answer', 'cascade', 'component', 'exchange', 'form-fix', 'handoff', 'presence', 'skeleton', 'status', 'table-edit', 'widget']) {
+    const first = (await load(n)).contactsOf({})[0];
+    assert.deepEqual([first.t, first.cue, first.variant], [0, 'slide', 'window'], `${n}: its window is heard coming in`);
+    for (const prm of [{}, { notes: '0:x', sources: 'a', rows: 'a|b', kind: 'menu', steps: '0.8 open' }]) for (const c of (await load(n)).contactsOf(prm)) assert.ok(c.cue !== 'pop-in' || c.variant === 'clear', `${n}: a pop-up plays the version a phone's speaker can play`);
+  }
+  const gaps = keysAt(0, 3, 24).map((x) => x.t).map((t, i, a) => t - a[i - 1]).slice(1);
+  assert.ok(Math.max(...gaps) - Math.min(...gaps) > 0.02 && Math.min(...gaps) >= 0.085, 'a hand is not a clock, and no two keys run together');
 });

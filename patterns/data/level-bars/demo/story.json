@@ -1,0 +1,23 @@
+{
+  "id": "demo-data-level-bars",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: data/level-bars",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": 120, "beats": null },
+  "scenes": [
+    {
+      "id": "bars",
+      "layout": "layouts/stage",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "stage", "fx": "data/level-bars" }
+      ],
+      "say": "Bars jump on the beat and fall back."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

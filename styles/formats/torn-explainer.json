@@ -1,0 +1,331 @@
+{
+  "name": "torn-explainer",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "one torn scene a line: a strip of torn paper across the top carries the few words, and one large cut-out stands on a coloured sheet",
+      "between scenes the sheets are ripped and thrown off, each tear along another edge, and the pieces move in steps like photographed paper"
+    ],
+    "notLike": [
+      "a collage of many small pieces on one table",
+      "a clean slide with a picture"
+    ]
+  },
+  "brandable": {
+    "level": "half",
+    "fixed": [
+      {
+        "what": "torn paper edges with a pale band of bare fibre",
+        "pattern": "layouts/torn-scene"
+      },
+      {
+        "what": "a strip of paper on top carries the line, one cut-out subject under it"
+      },
+      {
+        "what": "a scene ends by ripping the sheets, never the table",
+        "pattern": "transitions/tear-sheets"
+      },
+      {
+        "what": "the picture holds each step for three frames, like photographed paper",
+        "style": {
+          "motion.frameHold": 3
+        }
+      },
+      {
+        "what": "paper sounds only, no music"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      60
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "none"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "corner",
+        "halves",
+        "across",
+        "quarters"
+      ],
+      "count": [
+        2,
+        11
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/torn-scene",
+      "cutParams": {
+        "rip": "corner",
+        "seed": 2
+      },
+      "beat": "proof",
+      "lengthS": [
+        2,
+        9
+      ],
+      "cut": "transitions/tear-sheets",
+      "slots": {
+        "ground": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "start",
+          "cue": "tap",
+          "maxChars": 34,
+          "required": true,
+          "instant": true
+        },
+        "subject": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 30,
+          "required": true
+        }
+      },
+      "say": "The first sheet is on the table from the first frame, and its picture lands at once; it is ripped on a slant.",
+      "move": "moves/ken-burns"
+    },
+    "corner": {
+      "layout": "layouts/torn-scene",
+      "cutParams": {
+        "rip": "corner",
+        "seed": 2
+      },
+      "beat": "proof",
+      "lengthS": [
+        2,
+        9
+      ],
+      "cut": "transitions/tear-sheets",
+      "slots": {
+        "ground": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "after",
+          "cue": "tap",
+          "maxChars": 34,
+          "required": true,
+          "gapS": 0.45
+        },
+        "subject": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 30,
+          "required": true
+        }
+      },
+      "say": "Each sheet is ripped on a slant and thrown off; the table stays.",
+      "move": "moves/ken-burns"
+    },
+    "halves": {
+      "layout": "layouts/torn-scene",
+      "cutParams": {
+        "rip": "down",
+        "seed": 3
+      },
+      "beat": "proof",
+      "lengthS": [
+        2,
+        9
+      ],
+      "cut": "transitions/tear-sheets",
+      "slots": {
+        "ground": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "after",
+          "cue": "tap",
+          "maxChars": 34,
+          "required": true,
+          "gapS": 0.45
+        },
+        "subject": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 30,
+          "required": true
+        }
+      },
+      "say": "Each sheet is ripped in two from the top.",
+      "move": "moves/ken-burns"
+    },
+    "across": {
+      "layout": "layouts/torn-scene",
+      "cutParams": {
+        "rip": "across",
+        "seed": 4
+      },
+      "beat": "proof",
+      "lengthS": [
+        2,
+        9
+      ],
+      "cut": "transitions/tear-sheets",
+      "slots": {
+        "ground": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "after",
+          "cue": "tap",
+          "maxChars": 34,
+          "required": true,
+          "gapS": 0.45
+        },
+        "subject": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 30,
+          "required": true
+        }
+      },
+      "say": "Each sheet is ripped from side to side.",
+      "move": "moves/ken-burns"
+    },
+    "quarters": {
+      "layout": "layouts/torn-scene",
+      "cutParams": {
+        "rip": "quarters",
+        "seed": 5
+      },
+      "beat": "proof",
+      "lengthS": [
+        2,
+        9
+      ],
+      "cut": "transitions/tear-sheets",
+      "slots": {
+        "ground": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "top"
+          },
+          "at": "after",
+          "cue": "tap",
+          "maxChars": 34,
+          "required": true,
+          "gapS": 0.45
+        },
+        "subject": {
+          "enter": "entrances/paper-land",
+          "enterParams": {
+            "from": "bottom"
+          },
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 30,
+          "required": true
+        }
+      },
+      "say": "Each sheet is ripped in four.",
+      "move": "moves/ken-burns"
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/tear-sheets",
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 5
+    },
+    "music": {}
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "corner",
+    "loop": false
+  }
+}

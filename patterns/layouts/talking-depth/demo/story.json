@@ -1,0 +1,115 @@
+{
+  "id": "demo-layouts-talking-depth",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/talking-depth",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": 120,
+    "beats": null
+  },
+  "footage": {
+    "asset": "assets/shape/"
+  },
+  "scenes": [
+    {
+      "id": "word",
+      "layout": "layouts/talking-depth",
+      "duration": 1.9,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "behind",
+          "fx": "entrances/fade",
+          "text": "SHAPE",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0.3,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "The disc stands in for a speaker."
+        }
+      ],
+      "say": "A word behind a synthetic disc."
+    },
+    {
+      "id": "ring",
+      "layout": "layouts/talking-depth",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": "moves/ring",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "item-1",
+          "fx": "entrances/pop",
+          "text": "One",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "item-2",
+          "fx": "entrances/pop",
+          "text": "Two",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "item-3",
+          "fx": "entrances/pop",
+          "text": "Three",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "item-4",
+          "fx": "entrances/pop",
+          "text": "Four",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "item-5",
+          "fx": "entrances/pop",
+          "text": "Five",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0.2,
+          "slot": "line",
+          "fx": "entrances/fade",
+          "text": "Round and round"
+        }
+      ],
+      "say": "Five cards go round it.",
+      "moveParams": {
+        "turns": 0.3
+      }
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

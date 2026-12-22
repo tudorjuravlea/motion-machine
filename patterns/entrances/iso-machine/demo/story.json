@@ -1,0 +1,180 @@
+{
+  "id": "demo-entrances-iso-machine",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/iso-machine",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "press",
+      "layout": "layouts/machine",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "machine",
+          "fx": "entrances/iso-machine",
+          "params": {
+            "kind": "press",
+            "lit": "work"
+          }
+        },
+        {
+          "at": 0.3,
+          "slot": "headline",
+          "fx": "entrances/mask-reveal",
+          "text": "The press"
+        },
+        {
+          "at": 0.5,
+          "slot": "line",
+          "fx": "entrances/fade",
+          "text": "One stroke, one part."
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "wheel",
+      "layout": "layouts/machine",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "machine",
+          "fx": "entrances/iso-machine",
+          "params": {
+            "kind": "press",
+            "from": "work",
+            "lit": "drive"
+          }
+        },
+        {
+          "at": 0.3,
+          "slot": "headline",
+          "fx": "entrances/mask-reveal",
+          "text": "The wheel"
+        },
+        {
+          "at": 0.5,
+          "slot": "line",
+          "fx": "entrances/fade",
+          "text": "It keeps the beat."
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "sorter",
+      "layout": "layouts/machine",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "machine",
+          "fx": "entrances/iso-machine",
+          "params": {
+            "kind": "sorter",
+            "lit": "work"
+          }
+        },
+        {
+          "at": 0.3,
+          "slot": "headline",
+          "fx": "entrances/mask-reveal",
+          "text": "The gate"
+        },
+        {
+          "at": 0.5,
+          "slot": "line",
+          "fx": "entrances/fade",
+          "text": "Round ones go left."
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "bins",
+      "layout": "layouts/machine",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "machine",
+          "fx": "entrances/iso-machine",
+          "params": {
+            "kind": "sorter",
+            "from": "work",
+            "lit": "out"
+          }
+        },
+        {
+          "at": 0.3,
+          "slot": "headline",
+          "fx": "entrances/mask-reveal",
+          "text": "Two bins"
+        },
+        {
+          "at": 0.5,
+          "slot": "line",
+          "fx": "entrances/fade",
+          "text": "Nothing is mixed."
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "coffee",
+      "layout": "layouts/machine",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "machine",
+          "fx": "entrances/iso-machine",
+          "params": {
+            "kind": "coffee",
+            "lit": "out"
+          }
+        },
+        {
+          "at": 0.3,
+          "slot": "headline",
+          "fx": "entrances/mask-reveal",
+          "text": "The cup"
+        },
+        {
+          "at": 0.5,
+          "slot": "line",
+          "fx": "entrances/fade",
+          "text": "Beans in, coffee out."
+        }
+      ],
+      "say": "A demo of the pattern."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

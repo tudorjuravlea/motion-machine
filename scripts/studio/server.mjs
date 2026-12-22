@@ -57,6 +57,7 @@
 //   GET  /api/export     → the last export event of this server's life, or null
 //   POST /api/export/cancel {} → 200 { cancelled: true } | 409 { error: 'idle' }: SIGTERM to the running step
 //                        (a step not yet started never starts)
+//   GET  /api/sound      → { url, stale } | null: the mix `mm sound` left in out/mix.wav (stale: the story changed after it)
 //   GET  /api/score?format=<f> → the scored review of the piece (scripts/lib/score.mjs): { format, percent, got, of, verdict,
 //                        stops, areas, fixes, good, notChecked }, computed from out/check.json and out/export-qa.json as
 //                        they are on disk at that moment (a missing one is listed under notChecked); format defaults to
@@ -503,6 +504,11 @@ export async function startStudio({ piece, port = 0, exportFps, codeRoots = CODE
         return send(res, 200, { cancelled: true });
       }
 
+      case 'GET /api/sound': {
+        const at = (p) => { try { const s = statSync(join(dir, p)); return s.isFile() ? s.mtimeMs : null; } catch { return null; } };
+        const made = at(join('out', 'mix.wav')), edited = at('story.json') ?? 0;
+        return send(res, 200, made == null ? null : { url: `/${rel.split('/').map(encodeURIComponent).join('/')}/out/mix.wav?v=${Math.round(made)}`, stale: edited > made });
+      }
       case 'GET /api/score': {
         const { story } = readStory(dir), want = new URL(req.url, 'http://x').searchParams.get('format') ?? story.formats[0];
         if (!story.formats.includes(want)) throw bad(`format is one of ${story.formats.join(', ')}, not ${want}`);
@@ -576,7 +582,7 @@ export async function startStudio({ piece, port = 0, exportFps, codeRoots = CODE
         return undefined;
       }
     }
-    const known = ['/api/piece', '/api/edit', '/api/undo', '/api/events', '/api/selection', '/api/check', '/api/export', '/api/export/cancel', '/api/score', '/api/versions', '/api/versions/restore', '/api/versions/diff', '/api/versions/film', '/api/comments', '/api/comments/close'];
+    const known = ['/api/piece', '/api/edit', '/api/undo', '/api/events', '/api/selection', '/api/check', '/api/export', '/api/export/cancel', '/api/sound', '/api/score', '/api/versions', '/api/versions/restore', '/api/versions/diff', '/api/versions/film', '/api/comments', '/api/comments/close'];
     throw known.includes(path) ? new HttpError(405, { error: 'method-not-allowed' }) : new HttpError(404, { error: 'not-found' });
   }
 

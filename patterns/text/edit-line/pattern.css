@@ -1,0 +1,19 @@
+/* text/edit-line: every word is placed by the module (a translate in px and em), so the line never reflows;
+   under the words a strip of bars (the sound) runs across the width, with a playhead. */
+[data-fx="text/edit-line"] { position: relative; display: block; width: 100%; max-width: none; line-height: 1; text-wrap: nowrap; }
+.mm-edit { position: relative; display: block; width: 100%; font-size: 88%; line-height: 1; text-align: left; text-wrap: nowrap; }
+.mm-edit__w { position: absolute; left: 0; top: 0; display: block; white-space: nowrap; }
+.mm-edit__t { display: inline-block; white-space: nowrap; line-height: 1; color: var(--mm-color-ink); }
+.mm-edit__probe { position: absolute; visibility: hidden; }
+.mm-edit__strike {
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  height: 0.075em;
+  background: var(--mm-color-accent);
+}
+.mm-edit__strip { position: absolute; left: 0; right: 0; display: block; }
+.mm-edit__strip > i { position: absolute; display: block; background: var(--mm-color-ink); border-radius: 0.05em; }
+.mm-edit__strip > i[data-cut] { background: var(--mm-color-accent); }
+.mm-edit__strip > .mm-edit__mark { top: -14%; height: 128%; width: 0.05em; margin-left: -0.025em; background: var(--mm-color-accent); border-radius: 0; }
+.mm-edit__strip > .mm-edit__head { top: -26%; height: 152%; width: 0.04em; margin-left: -0.02em; background: var(--mm-color-ink); border-radius: 0; }

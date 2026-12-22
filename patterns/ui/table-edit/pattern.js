@@ -1,7 +1,7 @@
 // ui/table-edit: one value in a small table is edited in place, and the total it feeds follows a beat
 // later. Every part sits at its final geometry from the first frame; the old figure, the new figure
 // and both rings share one cell, so nothing moves when the value changes.
-import { arrive, bar, cursorAt, drawCursor, elapsed, listOf, panel, part, pointIn, pressAt, scaleOf, timeline } from '../../../runtime/kit/ui.js';
+import { arrive, bar, cursorAt, drawCursor, elapsed, enters, heard, keysAt, listOf, panel, part, pointIn, pressAt, scaleOf, timeline } from '../../../runtime/kit/ui.js';
 import { count, formatNumber } from '../../../runtime/kit/count.js';
 import { glass } from '../../../runtime/kit/surface.js';
 
@@ -28,6 +28,7 @@ export default {
   group: 'ui',
   dur: TL.total,
   steps: ['press', 'type', 'commit', 'roll'].map(TL.start),
+  contactsOf: (prm) => heard(enters(), { t: TL.start('press') }, { t: TL.start('press') + 0.07 }, keysAt(TL.start('type'), TL.end('type'), String(prm.to ?? '').length), { t: TL.start('commit'), cue: 'key-desktop' }),   // what is heard: the double click, the figure typed, the Enter key
   params: {
     rows: { type: 'string', default: DEFAULT_ROWS, meaning: 'the rows as Label:number, separated by |, four at most' },
     edit: { type: 'number', default: 1, meaning: 'the index of the row edited, counted from 0' },

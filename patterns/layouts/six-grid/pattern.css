@@ -1,0 +1,134 @@
+/* six-grid: six equal columns and six equal rows, drawn faintly from the first frame so the grid is the first thing seen. Blocks and the
+   headline sit on it by whole cells: `col` (first column, 1 to 6), `span` (columns, 1 to 6), `row` (first row) and `rows` (how many) as beat
+   params. Every block is as wide as a whole number of columns; the one thing that is not is `rebel`, a large tilted disc or word laid over
+   the grid on purpose. The places of blocks that have not arrived are kept. */
+.six-grid {
+  --mm-six-gap: var(--mm-space-3);
+  --mm-six-chars: 4;   /* a word in a tile is set no larger than this many letter-widths fit across it */
+  position: absolute;
+  inset: var(--mm-safe);
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-body);
+  color: var(--mm-color-ink);
+}
+[data-platform] .six-grid { inset: max(var(--mm-safe), calc(var(--mm-zone-top) + var(--mm-space-3))) max(var(--mm-safe), var(--mm-zone-side)) max(var(--mm-safe), var(--mm-zone-bottom)); }
+.six-grid [data-empty] { display: none; }
+.six-grid__guides { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--mm-six-gap); pointer-events: none; }
+.six-grid__guides i { display: block; background: color-mix(in srgb, var(--mm-color-ink) 6%, transparent); }
+.six-grid__cells { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); gap: var(--mm-six-gap); }
+.six-grid__headline {
+  grid-column: 1 / span 6;
+  grid-row: 1;
+  align-self: start;
+  margin: 0;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale));
+  line-height: 1.3;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.six-grid__block {
+  --mm-six-span: 3;
+  grid-column: span 3;
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--mm-space-3);
+  border-radius: var(--mm-radius-1);
+  background: var(--mm-color-ink);
+  color: var(--mm-color-canvas);
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  container-type: inline-size;
+  --mm-six-fit: max(var(--mm-size-body), min(1em, calc((100cqi - 2 * var(--mm-space-3)) / var(--mm-six-chars))));
+  font-size: calc(var(--mm-size-h2) * (0.7 + 0.15 * var(--mm-six-span)));
+  line-height: 1.04;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.six-grid__block[data-p-tone="accent"] { background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.six-grid__block[data-p-tone="surface"] { background: var(--mm-color-surface); color: var(--mm-color-surfaceInk); }
+.six-grid__block[data-p-tone="line"] { background: transparent; color: var(--mm-color-ink); box-shadow: inset 0 0 0 var(--mm-space-0) var(--mm-color-ink); }
+.six-grid__block[data-p-tone="muted"] { background: color-mix(in srgb, var(--mm-color-ink) 12%, transparent); color: var(--mm-color-ink); }
+.six-grid__block > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.six-grid__block > [data-text] { position: relative; display: block; width: 100%; min-width: 0; overflow-wrap: normal; font-size: var(--mm-six-fit); }   /* a word in a narrow tile shrinks until it has the tile's padding on both sides */
+/* what a block's place means */
+.six-grid [data-p-col="1"] { grid-column-start: 1; }
+.six-grid [data-p-col="2"] { grid-column-start: 2; }
+.six-grid [data-p-col="3"] { grid-column-start: 3; }
+.six-grid [data-p-col="4"] { grid-column-start: 4; }
+.six-grid [data-p-col="5"] { grid-column-start: 5; }
+.six-grid [data-p-col="6"] { grid-column-start: 6; }
+.six-grid [data-p-span="1"] { grid-column-end: span 1; --mm-six-span: 1; }
+.six-grid [data-p-span="2"] { grid-column-end: span 2; --mm-six-span: 2; }
+.six-grid [data-p-span="3"] { grid-column-end: span 3; --mm-six-span: 3; }
+.six-grid [data-p-span="4"] { grid-column-end: span 4; --mm-six-span: 4; }
+.six-grid [data-p-span="5"] { grid-column-end: span 5; --mm-six-span: 5; }
+.six-grid [data-p-span="6"] { grid-column-end: span 6; --mm-six-span: 6; }
+.six-grid [data-p-row="1"] { grid-row-start: 1; }
+.six-grid [data-p-row="2"] { grid-row-start: 2; }
+.six-grid [data-p-row="3"] { grid-row-start: 3; }
+.six-grid [data-p-row="4"] { grid-row-start: 4; }
+.six-grid [data-p-row="5"] { grid-row-start: 5; }
+.six-grid [data-p-row="6"] { grid-row-start: 6; }
+.six-grid [data-p-rows="1"] { grid-row-end: span 1; }
+.six-grid [data-p-rows="2"] { grid-row-end: span 2; }
+.six-grid [data-p-rows="3"] { grid-row-end: span 3; }
+.six-grid [data-p-rows="4"] { grid-row-end: span 4; }
+.six-grid [data-p-rows="5"] { grid-row-end: span 5; }
+.six-grid [data-p-rows="6"] { grid-row-end: span 6; }
+/* the rebel: one disc (or one word) that does not sit on the grid, tilted, over everything. It is placed by left and top (an
+   entrance writes translate and scale on it), its centre at --mm-six-cx, --mm-six-cy of the grid. */
+.six-grid__rebel {
+  --mm-six-w: calc(min(var(--mm-frame-w), var(--mm-frame-h)) * 0.62);
+  --mm-six-h: var(--mm-six-w);
+  --mm-six-cx: 50%;
+  --mm-six-cy: 50%;
+  position: absolute;
+  left: calc(var(--mm-six-cx) - var(--mm-six-w) / 2);
+  top: calc(var(--mm-six-cy) - var(--mm-six-h) / 2);
+  width: var(--mm-six-w);
+  height: var(--mm-six-h);
+  rotate: -14deg;
+  z-index: 2;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mm-color-accent);
+  color: var(--mm-color-accentInk);
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale));
+  line-height: 1;
+  text-align: center;
+  filter: drop-shadow(0 var(--mm-space-2) var(--mm-space-4) color-mix(in srgb, var(--mm-color-ink) 24%, transparent));
+}
+.six-grid__rebel[data-p-shape="word"] {
+  --mm-six-w: 100%;
+  --mm-six-h: calc(var(--mm-size-display) * var(--mm-headline-scale));
+  border-radius: 0;
+  background: transparent;
+  color: var(--mm-color-accent);
+  font-size: calc(var(--mm-size-display) * var(--mm-headline-scale));
+  filter: none;
+}
+.six-grid__rebel[data-p-place="top"] { --mm-six-cy: 22%; }
+.six-grid__rebel[data-p-place="bottom"] { --mm-six-cy: 78%; }
+.six-grid__rebel[data-p-place="left"] { --mm-six-cx: 22%; }
+.six-grid__rebel[data-p-place="right"] { --mm-six-cx: 78%; }
+.six-grid__rebel[data-p-place="top-right"] { --mm-six-cx: 76%; --mm-six-cy: 24%; }
+.six-grid__rebel[data-p-place="top-left"] { --mm-six-cx: 24%; --mm-six-cy: 24%; }
+.six-grid__rebel[data-p-place="bottom-right"] { --mm-six-cx: 76%; --mm-six-cy: 76%; }
+.six-grid__rebel[data-p-place="bottom-left"] { --mm-six-cx: 24%; --mm-six-cy: 76%; }
+.six-grid__rebel[data-p-tilt="right"] { rotate: 12deg; }

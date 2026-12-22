@@ -1,0 +1,56 @@
+{
+  "id": "demo-layouts-object-story",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/object-story",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "mug",
+      "layout": "layouts/object-story",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "room",
+          "fx": "entrances/drawn-room",
+          "params": {
+            "kind": "kitchen"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "thing",
+          "fx": "entrances/talking-object",
+          "params": {
+            "what": "mug",
+            "mood": "happy"
+          }
+        },
+        {
+          "at": 0.5,
+          "slot": "word",
+          "fx": "text/boil",
+          "text": "Monday"
+        }
+      ],
+      "say": "A demo of the pattern."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

@@ -1,7 +1,7 @@
 // ui/status: one status changes on one pill and the list around it responds. The pill's label
 // crossfades in place while its width eases from its right edge, so it always ends on the row's edge; the arc hands over to a disc
 // with no half-faded stack; then a new row pushes in at the top as the others glide down one row.
-import { arrive, bar, elapsed, listOf, panel, part, pointIn, timeline } from '../../../runtime/kit/ui.js';
+import { arrive, bar, elapsed, enters, heard, listOf, panel, part, pointIn, timeline } from '../../../runtime/kit/ui.js';
 import { glass } from '../../../runtime/kit/surface.js';
 
 const TL = timeline([['open', 0.4], ['tick', 2.08], ['hold', 1.8], ['change', 0.6], ['push', 0.6, { after: 0.25 }], ['rest', 1.0]]);
@@ -40,6 +40,7 @@ export default {
   group: 'ui',
   dur: DUR,
   steps: ['tick', 'change', 'push'].map(TL.start),
+  contactsOf: () => heard(enters(), { t: TL.start('change') + 0.32, cue: 'check' }, { t: TL.start('push') + 0.1, cue: 'slide' }),   // nothing is pressed: the checkmark drawn and the row sliding in are heard
   params: {
     title: { type: 'string', default: '', meaning: 'the list\'s heading' },
     from: { type: 'string', default: '', meaning: 'the first state, one word' },

@@ -1,0 +1,49 @@
+{
+  "id": "demo-entrances-beat-pop",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/beat-pop",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": 120,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "pop",
+      "layout": "layouts/media",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "It keeps the beat"
+        },
+        {
+          "at": 0.4,
+          "slot": "image",
+          "fx": "entrances/beat-pop",
+          "params": {
+            "amount": 0.1,
+            "tip": 4
+          },
+          "asset": "assets/grid.png"
+        }
+      ],
+      "say": "A picture that grows with the kick."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

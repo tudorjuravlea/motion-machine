@@ -2,6 +2,7 @@
 // and the hash a sidecar records so the gate can tell a stale generation from a current one.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { listLooks } from '../../scripts/gen.mjs';
 import { brandHash, colorWord, paletteSentence, soundPaletteHint, steer, SteerError } from '../../scripts/lib/brand-prompt.mjs';
 
 const style = {
@@ -126,4 +127,25 @@ test('brandHash: stable, kind-specific, and it moves when a steering field moves
   assert.notEqual(brandHash('voice', { ...style, voice: { ...style.voice, id: 'z' } }), brandHash('voice', style));
   assert.equal(brandHash('transcribe', style), null);
   assert.equal(brandHash('import', style), null);
+});
+
+test('a look: its own words stay, the brand gives colour and mood, and the brand material steps aside', () => {
+  const looks = listLooks(), clay = looks.find((l) => l.name === 'clay');
+  const r = steer('video', 'a teapot pours', style, { look: clay });
+  assert.ok(r.prompt.startsWith(clay.open) && r.prompt.indexOf('a teapot pours') < r.prompt.indexOf(clay.material));
+  assert.match(r.prompt, /warm off-white #FAFAF7 for the ground.*deep green #2F6F5E on the one thing that matters/);
+  assert.match(r.prompt, /Mood: calm, unhurried/);
+  assert.ok(r.prompt.includes(clay.motion) && !steer('image', 'a teapot', style, { look: clay }).prompt.includes(clay.motion), 'movement is for a clip');
+  assert.doesNotMatch(r.prompt, /soft studio photography/);
+  assert.match(r.negative, /glossy.*stock-photo smiles.*no text/);
+  assert.doesNotMatch(steer('image', 'the red chair', style, { look: looks.find((l) => l.name === 'object-alone') }).prompt, /#FAFAF7/, 'an object taken from a picture keeps its own colours');
+  assert.throws(() => steer('music', 'x', style, { look: clay }), SteerError);
+});
+
+test('every look says what it is, how brandable it is, and nothing that asks for a real person or invented proof', () => {
+  for (const l of listLooks()) {
+    for (const k of ['line', 'open', 'material', 'light', 'lens', 'motion', 'close', 'avoid']) assert.ok(l[k]?.length > 10, `${l.name}: ${k}`);
+    assert.ok(['nearly-all', 'most', 'half', 'least'].includes(l.brandable), l.name);
+    assert.doesNotMatch([l.open, l.material, l.close].join(' '), /#[0-9a-f]{6}|celebrit|in the style of|testimonial/i, l.name);
+  }
 });

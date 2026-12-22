@@ -182,6 +182,14 @@ function fileFrame(file, t, width, height) {
 }
 
 /**
+ * Where a frozen span is looked at: PAGE_EDGE_S inside each end, and its middle. A freeze begins and ends on an
+ * ease's last steps, which the page still draws and the file rounds away; half of FREEZE_CORE_S in from each end,
+ * what is compared is the span itself.
+ */
+export const PAGE_EDGE_S = 0.1;
+export const samplesOf = ({ start, end }) => [start + PAGE_EDGE_S, (start + end) / 2, end - PAGE_EDGE_S];
+
+/**
  * The candidate spans in which the page's own frames (start, middle, end) visibly change while the file's
  * frames at the same instants do not: motion the encode lost. A span where the page stood still, or where the
  * file shows the same change, is the picture as drawn.
@@ -193,7 +201,7 @@ async function pageMovedSpans(spans, { dir, format, browser, file, width, height
   try {
     const out = [];
     for (const s of spans) {
-      const ts = [s.start + 0.02, (s.start + s.end) / 2, s.end - 0.02];
+      const ts = samplesOf(s);
       const page = [], got = [];
       for (const t of ts) { page.push(decodePng(await framePng(opened.page, t))); got.push(fileFrame(file, t, width, height)); }
       let lost = 0;
@@ -587,7 +595,7 @@ export async function verifyFile(file, o = {}) {
   else {
     try {
       const seams = sched.scenes.slice(1).map((s) => ({ t: s.start, scene: s.id, d: s.cut?.d ?? 0 }));
-      const r = await filmSeams(file, seams, { fps: fps ?? rate, frames, blackOk, browser: o.browser, sheetBase: o.sheetBase, events: sched.events });
+      const r = await filmSeams(file, seams, { fps: fps ?? rate, frames, blackOk, held: style?.motion?.frameHold > 1, browser: o.browser, sheetBase: o.sheetBase, events: sched.events });
       add('QA-SEAM', r.issues.length ? 'FAIL' : 'PASS', { seams: r.seams.length, sheets: r.sheets.map((f) => (dir ? relative(dir, f) : f)), issues: r.issues, rows: r.seams,
         ...(r.issues.length ? { reason: `${r.issues[0].scene}: ${r.issues[0].reason}${r.issues.length > 1 ? ` (and ${r.issues.length - 1} more)` : ''}` } : {}) });
     } catch (e) { unread('QA-SEAM', `the seams could not be read: ${e.message.split('\n')[0]}`); }

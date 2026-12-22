@@ -1,0 +1,23 @@
+{
+  "id": "demo-text-typed-line",
+  "kind": "film",
+  "formats": ["16x9", "1x1", "9x16"],
+  "title": "text/typed-line demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "type",
+      "layout": "layouts/statement",
+      "duration": 4.5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "text/typed-line", "text": "mm build --all", "params": { "dur": 1.8 } }
+      ],
+      "say": "A command typed at an uneven pace, the block cursor waiting at its end."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "example.com/motion-machine" }
+}

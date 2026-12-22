@@ -1,0 +1,71 @@
+{
+ "id": "demo-entrances-thread",
+ "kind": "film",
+ "formats": [
+  "9x16",
+  "1x1",
+  "16x9"
+ ],
+ "title": "entrances/thread demo",
+ "language": "en",
+ "facts": [],
+ "audio": {
+  "track": null,
+  "bpm": null,
+  "beats": null
+ },
+ "scenes": [
+  {
+   "id": "one",
+   "layout": "layouts/engraving",
+   "duration": 4,
+   "cut": "transitions/hard-cut",
+   "move": null,
+   "beats": [
+    {
+     "at": 0,
+     "slot": "headline",
+     "fx": "entrances/fade",
+     "text": "One thread",
+     "params": {
+      "instant": true
+     }
+    },
+    {
+     "at": 0.2,
+     "slot": "thread",
+     "fx": "entrances/thread"
+    }
+   ],
+   "say": "A dashed thread crossing its strip."
+  },
+  {
+   "id": "two",
+   "layout": "layouts/engraving",
+   "duration": 4,
+   "cut": "transitions/hard-cut",
+   "move": null,
+   "beats": [
+    {
+     "at": 0,
+     "slot": "headline",
+     "fx": "entrances/fade",
+     "text": "Runs on",
+     "params": {
+      "instant": true
+     }
+    },
+    {
+     "at": 0.2,
+     "slot": "thread",
+     "fx": "entrances/thread"
+    }
+   ],
+   "say": "It enters the next scene where it left."
+  }
+ ],
+ "cta": {
+  "text": "motion-machine",
+  "url": "github.com/tudorjuravlea/motion-machine"
+ }
+}

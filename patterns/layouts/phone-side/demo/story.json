@@ -1,0 +1,38 @@
+{
+  "id": "demo-layouts-phone-side",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "4x5",
+    "16x9"
+  ],
+  "title": "Demo: layouts/phone-side",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/phone-side",
+      "duration": 4.5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "phone", "fx": "devices/phone-os", "params": { "screen": "settings", "action": "toggle", "title": "Your app", "back": "Notifications", "rows": "Allow alerts:off|Sounds:on|Badges:on|Previews|Lock screen:on|Banners:on", "tap": 1 } },
+        { "at": 0.2, "slot": "step", "fx": "entrances/fade", "text": "Step 3" },
+        { "at": 0.4, "slot": "headline", "fx": "entrances/mask-reveal", "text": "Turn on alerts" },
+        { "at": 1.0, "slot": "path", "fx": "entrances/fade", "text": "Settings › Notifications › Your app" }
+      ],
+      "say": "A demo of the layout."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

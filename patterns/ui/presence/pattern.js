@@ -1,7 +1,7 @@
 // ui/presence: two people work in one document. The first sweeps a selection across a line, the
 // second moves elsewhere and types a phrase. Each keeps one colour on cursor, flag, selection and
 // caret. Everything is laid out at its final geometry first, so the typing never rewraps the line.
-import { arrive, bar, cursorAt, drawCursor, elapsed, panel, part, pointIn, scaleOf, timeline } from '../../../runtime/kit/ui.js';
+import { arrive, bar, cursorAt, drawCursor, elapsed, enters, heard, keysAt, panel, part, pointIn, scaleOf, timeline } from '../../../runtime/kit/ui.js';
 import { glass } from '../../../runtime/kit/surface.js';
 
 const TL = timeline([['open', 0.4], ['sweep', 0.7], ['hop', 1.0], ['settle', 0.5], ['type', 1.1], ['clear', 0.5]]);
@@ -14,6 +14,7 @@ export default {
   group: 'ui',
   dur: TL.total,
   steps: ['sweep', 'hop', 'type', 'clear'].map(TL.start),
+  contactsOf: (prm) => heard(enters(), { t: TL.start('sweep') }, { t: TL.end('hop') }, keysAt(TL.start('type'), TL.end('type'), String(prm.typed ?? '').length)),   // what is heard: the press that starts the selection, the click into the line, the phrase typed
   params: {
     title: { type: 'string', default: '', meaning: 'the document title, a few words' },
     line: { type: 'string', default: '', meaning: 'the line the first person selects, one line' },

@@ -1,0 +1,112 @@
+{
+  "id": "demo-layouts-game-run",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/game-run",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "layout": "layouts/game-run",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "world",
+          "fx": "entrances/pixel-run",
+          "params": {
+            "moment": "title"
+          }
+        },
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/slam",
+          "text": "Beat the backlog",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 1.0,
+          "slot": "start",
+          "fx": "entrances/fade",
+          "text": "Press start"
+        }
+      ],
+      "say": "The title screen."
+    },
+    {
+      "id": "level",
+      "layout": "layouts/game-run",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "world",
+          "fx": "entrances/pixel-run",
+          "params": {
+            "moment": "level"
+          }
+        },
+        {
+          "at": 1.4,
+          "slot": "step",
+          "fx": "entrances/pop",
+          "text": "Pick one small thing",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "One step."
+    },
+    {
+      "id": "clear",
+      "layout": "layouts/game-run",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "world",
+          "fx": "entrances/pixel-run",
+          "params": {
+            "moment": "clear"
+          },
+          "cue": "tap"
+        },
+        {
+          "at": 0,
+          "slot": "kicker",
+          "fx": "entrances/pop",
+          "text": "Level clear"
+        },
+        {
+          "at": 0.6,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "Small steps beat big plans"
+        }
+      ],
+      "say": "Level clear."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

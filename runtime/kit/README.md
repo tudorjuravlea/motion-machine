@@ -9,7 +9,7 @@ receives, where a story's params end up, and every function the kit modules expo
 - [What each pattern kind receives](#what-each-pattern-kind-receives) · [Units of travel](#units-of-travel) · [Param routing](#param-routing) · [Cascades](#cascades-data-each--paramseach)
 - [Fragments](#fragments-patternhtml-for-text-data-and-devices) · [Assets](#assets) · [Overlays](#overlays) · [Sound cues](#sound-cues) · [Schedule output](#schedule-output) · [Warnings](#warnings)
 - [Screen actions](#screen-actions) · [3D devices](#3d-devices) · [Footage](#footage)
-- [Module reference](#module-reference): `kit.js` · `params.js` · `schedule.js` · `springs.js` · `ease.js` · `curve.js` · `stagger.js` · `inertia.js` · `component.js` · `maths.js` · `random.js` · `seeded.js` · `fit.js` · `count.js` · `room.js` · `glyphs.js` · `rough.js` · `points.js` · `emit.js` · `bounce.js` · `trail.js` · `screen.js` · `cursor.js` · `camera.js` · `demoframe.js` · `footage.js` · `scheme.js` · `captions.js` · `press.js` · `speaker.js` · `speaker-layer.js` · `device3d.js` · `look3d.js` · `dof3d.js` · `floor3d.js` · `hairline.js` · `drawn.js` · `synth.js` · `modes.js` · `aim.js` · `rig.js` · `diagram.js` · `pathkit.js` · `morph.js` · `dash.js` · `projection.js` · `ground.js` · `surface.js` · `finish.js` · `lens.js` · `split.js` · `scramble.js` · `code.js`
+- [Module reference](#module-reference): `kit.js` · `params.js` · `schedule.js` · `springs.js` · `ease.js` · `curve.js` · `stagger.js` · `inertia.js` · `component.js` · `maths.js` · `random.js` · `seeded.js` · `fit.js` · `count.js` · `room.js` · `glyphs.js` · `rough.js` · `points.js` · `emit.js` · `bounce.js` · `trail.js` · `screen.js` · `cursor.js` · `camera.js` · `demoframe.js` · `footage.js` · `scheme.js` · `captions.js` · `press.js` · `speaker.js` · `speaker-layer.js` · `device3d.js` · `look3d.js` · `dof3d.js` · `floor3d.js` · `hairline.js` · `drawn.js` · `synth.js` · `modes.js` · `aim.js` · `rig.js` · `clay.js` · `diagram.js` · `pathkit.js` · `morph.js` · `dash.js` · `projection.js` · `ground.js` · `surface.js` · `finish.js` · `lens.js` · `split.js` · `scramble.js` · `code.js`
 
 ## Mount and seek
 
@@ -478,7 +478,8 @@ every frame shows the whole picture, with a `footage: ` warning.
 A scene may give `frame` (hero, side, inset, bottom, hidden, SPEC §4): the footage picture is then placed by
 `speaker.js` (a pure pose from the scene list and `t`) and `speaker-layer.js` (the DOM half), the scene's
 section gets `--mm-speaker-*`, `--mm-panel-*` and `--mm-face-*` (px of the frame), `window.mm.faceBox()` returns the face
-box now (`{ x, y, w, h, source }`, `source` `matte` or `default`), and an element a layout marks `data-face-safe` is
+box now (`{ x, y, w, h, source }`, `source` `matte` or `default`; a layout that moves the whole picture itself marks what
+holds it `data-speaker-shift`, and the box follows its `translate`), and an element a layout marks `data-face-safe` is
 moved clear of the face by its own `left` and `top`. The matte's `face.json` (one head box per source frame, from
 `mm footage matte`) is read with the matte; `faceOfClip` takes the median over a shot.
 
@@ -770,7 +771,14 @@ A whole short interaction drawn from one beat's time, for the `ui/` patterns; th
 | `travelS` | `(px, scale = 1)` | seconds | how long a hand takes, 0.3 to 0.65 s; `scale` is the type size against a usual 15 px |
 | `cursorAt` | `(t, stops, scale = 1)` | `{ x, y }` | reaches each `{ x, y, at }` at its time on a small bow |
 | `pressAt` | `(t, at, depth = 0.9)` | scale | a press down in 80 ms, held, and back |
+| `keysAt` | `keysAt(start, end, n, keyboard)` | `[{ t, cue, levelDb }]` | the keys heard while `n` characters (a number, or the text, whose spaces are then a phone's space bar) are typed, a little uneven, no two closer than 85 ms, for a pattern's `contactsOf`; `keyboard` is `desktop` (the default), `phone` or the name of a cue |
+| `enters` | `enters(t, levelDb)` | `{ t, cue, variant, levelDb }` | a window or a pop-up coming in, for `contactsOf` |
+| `keysOn` | `keysOn(times, keyboard)` | `[{ t, cue, levelDb }]` | the same for keys whose times are known |
+| `heard` | `heard(...parts)` | `[{ t, n, cue?, levelDb? }]` | what a beat's `cue` sounds on, in time order; a press with no cue of its own takes the beat's |
 | `shownOf` | `(t, i, n, { start, span, fade })` | 0 to 1 | item i of n in turn across a window, the last whole as it ends |
+| `FEEL`, `feel` | `{ track, land, panel, pop, lead, trail }`, `(t, job, calm = false)` | springs, 0 to 1 | one spring for each job a part does, and where a part doing that job is `t` seconds after it set off (past 1 for a moment where the job overshoots); `calm` keeps the timing and takes the overshoot away |
+| `swapAt` | `(t, d = 0.28)` | `{ out, in }` | how much of the old and of the new shows when words change in one place; the old is nearly gone as the new comes |
+| `rollFigure` | `(parent, from, to, t, { stagger = 0.05 })` | element | a figure rolling from one text to another, a window per character, its width steady and no false figure shown |
 | `listOf` | `(v, sep = '\|')` | string[] | a list param, trimmed |
 | `part`, `bar` | `(parent, cls, text?)`, `(parent, w, cls?)` | element | a part, and a filler bar `w` em wide |
 | `panel`, `arrive` | `(el, cls)`, `(root, q, ctx)` | element, none | the panel rebuilt for this seek, and how it comes in |
@@ -1032,6 +1040,12 @@ device's own camera, so the drawing sits on the device in every pose.
 | `linesCanvas` | `linesCanvas(holder)` | canvas | the lines' canvas, declared media, sized to the holder |
 | `paintLines` | `paintLines(cv, { parts, ink, lw, cover, front })` | nothing | one frame of the lines in paint order (plates filled with the ground colour, dashed guides, dots), and the band that clears them where the device is revealed |
 
+### `clay.js`: modelled clay
+
+| Function | Signature | Returns | Meaning |
+|---|---|---|---|
+| `clayFilter` | `clayFilter(id, { unit = 12, dents = 1, seed = 0, region = null, lift = null })` | string | the SVG `<filter>` markup that makes a flat shape look modelled by hand: a soft rounded edge, a light from the upper left, small dents. `unit` is one step of relief in px, `dents` 0 (smooth) to 2 (pinched), `seed` the handling of one held frame (pass `ctx.boil(n)` so it moves in steps), `region` [x, y, width, height] the filter box in the shape's own units, wide enough for the limbs, `lift` a CSS colour mixed in where the light falls instead of darkening the shape, so words stay within the palette |
+
 ### `diagram.js`: what the structure diagrams share
 
 `data/org-chart`, `cycle`, `venn`, `pyramid`, `matrix` and `timeline` build on it, and a pattern with
@@ -1154,7 +1168,10 @@ and in Node:
 | `recipeModule` | `recipeModule(recipe, profile)` | a sound pattern module | `{ name, group: 'sound', recipe, profile, params: { gain, seed, emphasis, ...the recipe's knobs }, durationS, render(ctx, at, feel, opts) }`: what the kit and `mm sound` load for a folder with a `recipe.json`; `durationS` is the length in that profile |
 | `applyProfile` | `applyProfile(recipe, profile)` | `{ recipe, sideMidDb }` | the recipe voiced by a sound profile (SPEC §9): partials by `modes`, fundamentals folded into the register and moved to the key, attack and length held to the profile's, the profile's room and level; the recipe given is not changed |
 | `plan` | `plan(recipe, opts)` | `{ layers, room, gain, sideAmp, durationS }` | what a render resolves to, before any sample: the layers that play at that emphasis, each partial's frequency, level and T60 (`t60 × ratio^-0.75`, at least 28 ms), the seeded variation applied |
-| `resolveRecipe` | `resolveRecipe(recipe, { variant, key, durS })` | a recipe | the recipe a render starts from: `variant` merges one of the recipe's `variants` over its layers (the base is the default), `key` moves the layers marked `keyed` from the recipe's `key` by the shortest interval, `durS` aims the cue at that length (`aim.js`); unchanged when none is set |
+| `isFresh` | `isFresh(recipe)` | boolean | whether a recipe is a swoosh, a new take every time (`vary.octaves`, `length` or `apex`) |
+| `takeSeed` | `takeSeed(seed, n, { fresh, cycle })` | number | the seed of a cue's `n`th sound in a film: one of `cycle` in turn, or never the same twice when `fresh` |
+| `takeDraws` | `takeDraws(seed, own)` | three numbers, -1 to 1 | how a take moves in pitch, length and apex; zeros for the cue's own seed, neighbours far apart |
+| `resolveRecipe` | `resolveRecipe(recipe, { variant, key, seed, durS })` | a recipe | the recipe a render starts from: `variant` merges one of the recipe's `variants` over its layers (the base is the default), `key` moves the layers marked `keyed` from the recipe's `key` by the shortest interval, `seed` picks the take of a swoosh, `durS` aims the cue at that length (`aim.js`); unchanged when none is set |
 | `cueDurationS` | `cueDurationS(recipe, profile, opts)` | seconds | the length of a cue as a profile voices it, with a beat's knobs applied: what its family follows from |
 | `recipeOpts` | `recipeOpts(bag)` | `{ variant, step, key, durS }` | the knobs of a beat's `params.cue` (or a brand's `style.patterns["sound/<cue>"]`) picked out of a bag; a recipe's `knobs` list which of them its module adds to `params` |
 | `layerLenS`, `layerEndS` | `layerLenS(layer)` · `layerEndS(layer)` | seconds | how long a layer lasts (its length, the last point of its envelope, or attack + T60; a hard gate ends it sooner) and when it ends in the cue |
@@ -1411,3 +1428,27 @@ A vertical film that names its app also gets `--mm-zone-top` on the page: the he
 | `luminance` | `luminance(hex)` | number 0 to 1 | the WCAG relative luminance of a `#rrggbb` colour; `setVariables` uses it to find the accent's text colour |
 | `resolveScheme` | `resolveScheme(name, color)` | `'base'` \| `'inverse'` | `undefined` and `base` are `base`; `inverse` is `inverse`; `light` and `dark` are `base` when the style's canvas already is that, else `inverse`; any other name throws a `RangeError` |
 | `schemeProps` | `schemeProps(read)` | `{ '--mm-color-canvas': …, … }` | the custom properties an inverse scene's root takes, from `read(name)` (the root's value of a property): the swapped roles, and `--mm-color-surfaceInk`, `--mm-accent-text` and `--mm-surface-muted` again, each mapped back to the role it equals |
+
+### `music.js`: the film's music as numbers
+
+For a pattern that declares `music: true` (or `'maybe'`, when it can do without) and reads `ctx.music(t)`. The numbers come from the piece's beats file (`mm beats`) or its declared tempo; everything is a pure function of t.
+
+| Name | Signature | Returns | Note |
+|---|---|---|---|
+| `RING` | `{ bass, mid, high }` | seconds | how long each band rings after a hit, to 1/e |
+| `readMusic` | `(file, { bpm = null, from = 0 })` | music \| null | a beats file, or a plain tempo, made ready to read; `from` is the second of the music where the film starts; null without a tempo |
+| `beatTime` | `(m, n)` | film seconds | when beat n falls; n may be negative or a fraction |
+| `musicAt` | `(m, t)` | `{ beat, index, phase, length, inBar, pulse, bass, mid, high, level, time(n) }` | the music at film second t; without measured levels the bands follow the pulse |
+| `loadMusic` | `(story, warnings = [], { needed = true })` | Promise of music \| null | reads the story's `audio.beats` or `audio.bpm`; a warning when a pattern needs a beat and there is none |
+
+### `glb.js`: a .glb file as meshes
+
+For `3d/object`. A still object: nodes, triangles, vertex colours and the standard material with the pictures inside the file; bones, morphs and animations are not read. A file that needs a decoder or points at other files is refused with an Error that says so.
+
+| Name | Signature | Returns | Note |
+|---|---|---|---|
+| `parseGlb` | `(buffer)` | `{ json, bin }` | the file's two chunks, checked; pure |
+| `readAccessor` | `({ json, bin }, i)` | `{ array, size, normalized }` | accessor i as a tight copy, whatever the stride in the file |
+| `triangles` | `({ json })` | number | how many triangles the file draws, each mesh once |
+| `decodePictures` | `({ json, bin }, doc)` | Promise of `<img>`[] | the pictures inside the file, decoded: what `buildGlb` needs first |
+| `buildGlb` | `(THREE, glb, pictures)` | `THREE.Group` | the scene of a parsed file |

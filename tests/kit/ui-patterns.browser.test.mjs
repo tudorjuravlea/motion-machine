@@ -127,3 +127,15 @@ test('ui/exchange: both arrows carry their heads, and the lines stay inside the 
   });
   assert.deepEqual(c, { heads: 2, wide: true });
 });
+
+test('ui/widget: every kind ends on its result, and a rolling price never changes its width', async () => {
+  const c = await atRest('widget', '1x1', () => {
+    const s = window.mm.schedule.scenes, out = {}, widths = new Set();
+    for (const x of s) { window.mm.seek(x.end - 0.05); out[x.id] = document.querySelector(`.mm-uw--${x.id}`).textContent.replace(/\s+/g, ' ').trim(); }
+    for (let t = s[0].start + 0.5; t < s[0].start + 3.5; t += 0.05) { window.mm.seek(t); widths.add(Math.round(document.querySelector('.mm-uw--plan .mm-ui__roll').offsetWidth)); }
+    return { out, widths: widths.size };
+  });
+  assert.equal(c.widths, 1);
+  for (const [id, word] of [['confirm', 'Sent'], ['submit', 'Booked'], ['copy', 'Copied'], ['code', 'You are in'], ['tag', '39']]) assert.match(c.out[id], new RegExp(word), id);
+  assert.doesNotMatch(c.out.tag, /49/, 'the old price is gone');
+});

@@ -36,3 +36,10 @@ test('W-MIX: three ticks within 45 ms warn W-MIX only (cooldown twice, three sou
   assert.deepEqual(r.evidence.kinds.sort(), ['cooldown', 'overlap']);
   assert.equal(r.evidence.reasons.filter((x) => x.kind === 'cooldown').length, 2);
 });
+
+test('W-BEAT: music with a beat and moves that fall between its beats warns, though the story declares no grid', async () => {
+  const r = warnsOnly(await run('W-BEAT'), 'W-BEAT', { inherent: ['W-DEAD'] });   // the same stillness seen by the dead-time rule, whose window under music is a bar
+  assert.equal(r.evidence.measured, true, 'the track itself was measured: the story declares no grid');
+  assert.equal(r.evidence.scenes.length, 5);
+  assert.match(r.evidence.reason, /has a beat/);
+});

@@ -1,0 +1,93 @@
+/* ui/widget: one component seen close. An inner corner is the outer one less the gap between them, so the curves run parallel. */
+@import url('../../../runtime/kit/ui.css');
+.mm-uw {
+  --uw-gap: 0.35em;
+  --uw-tint: color-mix(in srgb, var(--mm-color-surfaceInk) 8%, transparent);
+  --uw-well: linear-gradient(var(--uw-tint), var(--uw-tint));   /* a control's ground: the ink, faint, over whatever is under it */
+  --uw-in: 0.75em;                                  /* the radius of a control */
+  width: 15em;
+  padding: 1.1em;
+  border-radius: calc(var(--uw-in) + 1.1em);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75em;
+  --uw-size: calc(var(--mm-size-body) * 1.7);
+  font-size: var(--uw-size);
+}
+.mm-screen-fx > .mm-uw { --uw-size: var(--mm-size-body); border-radius: 0; }
+.mm-uw__title { font-weight: var(--mm-weight-display); text-align: center; }
+.mm-uw__cross { display: grid; }
+.mm-uw__cross > * { grid-area: 1 / 1; }
+.mm-uw__center { display: grid; place-items: center; }
+.mm-uw__icon { display: block; width: 1.15em; height: 1.15em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mm-uw__tick { stroke-width: 2.6; stroke-dasharray: 1; }
+.mm-uw__solid { fill: var(--mm-color-accent); stroke: var(--mm-color-accent); }
+
+.mm-uw__switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: var(--uw-gap); border-radius: var(--uw-in); background: var(--uw-well); }
+.mm-uw__switch--on { position: absolute; inset: 0; background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.mm-uw__cell { padding: 0.4em 0; text-align: center; white-space: nowrap; }
+
+.mm-uw__figure { display: flex; align-items: baseline; justify-content: center; gap: 0.12em; flex-wrap: nowrap; font-weight: var(--mm-weight-display); white-space: nowrap; }
+.mm-uw__figure .mm-ui__roll, .mm-uw__price, .mm-uw__unit { font-size: calc(var(--uw-size) * 2.6); line-height: 1.2; }
+.mm-uw__small { margin-left: 0.3em; font-weight: var(--mm-weight-text); color: var(--mm-surface-muted); }
+.mm-uw__badge { align-self: center; padding: 0.12em 0.55em; border-radius: 1em; background: var(--mm-color-accent); color: var(--mm-color-accentInk); font-size: calc(var(--uw-size) * 0.82); font-weight: var(--mm-weight-display); white-space: nowrap; }
+.mm-uw--plan .mm-uw__figure { margin-block: -0.35em; }
+
+.mm-uw__button { position: relative; display: grid; grid-template-columns: 100%; place-items: center; height: 2.8em; border-radius: var(--uw-in); background: var(--mm-color-accent); color: var(--mm-color-accentInk); font-weight: var(--mm-weight-display); white-space: nowrap; overflow: hidden; }
+.mm-uw__button > * { grid-area: 1 / 1; }
+.mm-uw__button--quiet { background: var(--uw-well); color: var(--mm-color-surfaceInk); }
+.mm-uw__layer { display: grid; place-items: center; width: 100%; height: 100%; }
+.mm-uw__layer--fill { background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.mm-uw__layer > * { grid-area: 1 / 1; }
+.mm-uw__on { width: max-content; display: flex; align-items: center; gap: 0.35em; }
+.mm-uw--submit .mm-uw__button { border-radius: 1.4em; }
+.mm-uw__arc { stroke-width: 2.4; transform-origin: center; }
+
+.mm-uw__field { display: flex; align-items: center; gap: 0.5em; padding: var(--uw-gap) var(--uw-gap) var(--uw-gap) 0.9em; border-radius: var(--uw-in); background: var(--uw-well); }
+.mm-uw__value { flex: 1; min-width: 0; font-size: calc(var(--uw-size) * 0.92); white-space: nowrap; }
+.mm-uw__square { display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: calc(var(--uw-in) - var(--uw-gap)); background: var(--mm-color-surface); color: var(--mm-color-surfaceInk); }
+.mm-uw__square > * { grid-area: 1 / 1; }
+.mm-uw__said { align-self: flex-end; }
+
+.mm-uw__like { display: flex; align-items: center; justify-content: center; gap: 0.5em; font-weight: var(--mm-weight-display); }
+.mm-uw__heart { position: relative; display: grid; place-items: center; width: 1.9em; height: 1.9em; font-size: calc(var(--uw-size) * 1.5); }
+.mm-uw__heart > * { grid-area: 1 / 1; }
+.mm-uw__spark { width: 0.2em; height: 0.2em; border-radius: 50%; background: var(--mm-color-accent); }
+.mm-uw__count { font-size: calc(var(--uw-size) * 2); }
+
+.mm-uw__code { display: flex; justify-content: center; gap: 0.35em; }
+.mm-uw__box { position: relative; display: grid; place-items: center; flex: 1; max-width: 1.9em; height: 2.5em; border-radius: var(--uw-in); background: var(--uw-well); font-size: calc(var(--uw-size) * 1.1); font-weight: var(--mm-weight-display); overflow: hidden; }
+.mm-uw__box[data-next] { box-shadow: inset 0 0 0 0.08em var(--mm-color-accent); }
+.mm-uw__box > * { grid-area: 1 / 1; }
+.mm-uw__box-on { display: grid; place-items: center; width: 100%; height: 100%; background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+
+.mm-uw__wallet { position: relative; height: 12em; }
+.mm-uw__card { position: absolute; left: 0.7em; right: 0.7em; bottom: 0.5em; height: 4.4em; padding: 0.35em 0.8em; box-sizing: border-box; display: flex; justify-content: space-between; border-radius: var(--uw-in); background: var(--mm-color-surfaceInk); color: var(--mm-color-surface); transform-origin: 50% 100%; white-space: nowrap; }
+.mm-uw__card[data-tone="1"] { background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.mm-uw__card[data-tone="2"] { background: var(--uw-well), var(--uw-well), var(--mm-color-surface); color: var(--mm-color-surfaceInk); }
+.mm-uw__amount { font-weight: var(--mm-weight-display); }
+.mm-uw__pocket { position: absolute; left: 0; right: 0; bottom: 0; height: 4.2em; display: grid; place-items: center; border-radius: var(--uw-in); background: var(--uw-well), var(--mm-color-surface); border: 0.06em solid var(--mm-color-line); box-sizing: border-box; }
+.mm-uw__pocket::before { content: ''; position: absolute; inset: 0.3em; border: 0.06em dashed var(--mm-surface-muted); border-radius: calc(var(--uw-in) - 0.3em); opacity: 0.5; }
+.mm-uw__pocket-name { font-weight: var(--mm-weight-display); }
+
+.mm-uw__days { display: flex; justify-content: space-between; }
+.mm-uw__day { display: grid; justify-items: center; gap: 0.25em; }
+.mm-uw__day-name { color: var(--mm-surface-muted); }
+.mm-uw__dot { width: 1.35em; height: 1.35em; border-radius: 50%; background: var(--uw-well); }
+.mm-uw__dot-on { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.mm-uw__dot-on .mm-uw__icon { width: 1em; height: 1em; }
+
+.mm-uw--tag { height: 13em; padding: 0; border: 0; background: none; overflow: visible; }
+.mm-uw__hang { position: absolute; left: 50%; top: -6em; width: 12em; margin-left: -6em; transform-origin: 50% 0; }
+.mm-uw__thread { width: 0.09em; height: 10.6em; margin: 0 auto; background: var(--mm-color-ink); transform-origin: 50% 0; }
+.mm-uw__tag { position: relative; margin-top: -1.1em; padding: 1.5em 1em 1em; border: 1px solid var(--mm-color-line); border-radius: 1.2em; background: var(--mm-color-surface); transform-origin: 50% 0; }
+.mm-uw__hang--new .mm-uw__tag { background: var(--mm-color-accent); border-color: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.mm-uw__hang--new .mm-uw__small { color: inherit; }
+.mm-uw__eye { position: absolute; left: 50%; top: 0.5em; width: 0.7em; height: 0.7em; margin-left: -0.35em; border-radius: 50%; background: var(--mm-color-canvas); border: 0.06em solid var(--mm-color-line); box-sizing: border-box; }
+.mm-uw__tag-name { text-align: center; }
+.mm-uw__corner { position: absolute; right: 0; top: -0.5em; background: var(--mm-color-surfaceInk); color: var(--mm-color-surface); }
+.mm-uw__scissors { position: absolute; left: calc(50% - 0.35em); top: -0.4em; width: 5em; height: 5em; fill: var(--mm-color-ink); stroke: var(--mm-color-ink); stroke-width: 0.5; }
+.mm-uw__grip { fill: none; stroke-width: 1.2; }
+/* tall film: the card is about 55 % of the frame's height, its parts spread over it */
+[data-format="9x16"] .mm-uw { min-height: calc(var(--mm-frame-h) * 0.55); }

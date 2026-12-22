@@ -1,0 +1,2 @@
+/* the heap fills its element and may be seen above it while it falls */
+.mm-beat-fall { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }

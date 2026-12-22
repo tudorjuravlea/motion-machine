@@ -1,0 +1,93 @@
+/* step: a numbered step. The number has a corner of its own (`entrances/number-dock` brings it there from the middle of the
+   frame) and the step is shown in the rest: words, a picture, or words in a card. The setting changes with every scene: the
+   number and the content swap sides from one scene to the next, and every third scene stands on the accent colour. The
+   places of slots that have not arrived are kept, so nothing moves when they do. */
+.step {
+  --mm-step-flip: 0;
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: var(--mm-safe) calc(var(--mm-safe) * 1.1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--mm-space-4) * var(--mm-density));
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-body);
+  color: var(--mm-color-ink);
+  text-align: left;
+}
+[data-platform] .step { padding: max(var(--mm-safe), calc(var(--mm-zone-top) + var(--mm-space-3))) max(calc(var(--mm-safe) * 1.1), var(--mm-zone-side)) max(var(--mm-safe), var(--mm-zone-bottom)); }
+.step [data-empty] { display: none; }
+/* the other side: every second scene */
+[data-scene]:nth-of-type(even) .step { --mm-step-flip: 1; align-items: flex-end; text-align: right; }
+/* the third ground: the accent colour, on the layout itself (so the pixels under the words are known), every third scene, unless the brand asks for plain grounds */
+[data-scene]:nth-of-type(3n) .step:not([data-p-ground="plain"]) { background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+[data-scene]:nth-of-type(3n) .step:not([data-p-ground="plain"]) .step__number { color: var(--mm-color-accentInk); }
+[data-scene]:nth-of-type(3n) .step:not([data-p-ground="plain"]) .step__note { color: color-mix(in srgb, var(--mm-color-accentInk) 82%, transparent); }
+.step__number {
+  flex: none;
+  margin: 0;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-display) * 2.1);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  color: var(--mm-color-accent);
+  position: relative;
+  z-index: 2;
+}
+.step__body {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  justify-content: flex-start;
+  gap: calc(var(--mm-space-4) * var(--mm-density));
+}
+.step__headline {
+  flex: none;
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 2.2);
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.step:not(:has(.step__number:not([data-empty]))) .step__body { justify-content: center; }
+/* the closing line: size `display` sets the headline at the display role, for a scene that has no number */
+.step__headline[data-p-size="display"] { font-size: calc(var(--mm-size-display) * var(--mm-headline-scale)); }
+.step__picture { flex: 0 1 auto; min-height: 0; max-width: 100%; display: flex; }
+.step__picture img { display: block; max-width: 100%; max-height: calc(var(--mm-frame-h) * 0.5); object-fit: contain; border-radius: var(--mm-radius-2); }
+.step__note { flex: none; margin: 0; max-width: 100%; font-size: var(--mm-size-h2); line-height: 1.25; text-wrap: pretty; color: var(--mm-color-muted); }
+/* words in a card: the headline's param look=card puts the words on a card of their own, the note stays under it */
+.step__headline[data-p-look="card"] {
+  box-sizing: border-box;
+  padding: var(--mm-space-4) var(--mm-space-5);
+  border-radius: var(--mm-radius-3);
+  background: var(--mm-color-surface);
+  color: var(--mm-color-surfaceInk);
+  filter: drop-shadow(0 var(--mm-space-2) var(--mm-space-4) color-mix(in srgb, var(--mm-color-ink) 22%, transparent));
+}
+/* a wide frame: the number takes a column at one side and the step the rest */
+[data-format="16x9"] .step { flex-direction: row; align-items: center; gap: calc(var(--mm-space-6) * var(--mm-density)); }
+[data-format="16x9"] [data-scene]:nth-of-type(even) .step { flex-direction: row-reverse; align-items: center; }
+[data-format="16x9"] .step__headline { font-size: calc(var(--mm-size-display) * var(--mm-headline-scale) * 1.4); line-height: 1.1; }
+[data-format="16x9"] .step__headline[data-p-size="display"] { font-size: calc(var(--mm-size-display) * var(--mm-headline-scale) * 1.7); }
+[data-format="16x9"] .step__note { font-size: calc(var(--mm-size-h2) * 1.3); }
+[data-format="16x9"] .step__number { align-self: center; font-size: calc(var(--mm-size-display) * 3); }
+[data-format="16x9"] .step__picture img { max-height: calc(var(--mm-frame-h) * 0.72); }
+[data-format="16x9"] .step:not(:has(.step__number:not([data-empty]))) .step__body { align-items: center; text-align: center; }
+[data-format="16x9"] .step__body { flex: 1 1 0; width: auto; align-items: flex-start; justify-content: center; }
+[data-format="16x9"] [data-scene]:nth-of-type(even) .step__body { align-items: flex-end; }
+[data-format="16x9"] .step { text-align: left; }
+[data-format="16x9"] [data-scene]:nth-of-type(even) .step { text-align: right; }
+[data-format="1x1"] .step__number { font-size: calc(var(--mm-size-display) * 1.5); }

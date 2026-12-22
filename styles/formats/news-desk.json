@@ -1,0 +1,381 @@
+{
+  "name": "news-desk",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a short sting shrinks to a corner mark that stays all film; a picture under a lower third; a page with a highlighter; one large figure with its source",
+      "the lower third is a tag, a strong headline bar and a thinner second bar arriving apart; a thin ticker along the foot rolls up one item at a time",
+      "in the report the words said are lit two or three at a time, cuts are hard, one accent wipe turns the film to its figure; the close grows the mark back beside one sentence"
+    ],
+    "notLike": [
+      "a real channel's name, logo or colours, or news about real people or companies",
+      "an endless crawl or a flashing breaking-news banner",
+      "a talking head with a name plate"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "a mark in the top corner stays from the first scene to the last, and the sting shrinks the title into it",
+        "pattern": "entrances/desk-sting"
+      },
+      {
+        "what": "the lower third is a tag, a headline bar and a thinner second bar under it, the bars arriving apart",
+        "pattern": "layouts/news-desk"
+      },
+      {
+        "what": "the ticker along the foot changes one item at a time by rolling up, never a crawl",
+        "pattern": "text/ticker-roll"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "16x9",
+      "1x1",
+      "9x16"
+    ],
+    "lengthS": [
+      14,
+      45
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "report",
+      "count": [
+        1,
+        3
+      ]
+    },
+    {
+      "part": "document",
+      "count": [
+        0,
+        1
+      ]
+    },
+    {
+      "part": "figure",
+      "count": [
+        0,
+        1
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/news-desk",
+      "beat": "hook",
+      "lengthS": [
+        1.2,
+        1.6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "photo": {
+          "enter": "entrances/fade",
+          "at": "start"
+        },
+        "mark": {
+          "enter": "entrances/desk-sting",
+          "enterParams": {
+            "dir": "open",
+            "hold": 0.5
+          },
+          "at": "start",
+          "maxChars": 24,
+          "required": true,
+          "cue": "sting"
+        }
+      },
+      "say": "The programme's title, which shrinks to the corner."
+    },
+    "report": {
+      "layout": "layouts/news-desk",
+      "beat": "stake",
+      "lengthS": [
+        3,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "photo": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "required": true
+        },
+        "mark": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 24
+        },
+        "topic": {
+          "enter": "entrances/desk-sting",
+          "at": "start",
+          "maxChars": 18,
+          "required": true,
+          "enterParams": {
+            "dir": "bar"
+          }
+        },
+        "headline": {
+          "enter": "entrances/desk-sting",
+          "at": "word",
+          "maxChars": 60,
+          "maxLines": 3,
+          "required": true,
+          "cue": "tick",
+          "enterParams": {
+            "dir": "bar"
+          }
+        },
+        "deck": {
+          "enter": "entrances/desk-sting",
+          "at": "after",
+          "gapS": 0.3,
+          "maxChars": 60,
+          "maxLines": 2,
+          "enterParams": {
+            "dir": "bar"
+          }
+        },
+        "ticker-tag": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 12
+        },
+        "ticker": {
+          "enter": "text/ticker-roll",
+          "enterParams": {
+            "span": 5
+          },
+          "at": "start",
+          "maxChars": 160,
+          "required": true
+        }
+      },
+      "say": "The report: what happened, in one line.",
+      "move": "moves/push-in",
+      "moveParams": {
+        "target": "media",
+        "to": 1.08
+      }
+    },
+    "document": {
+      "layout": "layouts/news-desk",
+      "beat": "proof",
+      "lengthS": [
+        3,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "page": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "required": true
+        },
+        "mark": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 24
+        },
+        "page-title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 40
+        },
+        "phrase": {
+          "enter": "text/marker-sweep",
+          "enterParams": {
+            "strength": 0.5
+          },
+          "at": "word",
+          "maxChars": 80,
+          "maxLines": 3,
+          "required": true
+        },
+        "source": {
+          "enter": "entrances/desk-sting",
+          "at": "after",
+          "gapS": 0.3,
+          "maxChars": 40,
+          "required": true,
+          "enterParams": {
+            "dir": "bar"
+          }
+        },
+        "ticker-tag": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 12
+        },
+        "ticker": {
+          "enter": "text/ticker-roll",
+          "enterParams": {
+            "span": 4
+          },
+          "at": "start",
+          "maxChars": 160,
+          "required": true
+        }
+      },
+      "say": "The line that matters in the document, said aloud."
+    },
+    "figure": {
+      "layout": "layouts/news-desk",
+      "beat": "payoff",
+      "lengthS": [
+        2.5,
+        7
+      ],
+      "cut": "transitions/wipe",
+      "slots": {
+        "mark": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 24
+        },
+        "figure": {
+          "enter": "entrances/count",
+          "at": "after",
+          "required": true,
+          "cue": "counter",
+          "gapS": 0.6
+        },
+        "figure-label": {
+          "enter": "entrances/rise",
+          "at": "word",
+          "maxChars": 44,
+          "maxLines": 3,
+          "required": true
+        },
+        "source": {
+          "enter": "entrances/desk-sting",
+          "at": "after",
+          "gapS": 0.3,
+          "maxChars": 40,
+          "required": true,
+          "enterParams": {
+            "dir": "bar"
+          }
+        },
+        "ticker-tag": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 12
+        },
+        "ticker": {
+          "enter": "text/ticker-roll",
+          "enterParams": {
+            "span": 3
+          },
+          "at": "start",
+          "maxChars": 160,
+          "required": true
+        }
+      },
+      "say": "The figure and what it counts.",
+      "cutParams": {
+        "plate": "accent"
+      }
+    },
+    "close": {
+      "layout": "layouts/news-desk",
+      "beat": "action",
+      "lengthS": [
+        2.4,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "mark": {
+          "enter": "entrances/desk-sting",
+          "enterParams": {
+            "dir": "close",
+            "fill": 0.74
+          },
+          "at": "start",
+          "maxChars": 24,
+          "required": true
+        },
+        "closer": {
+          "enter": "entrances/rise",
+          "at": "word",
+          "maxChars": 50,
+          "maxLines": 3,
+          "required": true
+        }
+      },
+      "say": "The film's one sentence."
+    }
+  },
+  "captions": {
+    "show": "always",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "lift": 0.08,
+      "grow": 1.06,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut",
+      "transitions/wipe"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 3
+    },
+    "music": {
+      "gain": -22
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": false,
+    "changeByS": 2
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

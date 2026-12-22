@@ -19,8 +19,8 @@
 // The rest fails when more than 0.5 % of its pixels are off (diffuse drift, stripes, a dither), or when
 // one region exceeds 256 px (a small solid area: a recoloured mark). Only media is masked, by its
 // content box: img, video,
-// embed, iframe, SVG image, an object without fallback content, and a leaf a pattern declares
-// `data-media` (canvas only inside one). Masked pixels are read from the same frame shot with that media
+// embed, iframe, SVG image, an object without fallback content, and a leaf, or an inline SVG
+// without words, a pattern declares `data-media` (canvas only inside one). Masked pixels are read from the same frame shot with that media
 // hidden, so a mask never hides what lies around or behind it. A background-image never masks, and piece
 // code may not declare media.
 import { rule } from '../lib/report.mjs';

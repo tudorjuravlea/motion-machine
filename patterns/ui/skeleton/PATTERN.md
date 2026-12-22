@@ -38,3 +38,4 @@ Stageshow, MIT: the idea of a skeleton at the content's own geometry resolving t
 ## Known limits
 - Rows are one line each; a long row is cut by the panel, so keep them to a few words.
 - The right-hand bars stay filler at the rest.
+- A `cue` on the beat turns its sounds on; nothing is pressed here, so each part that lands has a soft `pop-in`, whatever the cue's name.

@@ -1,0 +1,2 @@
+/* text/clay: the filter's holder takes no room. */
+.mm-clay__defs { position: absolute; width: 0; height: 0; }

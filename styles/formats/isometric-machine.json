@@ -1,0 +1,211 @@
+{
+  "name": "isometric-machine",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "one working machine seen from the corner, in four tones",
+      "one part at a time is lit and comes nearer while the voice names it, and the machine never stops"
+    ],
+    "notLike": [
+      "a row of icons with arrows",
+      "a machine taken apart into floating pieces"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "the machine is seen from the corner, in four flat tones, with no outlines",
+        "pattern": "entrances/iso-machine"
+      },
+      {
+        "what": "only one part is lit at a time, and the text keeps its place",
+        "pattern": "layouts/machine"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "16x9",
+      "9x16",
+      "1x1"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "part",
+      "count": [
+        2,
+        8
+      ]
+    },
+    {
+      "part": "whole",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/machine",
+      "lengthS": [
+        1.8,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "machine": {
+          "enter": "entrances/iso-machine",
+          "enterParams": {
+            "from": "build"
+          },
+          "at": "start",
+          "required": true,
+          "cue": "tick"
+        },
+        "step": {
+          "enter": "entrances/pop",
+          "at": "start",
+          "maxChars": 14,
+          "instant": true
+        },
+        "headline": {
+          "enter": "entrances/mask-reveal",
+          "at": "start",
+          "maxChars": 28,
+          "required": true,
+          "instant": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 64
+        }
+      },
+      "say": "The machine puts itself together and starts; its name is there from the first frame.",
+      "beat": "hook"
+    },
+    "part": {
+      "layout": "layouts/machine",
+      "lengthS": [
+        1.8,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "machine": {
+          "enter": "entrances/iso-machine",
+          "enterParams": {
+            "lit": "work",
+            "from": "none"
+          },
+          "at": "start",
+          "required": true,
+          "cue": "tick"
+        },
+        "step": {
+          "enter": "entrances/pop",
+          "at": "start",
+          "maxChars": 14
+        },
+        "headline": {
+          "enter": "entrances/mask-reveal",
+          "at": "word",
+          "maxChars": 28,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 64
+        }
+      },
+      "say": "One part is lit and comes nearer. Name it in the content: lit, and from with the part lit before it."
+    },
+    "whole": {
+      "layout": "layouts/machine",
+      "lengthS": [
+        1.8,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "machine": {
+          "enter": "entrances/iso-machine",
+          "enterParams": {
+            "lit": "none",
+            "from": "out"
+          },
+          "at": "start",
+          "required": true,
+          "cue": "tick"
+        },
+        "step": {
+          "enter": "entrances/pop",
+          "at": "start",
+          "maxChars": 14
+        },
+        "headline": {
+          "enter": "entrances/mask-reveal",
+          "at": "word",
+          "maxChars": 28,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 64
+        }
+      },
+      "say": "Back to the whole machine, still working, and the one thing to remember.",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 3
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "whole",
+    "loop": false
+  }
+}

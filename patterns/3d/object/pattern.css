@@ -1,0 +1,3 @@
+/* 3d/object: the WebGL canvas fills the slot. */
+.object3d { position: relative; width: 100%; height: 100%; }
+.object3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

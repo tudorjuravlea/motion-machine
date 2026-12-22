@@ -11,6 +11,8 @@
 //                          the panel lands with its beat)
 //   --mm-face-x|y|w|h      the face box now (the matte's head, else a default), padded
 //   --mm-face-cx|cy        its centre
+//   --mm-head-top          where the head starts in the scene's own frame, the highest of the shots the scene shows:
+//                          one value for the whole scene, so what stands above the head does not move at a cut
 // and on the section `data-frame="<mode>"` when the story uses speaker frames at all.
 import { ease } from './ease.js';
 import { paramsOf } from './params.js';
@@ -38,7 +40,9 @@ export function mountSpeaker(S, warnings) {
     if (frame.bad) warnings.push(`frame: scene "${sc.id}" asks for the unknown mode "${frame.bad}"; it is hero`);
     // the layout's own pose, read before any frame is written: the box the hero mode returns to
     const hero = els[0] && { x: els[0].offsetLeft, y: els[0].offsetTop, w: els[0].offsetWidth, h: els[0].offsetHeight };
-    own.push({ i, els, frame, hero, knobs, sec: scenes[i].el, camera: scenes[i].camera, at: sched.scenes[i].start });
+    const top = /\s0(%|px)$/.test(getComputedStyle(els[0]).objectPosition);   // a layout that fits the recording from its top edge
+    const whole = getComputedStyle(els[0]).objectFit === 'contain';   // a layout that shows the recording whole in this shape
+    own.push({ i, els, frame, hero, knobs, top, whole, sec: scenes[i].el, camera: scenes[i].camera, at: sched.scenes[i].start });
   });
   if (!own.length) return null;
   // the story uses speaker frames when a scene names one, or a brand sets a default mode
@@ -52,6 +56,17 @@ export function mountSpeaker(S, warnings) {
   };
 }
 
+/** The highest head of the shots a scene shows, in the scene's own frame (px from the top of the frame). */
+function headTop(S, o, c, contain) {
+  const f = S.footage, sc = S.sched.scenes[o.i], box = widest(S.speaker.moves ? modeBox(o.frame, c) : { ...o.hero, o: 1 }, S.speaker.moves ? o.frame.drift : 0, c);
+  const tops = [];
+  for (let k = clipAt(f.edit, sc.start); k <= clipAt(f.edit, Math.max(sc.start, sc.end - 1 / f.edit.fps)); k++) {
+    const r = faceRect({ ...box, o: 1 }, { rec: { w: f.meta.w, h: f.meta.h }, face: faceOfClip(f, k), shares: S.speaker.shares, contain, top: o.top });
+    if (r) tops.push(r.y);
+  }
+  return Math.max(0, Math.min(...tops));
+}
+
 /** Puts every visible footage picture where the speaker stands at t, and writes the scene's custom properties. */
 export function applySpeaker(S, t) {
   const sp = S.speaker;
@@ -63,7 +78,7 @@ export function applySpeaker(S, t) {
     if (!S.vis[o.i]) continue;
     const matteFace = faceOfClip(f, clipAt(f.edit, o.els[0].hasAttribute('data-footage-hold') ? o.at : t));   // a frozen picture keeps the face it was frozen with
     const c = { W, H, safe, hero: o.hero, rec: { w: f.meta.w, h: f.meta.h }, ease: sp.ease, dur: sp.dur, lead: LEAD_S, clear: sp.clear };
-    const contain = o.frame.mode === 'band' && o.frame.bandSize != null;   // a band of a set height shows the whole recording inside it
+    const band = o.frame.mode === 'band' && o.frame.bandSize != null, contain = band || o.whole;   // a band of a set height shows the whole recording inside it
     const pose = sp.moves ? poseAt(sp.keys, t, c) : { ...o.hero, o: 1 };
     const box = sp.moves ? drifted(pose, t, o.frame.drift, { W, H }) : pose;
     if (sp.moves) {
@@ -71,12 +86,13 @@ export function applySpeaker(S, t) {
       for (const el of o.els) {
         el.style.left = px(box.x); el.style.top = px(box.y); el.style.width = px(box.w); el.style.height = px(box.h);
         el.style.opacity = box.o < 1 ? String(Math.round(box.o * 1000) / 1000) : '';
-        el.style.objectFit = contain ? 'contain' : '';
+        el.style.objectFit = band ? 'contain' : '';
       }
       const panel = panelBox(o.frame, c);
       for (const [n, v] of [['x', panel.x], ['y', panel.y], ['w', panel.w], ['h', panel.h]]) o.sec.style.setProperty(`--mm-panel-${n}`, px(v));
     }
-    const face = faceRect(widest(pose, sp.moves ? o.frame.drift : 0, { W, H }), { rec: { w: f.meta.w, h: f.meta.h }, face: matteFace, shares: sp.shares, contain });
+    const face = faceRect(widest(pose, sp.moves ? o.frame.drift : 0, { W, H }), { rec: { w: f.meta.w, h: f.meta.h }, face: matteFace, shares: sp.shares, contain, top: o.top });
+    o.sec.style.setProperty('--mm-head-top', px(headTop(S, o, c, contain)));
     for (const [n, v] of [['x', box.x], ['y', box.y], ['w', box.w], ['h', box.h]]) o.sec.style.setProperty(`--mm-speaker-${n}`, px(v));
     if (face) {
       for (const [n, v] of [['x', face.x], ['y', face.y], ['w', face.w], ['h', face.h], ['cx', face.x + face.w / 2], ['cy', face.y + face.h / 2]]) o.sec.style.setProperty(`--mm-face-${n}`, px(v));
@@ -85,7 +101,10 @@ export function applySpeaker(S, t) {
     const judged = sp.moves || matteFace;
     o.face = judged ? face : null;
     o.card = sp.moves && o.frame.mode === 'inset' && box.o >= 0.5 ? { x: box.x, y: box.y, w: box.w, h: box.h } : null;   // a card is a picture: plates keep off all of it, not just the head
-    if (face && judged) S.face = { ...face, source: matteFace ? 'matte' : 'default' };
+    // a layout that moves the whole picture itself (`data-speaker-shift` on what holds it) moves the face with it
+    const holder = face && judged && o.els[0].closest('[data-speaker-shift]');
+    const [sx = 0, sy = 0] = holder ? (getComputedStyle(holder).translate.match(/-?[\d.]+(?=px)/g) ?? []).map(Number) : [];
+    if (face && judged) S.face = { ...face, x: face.x + sx, y: face.y + sy, source: matteFace ? 'matte' : 'default' };
   }
 }
 

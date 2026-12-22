@@ -3,6 +3,7 @@
 // never reflow and any frame can be reached from any other. Colour comes from palette roles in
 // ui.css; a cursor here is authored, where cursor.js plays back a recorded one.
 import { shapeOf } from './cursor.js';
+import { spring } from './springs.js';
 
 const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
@@ -74,10 +75,84 @@ export function pressAt(t, at, depth = 0.9) {
   return depth + (1 - depth) * smooth((x - 0.18) / 0.12);
 }
 
+/** The keys heard at `times`, for a pattern's `contactsOf`: thinned so that no two are closer than 85 ms, a little under a press. `keyboard`: `desktop` (a keyboard on a desk) or `phone` (the one on a phone's screen), or the name of a cue. A time given as `{ t, variant }` keeps its variant (the phone's space bar). */
+export function keysOn(times, keyboard = 'desktop') {
+  const out = [], cue = /^key/.test(keyboard) ? keyboard : keyboard === 'phone' ? 'key-phone' : 'key-desktop';
+  for (const k of times) {
+    const { t, variant } = typeof k === 'number' ? { t: k } : k;
+    if (!out.length || t - out.at(-1).t >= 0.085 - 1e-9) out.push({ t, cue, levelDb: -5, ...(variant && cue === 'key-phone' ? { variant } : {}) });
+  }
+  return out;
+}
+const SWAY = [0, 0.7, -0.5, 1, -0.9, 0.3, -0.2, 0.8, -1];
+/** The keys heard while `n` characters (a number, or the text itself, whose spaces are then the space bar) are typed from `start` to `end`: one a character, up to 20 ms off the even pace the way a hand is, thinned as `keysOn`. */
+export function keysAt(start, end, n, keyboard) {
+  const text = typeof n === 'string' ? [...n] : null;
+  if (text) n = text.length;
+  const gap = (end - start) / Math.max(1, n), step = Math.max(1, Math.ceil(0.11 / gap - 1e-9)), sway = Math.min(0.02, gap * step * 0.12);
+  const times = [];
+  for (let i = 0; i < n; i += step) times.push({ t: start + (i + 0.5) * gap + SWAY[(i / step) % SWAY.length] * sway, ...(text?.[i] === ' ' ? { variant: 'space' } : {}) });
+  return keysOn(times, keyboard);
+}
+
+/** A window, a panel or a pop-up coming in is heard: a soft, low swoosh with a small landing, a new take each time. For a pattern's `contactsOf`; `t` is when it sets off. */
+export const enters = (t = 0, levelDb = -2) => ({ t, cue: 'slide', variant: 'window', levelDb });
+
+/** What a beat's `cue` sounds on, in time order: `{ t, cue?, levelDb? }` each, a press without a cue of its own taking the beat's. */
+export const heard = (...parts) => parts.flat(2).sort((a, b) => a.t - b.t).map((c, n) => ({ ...c, t: Math.round(c.t * 1000) / 1000, n }));
+
 /** How far item `i` of `n` has appeared: starts spread across `span` seconds from `start`, each fading over `fade`, the last whole as the window ends. */
 export function shownOf(t, i, n, { start = 0, span = 1, fade = 0.2 } = {}) {
   const from = start + (n > 1 ? (i * (span - fade)) / (n - 1) : 0);
   return clamp01((t - from) / fade + 1e-9);
+}
+
+/**
+ * A spring for each job a part of an interface does, so ten widgets move as one family: `track` follows a
+ * finger, tight and with no visible overshoot; `land` arrives on a value, once past it and back; `panel` carries
+ * something large, softly; `pop` is a small thing answering a press; `lead` and `trail` are the front and the
+ * back edge of one shape, whose difference is the stretch.
+ */
+export const FEEL = {
+  track: { bounce: 0.1, period: 0.21 },
+  land: { bounce: 0.32, period: 0.38 },
+  panel: { bounce: 0.2, period: 0.42 },
+  pop: { bounce: 0.58, period: 0.3 },
+  lead: { bounce: 0.22, period: 0.25 },
+  trail: { bounce: 0.28, period: 0.46 },
+};
+
+/** Where a part doing `job` is, 0 to 1, `t` seconds after it set off (past 1 for a moment where the job overshoots); `calm` keeps the timing and takes the overshoot away. */
+export const feel = (t, job, calm = false) => (t <= 0 ? 0 : spring(t, calm ? { ...FEEL[job], bounce: 0 } : FEEL[job]));
+
+/** Two states of one thing in one place: how much of the old and of the new shows `t` seconds into the change. The old is nearly gone as the new comes, so two words never read as one. Never a swap. */
+export const swapAt = (t, d = 0.28) => ({ out: 1 - smooth(clamp01(t / (d * 0.55))), in: smooth(clamp01((t - d * 0.4) / (d * 0.6))) });
+
+/**
+ * A figure rolling from `from` to `to`, a window per character, the last digit first. Digits sit on strips, so
+ * the width never changes while they turn; a strip never passes its digit, so no false figure shows. Characters
+ * that are not digits, or that only one of the two has, crossfade.
+ */
+export function rollFigure(parent, from, to, t, { stagger = 0.05 } = {}) {
+  const n = Math.max(from.length, to.length), a = from.padStart(n), b = to.padStart(n);
+  const box = part(parent, 'mm-ui__roll');
+  for (let i = 0; i < n; i++) {
+    const at = t - (n - 1 - i) * stagger;
+    const col = part(box, 'mm-ui__roll-col');
+    if (/\d/.test(a[i]) && /\d/.test(b[i])) {
+      const strip = part(col, 'mm-ui__roll-strip');
+      const x = at <= 0 ? 0 : spring(at, { bounce: 0, period: 0.5 });
+      const y = Number(a[i]) + (b[i] - a[i]) * (1 - x < 0.004 ? 1 : x);
+      for (let d = 0; d < 10; d++) { const g = part(strip, 'mm-ui__roll-digit', String(d)); if (Math.abs(d - y) >= 1) g.style.visibility = 'hidden'; }
+      strip.style.transform = `translateY(${Math.round(-y * 1.2 * 1000) / 1000}em)`;
+      continue;
+    }
+    const s = a[i] === b[i] ? { out: 0, in: 1 } : swapAt(at);
+    for (const [ch, o] of [[a[i], s.out], [b[i], s.in]]) if (ch.trim() && o > 0) part(col, 'mm-ui__roll-digit', ch).style.opacity = String(Math.round(o * 1000) / 1000);
+  }
+  box.setAttribute('role', 'img');
+  box.setAttribute('aria-label', t > 0 ? to : from);
+  return box;
 }
 
 /** A list param, split on `sep`, trimmed and with blanks gone. */

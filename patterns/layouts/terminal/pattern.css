@@ -1,0 +1,108 @@
+/* terminal: a command window that fills most of the frame. The window is the darker of the scene's two grounds whatever the
+   brand: in a scene of the light scheme the ink role is the dark one, so the panel is the ink and its type the canvas. The lines
+   are mono, a prompt before a command, a plain muted line for output, and a tick or a cross at the end of one that has an answer.
+   Lines keep their rows from the first frame, so nothing moves as they arrive. */
+.terminal {
+  --term-ink: var(--mm-color-canvas);
+  --term-soft: color-mix(in srgb, var(--mm-color-canvas) 62%, transparent);
+  --term-rule: color-mix(in srgb, var(--mm-color-canvas) 16%, transparent);
+  position: absolute;
+  inset: calc(var(--mm-safe) * 0.9);
+  display: flex;
+}
+[data-platform] .terminal { inset: max(calc(var(--mm-safe) * 0.9), calc(var(--mm-zone-top) + var(--mm-space-3))) max(calc(var(--mm-safe) * 0.9), var(--mm-zone-side)) max(calc(var(--mm-safe) * 0.9), var(--mm-zone-bottom)); }
+.terminal__window {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--mm-color-ink);
+  color: var(--term-ink);
+  border-radius: var(--mm-radius-2);
+  overflow: hidden;
+  font-family: var(--mm-font-mono);
+  font-weight: var(--mm-weight-mono);
+  letter-spacing: var(--mm-tracking-mono);
+  font-kerning: none;
+}
+.terminal__title {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--mm-space-3);
+  margin: 0;
+  padding: var(--mm-space-3) var(--mm-space-4);
+  border-bottom: calc(min(var(--mm-frame-w), var(--mm-frame-h)) * 0.0025) solid var(--term-rule);
+  font-size: var(--mm-size-body);
+  line-height: 1.2;
+  color: var(--term-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.terminal__title::before {
+  content: "";
+  flex: none;
+  width: var(--mm-space-3);
+  height: var(--mm-space-3);
+  background: var(--mm-color-accent);
+}
+.terminal__title[data-empty] { display: none; }
+.terminal__lines {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: var(--mm-space-4) var(--mm-space-4) var(--mm-space-3);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--mm-space-3) * var(--mm-density));
+  font-size: calc(var(--mm-size-h2) * 1.2);
+  line-height: 1.25;
+}
+.terminal__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6ch;
+  min-height: 1.25em;
+  color: var(--term-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.terminal__line[data-empty] { display: none; }
+/* a command: a prompt in the accent before it, the text in full */
+.terminal__line[data-p-kind="command"]::before {
+  content: "\203A";
+  flex: none;
+  color: var(--mm-color-accent);
+}
+/* an answer: a step in, softer than the command; ok ends in a tick, error in a cross, drawn at the far end */
+.terminal__line[data-p-kind="output"],
+.terminal__line[data-p-kind="ok"],
+.terminal__line[data-p-kind="error"] { padding-left: 1.6ch; color: var(--term-soft); }
+.terminal__line[data-p-kind="ok"] { color: var(--term-ink); }
+.terminal__line[data-p-kind="error"] { color: var(--mm-color-alert); }
+.terminal__line > .mm-mark {
+  order: 2;
+  flex: none;
+  align-self: center;
+  margin-left: auto;
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.terminal__line > .mm-mark--tick { stroke: var(--mm-color-accent); }
+.terminal__line > .mm-mark--cross { stroke: var(--mm-color-alert); }
+/* a line that has not arrived takes no room, so in the tall shapes the lines sit at the foot of the window and the older ones are pushed up as new ones come, as a full terminal does */
+.terminal__line[style*="visibility: hidden"] { display: none; }
+[data-format="9x16"] .terminal__lines,
+[data-format="1x1"] .terminal__lines { justify-content: flex-end; }
+[data-format="9x16"] .terminal__lines { font-size: calc(var(--mm-size-h2) * 1.5); gap: var(--mm-space-4); }
+[data-format="9x16"] .terminal { inset: calc(var(--mm-safe) * 0.9) calc(var(--mm-safe) * 0.7); }
+[data-format="1x1"] .terminal__lines { font-size: calc(var(--mm-size-h2) * 1.4); gap: var(--mm-space-3); }
+[data-format="16x9"] .terminal__lines { font-size: calc(var(--mm-size-h2) * 1.7); }

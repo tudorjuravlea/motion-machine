@@ -16,6 +16,7 @@ export function keyframes(schedule) {
   for (const e of schedule.events) {
     if (e.kind === 'arrive' || e.kind === 'depart' || e.kind === 'cut' || e.kind === 'step') ts.push(e.t);
     if (e.kind === 'move') ts.push(e.t, e.t + (e.d ?? 0));
+    if (e.kind === 'move' && e.music) for (let k = 1; k < (e.d ?? 0); k++) ts.push(e.t + k);   // it moves on every beat until its scene ends
   }
   return [...new Set(ts.map((t) => round(Math.min(schedule.duration, t), 6)))].sort((a, b) => a - b);
 }

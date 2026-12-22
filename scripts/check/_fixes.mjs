@@ -30,6 +30,7 @@ export const FIXES = {
   'W-FADE-ONLY': 'Give some entrances a movement of their own (rise, slide, mask, draw) instead of a plain fade',
   'W-READ': 'Give the scene more time, or fewer words, so each line can be read before it leaves',
   'W-CUE': 'Move the cue onto its beat or its picture event (run mm sound again after fixing timing); with music, land at least two moves per scene on the beat: their impact, not their start, with the sound on the impact',
+  'W-BEAT': 'Move the scenes the evidence names onto the beat (two moves each, one entering or leaving), or use music without a beat, or no music',
   'W-DUR-LITERAL': 'Replace the numeric data-dur with a duration role',
   'W-BAN': 'Change the look the brand bans (the evidence names it), or lift it on purpose with liftBans in the style\'s gate block',
   'W-SUB': 'Export with --sub 1, or slow the travelling text so it moves under 4 px a frame',

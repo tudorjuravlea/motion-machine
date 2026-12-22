@@ -1,6 +1,6 @@
 // ui/answer: a question is typed and sent, the assistant thinks, the answer streams in and its
 // sources arrive last. Every word is laid out from the first frame, so the stream never reflows.
-import { arrive, elapsed, listOf, panel, part, pointIn, pressAt, shownOf, timeline } from '../../../runtime/kit/ui.js';
+import { arrive, elapsed, enters, heard, keysAt, listOf, panel, part, pointIn, pressAt, shownOf, timeline } from '../../../runtime/kit/ui.js';
 import { glass } from '../../../runtime/kit/surface.js';
 
 const DUR = 6.6;
@@ -12,11 +12,13 @@ export default {
   group: 'ui',
   dur: DUR,
   steps: ['send', 'think', 'stream', 'sources'].map(TL.start),
+  contactsOf: (prm) => heard(enters(), keysAt(TL.start('type'), TL.end('type'), String(prm.ask ?? ''), prm.keyboard), { t: TL.start('send') }, { t: TL.start('rise') + 0.05, cue: 'pop-in', variant: 'clear', levelDb: -4 }, listOf(prm.sources).length ? { t: TL.start('sources') + 0.1, cue: 'pop-in', variant: 'clear', levelDb: -2 } : []),   // what is heard: the question typed, the send button, the answer's card, the sources landing
   params: {
     ask: { type: 'string', default: '', meaning: 'the question, a short line' },
     answer: { type: 'string', default: '', meaning: 'the answer, two lines at most; empty uses the slot text' },
     sources: { type: 'string', default: '', meaning: 'what it drew on, separated by |, two at most; empty omits them' },
     thinking: { type: 'string', default: 'Thinking', meaning: 'the word shown while it works' },
+    keyboard: { type: 'enum(desktop|phone)', default: 'desktop', meaning: 'whose keys are heard: a keyboard on a desk, or the one on a phone\'s screen' },
     surface: { type: 'enum(flat|glass)', default: 'flat', meaning: 'flat: the surface role; glass: the brand\'s glass surface' },
   },
   at(el, p, ctx) {

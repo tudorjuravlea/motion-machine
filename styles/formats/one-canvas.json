@@ -1,0 +1,127 @@
+{
+  "name": "one-canvas",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "one huge board holds every screen, card and note, drawn as small product screens",
+      "a single camera travels across it: close on one card, along a drawn line to the next, and at the end out to see the whole",
+      "each card arrives on its word and the camera lands on it a moment later, held long enough to read"
+    ],
+    "notLike": [
+      "a slideshow that cuts from card to card",
+      "a zoom into a picture that never comes out",
+      "a grid of cards that all appear at once"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "one surface and one camera: the cards sit on a single board and the camera goes between them, never a cut",
+        "pattern": "moves/tour"
+      },
+      {
+        "what": "the line drawn along each trip, between the cards, and the pull back to the whole board at the end",
+        "pattern": "moves/tour",
+        "params": {
+          "line": "draw"
+        }
+      },
+      {
+        "what": "the cards are drawn as product screens (a bar of marks, a title, rows or a chart or a form)",
+        "pattern": "layouts/canvas-tour"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "16x9",
+      "9x16",
+      "1x1"
+    ],
+    "lengthS": [
+      12,
+      60
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "tour",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "tour": {
+      "layout": "layouts/canvas-tour",
+      "beat": "stake",
+      "move": "moves/tour",
+      "moveParams": {
+        "dwell": 1.3,
+        "land": 0.4,
+        "out": 1.8
+      },
+      "lengthS": [
+        12,
+        60
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "card": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 28,
+          "required": true
+        },
+        "card-6": {
+          "enter": "entrances/pop",
+          "enterParams": {
+            "stop": "none"
+          },
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 28,
+          "required": true
+        }
+      },
+      "say": "Each card is a stop; say its title as the camera arrives. The last card arrives with the board drawn back, on the closing line."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "free",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 8
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 1
+  },
+  "ending": {
+    "part": "tour",
+    "loop": false
+  }
+}

@@ -8,7 +8,8 @@
 //
 // Level staging (provisional, one place): the bed sits 6 dB under a supplied track (by loudness);
 // without a track the bed is staged under the cues; every cue peak lands 6-8 dB above the bed
-// (target 7); with a track and no bed the loudest cue peaks 4 dB under the track's peak.
+// (target 7); with a track and no bed the loudest cue peaks 4 dB under the track's peak, or 4 dB over it
+// when the story gives the track no beat: it is then a background, and every window and pop-up is heard over it.
 // The loudnorm ceiling is -1.5 dBTP, leaving room for the AAC encode under the gate's -1 dBTP; a
 // sparse, peaky cue mix that linear loudnorm cannot bring to the target goes through a second stage
 // (limiter, then linear gain; see mixdown), checked on a trial AAC encode, and the stage is recorded
@@ -49,6 +50,7 @@ import { auditCue, musicHarshDb } from './lib/sound-audible.mjs';
 import { voiceOf } from './lib/sound-voice.mjs';
 import { loadSample, sampleMap, sampleModule, sampleProblems } from './lib/sound-sample.mjs';
 import { paramsOf } from '../runtime/kit/params.js';
+import { isFresh, takeSeed } from '../runtime/kit/synth.js';
 import { schedule as buildSchedule } from '../runtime/kit/schedule.js';
 import { DRIFT_S, beatsOf, cueEvents, cueName, nearest } from './lib/cues.mjs';
 
@@ -61,6 +63,7 @@ export const BED_BAND_DB = [6, 8];
 const BED_TARGET_DB = 7;
 const BED_UNDER_TRACK_DB = 6;
 const CUE_UNDER_TRACK_PEAK_DB = 4;
+const CUE_OVER_BACKGROUND_DB = 4;   // a track the story gives no beat (no bpm, no beats) is a background: the loudest cue peaks this far over it
 export const LOUDNORM_TP = -1.5;
 const TOLERANCE_LU = 1;           // W-LOUDNESS's band (target ± 1 LU) and G-PEAK's ceiling (true peak ≤ -1 dBTP), on the shipped file
 const TRUE_PEAK_MAX = -1;
@@ -193,17 +196,21 @@ function addInto(stem, src, at, gain) {
 }
 
 // --------------------------------------------------------------------------------------------
-// the plan: cues from the schedule, snapped to the grid
+// the plan: cues from the schedule, moved onto a beat that is close enough
+
+/** How far a sound may move from its picture to meet a beat, in seconds: the tolerance W-CUE reads a sound as in sync with. */
+const SNAP = { early: 0.045, late: 0.075 };
 
 /**
  * @param {{t:number,pictureS?:number,name:string,selector?:string,scene?:string}[]} cues  schedule cue events (`pictureS`: the picture event the sound meets, `t` when absent)
  * @param {number[]|null} beats  the grid, or null
- * @returns cues with { requestedAt, at, snappedFrom, driftMs }: `requestedAt` is the picture event, `at` the instant the sound's anchor point meets (the nearest beat when there is a grid)
+ * @returns cues with { requestedAt, at, snappedFrom, driftMs }: `requestedAt` is the picture event, `at` the instant the sound's anchor point meets (the nearest beat when one is within SNAP of the picture, else the picture itself)
  */
 export function planCues(cues, beats) {
   const plan = cues.map((c) => {
     const picture = c.pictureS ?? c.t;
-    const grid = beats && c.name !== 'bed' ? nearest(beats, picture) : null;
+    const beat = beats && c.name !== 'bed' ? nearest(beats, picture) : null;
+    const grid = beat != null && beat - picture >= -SNAP.early - 1e-6 && beat - picture <= SNAP.late + 1e-6 ? beat : null;
     const drift = grid == null ? 0 : grid - picture;
     return { ...c, requestedAt: picture, at: grid ?? picture, snappedFrom: grid != null && Math.abs(drift) > 1e-6 ? picture : null, driftMs: grid != null ? Math.round(drift * 1000) : null };
   });
@@ -409,7 +416,7 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
       const missing = names.filter((n) => !mods[n]);
       if (missing.length) throw new Error(`sound pattern(s) not found under ${join(patternsBase, 'sound')}: ${missing.join(', ')}`);
       // One render per distinct cue and params (gain, seed, emphasis: the pattern's, the brand's, then the beat's). A recipe that
-      // varies (an input cue) rings through four seeds, so a run of taps is not one sample repeated.
+      // varies (an input cue) rings through four seeds, so a run of taps is not one sample repeated; a swoosh is a new take every time.
       const times = new Map();
       const contactSeed = new Map();   // a bounce's first contact's seed, by its element
       for (const c of cuePlanList) {
@@ -417,10 +424,11 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
         const { offsetMs, soundOk, big, ...opts } = paramsOf(mod, c.params, style);   // placement and gate params are not the sound's: they must not split its renders
         c.extra = { offsetMs, soundOk, big };
         // a bounce's later contacts replay its first contact's sound (the level alone falls); every other repeat varies
-        const first = c.contact > 0 ? contactSeed.get(c.selector) : undefined;
+        const first = c.contact > 0 && !c.own ? contactSeed.get(c.selector) : undefined;
         const n = times.get(c.name) ?? 0;
         if (first === undefined) times.set(c.name, n + 1);
-        if (mod.recipe?.vary) opts.seed = first ?? ((Number(opts.seed) + (n % VARY_SEEDS) * 101) >>> 0);
+        const fresh = isFresh(mod.recipe) || mod.fresh === true;
+        if (mod.recipe?.vary || fresh) opts.seed = first ?? takeSeed(opts.seed, n, { fresh, cycle: VARY_SEEDS });
         if (c.contact === 0) contactSeed.set(c.selector, opts.seed);
         c.opts = opts;
         c.key = `${c.name}|${JSON.stringify(opts)}`;
@@ -542,6 +550,7 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
   const cueOverBed = style.sound?.cueOverBedDb ?? null;
   const aloneDb = cueOverBed == null ? null : aloneOverBedDb(Number(cueOverBed));
   const names = [...new Set(plain.map((c) => c.key))];
+  const background = !voice && story.audio?.bpm == null && !story.audio?.beats;
   const loudestOf = new Map();
   for (const c of plain) {
     const n = nat[c.key], p = n.peakDb;
@@ -552,7 +561,7 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
       if (!loudestOf.has(c.key)) loudestOf.set(c.key, loudest100ms(n.channels, SR));
       c.gainDb = Math.min(ungatedLufs(win, SR) + aloneDb - loudestOf.get(c.key), -1 - p);
     } else if (bedPeak != null) c.gainDb = Math.min(Math.max(p, bedPeak + BED_BAND_DB[0] + 0.25), bedPeak + BED_BAND_DB[1] - 0.25) - p;
-    else if (trackInfo) c.gainDb = trackInfo.peakDb - CUE_UNDER_TRACK_PEAK_DB - Math.max(...names.map((x) => nat[x].peakDb));
+    else if (trackInfo) c.gainDb = trackInfo.peakDb + (background ? CUE_OVER_BACKGROUND_DB : -CUE_UNDER_TRACK_PEAK_DB) - Math.max(...names.map((x) => nat[x].peakDb));
     else c.gainDb = 0;
     if (c.levelDb) c.gainDb += c.levelDb;   // a bounce's later contact sounds a little under its first
   }

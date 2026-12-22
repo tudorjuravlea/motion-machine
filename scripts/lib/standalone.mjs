@@ -16,7 +16,7 @@ const KIT_IMPORT = /@import url\('\.\.\/\.\.\/\.\.\/runtime\/kit\/([\w-]+\.css)'
 const KIT = join(ROOT, 'runtime/kit');
 const posix = (p) => p.split(sep).join('/');
 const copy = (from, to) => { mkdirSync(dirname(to), { recursive: true }); copyFileSync(from, to); };
-const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml', mp4: 'video/mp4', webm: 'video/webm', wav: 'audio/wav', mp3: 'audio/mpeg', woff2: 'font/woff2', woff: 'font/woff', otf: 'font/otf', ttf: 'font/ttf' };
+const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml', glb: 'model/gltf-binary', mp4: 'video/mp4', webm: 'video/webm', wav: 'audio/wav', mp3: 'audio/mpeg', woff2: 'font/woff2', woff: 'font/woff', otf: 'font/otf', ttf: 'font/ttf' };
 // a stylesheet url() that points at a file (not a fragment or a data URI): the one file cannot carry it
 const CSS_FILE_URL = /url\(\s*(?!['"]?(?:data:|#))/;
 /** The `asset` strings of a story that name a folder (a frame sequence or a captured page). */

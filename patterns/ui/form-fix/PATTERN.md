@@ -33,6 +33,7 @@ Brand knob: surface (`style.patterns["ui/form-fix"] = { surface: "glass" }`).
 
 ## Legibility and rest notes
 At p = 1 the corrected value is in the field, the error lane is empty but still holds its place, and the button reads its done label at its original width; nothing moves, so the rest works as the poster and under reduced motion. The error says its fault in words and sits beside an accent mark, so colour never carries it alone. The cursor has left by the rest and covers no label. Every part is laid out at its final geometry from the first frame.
+- A `cue` on the beat sounds at the click into the field and at the button, not when the form arrives; the typing has the keys of a desk keyboard and the refusal its own `error`.
 
 ## Provenance
 Stageshow, MIT: the story shape only (wrong value, error in its own lane, fix, button confirms), restated as a pure function of time. No code or art taken.
@@ -42,4 +43,4 @@ Stageshow, MIT: the story shape only (wrong value, error in its own lane, fix, b
 - One field and one button.
 - On a device's screen the type stays at the body floor, so a phone needs a tall frame.
 - The error is one line; a longer one wraps and makes the reserved lane taller for the whole piece.
-- A brand with no `alert` role marks the fault with its accent and the words.
+- The fault has its own sign in every palette, not only a colour: a bar and the field's ring in the alert role (the accent where a brand has none), a round "!" icon and a small shake (0.3 s) as the error lands. The pointer moves up and clear of the button after the press, so the new word is not covered.

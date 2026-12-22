@@ -442,6 +442,8 @@ function probeInPage(itemSelectors) {
     const cs = getComputedStyle(el);
     if (cs.visibility !== 'visible' || cs.display === 'none') return;
     if (!el.getClientRects().length) return;
+    const seat = el.closest('[data-seat]');
+    if (seat && getComputedStyle(seat).zIndex === '1') return;   // a ring's far half (moves/ring): a card is read when it comes round to the front
     const r = el.getBoundingClientRect();
     const op = opacity(el);
     if (op < 0.01) return;
@@ -524,7 +526,7 @@ function probeInPage(itemSelectors) {
 /**
  * The media the pixel test does not judge: the content box of each replaced element
  * (img, video, embed, iframe, SVG image; object without fallback content) and of each leaf element a
- * pattern declares as media (`data-media`, never piece code: G-BRAND's static half), canvas only
+ * pattern declares as media (`data-media`, never piece code: G-BRAND's static half) or inline SVG without words so declared, canvas only
  * inside such a declaration. A background-image never masks. `hide: true` also hides exactly these
  * elements (inline visibility, restored by `hide: false`) so the frame behind them can be shot.
  */
@@ -540,7 +542,7 @@ export function mediaInPage(hide) {
     return [];
   }
   const sr = stage.getBoundingClientRect();
-  const leaf = (el) => !el.firstElementChild && !el.textContent.trim();
+  const leaf = (el) => !el.textContent.trim() && (el.localName === 'svg' ? !el.querySelector('text, foreignObject') : !el.firstElementChild);
   const out = [];
   for (const el of stage.querySelectorAll('img, video, embed, iframe, object, image, canvas, [data-media]')) {
     const tag = el.localName.toLowerCase();

@@ -1,0 +1,483 @@
+{
+  "name": "beat-grid",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "six columns drawn from the first frame; every block is two, three, four or six columns wide and sits on whole cells",
+      "every length is a note value: a scene is one or two bars, a block lands a quarter or an eighth note long, on the beat",
+      "exactly one thing in the whole film breaks the grid on purpose: a large tilted disc or word"
+    ],
+    "notLike": [
+      "a talking film or a film with a voice",
+      "a slideshow of equal cards",
+      "a film with more than one rebel"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "six columns, shown faintly from the first frame; blocks sit on whole columns and rows",
+        "pattern": "layouts/six-grid"
+      },
+      {
+        "what": "a scene lasts one or two bars and its cut falls on a bar line; blocks arrive on the beat, a quarter or an eighth note long"
+      },
+      {
+        "what": "one rebel, a tilted disc or word, once in the film",
+        "pattern": "entrances/slam"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      8,
+      40
+    ],
+    "footage": "none",
+    "voice": "none",
+    "music": "required"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "bar",
+      "count": [
+        2,
+        7
+      ]
+    },
+    {
+      "part": "break",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/six-grid",
+      "scheme": "base",
+      "beat": "hook",
+      "lengthS": [
+        1.7,
+        4.8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 26,
+          "maxLines": 2,
+          "instant": true,
+          "required": true
+        },
+        "block-1": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left",
+            "dur": 0.5
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 0.5
+        },
+        "block-2": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "down",
+            "dur": 0.25
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-3": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "right",
+            "dur": 0.5
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-4": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "up",
+            "dur": 0.25
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-5": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left",
+            "dur": 0.5
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-6": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "down",
+            "dur": 0.25
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        }
+      },
+      "say": "The title on the grid, then the first blocks on the beat."
+    },
+    "bar": {
+      "layout": "layouts/six-grid",
+      "scheme": "alternate",
+      "lengthS": [
+        1.7,
+        4.8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 26,
+          "maxLines": 2,
+          "instant": true
+        },
+        "block-1": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left",
+            "dur": 0.5
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "start"
+        },
+        "block-2": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "down",
+            "dur": 0.25
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-3": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "right",
+            "dur": 0.5
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-4": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "up",
+            "dur": 0.25
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-5": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left",
+            "dur": 0.5
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-6": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "down",
+            "dur": 0.25
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        }
+      },
+      "say": "One or two bars of blocks, a block each beat."
+    },
+    "break": {
+      "layout": "layouts/six-grid",
+      "scheme": "inverse",
+      "beat": "turn",
+      "lengthS": [
+        1.7,
+        4.8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 26,
+          "maxLines": 2,
+          "instant": true
+        },
+        "block-1": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left",
+            "dur": 0.5
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "start"
+        },
+        "block-2": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "down",
+            "dur": 0.25
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-3": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "right",
+            "dur": 0.5
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-4": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "up",
+            "dur": 0.25
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-5": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left",
+            "dur": 0.5
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-6": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "down",
+            "dur": 0.25
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "rebel": {
+          "enter": "entrances/slam",
+          "at": "stagger",
+          "gapS": 1,
+          "cue": "hit",
+          "maxChars": 12,
+          "maxLines": 1,
+          "required": true
+        }
+      },
+      "say": "The one scene where something breaks the grid: a disc or a word, tilted, on a downbeat."
+    },
+    "close": {
+      "layout": "layouts/six-grid",
+      "scheme": "base",
+      "beat": "action",
+      "lengthS": [
+        1.7,
+        4.8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 26,
+          "maxLines": 2,
+          "required": true
+        },
+        "block-1": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left",
+            "dur": 0.5
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "start"
+        },
+        "block-2": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "down",
+            "dur": 0.25
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-3": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "right",
+            "dur": 0.5
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-4": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "up",
+            "dur": 0.25
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-5": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left",
+            "dur": 0.5
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        },
+        "block-6": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "down",
+            "dur": 0.25
+          },
+          "cue": "tick",
+          "maxChars": 16,
+          "maxLines": 2,
+          "at": "stagger",
+          "gapS": 1.0
+        }
+      },
+      "say": "The last line on the grid."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "bar",
+    "arrivals": "beat",
+    "toleranceMs": 60,
+    "share": 0.7
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 7
+    },
+    "music": {
+      "gain": -6
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 1
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

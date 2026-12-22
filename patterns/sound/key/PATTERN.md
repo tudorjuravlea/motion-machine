@@ -13,6 +13,7 @@ Do not use when:
 - a whole paragraph (stop after the first words)
 - a text that fades in whole
 - a click on a control (use `click`)
+- typing on a device the viewer knows (use `key-desktop` or `key-phone`)
 
 ## Params
 A recipe cue: `recipe.json` holds the cue as layers (contracts/sound-recipe.schema.json) and the sound system draws it with `layers()` in `runtime/kit/synth.js`. `render(ctx, at, feel, opts)` is the same call as for a code cue; `feel` is not read, because a recipe is voiced by the style's `sound.profile` and not by the palette. `opts` may carry the params below. The module's `durationS` is 0.075.

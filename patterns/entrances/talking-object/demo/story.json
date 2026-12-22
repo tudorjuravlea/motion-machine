@@ -1,0 +1,103 @@
+{
+  "id": "demo-entrances-talking-object",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/talking-object",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "drawn-mug",
+      "layout": "layouts/stage",
+      "duration": 1.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/talking-object",
+          "params": {
+            "what": "mug",
+            "mood": "happy",
+            "made": "drawn"
+          }
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "drawn-calendar",
+      "layout": "layouts/stage",
+      "duration": 1.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/talking-object",
+          "params": {
+            "what": "calendar",
+            "mood": "worried",
+            "made": "drawn"
+          }
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "clay-envelope",
+      "layout": "layouts/stage",
+      "duration": 1.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/talking-object",
+          "params": {
+            "what": "envelope",
+            "mood": "proud",
+            "made": "clay"
+          }
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "clay-bulb",
+      "layout": "layouts/stage",
+      "duration": 1.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/talking-object",
+          "params": {
+            "what": "bulb",
+            "mood": "surprised",
+            "made": "clay"
+          }
+        }
+      ],
+      "say": "A demo of the pattern."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

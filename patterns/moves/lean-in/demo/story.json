@@ -1,0 +1,179 @@
+{
+  "id": "demo-moves-lean-in",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: moves/lean-in",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "wide",
+      "layout": "layouts/article",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": "moves/lean-in",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "masthead",
+          "fx": "entrances/fade",
+          "text": "The Desk Notes",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "label",
+          "fx": "entrances/fade",
+          "text": "An article of our own",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Rents are rising faster than pay",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "phrase-1",
+          "fx": "text/marker-sweep",
+          "text": "a third of the pay",
+          "params": {
+            "instant": true,
+            "done": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "phrase-2",
+          "fx": "entrances/fade",
+          "text": "two months of wages",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "phrase-3",
+          "fx": "entrances/fade",
+          "text": "the lease runs out",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "phrase-4",
+          "fx": "entrances/fade",
+          "text": "one more year",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "The camera goes from the whole page to the first phrase.",
+      "moveParams": {
+        "focus": "phrase-1"
+      }
+    },
+    {
+      "id": "close",
+      "layout": "layouts/article",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": "moves/lean-in",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "masthead",
+          "fx": "entrances/fade",
+          "text": "The Desk Notes",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "label",
+          "fx": "entrances/fade",
+          "text": "An article of our own",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Rents are rising faster than pay",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "phrase-1",
+          "fx": "text/marker-sweep",
+          "text": "a third of the pay",
+          "params": {
+            "instant": true,
+            "done": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "phrase-2",
+          "fx": "text/marker-sweep",
+          "text": "two months of wages",
+          "params": {
+            "instant": true,
+            "done": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "phrase-3",
+          "fx": "entrances/fade",
+          "text": "the lease runs out",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "phrase-4",
+          "fx": "entrances/fade",
+          "text": "one more year",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "The next scene starts where this one ended and goes on to the second phrase.",
+      "moveParams": {
+        "from": "phrase-1",
+        "focus": "phrase-2"
+      }
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

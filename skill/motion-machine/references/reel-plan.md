@@ -9,8 +9,10 @@ words in `assets/<n>/edit.json` after a first run), then write the plan.
 
 ## What goes where
 
-- **A number or a name is said: a `panel`.** The speaker steps aside and a tile sits beside them
-  (`data/stat-tile` by default, or any tile or picture). Place it on the number's own words:
+- **Alternate, never shrink.** A reel is upright, so the speaker is never made smaller to make room: show the
+  speaker, then a graphic that takes the whole screen while only the voice goes on, then the speaker again. A
+  `panel` (the speaker steps aside for a tile) is for landscape films; the run notes each one in a reel.
+- **A number or a name is said: a `full` insert with the figure on it.** Place it on the number's own words:
   `"at": "forty percent"`. It starts 0.3 s before the first word, so the figure is on screen as it is said.
 - **Something is described that can be shown: a `full` or a `film` insert.** `full` is a graphic scene of
   your own (any layout that is not a talking layout, your own beats); `film` is a rendered film: a piece

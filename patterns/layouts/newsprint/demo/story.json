@@ -1,0 +1,75 @@
+{
+  "id": "demo-layouts-newsprint",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/newsprint",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "page",
+      "layout": "layouts/newsprint",
+      "duration": 7,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "label",
+          "fx": "entrances/typewriter",
+          "text": "The forest",
+          "cue": "key"
+        },
+        {
+          "at": 0.6,
+          "slot": "backdrop",
+          "fx": "entrances/halftone-cut",
+          "params": {
+            "paper": "none",
+            "border": 0,
+            "instant": true
+          },
+          "asset": "assets/forest.svg",
+          "text": "A forest"
+        },
+        {
+          "at": 1.6,
+          "slot": "spot",
+          "fx": "entrances/halftone-cut",
+          "params": {
+            "paper": "none",
+            "ink": "accent",
+            "contrast": 2,
+            "dot": 12
+          },
+          "asset": "assets/spot-tree.svg",
+          "text": "A tree",
+          "cue": "tap"
+        },
+        {
+          "at": 0.2,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "Paper begins as a forest, tree by tree.",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "Grey page, a printed picture, one coloured object."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

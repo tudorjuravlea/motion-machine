@@ -33,6 +33,9 @@ A cue can be a `recipe.json` (SPEC §9, `contracts/sound-recipe.schema.json`) in
 - Levels are matched on the loudest 100 ms, K-weighted: -30 LUFS as written, within the profile's tolerance in a profile
 - Three arrangements per cue, set by a beat as `params: { cue: { emphasis: "subtle" | "normal" | "strong" } }`: subtle drops the ornament, strong adds a layer
 - Input cues vary a little each time (pitch and force together); outcome cues are identical every time
+- Every swoosh (`slide`, `whoosh`, `swipe`) is a new take: another pitch, length and shape, never the same twice in a film
+- Every window, panel and pop-up that comes in is heard (`slide` as `window`, or `pop-in` as `clear` for a small one in place: its other versions are too low for a phone's or a laptop's speaker); the interface patterns do it by themselves, and any other card or device that enters needs its `cue`
+- One mouse per film: every `click` is the same sound; the style's `patterns["sound/click"].variant` picks which of six
 - Never per word, per token, per call or on a hover; the gate counts cues per 10 s
 
 A **sound profile** (`styles/sound/glass.json`, `soft-ui.json`; a style names one with `sound.profile`, a brand with its own `sound.profile`, which wins) is a style's sound look: register, key, attack and T60 ranges, material, the level every cue is matched to, room and width. `glass` is the reference (bars and mallets, a small bright room); `soft-ui` is fitted to the soft-ui palette (pure sines, shorter notes, a darker room, 2 dB quieter). Pick one once for a brand. To make a new sound, write a `recipe.json`, run `mm sound-listen --calibrate --cues <name>` to set its level and read the numbers and the players it writes to `out/sound-listen/listen.html`. The recipes and levels were set by measurement; a person should listen before a brand adopts them.
@@ -53,7 +56,7 @@ A **sound profile** (`styles/sound/glass.json`, `soft-ui.json`; a style names on
 - Cue peaks sit 6-8 dB above the bed
 - Cues per 10 s stay in the motion style's band; the usable range is 0-9, and quiet styles sit at the low end
 - Keep the bed below roughly 4 kHz and the effects above roughly 800 Hz so they do not mask one another
-- A cue is placed by its role: the point of the rendered sound the role names (onset, apex or end, measured on the sound) meets its picture event plus the role's offset (a tap leads by 60 ms, a click by 11, a whoosh's apex lags by 37, a riser's end leads by 23); a beat moves it with `params.cue.offsetMs`, a style with `sound.roles.<role>.offsetMs`. With a beat map the picture event is snapped to the nearest beat first, and the drift before snapping is reported by W-CUE (more than 40 ms); a grid from `mm beats` with `usable: false` (under half its beats on a kick) is not snapped to [SPEC §9]
+- A cue is placed by its role: the point of the rendered sound the role names (onset, apex or end, measured on the sound) meets its picture event plus the role's offset (a tap leads by 60 ms, a click by 11, a whoosh's apex lags by 37, a slide's by 60, a riser's end leads by 23); a beat moves it with `params.cue.offsetMs`, a style with `sound.roles.<role>.offsetMs`. With a beat map the picture event is snapped to the nearest beat first, and the drift before snapping is reported by W-CUE (more than 40 ms); a grid from `mm beats` with `usable: false` (under half its beats on a kick) is not snapped to [SPEC §9]
 - `out/cues.json` holds each cue's sync lock (measured onset, peak, apex and end against the picture); W-CUE warns when a sound leads by more than 45 ms, a struck peak lands more than 75 ms late, a whoosh apex is more than 45 ms from its cut, or a riser ends outside 250 ms before to 30 ms after its hit. A deviation one role offset explains is deliberate and named; `params.cue.soundOk: "reason"` acknowledges any other
 - Place each cue with its own delay and sum with normalisation off, so adding a cue never changes the others' level
 - The bed sits at -6 dB under a user track; the track itself is used unchanged [SPEC §9]
@@ -72,6 +75,7 @@ Seen in finished short films; data to start from, not rules the gate reads.
 - With a spoken voice: the bed or music under it sits 14 to 20 dB below the voice. Measure it after
   the voice is normalised, not on the raw files, or the number means nothing. (The -6 dB above is the bed under
   a user's music track, a different pair)
+- A track with a beat asks the picture to move on it in every scene (H-BEAT, W-BEAT); a demo or a talk takes a pad without one: long chords that melt into each other, no pulse, faded out before the end
 - Duck the bed under dense beats (many arrivals, a speaker's key line), and let it back up on the rests
 - Effects follow visible actions and are sparse; a whoosh starts about 0.2 s before the cut
   it marks (`sound/swipe` is placed to end on the cut, so check its length)
@@ -121,7 +125,8 @@ A voice-over, an effect or a track made outside mm (a connector in the agent's s
 
 ## What "no music composition" means for a brief
 
-- Motion Machine does not compose a score. A brief may supply a track (used unchanged, with an optional bpm), or choose cues plus a bed, or choose silence [SPEC §9]
+- **Music without a beat.** `mm music --to <seconds> --out assets/gen/gentle.wav` writes a soft felt piano as long as the film: warm chords that keep moving and come home, no pulse. A track the story gives no `bpm` and no `beats` is a background: the loudest cue peaks 4 dB over it, so windows and pop-ups are heard. Take it, not a held drone or pad, which turns eerie within seconds; give each film its own `--seed`
+- Beyond that, Motion Machine does not compose a score. A brief may supply a track (used unchanged, with an optional bpm), or choose cues plus a bed, or choose silence [SPEC §9]
 - A brief that asks for original music is answered by naming the gap and offering those three options
 - When a track exists, scenes are sized to whole beats and edits join on downbeats with a 12 ms crossfade
 - Without a track, no beat map exists and cue snapping is skipped [SPEC §9]

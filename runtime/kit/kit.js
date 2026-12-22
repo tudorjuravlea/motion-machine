@@ -7,6 +7,7 @@ import { ease, cssEasing } from './ease.js';
 import { random, hash } from './random.js';
 import { schedule as buildSchedule, resolveStory, forFormat, selectorOf, eachParts, addImplicitPlays, screenIssues } from './schedule.js';
 import { asAction, initialState, fold, locate, mountLayer, paint, aimDevice } from './screen.js';
+import { loadMusic, musicAt } from './music.js';
 import { footageCtx, loadVoiceWords, mountFootage, paintFootage } from './footage.js';
 import { mountSpeaker, applySpeaker, placeFaceSafe } from './speaker-layer.js';
 import { seeded, seededImport } from './seeded.js';
@@ -258,6 +259,8 @@ async function mountInner({ story, style, root, patternsBase }) {
   const footage = await mountFootage(story, { stage, duration: sched.duration, kind: story.kind }, warnings);   // story.footage on every <img data-footage>
   // the words of a voice that is not footage, read only when a pattern of the piece asks for them (a pattern with `words: true`)
   const voiceWords = footage?.edit.words?.length || !Object.values(modules).some((m) => m.words) ? [] : await loadVoiceWords(story, warnings);
+  // the music's beats and band levels, for a pattern that moves with them (a pattern with `music: true`)
+  const music = Object.values(modules).some((m) => m.music) ? await loadMusic(story, warnings, { needed: Object.values(modules).some((m) => m.music === true) }) : null;
   await document.fonts.ready;
 
   // Bind schedule items to elements and snapshot everything a pattern may write to.
@@ -298,7 +301,7 @@ async function mountInner({ story, style, root, patternsBase }) {
   });
 
   for (const x of screens) x.item = items.find((it) => !it.parent && it.scene === x.scene && it.beat?.slot === x.slot) ?? null;
-  Object.assign(S, { story, style, sched, format, spec, stage, scenes, items, keeps, modules, snapshots, warnings, fonts, screens, footage, voiceWords, cur: 0, t: 0, state: new Map(), vis: [], speaker: null, face: null, reduced: false });
+  Object.assign(S, { story, style, sched, format, spec, stage, scenes, items, keeps, modules, snapshots, warnings, fonts, screens, footage, voiceWords, music, cur: 0, t: 0, state: new Map(), vis: [], speaker: null, face: null, reduced: false });
   S.speaker = mountSpeaker(S, warnings);   // where the speaker stands scene by scene (scene.frame), read once the layouts have their boxes
   // a bloom ground rises over each scene's first beat (at least a standard duration); graph-paper drifts with the piece
   S.ground = style.ground ? groundSpec(style.ground) : null;
@@ -837,7 +840,7 @@ function ctxFor(selector, extra = {}) {
     style: S.style, format: S.format, deck: S.story?.kind === 'deck', unit: S.spec.base, t: S.t, random: random(hash(selector)), spring: springCtx(S.style),
     boil: (n = 3) => boilFrame(S.t, { period: S.style.motion?.boil ?? BOIL_PERIOD, n, deck: S.story?.kind === 'deck' }),
     ease: (name, p) => ease(name, p, S.style), afterSettle, seeded: (fn) => seeded(hash(selector), fn),
-    ...(S.footage ? { footage: footageCtx(S.footage, S.t) } : {}), ...(S.voiceWords?.length ? { voice: { t: S.t, words: S.voiceWords } } : {}),
+    ...(S.footage ? { footage: footageCtx(S.footage, S.t) } : {}), ...(S.voiceWords?.length ? { voice: { t: S.t, words: S.voiceWords } } : {}), ...(S.music ? { music: (t = S.t) => musicAt(S.music, t) } : {}),
     ...(extra.scene && S.sched?.kind === 'film' ? { span: spanOf(extra.scene) } : {}), ...extra,
   };
 }

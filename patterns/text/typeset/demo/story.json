@@ -1,0 +1,36 @@
+{
+  "id": "demo-text-typeset",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: text/typeset",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "paper",
+      "layout": "layouts/page",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "text/typeset", "text": "Nobody reads the *long* version. So we cut it down to what is true.", "params": { "dur": 2.2 } },
+        { "at": 0, "slot": "folio", "fx": "entrances/fade", "text": "A short page, 3", "params": { "instant": true } }
+      ],
+      "say": "The text is set on a leaf of paper, one word at a time."
+    },
+    {
+      "id": "grey",
+      "layout": "layouts/page",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "text/typeset", "text": "And then it turns.", "params": { "dur": 1.5, "tone": "grey" } },
+        { "at": 0, "slot": "folio", "fx": "entrances/fade", "text": "A short page, 4", "params": { "instant": true } }
+      ],
+      "say": "The grey page: the same leaf, with the muted tone over it."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

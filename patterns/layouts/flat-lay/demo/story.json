@@ -1,0 +1,28 @@
+{
+  "id": "demo-layouts-flat-lay",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: layouts/flat-lay",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "lay",
+      "layout": "layouts/flat-lay",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "entrances/fade", "text": "Everything in the box", "params": { "instant": true } },
+        { "at": 0.3, "slot": "item-1", "fx": "entrances/pop", "text": "Box", "params": { "shape": "box" } },
+        { "at": 0.5, "slot": "item-2", "fx": "entrances/pop", "text": "Letter", "params": { "shape": "envelope" } },
+        { "at": 0.7, "slot": "item-3", "fx": "entrances/pop", "text": "Tin", "params": { "shape": "tin", "tone": "accent" } },
+        { "at": 0.9, "slot": "item-4", "fx": "entrances/pop", "text": "Tape", "params": { "shape": "tape" } },
+        { "at": 1.1, "slot": "item-5", "fx": "entrances/pop", "text": "Card", "params": { "shape": "card" } }
+      ],
+      "say": "Things laid out neatly, seen from above."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

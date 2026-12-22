@@ -1,0 +1,59 @@
+{
+  "id": "demo-entrances-beat-fall",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/beat-fall",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": 120,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "discs",
+      "layout": "layouts/stage",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/beat-fall"
+        }
+      ],
+      "say": "Discs land on the beat and lie in a heap."
+    },
+    {
+      "id": "tiles",
+      "layout": "layouts/stage",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/beat-fall",
+          "params": {
+            "shape": "tile",
+            "across": 4,
+            "every": "half",
+            "bounce": "low"
+          }
+        }
+      ],
+      "say": "Tiles, two to a beat."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

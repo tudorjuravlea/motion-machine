@@ -363,6 +363,17 @@ test('arrivals on a spoken word: the slot comes in 0.1 s before its first word i
   assert.equal(sceneBeats(voiced(early).story, 'claim-1')[1].at, 0.1, 'never negative');
 });
 
+test('music with no voice is the film\'s own track; with a voice it lies under it', () => {
+  const v = validators().story, music = { track: 'assets/gen/music-fit.wav', bpm: 120, beats: 'assets/gen/music-fit.beats.json' };
+  const alone = build({ music }).story;
+  assert.ok(v(alone), JSON.stringify(v.errors));
+  assert.deepEqual(alone.audio, music);
+  const spoken = edit(fixture(), (f) => { f.fits.voice = 'optional'; });
+  const both = formatStory({ format: spoken, content: content(), id: 'fx', music, track: 'assets/gen/voice.wav', words: W([['one', 0], ['two', 0.4]]), duration: 10 }).story;
+  assert.equal(both.audio.track, 'assets/gen/voice.wav');
+  assert.equal(both.audio.music.track, music.track);
+});
+
 test('a format that needs a voice, a recording or music refuses a content that has none, and one that takes none refuses it', () => {
   assert.throws(() => formatStory({ format: talkFormat(), content: content(), id: 'fx' }), /format fixture-two-parts needs a voice/);
   const footage = edit(fixture(), (f) => { f.fits.footage = 'required'; });

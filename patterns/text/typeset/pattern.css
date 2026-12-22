@@ -1,0 +1,6 @@
+/* text/typeset: a word is a span in the flow, so the line breaks where the plain text does and no word moves when the next one stands. */
+.mm-typeset__w { display: inline; }
+.mm-typeset__w--heavy,
+.mm-typeset__w--both { font-weight: max(var(--mm-weight-display), calc(var(--mm-weight-text) + 300)); }
+.mm-typeset__w--accent,
+.mm-typeset__w--both { color: var(--mm-accent-text); }

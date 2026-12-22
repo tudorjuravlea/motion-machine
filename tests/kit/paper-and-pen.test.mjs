@@ -1,8 +1,10 @@
-// The geometry of the hand-made patterns, with no browser: the tear's opening (transitions/tear), the pen's redrawn
+// The geometry of the hand-made patterns, with no browser: the tear's opening (transitions/tear), the pieces a
+// sheet is ripped into (transitions/tear-sheets), the pen's redrawn
 // path (entrances/pen) and where a piece of paper waits outside the frame (entrances/paper-land).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { opening } from '../../patterns/transitions/tear/pattern.js';
+import { pieces, flight, clearOf } from '../../patterns/transitions/tear-sheets/pattern.js';
 import { scalePath } from '../../patterns/entrances/pen/pattern.js';
 import { startOf } from '../../patterns/entrances/paper-land/pattern.js';
 
@@ -33,6 +35,26 @@ for (const [W, H] of [[1080, 1920], [1920, 1080], [1080, 1080]]) {
 
 test('tear: the same seed tears the same edge, another seed another', () => {
   const at = (seed) => JSON.stringify(opening(1080, 1920, 0.4, { seed }));
+  assert.equal(at(3), at(3));
+  assert.notEqual(at(3), at(4));
+});
+
+for (const rip of ['down', 'across', 'corner', 'quarters']) {
+  test(`tear-sheets ${rip}: the pieces make up the whole sheet, none lies over another, and all leave the frame`, () => {
+    for (const [w, h] of [[700, 420], [300, 900], [60, 60]]) for (const seed of [1, 2, 9]) for (const rough of [0.3, 1, 2]) {
+      const all = pieces(w, h, { rip, seed, rough }), polys = all.map((q) => [...q.edge, ...q.far]);
+      assert.equal(all.length, rip === 'quarters' ? 4 : 2);
+      let gaps = 0, n = 0;
+      for (let x = 1.37; x < w; x += w / 23) for (let y = 1.73; y < h; y += h / 23) { n++; if (polys.filter((q) => inside(q, x, y)).length !== 1) gaps++; }
+      assert.ok(gaps <= n * 0.01, `${gaps} of ${n} points are in no piece or in two (${w}x${h}, seed ${seed}, rough ${rough})`);
+      const at = (x, q) => flight(x, q, { gap: 24, clear: clearOf(1080, 1920, w, h), spin: 1 });
+      for (const q of all) { const a = at(0, q), z = at(1, q); assert.deepEqual([a.dx, a.dy, a.turn].map(Math.abs), [0, 0, 0]); assert.ok(Math.hypot(z.dx, z.dy) > 1920 + Math.hypot(w, h) / 2, 'gone at the end'); }
+    }
+  });
+}
+
+test('tear-sheets: the same seed rips the same edge, another seed another', () => {
+  const at = (seed) => JSON.stringify(pieces(600, 400, { seed }));
   assert.equal(at(3), at(3));
   assert.notEqual(at(3), at(4));
 });

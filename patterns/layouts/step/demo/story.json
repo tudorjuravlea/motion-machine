@@ -1,0 +1,25 @@
+{
+  "id": "demo-layouts-step",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: layouts/step",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/step",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "number", "fx": "entrances/number-dock", "text": "2" },
+        { "at": 0.9, "slot": "headline", "fx": "entrances/rise", "text": "Write one line", "params": { "look": "card" } },
+        { "at": 1.4, "slot": "note", "fx": "entrances/fade", "text": "Example text" }
+      ],
+      "say": "A step: its number in the corner, the words on a card."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

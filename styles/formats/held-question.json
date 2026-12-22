@@ -1,0 +1,291 @@
+{
+  "name": "held-question",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "one big question stays at the top of the frame for the whole film; it never moves or fades between scenes",
+      "a small pill under it names the step and swaps its words by crossing; a large drawing area changes under it",
+      "the film ends on the opening drawing again, and now it makes sense"
+    ],
+    "notLike": [
+      "a title card that leaves",
+      "a listicle",
+      "a film with new headlines on every scene"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the question held at the top in every scene, and the pill under it",
+        "pattern": "layouts/held-question"
+      },
+      {
+        "what": "the question stays and nothing else shows twice: the pill, the drawing and the line change on one frame",
+        "pattern": "transitions/hard-cut"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      50
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "step",
+      "count": [
+        2,
+        6
+      ]
+    },
+    {
+      "part": "because",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "again",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "ask": {
+      "layout": "layouts/held-question",
+      "scheme": "base",
+      "beat": "hook",
+      "lengthS": [
+        2,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "enterParams": {
+            "instant": true,
+            "shared": "question"
+          },
+          "maxChars": 30,
+          "maxLines": 2,
+          "required": true
+        },
+        "tag": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "enterParams": {
+            "instant": true
+          },
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "drawing": {
+          "enter": "data/step-drawing",
+          "at": "start",
+          "enterParams": {
+            "instant": true
+          }
+        },
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "enterParams": {
+            "instant": true
+          },
+          "maxChars": 40,
+          "maxLines": 2
+        }
+      },
+      "say": "The question and the first drawing, held from the first frame."
+    },
+    "step": {
+      "layout": "layouts/held-question",
+      "scheme": "base",
+      "lengthS": [
+        2,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "enterParams": {
+            "instant": true,
+            "shared": "question"
+          },
+          "maxChars": 30,
+          "maxLines": 2,
+          "required": true
+        },
+        "tag": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "enterParams": {
+            "instant": true
+          },
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "drawing": {
+          "enter": "data/step-drawing",
+          "at": "start"
+        },
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 40,
+          "maxLines": 2
+        }
+      },
+      "say": "One step: the pill says which, the drawing shows it, one line says it."
+    },
+    "because": {
+      "layout": "layouts/held-question",
+      "scheme": "base",
+      "beat": "turn",
+      "lengthS": [
+        2,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "enterParams": {
+            "instant": true,
+            "shared": "question"
+          },
+          "maxChars": 30,
+          "maxLines": 2,
+          "required": true
+        },
+        "tag": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "enterParams": {
+            "instant": true,
+            "look": "answer"
+          },
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "drawing": {
+          "enter": "data/step-drawing",
+          "at": "start"
+        },
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 40,
+          "maxLines": 2,
+          "enterParams": {
+            "look": "answer"
+          }
+        }
+      },
+      "say": "The reason, in the dark pill and the accent line."
+    },
+    "again": {
+      "layout": "layouts/held-question",
+      "scheme": "base",
+      "beat": "payoff",
+      "lengthS": [
+        2,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "enterParams": {
+            "instant": true,
+            "shared": "question"
+          },
+          "maxChars": 30,
+          "maxLines": 2,
+          "required": true
+        },
+        "tag": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "enterParams": {
+            "instant": true,
+            "look": "answer"
+          },
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "drawing": {
+          "enter": "data/step-drawing",
+          "at": "start"
+        },
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 40,
+          "maxLines": 2,
+          "enterParams": {
+            "look": "answer"
+          }
+        }
+      },
+      "say": "The opening drawing again, now answered."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 120,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 2
+    },
+    "music": {
+      "gain": -10
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 1.5
+  },
+  "ending": {
+    "part": "again",
+    "loop": false
+  }
+}

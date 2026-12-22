@@ -15,8 +15,7 @@ decide when it is done. Your part is to get each decision ready, to keep the mac
 record what was decided. The full contract is SPEC.md §11.
 
 A piece is two files: `story.json` (what happens, scene by scene) and `style.json` (the brand half
-and the motion half it is worn with). Every frame is a function of the time `t`, so any frame can be
-rendered, measured or compared on its own.
+and the motion half it is worn with). Every frame is a function of the time `t`, so any frame can be rendered, measured or compared on its own.
 
 Work in seven rounds; each ends with a question to the director, and the next starts only after the
 answer ("The seven gates" below; the record: "Direction log, defects ledger, handover").
@@ -80,16 +79,16 @@ The default way to write `story.json`, so the motion style shows:
 A gate closes on three things: material shown, the director's answer and a log entry. A 20 to 30 s
 piece may take gates 2 and 3, or 4 and 5, in a single message, but the log keeps a section for each. Details, exits and what to show: `references/gates.md`.
 
-**Gate 1 · Brief.** Ask only for the gaps: purpose and channel (this fixes the
-formats), the one thing to remember or do, three words for the feeling, the facts with sources,
-faces and consent; for a deck the audience, running time and language. Probe every reference first
-(`ffprobe -show_streams <file>`; for a film `mm motion capture --from <video> --out
-pieces/<id>/capture/motion.json` gives the shot list and `motion.capture-notes.md`). Screen
-content, only if a scene shows the product in use (ask for its entry, key action and result): record it (simulator or phone) and `mm media
-prep`, or `mm capture site`; a real device's frame: `mm media frame`. A talking-head recording, a still to take apart, a mascot: the cheatsheet's notes. A voice-over, sound effect, music or transcript: first a speech or sound connector in your session, handed over with `mm gen import --kind` (no network, no key in mm); with none, the built-in cues, and say so. A picture, clip, music, sound effect, narration or transcript MM does not draw, when the person asks for it paid: `mm gen` (it prints a plan and exits 3; show the plan, get the director's yes, then `--yes`; `references/generate.md`). Write the brief summary; the director confirms it.
+**Gate 1 · Brief.** First let them choose by looking: `mm pick --brand <name|path> --open` in the background (or `--style`), one page of radio buttons
+in their colours, no commands to learn. It ends when they send it and prints the request with their choices (`out/pick/picks.json`: the `format` for `mm new`, the
+patterns in `use`). On another machine: `--page`, and send them `pick.html`. Skip it only when the request says all of it. Then ask only for the gaps: purpose and channel (this fixes the formats),
+the one thing to remember or do, three words for the feeling, the facts with sources, faces and consent; for a deck the audience, running time and language. Probe every reference first
+(`ffprobe -show_streams <file>`; for a film `mm motion capture --from <video> --out pieces/<id>/capture/motion.json` gives the shot list and `motion.capture-notes.md`). Screen content, only if a scene shows the product in use (ask for its entry, key action and result): record it (simulator or phone) and `mm media prep`, or `mm capture site`; a real device's frame: `mm media frame`. A talking-head recording, a still to take apart, a mascot: the cheatsheet's notes. A voice-over, sound effect, music or transcript: first a speech or sound connector in your session, handed over with `mm gen import --kind` (no network, no key in mm); with none, the built-in cues, and say so. A picture, clip, music, sound effect, narration or transcript MM does not draw, when the person asks for it paid: `mm gen` (it prints a plan and exits 3; show the plan, get the director's yes, then `--yes`; `references/generate.md`). Write the brief summary; the director confirms it.
 
-**Gate 2 · Treatment.** Offer two or three named directions that differ in impact (hook, rhythm, reveal, production value
-such as 3D devices, finishes, music sync) as well as in look. Each: a short paragraph and a beat sheet
+**Gate 2 · Storyboard with options.** The default for a film: write `<piece>/board.json`, one row a scene, three options a row that differ in idea (what is
+shown), not only in layout; then `mm storyboard <piece> --open` in the background. They see real frames in their brand and pick one a row or write a wish (redraw that row, run it
+again); their picks become `story.json`. Log the picks. A deck, or a director who wants words first: two or three named directions that differ in impact (hook, rhythm, reveal, production value such as
+3D devices, finishes, music sync) as well as in look, each a short paragraph and a beat sheet
 (`references/archetypes.md`) with named gaps; say which would stop the scroll and which you would take. Arithmetic (it
 advises): film 20 to 60 s, deck 6 to 20 presses (W-LENGTH); words × 0.3 s + last arrival ≤ the scene (W-READ); 2 s quiet
 after the last arrival (W-QUIET). The gate does it: `mm new` (above), the beat sheet into `story.json`, `mm check <piece>`.
@@ -213,13 +212,14 @@ audio not heard, names and dates needing a second read, any face, any ban lifted
 - [ ] **H-ONE** one idea per press; a figure alone in its press
 - [ ] **H-INFO** every movement carries information
 - [ ] **H-STILL** stillness after a big moment; with music, a bar at most: fill the wait on the rhythm or cut to the next action
-- [ ] **H-BEAT** with music, at least two moves per scene land on the beat (their impact, with the sound on it); check a detected grid against the track's real hits
+- [ ] **H-BEAT** music with a beat only when every scene enters, leaves and moves on it: at least two moves per scene (their impact, with the sound on it); else gentle music without a beat (`mm music`), or none
+- [ ] **H-UPRIGHT** upright: speaker and full-screen animation alternate, the speaker is never made smaller; no words twice on screen; no plate behind a caption over a person
 - [ ] **H-FILL** content between the header row and just above mid-frame
 - [ ] **H-FACTS** every number cites a story fact with a source
 - [ ] **H-FACES** no face without consent
 - [ ] **H-LAST** the final rest is the line to remember
 - [ ] **H-REF** a reference gives its grammar, never its content
-- [ ] **H-SOUND** the largest motion event of each scene carries a cue (`riser`, `swipe` end on the beat); one discrete sound per element, takes varied; soft but never masked by the music
+- [ ] **H-SOUND** the largest motion event of each scene carries a cue (`riser`, `swipe` end on the beat); one discrete sound per element, every swoosh a new take, one mouse per film (`sound/click` variant); typing sounds like the device typed on, checkmarks, card moves, swipes and every window or pop-up that comes in always sound; soft but never masked by the music
 
 ## Pitfalls and read-first
 

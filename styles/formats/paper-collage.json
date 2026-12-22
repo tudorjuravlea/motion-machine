@@ -4,7 +4,7 @@
   "essence": {
     "traits": [
       "an explainer laid by hand on a paper table: torn sheets land one by one as they are named, and a sticker gives the verdict",
-      "every scene opens by tearing the one before it, each time another way; a paper band along the top carries the spoken words"
+      "between scenes the sheets are ripped and thrown off the table, each time another way; a paper band along the top carries the spoken words"
     ],
     "notLike": [
       "a flat, clean explainer",
@@ -19,8 +19,8 @@
         "pattern": "layouts/paper-collage"
       },
       {
-        "what": "a scene opens by tearing the one before it",
-        "pattern": "transitions/tear"
+        "what": "a scene ends by ripping the sheets that lie on the table, never the table",
+        "pattern": "transitions/tear-sheets"
       },
       {
         "what": "pieces are carried in by hand and set down",
@@ -62,10 +62,10 @@
     },
     {
       "any": [
-        "hole",
-        "slit",
-        "band",
-        "burst"
+        "corner",
+        "halves",
+        "across",
+        "quarters"
       ],
       "count": [
         2,
@@ -117,17 +117,17 @@
       },
       "say": "The opening sheet is on the table from the first frame."
     },
-    "hole": {
+    "corner": {
       "layout": "layouts/paper-collage",
       "cutParams": {
-        "shape": "hole",
+        "rip": "corner",
         "seed": 2
       },
       "lengthS": [
         1.5,
         8
       ],
-      "cut": "transitions/tear",
+      "cut": "transitions/tear-sheets",
       "slots": {
         "headline": {
           "enter": "entrances/paper-land",
@@ -182,19 +182,19 @@
           "maxChars": 18
         }
       },
-      "say": "The sheet tears open from the middle."
+      "say": "Every sheet is ripped on a slant and thrown off; the table stays."
     },
-    "slit": {
+    "halves": {
       "layout": "layouts/paper-collage",
       "cutParams": {
-        "shape": "slit",
+        "rip": "down",
         "seed": 3
       },
       "lengthS": [
         1.5,
         8
       ],
-      "cut": "transitions/tear",
+      "cut": "transitions/tear-sheets",
       "slots": {
         "headline": {
           "enter": "entrances/paper-land",
@@ -249,19 +249,19 @@
           "maxChars": 18
         }
       },
-      "say": "The sheet parts down the middle."
+      "say": "Every sheet is ripped in two from the top."
     },
-    "band": {
+    "across": {
       "layout": "layouts/paper-collage",
       "cutParams": {
-        "shape": "band",
+        "rip": "across",
         "seed": 4
       },
       "lengthS": [
         1.5,
         8
       ],
-      "cut": "transitions/tear",
+      "cut": "transitions/tear-sheets",
       "slots": {
         "headline": {
           "enter": "entrances/paper-land",
@@ -316,19 +316,19 @@
           "maxChars": 18
         }
       },
-      "say": "The sheet tears across."
+      "say": "Every sheet is ripped from side to side."
     },
-    "burst": {
+    "quarters": {
       "layout": "layouts/paper-collage",
       "cutParams": {
-        "shape": "burst",
+        "rip": "quarters",
         "seed": 5
       },
       "lengthS": [
         1.5,
         8
       ],
-      "cut": "transitions/tear",
+      "cut": "transitions/tear-sheets",
       "slots": {
         "headline": {
           "enter": "entrances/paper-land",
@@ -383,12 +383,12 @@
           "maxChars": 18
         }
       },
-      "say": "The sheet bursts: the turn of the story."
+      "say": "Every sheet is ripped in four: the turn of the story."
     },
     "close": {
       "layout": "layouts/paper-collage",
       "cutParams": {
-        "shape": "hole",
+        "rip": "down",
         "seed": 9
       },
       "beat": "action",
@@ -396,7 +396,7 @@
         1.8,
         8
       ],
-      "cut": "transitions/tear",
+      "cut": "transitions/tear-sheets",
       "slots": {
         "headline": {
           "enter": "entrances/paper-land",
@@ -438,7 +438,7 @@
   },
   "cuts": {
     "allow": [
-      "transitions/tear",
+      "transitions/tear-sheets",
       "transitions/hard-cut"
     ]
   },

@@ -1,0 +1,32 @@
+/* pencil-chart: everything the pencil draws is a stroke in a palette role. The lines are muted when they have settled and ink while
+   they are fresh (two strokes on top of each other, the ink one fading); the picked mark is the accent. The figures of the marks are
+   real text, set by the layout's mark slots. */
+.mm-pencil { display: block; width: 100%; height: 100%; }
+.mm-pencil svg, [data-fx="data/pencil-chart"] svg { display: block; width: 100%; height: 100%; overflow: visible; }
+[data-fx="data/pencil-chart"] svg polyline, [data-fx="data/pencil-chart"] svg line { fill: none; }
+.mm-pencil__muted { stroke: var(--mm-color-muted); }
+.mm-pencil__ink { stroke: var(--mm-color-ink); }
+.mm-pencil__accent { stroke: var(--mm-color-accent); }
+.mm-pencil__grid { stroke: var(--mm-color-line); }
+.mm-pencil__mutedfill { fill: var(--mm-color-muted); }
+.mm-pencil__inkfill { fill: var(--mm-color-ink); }
+.mm-pencil__accentfill { fill: var(--mm-color-accent); }
+.mm-pencil__ring { fill: none; stroke: var(--mm-color-accent); }
+.mm-pencil__tick { fill: var(--mm-color-ink); font-family: var(--mm-font-text); font-weight: var(--mm-weight-text); font-size: calc(var(--mm-size-body) * 1.25 * var(--mm-plot-k, 1)); letter-spacing: var(--mm-tracking-text); }
+/* the pencil: one light from the upper left, so the right facet is dark and the shadow falls down and to the right */
+.mm-pencil__cast polygon { fill: color-mix(in srgb, var(--mm-color-ink) 20%, transparent); }
+.mm-pencil__body { stroke: var(--mm-color-ink); stroke-linejoin: round; }
+.mm-pencil__wood { fill: var(--mm-color-canvas); stroke: none; }
+.mm-pencil__shade { fill: color-mix(in srgb, var(--mm-color-ink) 22%, transparent); stroke: none; }
+.mm-pencil__lead { fill: var(--mm-color-ink); stroke: none; }
+.mm-pencil__barrel { fill: var(--mm-color-surface); stroke: none; }
+.mm-pencil__facet { fill: color-mix(in srgb, var(--mm-color-muted) 30%, transparent); stroke: none; }
+.mm-pencil__dark { fill: color-mix(in srgb, var(--mm-color-ink) 32%, transparent); stroke: none; }
+.mm-pencil__ferrule { fill: var(--mm-color-muted); stroke: none; }
+.mm-pencil__ridge { stroke: color-mix(in srgb, var(--mm-color-ink) 45%, transparent); }
+.mm-pencil__eraser { fill: var(--mm-color-ink); stroke: none; }
+.mm-pencil__edge { fill: none; }
+/* a figure beside its mark: ink, or the accent for the picked one */
+[data-slot^="mark-"] .mm-pencil__fig { grid-area: 1 / 1; white-space: nowrap; }
+[data-slot^="mark-"] .mm-pencil__fig { color: var(--mm-color-ink); }
+.mm-pencil__fig--accent { color: var(--mm-color-accent); }

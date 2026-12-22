@@ -46,3 +46,4 @@ Stageshow, MIT: the story shape only (a value edited in place, the total follows
 - In 9x16 there is no room for the filler column, so it goes.
 - The figures on screen carry no fact here: a real story should give the beat a `fact` for the old and new numbers; the demo's numbers are invented.
 - Up to four rows; the edited cell and the total are the only cells that change.
+- A `cue` on the beat sounds at the double click; the figure and the Enter that commits it have the keys of a desk keyboard.

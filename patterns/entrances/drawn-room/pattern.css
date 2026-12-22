@@ -1,0 +1,6 @@
+/* entrances/drawn-room: ink lines on the ground; one or two things in the accent, outlined in ink. The holder
+   may set another ground and ink (--mm-drawn-ground, --mm-drawn-ink, --mm-drawn-tone). */
+.drawn-room { position: absolute; inset: 0; display: block; overflow: visible; }
+.drawn-room__line { fill: none; stroke: var(--mm-drawn-ink, var(--mm-color-ink)); stroke-width: var(--mm-drawn-pen); stroke-linecap: round; stroke-linejoin: round; }
+.drawn-room__fill--ground { fill: var(--mm-drawn-ground, var(--mm-color-canvas)); }
+.drawn-room__fill--accent { fill: var(--mm-drawn-tone, var(--mm-color-accent)); }

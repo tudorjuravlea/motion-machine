@@ -89,3 +89,8 @@
   vertical-align: text-bottom;
   background: var(--mm-color-accent);
 }
+/* A rolling figure: one window per character, one line tall. */
+.mm-ui__roll { display: inline-flex; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.mm-ui__roll-col { display: grid; height: 1.2em; overflow: hidden; }
+.mm-ui__roll-col > * { grid-area: 1 / 1; }
+.mm-ui__roll-digit { height: 1.2em; white-space: pre; }

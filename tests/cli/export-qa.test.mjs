@@ -14,7 +14,7 @@ import { exportPiece } from '../../scripts/export.mjs';
 import { buildSound } from '../../scripts/sound.mjs';
 import {
   FREEZE_CORE_S, FREEZE_MIN_S, FREEZE_NOISE_DB, SILENCE_MAX_S, BLACK_MIN_S, MOTION_CORE,
-  blackSpans, visibleChange, PAGE_SHARE, canvasIsBlack, formatOfFile, frozenFaults, frozenSpans, motionCores, overlapOf, pieceOf, silentSpans, verdictLines, verifyExport, verifyFile, walkthroughFrames,
+  blackSpans, visibleChange, PAGE_SHARE, canvasIsBlack, formatOfFile, frozenFaults, frozenSpans, motionCores, overlapOf, pieceOf, samplesOf, silentSpans, verdictLines, verifyExport, verifyFile, walkthroughFrames,
 } from '../../scripts/lib/export-qa.mjs';
 import { ensurePiece, variant, withPicture, PATTERNS } from '../../fixtures/sound/setup.mjs';
 
@@ -170,6 +170,12 @@ test('a stall in the middle of an arrival fails QA-FROZEN; the rests of the film
 test('with no browser handed in the file check still asks the page before it calls a freeze lost motion', async () => {
   const f = await verifyFile(broken('stall-alone', 'loop=loop=5:size=1:start=3'), { dir: PIECE, fps: FPS, phase: 'final', sheetBase: join(tmp, 'sheet-alone') });
   assert.ok(row(f, 'QA-FROZEN').evidence.faults[0].pageChange > PAGE_SHARE, 'the page was asked, not only the schedule');
+});
+
+test('a frozen span is looked at inside its ends, where an ease still settles', () => {
+  const near = samplesOf({ start: 2, end: 2 + FREEZE_MIN_S });
+  assert.deepEqual(near.map((t) => Math.round(t * 1000) / 1000), [2.1, 2.25, 2.4]);
+  assert.ok(near[2] - near[0] >= FREEZE_CORE_S, 'even the shortest span is compared over as much as makes a fault');
 });
 
 test('the wrong size and the wrong frame rate fail QA-SIZE and QA-FPS', async () => {

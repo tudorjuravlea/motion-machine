@@ -1,0 +1,89 @@
+/* held-question: one question stays at the top for the whole film; under it a small pill names the step, a large drawing area shows the step
+   (a drawing from `data/step-drawing`, a picture, or a figure) and one line says what it means. The question and every slot keep their place from
+   scene to scene, so a cut changes only the pill, the drawing and the line. */
+.held-question {
+  position: absolute;
+  inset: var(--mm-safe) calc(var(--mm-safe) * 1.1) calc(var(--mm-safe) * 1.2);
+  display: flex;
+  flex-direction: column;
+  align-items: var(--mm-align);
+  text-align: var(--mm-align);
+  gap: calc(var(--mm-space-4) * var(--mm-density));
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-body);
+  color: var(--mm-color-ink);
+}
+[data-platform] .held-question { inset: max(var(--mm-safe), calc(var(--mm-zone-top) + var(--mm-space-3))) max(calc(var(--mm-safe) * 1.1), var(--mm-zone-side)) max(calc(var(--mm-safe) * 1.2), var(--mm-zone-bottom)); }
+.held-question [data-empty] { display: none; }
+.held-question__title {
+  flex: none;
+  margin: var(--mm-space-2) 0 0;
+  max-width: 100%;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * 0.95);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.held-question__tag {
+  flex: none;
+  margin: 0;
+  padding: var(--mm-space-2) var(--mm-space-4);
+  border-radius: var(--mm-radius-4);
+  background: var(--mm-color-accent);
+  color: var(--mm-color-accentInk);
+  font-size: var(--mm-size-h2);
+  font-weight: var(--mm-weight-display);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.held-question__tag[data-p-look="answer"] { background: var(--mm-color-ink); color: var(--mm-color-canvas); }
+.held-question__stage {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+.held-question__stage > * { grid-area: 1 / 1; }
+.held-question__drawing { width: 100%; height: 100%; min-height: 0; }
+.held-question__picture { max-width: 100%; max-height: 100%; min-height: 0; display: flex; }
+.held-question__picture img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--mm-radius-2); }
+.held-question__figure {
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-display) * 1.4);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--mm-color-accent);
+  white-space: nowrap;
+}
+.held-question__line {
+  flex: none;
+  margin: 0;
+  max-width: 100%;
+  min-height: 1.1em;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.15);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.held-question__line[data-p-look="answer"] { color: var(--mm-color-accent); }
+[data-format="16x9"] .held-question { display: grid; grid-template-columns: 1fr 1.1fr; grid-template-rows: auto auto minmax(0, 1fr) auto; height: auto; column-gap: calc(var(--mm-space-6) * var(--mm-density)); align-items: start; }
+[data-format="16x9"] .held-question__title { grid-column: 1; grid-row: 1; }
+[data-format="16x9"] .held-question__tag { grid-column: 1; grid-row: 2; justify-self: start; }
+[data-format="16x9"] .held-question__line { grid-column: 1; grid-row: 3; align-self: end; }
+[data-format="16x9"] .held-question__stage { grid-column: 2; grid-row: 1 / span 4; height: auto; align-self: stretch; min-height: 0; }
+[data-format="16x9"] .held-question__drawing { height: 100%; }
+/* a square film: the question and the line are a step smaller so the drawing keeps a region of its own between them */
+[data-format="1x1"] .held-question { gap: calc(var(--mm-space-3) * var(--mm-density)); }
+[data-format="1x1"] .held-question__title { font-size: calc(var(--mm-size-h1) * 0.7); }
+[data-format="1x1"] .held-question__line { font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 0.9); }
+[data-format="1x1"] .held-question__stage { flex: 1 1 0; min-height: 40%; }

@@ -74,29 +74,29 @@ test('W-CUE: no grid, no cues, a deck, or a missing grid file each say why', asy
   assert.equal(d.status, 'WARN'); assert.match(d.evidence.reason, /does not exist/);
 });
 
-test('snapping: the nearest beat wins, the drift is recorded, the bed is left alone, and a snapped retrigger keeps its own instant', () => {
+test('snapping: a beat close to the picture wins, a far one leaves the sound with its picture, the bed is left alone, and a snapped retrigger keeps its own instant', () => {
   const beats = [0.25, 0.75, 1.25, 1.75];
   const plan = planCues([
-    { t: 0.3, name: 'tick' }, { t: 1.37, name: 'hit' }, { t: 1.45, name: 'bed' }, { t: 1.6, name: 'tick' },
+    { t: 0.29, name: 'tick' }, { t: 1.18, name: 'hit' }, { t: 1.37, name: 'hit' }, { t: 1.45, name: 'bed' }, { t: 1.6, name: 'tick' },
   ], beats);
-  assert.deepEqual(plan.map((c) => c.at), [0.25, 1.25, 1.45, 1.75]);
-  assert.deepEqual(plan.map((c) => c.snappedFrom), [0.3, 1.37, null, 1.6]);
-  assert.deepEqual(plan.map((c) => c.driftMs), [-50, -120, null, 150]);
-  // two ticks 100 ms apart that would both snap to 1.25 collide under the 45 ms cooldown: the later keeps its instant
-  const merged = planCues([{ t: 1.2, name: 'tick' }, { t: 1.3, name: 'tick' }], beats);
-  assert.deepEqual(merged.map((c) => c.at), [1.25, 1.3]);
+  assert.deepEqual(plan.map((c) => c.at), [0.25, 1.25, 1.37, 1.45, 1.6]);
+  assert.deepEqual(plan.map((c) => c.snappedFrom), [0.29, 1.18, null, null, null]);
+  assert.deepEqual(plan.map((c) => c.driftMs), [-40, 70, null, null, null]);
+  // two ticks 80 ms apart that would both move to 1.25 collide under the 45 ms cooldown: the later keeps its instant
+  const merged = planCues([{ t: 1.2, name: 'tick' }, { t: 1.28, name: 'tick' }], beats);
+  assert.deepEqual(merged.map((c) => c.at), [1.25, 1.28]);
   assert.equal(planCues([{ t: 1, name: 'tick' }], null)[0].at, 1);
 });
 
-test('mixing: a 120 ms off-grid cue is snapped to the beat, with snappedFrom and the drift in cues.json', async () => {
-  const dir = await variant('snap', { cues: ['tick', 'hit', 'tick', 'tick'], edit: (s) => { s.scenes[0].beats[1].at = 1.37; } });
+test('mixing: a cue 70 ms before a beat is moved onto it, with snappedFrom and the drift in cues.json', async () => {
+  const dir = await variant('snap', { cues: ['tick', 'hit', 'tick', 'tick'], edit: (s) => { s.scenes[0].beats[1].at = 1.18; } });
   await withPicture(dir, PICTURE);
   const r = await buildSound(dir, { patterns: PATTERNS });
   const cues = JSON.parse(readFileSync(join(dir, 'out', 'cues.json'), 'utf8')).cues;
   const hit = cues.find((c) => c.name === 'hit');
-  assert.equal(hit.snappedFrom, 1.37);
+  assert.equal(hit.snappedFrom, 1.18);
   assert.ok(Math.abs(hit.at - 1.25) <= 0.003, `hit snapped to ${hit.at}`);
-  assert.equal(hit.driftMs, -120);
+  assert.equal(hit.driftMs, 70);
   assert.equal(hit.feel, 'soft-ui');
   assert.equal(typeof hit.peakDb, 'number');
   assert.deepEqual(r.cues, cues);

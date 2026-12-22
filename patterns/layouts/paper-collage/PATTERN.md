@@ -6,7 +6,7 @@ Sheets of torn paper on a paper table: a headline sheet, up to three cards, a pi
 ## Use when / Do not use when
 **Use when**
 - an explainer that should look cut and laid by hand
-- with `entrances/paper-land` for the sheets and `transitions/tear` between scenes
+- with `entrances/paper-land` for the sheets and `transitions/tear-sheets` between scenes: the sheets are ripped, the table is not
 
 **Do not use when**
 - dense text: a sheet holds a few words

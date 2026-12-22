@@ -26,7 +26,8 @@ export default async function (ctx) {
   for (const sc of moving) {
     const hold = ctx.schedule.holds.find((h) => h.scene === sc.id);
     if (!hold) { unmeasured.push(`${sc.id}: no rest to sample`); continue; }
-    const items = ctx.schedule.items.filter((it) => it.scene === sc.id);
+    const onRing = sc.move === 'moves/ring' ? new Set(await ctx.page.evaluate((id) => [...document.querySelectorAll(`[data-scene="${id}"] [data-seat] [data-slot]`)].map((e) => e.dataset.slot), sc.id)) : null;   // a card on the ring grows as it comes near: that is the move, not an idle
+    const items = ctx.schedule.items.filter((it) => it.scene === sc.id && !onRing?.has(it.beat?.slot));
     const selectors = items.map((it) => it.selector);
     const at = async (t) => { await ctx.mm.seek(t); return ctx.page.evaluate(boxes, { scene: sc.id, selectors }); };
     let travel = 0;

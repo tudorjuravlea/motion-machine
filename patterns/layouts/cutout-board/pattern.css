@@ -1,0 +1,62 @@
+/* cutout-board: cut-outs printed in dots on one flat colour. The ground is one palette role, chosen for the scene by the ground
+   slot's `tone` (accent, canvas, ink or muted); the headline and the marker strokes take the colours that read on it. A hero
+   cut-out stands large, a second lies partly under it, and one object returns in the same corner every scene. The marker slots
+   hold hand-drawn strokes (rings, an arrow, an underline) that entrances/pen draws; they are strokes only, never letters. */
+.cutout-board {
+  --mm-board-text: var(--mm-color-accentInk);
+  --mm-board-mark: var(--mm-color-ink);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--mm-color-accent);
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-body);
+}
+.cutout-board:has([data-slot="ground"][data-p-tone="canvas"]) { --mm-board-text: var(--mm-color-ink); --mm-board-mark: var(--mm-color-accent); background: var(--mm-color-canvas); }
+.cutout-board:has([data-slot="ground"][data-p-tone="ink"]) { --mm-board-text: var(--mm-color-canvas); --mm-board-mark: var(--mm-color-accent); background: var(--mm-color-ink); }
+.cutout-board:has([data-slot="ground"][data-p-tone="muted"]) { --mm-board-text: var(--mm-color-canvas); --mm-board-mark: var(--mm-color-ink); background: var(--mm-color-muted); }
+.cutout-board [data-empty] { display: none; }
+.cutout-board [data-text] { display: none; }
+.cutout-board__ground { position: absolute; inset: 0; }   /* its tone is read by the board, which holds the colour as its own ground */
+.cutout-board__stage { position: absolute; inset: calc(var(--mm-safe) * 1.25) var(--mm-safe) calc(var(--mm-safe) + var(--mm-size-body) * 2.4); }
+[data-platform] .cutout-board__caption { bottom: max(var(--mm-safe), var(--mm-zone-bottom)); }
+[data-platform] .cutout-board__stage { inset: max(var(--mm-safe), calc(var(--mm-zone-top) + var(--mm-space-3))) max(var(--mm-safe), var(--mm-zone-side)) max(calc(var(--mm-safe) + var(--mm-size-body) * 2.4), calc(var(--mm-zone-bottom) + var(--mm-size-body) * 2.4)); }
+.cutout-board__headline {
+  margin: 0;
+  color: var(--mm-board-text);
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.3);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.cutout-board__title { position: absolute; z-index: 4; left: 0; top: 0; width: fit-content; max-width: 100%; }
+.cutout-board__cut { position: absolute; aspect-ratio: 1; }
+.cutout-board__cut > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.cutout-board__hero { z-index: 2; left: 0; top: 19%; width: 100%; rotate: -2.5deg; }
+.cutout-board__second { z-index: 3; left: -3%; top: 62%; width: 48%; rotate: 3deg; }
+.cutout-board__returning { z-index: 3; left: 52%; top: 60%; width: 50%; rotate: 5deg; }
+.cutout-board__mark { position: absolute; z-index: 5; color: var(--mm-board-mark); }
+.cutout-board__mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cutout-board__mark [data-stroke] { stroke-width: calc(var(--mm-space-3) * 0.7); }
+.cutout-board__underline { position: relative; display: block; width: 100%; height: var(--mm-space-5); margin-top: calc(var(--mm-space-2) * -1); }
+.cutout-board__ring { z-index: 5; left: 4%; top: 22%; width: 92%; height: 46%; }
+.cutout-board__arrow { left: 38%; top: 56%; width: 20%; height: 16%; }
+.cutout-board__caption { position: absolute; left: 0; right: 0; bottom: var(--mm-safe); z-index: 6; margin: 0 auto; width: fit-content; max-width: 100%; box-sizing: border-box; padding: var(--mm-space-2) var(--mm-space-4); background: var(--mm-color-canvas); color: var(--mm-color-ink); text-align: center; line-height: 1.25; will-change: opacity; }
+[data-format="1x1"] .cutout-board__title { max-width: 64%; }
+[data-format="1x1"] .cutout-board__headline { font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 0.85); }
+[data-format="1x1"] .cutout-board__hero { left: 32%; top: 12%; width: 64%; }
+[data-format="1x1"] .cutout-board__second { left: -2%; top: 50%; width: 34%; }
+[data-format="1x1"] .cutout-board__returning { left: 66%; top: 50%; width: 34%; }
+[data-format="1x1"] .cutout-board__ring { left: 28%; top: 8%; width: 72%; height: 70%; }
+[data-format="1x1"] .cutout-board__arrow { left: 32%; top: 62%; width: 18%; height: 14%; }
+[data-format="16x9"] .cutout-board__title { max-width: 39%; }
+[data-format="16x9"] .cutout-board__headline { font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.12); }
+[data-format="16x9"] .cutout-board__hero { left: 38%; top: 4%; width: 40%; }
+[data-format="16x9"] .cutout-board__second { left: 0; top: 50%; width: 26%; }
+[data-format="16x9"] .cutout-board__returning { left: 78%; top: 38%; width: 28%; }
+[data-format="16x9"] .cutout-board__ring { left: 37%; top: 8%; width: 44%; height: 62%; }
+[data-format="16x9"] .cutout-board__arrow { left: 24%; top: 56%; width: 12%; height: 20%; }

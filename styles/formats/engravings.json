@@ -1,0 +1,215 @@
+{
+  "name": "engravings",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a few lines that matter, each over one old-style line engraving: curved hatching that follows the form, three tones by line weight, cross-hatching in the darkest part, drawn on line by line",
+      "one dashed thread in the accent runs through the whole film and enters each scene where it left the last"
+    ],
+    "notLike": [
+      "photographs",
+      "flat icons",
+      "a slide with a headline and a clip-art picture"
+    ]
+  },
+  "brandable": {
+    "level": "half",
+    "fixed": [
+      {
+        "what": "the pictures are line engravings of our own subjects, hatching that follows the form and thickens into the shadow",
+        "pattern": "entrances/engrave"
+      },
+      {
+        "what": "one dashed thread in the accent crosses every scene and enters each where it left the last",
+        "pattern": "entrances/thread"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      18,
+      45
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "plate",
+      "count": [
+        2,
+        4
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/engraving",
+      "beat": "hook",
+      "lengthS": [
+        3,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 70,
+          "maxLines": 4,
+          "required": true,
+          "instant": true
+        },
+        "plate": {
+          "enter": "entrances/engrave",
+          "at": "start",
+          "required": true
+        },
+        "thread": {
+          "enter": "entrances/thread",
+          "at": "start",
+          "required": true
+        },
+        "label": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 28
+        }
+      },
+      "say": "The first line that matters, with its picture.",
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.006
+      }
+    },
+    "plate": {
+      "layout": "layouts/engraving",
+      "beat": "stake",
+      "lengthS": [
+        3,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 70,
+          "maxLines": 4,
+          "required": true,
+          "instant": true
+        },
+        "plate": {
+          "enter": "entrances/engrave",
+          "at": "start",
+          "required": true
+        },
+        "thread": {
+          "enter": "entrances/thread",
+          "at": "start",
+          "required": true
+        },
+        "label": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 28
+        }
+      },
+      "say": "A line that matters, with the one picture that says it.",
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.006
+      }
+    },
+    "close": {
+      "layout": "layouts/engraving",
+      "beat": "payoff",
+      "lengthS": [
+        3,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 70,
+          "maxLines": 4,
+          "required": true,
+          "instant": true
+        },
+        "plate": {
+          "enter": "entrances/engrave",
+          "at": "start",
+          "required": true
+        },
+        "thread": {
+          "enter": "entrances/thread",
+          "at": "start",
+          "required": true
+        },
+        "label": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 28
+        }
+      },
+      "say": "The last line, with its picture.",
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.006
+      }
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 2
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 4
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

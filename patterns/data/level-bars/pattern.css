@@ -1,0 +1,22 @@
+/* level-bars: tall bars standing on one line, drawn in the palette roles. The row fills the element's width and height. */
+.mm-level-bars {
+  display: block;
+  width: 100%;
+  height: calc(var(--mm-frame-h) * 0.36);
+}
+.mm-level-bars__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--mm-space-2) * var(--mm-level-gap, 0.35) * 3);
+  width: 100%;
+  height: 100%;
+}
+.mm-level-bars__bar {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: var(--mm-radius-2) var(--mm-radius-2) 0 0;
+}
+.mm-level-bars__bar--accent { background: var(--mm-color-accent); }
+.mm-level-bars__bar--ink { background: var(--mm-color-ink); }

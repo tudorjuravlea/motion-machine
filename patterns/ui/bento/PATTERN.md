@@ -40,3 +40,4 @@ Stageshow, MIT: the idea of a tile grid whose tiles arrive in sequence and then 
 - Only the narrow formats cut tiles, and only filler. In 1x1 six tiles with fewer than a third of them filler do not fit the frame; keep the story to four or five there.
 - A figure counts from zero; a value that is not a number is shown as written.
 - The tiles carry no fact: a claim in them is the story's to source.
+- A `cue` on the beat turns its sounds on; nothing is pressed here, so each part that lands has a soft `pop-in`, whatever the cue's name.

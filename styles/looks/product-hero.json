@@ -1,0 +1,13 @@
+{
+  "name": "product-hero",
+  "line": "Your product, lit like an advertisement.",
+  "brandable": "nearly-all",
+  "needs": "image",
+  "open": "Advertising photograph of the product in the attached picture. The product must not change: the same shape, proportions, materials, colours and label as in the picture.",
+  "material": "True materials with fine real detail; the product stands on a surface and has weight.",
+  "light": "One large soft key light from the upper left and a thin light along the opposite edge; a soft contact shadow.",
+  "lens": "Long lens, about 18 degrees wide, at the height of the product; the background falls out of focus.",
+  "motion": "The camera moves slowly and steadily around the front of the product by a few degrees; the product stands still.",
+  "close": "The product is the largest and sharpest thing in the picture and fills about half its height.",
+  "avoid": "a changed label, extra buttons or parts, a floating product, a second product, fake reviews or badges"
+}

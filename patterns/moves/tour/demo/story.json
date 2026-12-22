@@ -1,0 +1,26 @@
+{
+  "id": "demo-moves-tour",
+  "kind": "film",
+  "formats": ["16x9", "1x1", "9x16"],
+  "title": "Demo: moves/tour",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/canvas-tour",
+      "duration": 12,
+      "cut": "transitions/hard-cut",
+      "move": "moves/tour",
+      "beats": [
+        { "at": 0.2, "slot": "card-1", "fx": "entrances/pop", "text": "Sign up" },
+        { "at": 2.6, "slot": "card-2", "fx": "entrances/pop", "text": "Pick a plan", "params": { "kind": "rows" } },
+        { "at": 5, "slot": "card-3", "fx": "entrances/pop", "text": "First report", "params": { "kind": "chart" } },
+        { "at": 7.4, "slot": "card-4", "fx": "entrances/pop", "text": "Weekly total", "params": { "kind": "figure", "value": "42" } }
+      ],
+      "say": "Four cards on one board; the camera goes from one to the next and then out."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "example.com/motion-machine" }
+}

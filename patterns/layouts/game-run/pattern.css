@@ -1,0 +1,128 @@
+/* game-run: a side-view pixel world with a game's overlay on top. The world (sky, hills, ground, the
+   hero, the blocks) is drawn by entrances/pixel-run on the `world` slot; this file only places the words
+   and the overlay. Everything is counted in cells of the pixel grid (--gr-cell, one cell of the world),
+   and the ground is a whole number of cells deep (--gr-ground-rows), so a word stands on the ground the
+   canvas draws. The words carried by a block, a crate or a flag are anchored to the ground and grow
+   upward; their boxes are what the canvas draws the carrier around. */
+.game-run {
+  --gr-cells: 40;
+  --gr-ground-rows: 14;
+  --gr-cell: calc(min(var(--mm-frame-w), var(--mm-frame-h)) / var(--gr-cells));
+  --gr-ground: calc(var(--gr-cell) * var(--gr-ground-rows));
+  --gr-sky: calc(var(--gr-cell) * 11);
+  position: absolute;
+  inset: 0;
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  color: var(--mm-color-ink);
+}
+.game-run [data-empty] { display: none; }
+/* a film that names its app: the ground is deeper than the app's bottom band, the words start under the
+   overlay, and the overlay keeps the sides (it sits above the app's button column) */
+[data-platform] .game-run { --gr-ground-rows: 25; --gr-sky: calc(var(--mm-zone-top) + var(--gr-cell) * 9); }
+[data-platform] .game-run .game-run__hud { left: calc(var(--gr-cell) * 5); right: calc(var(--gr-cell) * 5); }
+[data-platform] .game-run .game-run__start { top: calc(var(--gr-sky) + var(--gr-cell) * 9); }
+[data-format="1x1"] .game-run, [data-format="16x9"] .game-run { --gr-cells: 45; --gr-ground-rows: 9; --gr-sky: calc(var(--gr-cell) * 9.5); }
+
+.game-run__world { position: absolute; inset: 0; }
+.game-run__hud {
+  position: absolute;
+  z-index: 2;
+  top: max(var(--mm-safe), calc(var(--mm-zone-top, 0px) + var(--mm-space-3)));
+  left: max(var(--mm-safe), var(--mm-zone-side, 0px));
+  right: max(var(--mm-safe), var(--mm-zone-side, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--mm-space-3);
+  padding-top: var(--mm-space-2);
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: var(--mm-size-body);
+  line-height: 1;
+}
+.game-run__row { display: flex; align-items: center; justify-content: space-between; gap: var(--mm-space-3); }
+.game-run__level { flex: 0 0 auto; white-space: nowrap; }
+.game-run__lives { flex: 0 0 auto; width: calc(var(--gr-cell) * 9); height: calc(var(--gr-cell) * 3); }
+.game-run__score { flex: 0 0 auto; min-width: calc(var(--gr-cell) * 7.5); margin-left: calc(var(--gr-cell) * 4.4); text-align: right; font-variant-numeric: tabular-nums; }
+.game-run__bar { height: calc(var(--gr-cell) * 0.8); border: var(--mm-space-1) solid var(--mm-color-ink); background: var(--mm-color-surface); box-sizing: border-box; }
+.game-run__fill { display: block; height: 100%; width: 0; background: var(--mm-color-accent); }
+
+.game-run__headline {
+  position: absolute;
+  top: var(--gr-sky);
+  left: var(--mm-safe);
+  right: var(--mm-safe);
+  margin: 0;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale));
+  line-height: 1.04;
+  text-align: center;
+  text-wrap: balance;
+}
+.game-run__kicker, .game-run__start {
+  position: absolute;
+  left: var(--mm-safe);
+  right: var(--mm-safe);
+  margin: 0;
+  text-align: center;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.game-run__kicker { top: var(--gr-sky); font-size: var(--mm-size-h2); color: var(--mm-color-ink); }
+.game-run__start { top: calc(var(--gr-cell) * 31); font-size: var(--mm-size-h2); color: var(--mm-color-ink); }
+.game-run__kicker:not([data-empty]) + .game-run__headline { top: calc(var(--gr-sky) + var(--mm-size-h2) * 1.3 + var(--mm-space-3)); }
+
+/* a carrier: words on a face, standing on the ground (they grow upward) */
+.game-run__step, .game-run__problem, .game-run__goal {
+  position: absolute;
+  isolation: isolate;
+  bottom: var(--gr-ground);
+  margin: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--gr-cell) * 1.6) calc(var(--gr-cell) * 1.8);
+  min-height: calc(var(--gr-cell) * 6);
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: var(--mm-size-h2);
+  line-height: 1.08;
+  text-wrap: balance;
+  color: var(--mm-color-surfaceInk);
+}
+.game-run__step { left: calc(var(--gr-cell) * 4); width: calc(var(--gr-cell) * 32); min-height: calc(var(--gr-cell) * 9); }
+.game-run__problem { left: calc(var(--gr-cell) * 17); width: calc(var(--gr-cell) * 22); }
+.game-run__goal {
+  bottom: auto;
+  top: calc(var(--mm-frame-h) - var(--gr-ground) - var(--gr-cell) * 23);
+  left: calc(var(--gr-cell) * 15);
+  width: calc(var(--gr-cell) * 22);
+  min-height: calc(var(--gr-cell) * 7);
+  padding-right: calc(var(--gr-cell) * 3);   /* clear of the swallow tail */
+  color: var(--mm-color-accentInk);
+}
+
+[data-format="1x1"] .game-run__step { left: calc(var(--gr-cell) * 7); width: calc(var(--gr-cell) * 31); }
+[data-format="1x1"] .game-run__problem { left: calc(var(--gr-cell) * 17); width: calc(var(--gr-cell) * 26); }
+[data-format="1x1"] .game-run__goal { top: calc(var(--mm-frame-h) - var(--gr-ground) - var(--gr-cell) * 22); left: calc(var(--gr-cell) * 17); width: calc(var(--gr-cell) * 26); }
+[data-format="1x1"] .game-run__start { top: calc(var(--gr-cell) * 16); }
+[data-format="1x1"] .game-run__headline { font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 0.8); }
+
+[data-format="16x9"] .game-run__step { left: calc(var(--gr-cell) * 26); width: calc(var(--gr-cell) * 28); }
+[data-format="16x9"] .game-run__problem { left: calc(var(--gr-cell) * 38); width: calc(var(--gr-cell) * 36); }
+[data-format="16x9"] .game-run__goal { top: calc(var(--mm-frame-h) - var(--gr-ground) - var(--gr-cell) * 22); left: calc(var(--gr-cell) * 40); width: calc(var(--gr-cell) * 34); }
+[data-format="16x9"] .game-run__headline, [data-format="16x9"] .game-run__kicker { left: 44%; right: var(--mm-safe); text-align: left; }
+[data-format="16x9"] .game-run__headline { font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.05); }
+[data-format="16x9"] :is(.game-run__step, .game-run__problem, .game-run__goal) { font-size: calc(var(--mm-size-h2) * 1.25); }
+[data-format="16x9"] .game-run__start { left: 44%; right: var(--mm-safe); text-align: left; top: calc(var(--gr-cell) * 26); }
+[data-format="16x9"] .game-run__kicker:not([data-empty]) + .game-run__headline { top: calc(var(--gr-sky) + var(--mm-size-h2) * 1.3 + var(--mm-space-3)); }

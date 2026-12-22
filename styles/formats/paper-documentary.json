@@ -1,0 +1,200 @@
+{
+  "name": "paper-documentary",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a documentary on grey newsprint: pictures printed in black dots, a worn page, and in every scene exactly one thing in colour, the accent",
+      "one very long, slow camera move a scene, hard cuts, a small typewritten place or date, a low drone under the voice and the narration as a caption at the foot"
+    ],
+    "notLike": [
+      "a colourful explainer",
+      "a slideshow with a fade between pictures"
+    ]
+  },
+  "brandable": {
+    "level": "least",
+    "fixed": [
+      {
+        "what": "the page is grey newsprint with grain, a dot field and worn edges",
+        "pattern": "layouts/newsprint"
+      },
+      {
+        "what": "every picture is printed in black dots straight on the page; only one object a scene takes the accent",
+        "pattern": "entrances/halftone-cut"
+      },
+      {
+        "what": "one very long slow camera move a scene, and a hard cut between scenes"
+      },
+      {
+        "what": "a small typewritten label of the place or date",
+        "pattern": "entrances/typewriter"
+      },
+      {
+        "what": "a low drone under the voice, no other music"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      90
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "any": [
+        "push",
+        "drift"
+      ],
+      "count": [
+        3,
+        12
+      ]
+    }
+  ],
+  "parts": {
+    "push": {
+      "layout": "layouts/newsprint",
+      "move": "moves/ken-burns",
+      "moveParams": {},
+      "beat": "proof",
+      "lengthS": [
+        3,
+        14
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "label": {
+          "enter": "entrances/typewriter",
+          "at": "start",
+          "cue": "key-desktop",
+          "maxChars": 28
+        },
+        "backdrop": {
+          "enter": "entrances/halftone-cut",
+          "enterParams": {
+            "paper": "none",
+            "border": 0,
+            "instant": true
+          },
+          "at": "start",
+          "required": true
+        },
+        "spot": {
+          "enter": "entrances/halftone-cut",
+          "enterParams": {
+            "paper": "none",
+            "ink": "accent",
+            "contrast": 2,
+            "dot": 12
+          },
+          "at": "word",
+          "gapS": 0.5,
+          "cue": "tap",
+          "maxChars": 30,
+          "required": true
+        },
+        "caption": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 130,
+          "required": true
+        }
+      },
+      "say": "The camera creeps in over the whole scene."
+    },
+    "drift": {
+      "layout": "layouts/newsprint",
+      "move": "moves/pan",
+      "moveParams": {
+        "dir": "left"
+      },
+      "beat": "proof",
+      "lengthS": [
+        3,
+        14
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "label": {
+          "enter": "entrances/typewriter",
+          "at": "start",
+          "cue": "key-desktop",
+          "maxChars": 28
+        },
+        "backdrop": {
+          "enter": "entrances/halftone-cut",
+          "enterParams": {
+            "paper": "none",
+            "border": 0,
+            "instant": true
+          },
+          "at": "start",
+          "required": true
+        },
+        "spot": {
+          "enter": "entrances/halftone-cut",
+          "enterParams": {
+            "paper": "none",
+            "ink": "accent",
+            "contrast": 2,
+            "dot": 12
+          },
+          "at": "word",
+          "gapS": 0.5,
+          "cue": "tap",
+          "maxChars": 30,
+          "required": true
+        },
+        "caption": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 130,
+          "required": true
+        }
+      },
+      "say": "The camera drifts sideways over the whole scene."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 120,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 3
+    },
+    "music": {
+      "gain": -22
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "push",
+    "loop": false
+  }
+}

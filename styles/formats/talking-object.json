@@ -1,0 +1,262 @@
+{
+  "name": "talking-object",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "an everyday thing with a face says in the first person what happens to it",
+      "its mouth follows the voice, and each turn of the story is another mood in another drawn room"
+    ],
+    "notLike": [
+      "a mascot that points at a list",
+      "a voice over pictures of the thing"
+    ]
+  },
+  "brandable": {
+    "level": "least",
+    "fixed": [
+      {
+        "what": "the thing itself speaks, with a face, two arms and two legs",
+        "pattern": "entrances/talking-object"
+      },
+      {
+        "what": "it stands in a faint room drawn in pen lines",
+        "pattern": "layouts/object-story"
+      },
+      {
+        "what": "one or two handwritten words a scene",
+        "pattern": "text/boil"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "trouble",
+        "turn"
+      ],
+      "count": [
+        2,
+        12
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/object-story",
+      "lengthS": [
+        1.6,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "room": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "study"
+          },
+          "at": "start",
+          "instant": true
+        },
+        "thing": {
+          "enter": "entrances/talking-object",
+          "enterParams": {
+            "what": "mug",
+            "mood": "calm"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "word": {
+          "enter": "text/boil",
+          "at": "start",
+          "cue": null,
+          "maxChars": 18,
+          "maxLines": 1,
+          "required": true,
+          "instant": true
+        }
+      },
+      "say": "The thing says who it is.",
+      "beat": "hook"
+    },
+    "trouble": {
+      "layout": "layouts/object-story",
+      "lengthS": [
+        1.6,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "room": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "kitchen"
+          },
+          "at": "start"
+        },
+        "thing": {
+          "enter": "entrances/talking-object",
+          "enterParams": {
+            "what": "mug",
+            "mood": "worried"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "word": {
+          "enter": "text/boil",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 18,
+          "maxLines": 1,
+          "required": true
+        }
+      },
+      "say": "What is done to it; name the thing, the mood and the room in the content."
+    },
+    "turn": {
+      "layout": "layouts/object-story",
+      "lengthS": [
+        1.6,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "room": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "street"
+          },
+          "at": "start"
+        },
+        "thing": {
+          "enter": "entrances/talking-object",
+          "enterParams": {
+            "what": "mug",
+            "mood": "surprised"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "word": {
+          "enter": "text/boil",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 18,
+          "maxLines": 1,
+          "required": true
+        }
+      },
+      "say": "Something changes."
+    },
+    "ask": {
+      "layout": "layouts/object-story",
+      "lengthS": [
+        1.6,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "room": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "study"
+          },
+          "at": "start"
+        },
+        "thing": {
+          "enter": "entrances/talking-object",
+          "enterParams": {
+            "what": "mug",
+            "mood": "happy"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "word": {
+          "enter": "text/boil",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 18,
+          "maxLines": 1,
+          "required": true
+        }
+      },
+      "say": "What it wants from you.",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "always",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "body"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 4
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

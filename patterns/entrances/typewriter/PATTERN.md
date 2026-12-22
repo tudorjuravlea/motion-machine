@@ -33,6 +33,7 @@ At the end of the entrance the plain text is restored and the caret is gone, so 
 original
 
 ## Known limits
+- With `cue` `key-desktop`, `key-phone` or `key` the line is heard key by key as the characters appear; any other cue sounds once.
 - the caret is a function of p, so it cannot blink after the text is complete
 - surrogate pairs and combining marks type as one character each only when they are one code point
 - the pace is characters over the entrance duration; give a long line a longer `dur`

@@ -1,0 +1,211 @@
+{
+  "name": "song-clock",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "the song is the clock: the lyric on screen, one to four large words, and every cut falls on the song's own bars",
+      "the catchiest line is on screen in the first five seconds; moves land on the beat",
+      "grounds swap from scene to scene; one scene is level bars that follow the beat"
+    ],
+    "notLike": [
+      "a film with a voice-over",
+      "a slideshow with music under it",
+      "a caption track"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "a scene lasts whole bars and its cut falls on a bar line, whatever the brand",
+        "pattern": "transitions/hard-cut"
+      },
+      {
+        "what": "the lyric is large centred type, filling the width, one to four words, on a ground that swaps from scene to scene",
+        "pattern": "layouts/beat-words"
+      },
+      {
+        "what": "one scene of tall bars that jump with the beat",
+        "pattern": "data/level-bars"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "required"
+  },
+  "order": [
+    {
+      "part": "hook",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "line",
+      "count": [
+        1,
+        4
+      ]
+    },
+    {
+      "part": "bars",
+      "count": [
+        0,
+        1
+      ]
+    },
+    {
+      "part": "line",
+      "count": [
+        0,
+        8
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "hook": {
+      "layout": "layouts/beat-words",
+      "scheme": "inverse",
+      "beat": "hook",
+      "lengthS": [
+        2,
+        5
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/slam",
+          "at": "start",
+          "maxChars": 24,
+          "maxLines": 2,
+          "required": true,
+          "enterParams": {
+            "align": "center"
+          }
+        }
+      },
+      "say": "The catchiest line, there at the first frame and landing on the beat."
+    },
+    "line": {
+      "layout": "layouts/beat-words",
+      "scheme": "alternate",
+      "lengthS": [
+        2,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/punch",
+          "at": "start",
+          "maxChars": 24,
+          "maxLines": 2,
+          "required": true,
+          "enterParams": {
+            "align": "center"
+          }
+        }
+      },
+      "say": "One to four large words of the lyric, landing on the beat."
+    },
+    "bars": {
+      "layout": "layouts/beat-words",
+      "scheme": "alternate",
+      "lengthS": [
+        2,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/punch",
+          "at": "start",
+          "maxChars": 22,
+          "maxLines": 2,
+          "required": true,
+          "enterParams": {
+            "align": "center"
+          }
+        },
+        "figure": {
+          "enter": "data/level-bars",
+          "at": "after",
+          "required": true,
+          "cue": "hit",
+          "gapS": 0.15
+        }
+      },
+      "say": "Tall bars jump with the beat under a line of the lyric."
+    },
+    "close": {
+      "layout": "layouts/beat-words",
+      "scheme": "alternate",
+      "beat": "action",
+      "lengthS": [
+        2,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/punch",
+          "at": "start",
+          "maxChars": 40,
+          "maxLines": 3,
+          "required": true
+        }
+      },
+      "say": "The last line, sung word by word, then still."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "bar",
+    "arrivals": "beat",
+    "toleranceMs": 60,
+    "share": 0.8
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 1
+    },
+    "music": {
+      "gain": 0
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 1
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "demo-data-pencil-chart",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/pencil-chart",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "chart",
+      "layout": "layouts/chart-sheet",
+      "duration": 8,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Visits a week, drawn as we speak",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "chart",
+          "fx": "data/pencil-chart",
+          "text": "Example visits for five weeks",
+          "params": {
+            "type": "line",
+            "values": "12,18,25,31,44",
+            "labels": "Wk 1|Wk 2|Wk 3|Wk 4|Wk 5",
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "source",
+          "fx": "entrances/fade",
+          "text": "Source: Example data",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 2.0,
+          "slot": "mark-1",
+          "fx": "data/pencil-chart",
+          "text": "12",
+          "cue": "tick",
+          "params": {
+            "dur": "quick"
+          }
+        },
+        {
+          "at": 3.1,
+          "slot": "mark-2",
+          "fx": "data/pencil-chart",
+          "text": "18",
+          "cue": "tick",
+          "params": {
+            "dur": "quick"
+          }
+        },
+        {
+          "at": 4.2,
+          "slot": "mark-3",
+          "fx": "data/pencil-chart",
+          "text": "25",
+          "cue": "tick",
+          "params": {
+            "dur": "quick"
+          }
+        },
+        {
+          "at": 5.3,
+          "slot": "mark-4",
+          "fx": "data/pencil-chart",
+          "text": "31",
+          "cue": "tick",
+          "params": {
+            "dur": "quick"
+          }
+        },
+        {
+          "at": 6.4,
+          "slot": "mark-5",
+          "fx": "data/pencil-chart",
+          "text": "44",
+          "cue": "tick",
+          "params": {
+            "dur": "quick"
+          }
+        }
+      ],
+      "say": "A pencil draws the axis, then the line to each figure as it is said."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

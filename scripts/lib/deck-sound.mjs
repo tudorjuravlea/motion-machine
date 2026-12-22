@@ -16,6 +16,7 @@ import { cueAnchors, offsetFor, placeCue } from './sound-place.mjs';
 import { loadProfile } from './sound-profile.mjs';
 import { sampleMap, sampleProblems } from './sound-sample.mjs';
 import { paramsOf } from '../../runtime/kit/params.js';
+import { isFresh, takeSeed } from '../../runtime/kit/synth.js';
 
 const SR = 48000;
 
@@ -117,7 +118,7 @@ export async function buildDeckSprite(pieceDir, { codec = 'wav', patterns = null
     const missing = [...new Set(cues.map((c) => c.name))].filter((n) => !mods[n]);
     if (missing.length) throw new Error(`sound pattern(s) not found under ${join(patternsBase, 'sound')}: ${missing.join(', ')}`);
 
-    // one render per distinct cue and params, a recipe that varies (taps) rung through four seeds in turn, as a film's are
+    // one render per distinct cue and params, a recipe that varies (taps) rung through four seeds in turn and a swoosh a new take every time, as a film's are
     const seen = new Map();
     for (const c of cues) {
       const mod = mods[c.name];
@@ -125,7 +126,8 @@ export async function buildDeckSprite(pieceDir, { codec = 'wav', patterns = null
       c.extra = { offsetMs, soundOk, big };
       const n = seen.get(c.name) ?? 0;
       seen.set(c.name, n + 1);
-      if (mod.recipe?.vary) opts.seed = (Number(opts.seed) + (n % VARY_SEEDS) * 101) >>> 0;
+      const fresh = isFresh(mod.recipe) || mod.fresh === true;
+      if (mod.recipe?.vary || fresh) opts.seed = takeSeed(opts.seed, n, { fresh, cycle: VARY_SEEDS });
       c.opts = opts;
       c.key = `${c.name}|${JSON.stringify(opts)}`;
     }

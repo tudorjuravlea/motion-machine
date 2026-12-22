@@ -1,0 +1,3 @@
+/* desk-sting: the mark is a plain slot; the entrance writes translate and scale on it, and the two bars are overlay rules over the stage. */
+[data-fx="entrances/desk-sting"] { will-change: translate, scale; }
+.mm-desk-sting__bar { position: absolute; z-index: 5; pointer-events: none; }

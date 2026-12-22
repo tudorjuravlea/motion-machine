@@ -1,0 +1,251 @@
+{
+  "name": "clay-set",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "modelled clay figures on a small table, with finger marks that change from picture to picture",
+      "everything moves in small steps, twelve a second, and the camera stays still"
+    ],
+    "notLike": [
+      "smooth plastic characters",
+      "a drawn cartoon"
+    ]
+  },
+  "brandable": {
+    "level": "least",
+    "fixed": [
+      {
+        "what": "figures are modelled in clay and moved in small steps",
+        "pattern": "entrances/talking-object",
+        "params": {
+          "made": "clay"
+        }
+      },
+      {
+        "what": "one small set: a wall, a round table, one soft light, a still camera",
+        "pattern": "layouts/clay-set"
+      },
+      {
+        "what": "the words are modelled too",
+        "pattern": "text/clay"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "scene",
+        "two"
+      ],
+      "count": [
+        2,
+        12
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/clay-set",
+      "lengthS": [
+        1.6,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "thing": {
+          "enter": "entrances/talking-object",
+          "enterParams": {
+            "what": "mug",
+            "mood": "calm",
+            "made": "clay"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "headline": {
+          "enter": "text/clay",
+          "at": "start",
+          "cue": null,
+          "maxChars": 20,
+          "maxLines": 2,
+          "required": true,
+          "instant": true
+        }
+      },
+      "say": "One figure on the set, the subject modelled on the wall.",
+      "beat": "hook"
+    },
+    "scene": {
+      "layout": "layouts/clay-set",
+      "lengthS": [
+        1.6,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "thing": {
+          "enter": "entrances/talking-object",
+          "enterParams": {
+            "what": "mug",
+            "mood": "worried",
+            "made": "clay"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "headline": {
+          "enter": "text/clay",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 20,
+          "maxLines": 2,
+          "required": true
+        }
+      },
+      "say": "One figure, one turn of the story."
+    },
+    "two": {
+      "layout": "layouts/clay-set",
+      "lengthS": [
+        1.6,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "thing": {
+          "enter": "entrances/talking-object",
+          "enterParams": {
+            "what": "mug",
+            "mood": "surprised",
+            "made": "clay"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "headline": {
+          "enter": "text/clay",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 20,
+          "maxLines": 2,
+          "required": true
+        },
+        "other": {
+          "enter": "entrances/talking-object",
+          "enterParams": {
+            "what": "envelope",
+            "made": "clay",
+            "speaks": false,
+            "look": "left"
+          },
+          "at": "after",
+          "gapS": 0.3
+        }
+      },
+      "say": "A second figure joins."
+    },
+    "ask": {
+      "layout": "layouts/clay-set",
+      "lengthS": [
+        1.6,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "thing": {
+          "enter": "entrances/talking-object",
+          "enterParams": {
+            "what": "mug",
+            "mood": "happy",
+            "made": "clay"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "headline": {
+          "enter": "text/clay",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 20,
+          "maxLines": 2,
+          "required": true
+        }
+      },
+      "say": "What to do, said to the camera.",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "always",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "body"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 4
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

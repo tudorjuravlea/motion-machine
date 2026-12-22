@@ -4,6 +4,7 @@
 // line breaks never move. Writes markup inside the slot, which a seek restores, and opacity on a slot that paints its own
 // box (it fades in over the first character).
 import { graphemesOf } from '../../../runtime/kit/split.js';
+import { heard, keysAt } from '../../../runtime/kit/ui.js';
 const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 
 // A slot that paints its own box (a fill or a border) fades with its first piece, so the box never
@@ -31,6 +32,11 @@ export default {
   group: 'entrances',
   dur: 'slow',
   params,
+  // a key cue is heard key by key as the characters appear; any other cue sounds once
+  contactsOf(prm, { text = '', d = 0, cue } = {}) {
+    const n = String(text ?? '').replace(/\s+/g, ' ').trim();
+    return d > 0 && n && /^key/.test(cue ?? '') ? heard(keysAt(0, d, n, cue)) : [];
+  },
   at(el, p, ctx) {
     const prm = { ...DEFAULTS, ...ctx.params };
     const text = (el.textContent || '').replace(/\s+/g, ' ').trim();

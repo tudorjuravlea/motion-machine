@@ -40,3 +40,4 @@ Stageshow, MIT: the story shape only (one cause, then its dependents change in o
 - Each value is one line, and its box is as wide as the longer of its old and new text, so a very long new value squeezes the label.
 - On a device's screen the type stays at the body floor, so a phone needs a tall frame.
 - The values carry no fact: a claim in them is the story's to source.
+- A `cue` on the beat sounds at the press; the thumb has a soft `slide` as it moves over.

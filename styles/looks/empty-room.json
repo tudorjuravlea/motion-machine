@@ -1,0 +1,14 @@
+{
+  "name": "empty-room",
+  "line": "Your picture with the named things taken away: the background behind a cut-out.",
+  "brandable": "nearly-all",
+  "needs": "image",
+  "palette": false,
+  "open": "The attached picture with only these things removed, and what was behind them filled in:",
+  "material": "Every other surface, edge, texture and colour stays exactly as it is.",
+  "light": "The light and the shadows of the room stay; the shadows of the removed things go with them.",
+  "lens": "The same camera, the same crop.",
+  "motion": "Nothing moves.",
+  "close": "Nobody could tell that something stood there.",
+  "avoid": "new objects, a changed colour or light, blur where something was removed"
+}

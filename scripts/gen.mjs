@@ -22,9 +22,9 @@
 // `pick --script <text|file> <take>…` ranks takes of one voice-over by how well the words heard in each (<take>.words.json beside it) read the
 // script: word error rate, then a changed figure, then the shorter take; a take with no words is not heard and cannot win. No network.
 // Exit 0 done (or --plan), 1 a provider failed (pick: no take could win), 2 setup or usage, 3 a plan waits for --yes.
-import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readFileSync, readSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { UsageError, isArgsError, usageText } from './lib/cli.mjs';
 import { resilientFetch } from './lib/http.mjs';
@@ -50,6 +50,7 @@ const ROLES = ['voice', 'sfx', 'music'];   // what `import --kind` says a handed
 export const DEFAULT_PROVIDER = { image: 'higgsfield', video: 'higgsfield', replace: 'higgsfield', music: 'elevenlabs', sfx: 'elevenlabs', voice: 'elevenlabs', transcribe: 'elevenlabs' };
 const NEEDS_PROMPT = new Set(['image', 'video', 'replace', 'music', 'sfx']);
 const MEDIA = { image: 'image', video: 'video', replace: 'video', music: 'audio', sfx: 'audio', voice: 'audio' };
+const LOOKS = fileURLToPath(new URL('../styles/looks/', import.meta.url));
 const NAME = /^[a-z0-9][a-z0-9-]*$/;
 
 const OPTIONS = {
@@ -57,7 +58,7 @@ const OPTIONS = {
   ref: { type: 'string', multiple: true }, image: { type: 'string' }, video: { type: 'string' }, audio: { type: 'string' }, character: { type: 'string' },
   aspect: { type: 'string' }, duration: { type: 'string' }, instrumental: { type: 'string' }, text: { type: 'string' }, script: { type: 'string' },
   voice: { type: 'string' }, language: { type: 'string' }, file: { type: 'string' }, url: { type: 'string' }, job: { type: 'string' },
-  scene: { type: 'string' }, 'say-ok': { type: 'boolean' }, kind: { type: 'string' }, 'text-file': { type: 'string' }, words: { type: 'string' }, via: { type: 'string' },
+  look: { type: 'string' }, scene: { type: 'string' }, 'say-ok': { type: 'boolean' }, kind: { type: 'string' }, 'text-file': { type: 'string' }, words: { type: 'string' }, via: { type: 'string' },
   brand: { type: 'string' }, again: { type: 'string' }, raw: { type: 'boolean' }, fresh: { type: 'boolean' }, plan: { type: 'boolean' }, yes: { type: 'boolean' }, json: { type: 'boolean' },
 };
 
@@ -75,7 +76,7 @@ const num = (v, flag) => {
 };
 
 /** What a recorded request may hold: what was asked for, never how mm was run (--yes, --plan, --raw, --fresh, --json, … are the command line's). */
-const REPLAYABLE = new Set(['model', 'prompt', 'text', 'refs', 'image', 'video', 'audio', 'character', 'aspect', 'duration', 'instrumental', 'language', 'voice']);
+const REPLAYABLE = new Set(['look', 'model', 'prompt', 'text', 'refs', 'image', 'video', 'audio', 'character', 'aspect', 'duration', 'instrumental', 'language', 'voice']);
 
 /** The sidecar's `request` turned back into options (paths relative to the piece become absolute). Anything internal in it is refused. */
 function optionsFromSidecar(sc, pieceDir) {
@@ -160,6 +161,14 @@ function sceneOf(pieceDir, id) {
   return sc;
 }
 
+/** The looks that ship (styles/looks/): how a picture or a clip of one recognisable kind is asked for. */
+export function listLooks(dir = LOOKS) { return readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))); }
+function readLook(name) {
+  const all = listLooks(), look = all.find((l) => l.name === name);
+  if (!look) throw fail(`--look must be one of these, not ${name}:\n${all.map((l) => `  ${l.name.padEnd(13)} ${l.line}`).join('\n')}`);
+  return look;
+}
+
 /** The request this run would make: inputs checked, prompt steered, provider chosen. */
 function buildRequest(opts, kind, { style, styleDir, pieceDir, name }, ctx) {
   const brand = onOff(opts.brand, '--brand', true);
@@ -187,8 +196,10 @@ function buildRequest(opts, kind, { style, styleDir, pieceDir, name }, ctx) {
     say.cueProblems = [...say.parsed.problems.map((p) => p.reason), ...(scene ? cueAnchors({ scenes: [scene] }).problems.map((p) => p.reason) : [])];
     text = say.parsed.spoken;
   }
+  const look = opts.look === undefined ? null : readLook(opts.look);
+  if (look?.needs === 'image' && !image && !userRefs.length) throw fail(`the look ${look.name} starts from your own picture: add --image <file>`);
   let steered;
-  try { steered = steer(kind, typed, style, { brand, voice: opts.voice, styleDir }); } catch (e) { throw e instanceof SteerError ? fail(e.message) : e; }
+  try { steered = steer(kind, typed, style, { brand, voice: opts.voice, styleDir, look }); } catch (e) { throw e instanceof SteerError ? fail(e.message) : e; }
   for (const r of steered.refs) if (!existsSync(r)) throw fail(`the brand's imagery reference ${rel(pieceDir, r)} does not exist`);
 
   const providerName = opts.provider ?? (kind === 'voice' && brand ? style.voice?.provider : undefined) ?? DEFAULT_PROVIDER[kind];
@@ -201,7 +212,7 @@ function buildRequest(opts, kind, { style, styleDir, pieceDir, name }, ctx) {
   const refs = [...new Set([...steered.refs, ...userRefs])];
   return {
     provider, req: {
-      kind, name, provider: providerName, model: opts.model, typed, prompt: steered.prompt, negative: steered.negative, parts: steered.parts, notes: steered.notes,
+      kind, name, look: look?.name ?? null, provider: providerName, model: opts.model, typed, prompt: steered.prompt, negative: steered.negative, parts: steered.parts, notes: steered.notes,
       refs, userRefs, image, video, audio, character, aspect: opts.aspect ?? '16:9', duration: num(opts.duration, '--duration'),
       instrumental: onOff(opts.instrumental, '--instrumental', true), language: opts.language ?? null, text, say, voice: steered.voice, brand, voiceOverride: opts.voice,
     },
@@ -302,7 +313,7 @@ function makeSidecar({ kind, name, req, prep, provider, hash, uploads, pieceDir,
     post: landed?.post ?? null, prepared, words: wordsFile,
     requestKey: key, cacheVersion: CACHE_VERSION, ...extra,
     request: defined({
-      model: prep.model, prompt: req.typed && kind !== 'voice' ? req.typed : undefined, text: kind === 'voice' ? req.typed : undefined,
+      look: req.look ?? undefined, model: prep.model, prompt: req.typed && kind !== 'voice' ? req.typed : undefined, text: kind === 'voice' ? req.typed : undefined,
       refs: req.userRefs.length ? req.userRefs.map((p) => rel(pieceDir, p)) : undefined, image: req.image ? rel(pieceDir, req.image) : undefined, video: req.video ? rel(pieceDir, req.video) : undefined,
       audio: req.audio ? rel(pieceDir, req.audio) : undefined, character: req.character ? rel(pieceDir, req.character) : undefined, aspect: req.aspect, duration: req.duration ?? undefined,
       instrumental: kind === 'music' ? req.instrumental : undefined, language: req.language ?? undefined, voice: req.voiceOverride,

@@ -1,0 +1,192 @@
+/* canvas-tour: one board holds every card of the story, and the camera (moves/tour) goes from one to the next. The board is three frames
+   wide and three tall, the field in its middle is the frame itself: the cards stand on the field, in percents of it, as the whole
+   board looks at rest, so a film with no camera (reduced motion) still shows every card. Each card is a small product screen drawn
+   in shapes (a bar of marks, the title, then rows, a chart, a form, a figure or a picture): its text is only the title, so what the
+   camera comes close to is read. A card's place and size are the layout's own neat snake of places for the shape of the frame and
+   the number of cards, or the card's beat params x, y (percent of the field, the top left) and w (percent of the field's width). */
+.canvas-tour {
+  --tc-aspect: 4 / 3;
+  --tc-title: 10cqw;
+  position: absolute;
+  inset: 0;
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  color: var(--mm-color-ink);
+}
+.canvas-tour__board {
+  position: absolute;
+  inset: -100%;
+  background-color: var(--mm-color-canvas);
+  background-image: linear-gradient(color-mix(in srgb, var(--mm-color-ink) 4%, transparent), color-mix(in srgb, var(--mm-color-ink) 4%, transparent)), radial-gradient(circle, color-mix(in srgb, var(--mm-color-ink) 20%, transparent) 0 var(--mm-space-1), transparent calc(var(--mm-space-1) + 1px));
+  background-size: 100% 100%, var(--mm-space-5) var(--mm-space-5);
+  background-position: center, center;
+}
+.canvas-tour__field {
+  position: absolute;
+  left: 33.3333%;
+  top: 33.3333%;
+  width: 33.3333%;
+  height: 33.3333%;
+}
+.tc {
+  --tc-x: 5; --tc-y: 10; --tc-w: 26;
+  --tc-soft: color-mix(in srgb, var(--mm-color-surfaceInk) 13%, transparent);
+  --tc-mid: color-mix(in srgb, var(--mm-color-surfaceInk) 24%, transparent);
+  --tc-strong: color-mix(in srgb, var(--mm-color-surfaceInk) 72%, transparent);
+  position: absolute;
+  left: calc(attr(data-p-x type(<number>), var(--tc-x)) * 1%);
+  top: calc(attr(data-p-y type(<number>), var(--tc-y)) * 1%);
+  width: calc(attr(data-p-w type(<number>), var(--tc-w)) * 1%);
+  aspect-ratio: var(--tc-aspect);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--mm-color-surface);
+  color: var(--mm-color-surfaceInk);
+  border: 0.5cqw solid var(--mm-color-line);
+  border-radius: var(--mm-radius-2);
+  box-shadow: 0 var(--mm-space-3) var(--mm-space-5) color-mix(in srgb, var(--mm-color-ink) 14%, transparent);
+}
+.tc[data-empty] { display: none; }
+.tc__top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  height: 10cqw;
+  padding: 0 5cqw;
+  border-bottom: 0.5cqw solid var(--mm-color-line);
+}
+.tc__top > i { display: block; width: 2.6cqw; height: 2.6cqw; border-radius: var(--mm-radius-1); background: var(--tc-mid); }
+.tc__top > i:first-child { background: var(--tc-strong); }
+.tc__top > span { display: block; margin-left: auto; width: 22cqw; height: 3cqw; border-radius: var(--mm-radius-1); background: var(--tc-soft); }
+.tc__title {
+  flex: none;
+  margin: 5cqw 5cqw 0;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: var(--tc-title);
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  color: var(--mm-color-surfaceInk);
+}
+.tc__rows, .tc__chart, .tc__form, .tc__fig { display: none; margin: 4cqw 5cqw 0; }
+.tc__pic { display: none; }
+.tc[data-asset] > .tc__pic { display: block; flex: 1; min-height: 0; margin: 4cqw 5cqw 5cqw; width: calc(100% - 10cqw); object-fit: cover; border-radius: var(--mm-radius-1); }
+.tc__pic:not([src]) { display: none !important; }
+.tc[data-p-kind="rows"] > .tc__rows,
+.tc[data-slot="card-2"]:not([data-p-kind]):not([data-asset]) > .tc__rows,
+.tc[data-slot="card-5"]:not([data-p-kind]):not([data-asset]) > .tc__rows,
+.tc[data-slot="card-8"]:not([data-p-kind]):not([data-asset]) > .tc__rows { display: flex; }
+.tc[data-p-kind="chart"] > .tc__chart,
+.tc[data-slot="card-1"]:not([data-p-kind]):not([data-asset]) > .tc__chart,
+.tc[data-slot="card-4"]:not([data-p-kind]):not([data-asset]) > .tc__chart,
+.tc[data-slot="card-7"]:not([data-p-kind]):not([data-asset]) > .tc__chart { display: flex; }
+.tc[data-p-kind="form"] > .tc__form,
+.tc[data-slot="card-3"]:not([data-p-kind]):not([data-asset]) > .tc__form,
+.tc[data-slot="card-6"]:not([data-p-kind]):not([data-asset]) > .tc__form { display: flex; }
+.tc[data-p-kind="figure"] > .tc__fig { display: flex; }
+
+/* rows: an avatar, a line, a chip */
+.tc__rows { flex-direction: column; gap: 3cqw; }
+.tc__rows > p { margin: 0; display: flex; align-items: center; gap: 3cqw; }
+.tc__rows i { flex: none; width: 5.5cqw; height: 5.5cqw; border-radius: 50%; background: var(--tc-mid); }
+.tc__rows b { flex: 1; height: 2.4cqw; border-radius: var(--mm-radius-1); background: var(--tc-soft); }
+.tc__rows u { flex: none; width: 9cqw; height: 3.4cqw; border-radius: var(--mm-radius-1); background: var(--tc-soft); }
+.tc__rows > p:nth-child(2) b { max-width: 62%; }
+.tc__rows > p:nth-child(3) b { max-width: 78%; }
+.tc__rows > p:nth-child(4) b { max-width: 48%; }
+.tc__rows > p:first-child u { background: var(--tc-strong); }
+/* chart: bars standing on a base, the last darker */
+.tc__chart { flex: 1; min-height: 0; align-items: flex-end; gap: 2.4cqw; padding-bottom: 5cqw; border-bottom: 0.5cqw solid var(--mm-color-line); margin-bottom: 5cqw; }
+.tc__chart > i { flex: 1; display: block; height: calc(var(--h) * 1%); background: var(--tc-mid); border-radius: var(--mm-radius-1) var(--mm-radius-1) 0 0; }
+.tc__chart > i:nth-child(1) { --h: 34; }
+.tc__chart > i:nth-child(2) { --h: 52; }
+.tc__chart > i:nth-child(3) { --h: 44; }
+.tc__chart > i:nth-child(4) { --h: 66; }
+.tc__chart > i:nth-child(5) { --h: 58; }
+.tc__chart > i:nth-child(6) { --h: 78; }
+.tc__chart > i:nth-child(7) { --h: 94; background: var(--tc-strong); }
+/* form: two fields and a button */
+.tc__form { flex-direction: column; gap: 3cqw; }
+.tc__form > p { margin: 0; display: flex; align-items: center; height: 8cqw; padding: 0 3cqw; border: 0.5cqw solid var(--mm-color-line); border-radius: var(--mm-radius-1); }
+.tc__form > p b { display: block; width: 42%; height: 2.2cqw; border-radius: var(--mm-radius-1); background: var(--tc-soft); }
+.tc__form > p:nth-child(2) b { width: 58%; }
+.tc__form > u { display: flex; align-items: center; justify-content: center; width: 40%; height: 8.5cqw; border-radius: var(--mm-radius-1); background: var(--tc-strong); }
+.tc__form > u b { display: block; width: 46%; height: 2.4cqw; border-radius: var(--mm-radius-1); background: var(--mm-color-surface); }
+/* figure: the beat's value, large, with a line under it */
+.tc__fig { flex-direction: column; gap: 3cqw; }
+.tc__fig b { display: block; width: 60%; height: 2.4cqw; border-radius: var(--mm-radius-1); background: var(--tc-soft); }
+.tc[data-p-kind="figure"][data-value]::after {
+  content: attr(data-value);
+  order: 2;
+  margin: 3cqw 5cqw 0;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  font-size: 24cqw;
+  line-height: 1;
+  color: var(--mm-accent-text);
+}
+.tc[data-p-kind="figure"] > .tc__fig { order: 3; }
+/* the line between cards (moves/tour) lies under the cards, in the palette role it is given */
+.mm-tour__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: var(--mm-color-accent); stroke: var(--mm-color-accent); stroke-width: var(--mm-tour-weight); stroke-linecap: round; stroke-linejoin: round; }
+.mm-tour__lines > path { fill: none; }
+.mm-tour__lines[data-ink="ink"] { fill: var(--mm-color-ink); stroke: var(--mm-color-ink); }
+.mm-tour__lines[data-ink="muted"] { fill: var(--mm-color-muted); stroke: var(--mm-color-muted); }
+.mm-tour__lines > circle { stroke: none; }
+[data-format="1x1"] .canvas-tour { --tc-title: 14.5cqw; }
+[data-format="9x16"] .canvas-tour { --tc-aspect: 6 / 5; --tc-title: 10.5cqw; }
+/* the places */
+[data-format="16x9"] .canvas-tour [data-slot="card-1"] { --tc-x: 5; --tc-y: 9; --tc-w: 27; }
+[data-format="16x9"] .canvas-tour [data-slot="card-2"] { --tc-x: 36.5; --tc-y: 12; --tc-w: 27; }
+[data-format="16x9"] .canvas-tour [data-slot="card-3"] { --tc-x: 68; --tc-y: 9; --tc-w: 27; }
+[data-format="16x9"] .canvas-tour [data-slot="card-4"] { --tc-x: 68; --tc-y: 55; --tc-w: 27; }
+[data-format="16x9"] .canvas-tour [data-slot="card-5"] { --tc-x: 36.5; --tc-y: 52; --tc-w: 27; }
+[data-format="16x9"] .canvas-tour [data-slot="card-6"] { --tc-x: 5; --tc-y: 55; --tc-w: 27; }
+
+[data-format="16x9"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-1"] { --tc-x: 3.5; --tc-y: 13; --tc-w: 21; }
+[data-format="16x9"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-2"] { --tc-x: 27.5; --tc-y: 16; --tc-w: 21; }
+[data-format="16x9"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-3"] { --tc-x: 51.5; --tc-y: 13; --tc-w: 21; }
+[data-format="16x9"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-4"] { --tc-x: 75.5; --tc-y: 16; --tc-w: 21; }
+[data-format="16x9"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-5"] { --tc-x: 75.5; --tc-y: 59; --tc-w: 21; }
+[data-format="16x9"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-6"] { --tc-x: 51.5; --tc-y: 56; --tc-w: 21; }
+[data-format="16x9"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-7"] { --tc-x: 27.5; --tc-y: 59; --tc-w: 21; }
+[data-format="16x9"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-8"] { --tc-x: 3.5; --tc-y: 56; --tc-w: 21; }
+
+[data-format="1x1"] .canvas-tour [data-slot="card-1"] { --tc-x: 6.5; --tc-y: 22; --tc-w: 28; }
+[data-format="1x1"] .canvas-tour [data-slot="card-2"] { --tc-x: 36; --tc-y: 25; --tc-w: 28; }
+[data-format="1x1"] .canvas-tour [data-slot="card-3"] { --tc-x: 65.5; --tc-y: 22; --tc-w: 28; }
+[data-format="1x1"] .canvas-tour [data-slot="card-4"] { --tc-x: 65.5; --tc-y: 56; --tc-w: 28; }
+[data-format="1x1"] .canvas-tour [data-slot="card-5"] { --tc-x: 36; --tc-y: 53; --tc-w: 28; }
+[data-format="1x1"] .canvas-tour [data-slot="card-6"] { --tc-x: 6.5; --tc-y: 56; --tc-w: 28; }
+
+[data-format="1x1"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-1"] { --tc-x: 4; --tc-y: 9; --tc-w: 29; }
+[data-format="1x1"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-2"] { --tc-x: 35.5; --tc-y: 12; --tc-w: 29; }
+[data-format="1x1"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-3"] { --tc-x: 67; --tc-y: 9; --tc-w: 29; }
+[data-format="1x1"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-4"] { --tc-x: 67; --tc-y: 39; --tc-w: 29; }
+[data-format="1x1"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-5"] { --tc-x: 35.5; --tc-y: 36; --tc-w: 29; }
+[data-format="1x1"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-6"] { --tc-x: 4; --tc-y: 39; --tc-w: 29; }
+[data-format="1x1"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-7"] { --tc-x: 4; --tc-y: 68; --tc-w: 29; }
+[data-format="1x1"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-8"] { --tc-x: 35.5; --tc-y: 71; --tc-w: 29; }
+
+[data-format="9x16"] .canvas-tour [data-slot="card-1"] { --tc-x: 7; --tc-y: 7; --tc-w: 41; }
+[data-format="9x16"] .canvas-tour [data-slot="card-2"] { --tc-x: 52; --tc-y: 10; --tc-w: 41; }
+[data-format="9x16"] .canvas-tour [data-slot="card-3"] { --tc-x: 52; --tc-y: 37; --tc-w: 41; }
+[data-format="9x16"] .canvas-tour [data-slot="card-4"] { --tc-x: 7; --tc-y: 34; --tc-w: 41; }
+[data-format="9x16"] .canvas-tour [data-slot="card-5"] { --tc-x: 7; --tc-y: 62; --tc-w: 41; }
+[data-format="9x16"] .canvas-tour [data-slot="card-6"] { --tc-x: 52; --tc-y: 65; --tc-w: 41; }
+
+[data-format="9x16"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-1"] { --tc-x: 4; --tc-y: 4; --tc-w: 44; }
+[data-format="9x16"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-2"] { --tc-x: 52; --tc-y: 6; --tc-w: 44; }
+[data-format="9x16"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-3"] { --tc-x: 52; --tc-y: 28.5; --tc-w: 44; }
+[data-format="9x16"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-4"] { --tc-x: 4; --tc-y: 26.5; --tc-w: 44; }
+[data-format="9x16"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-5"] { --tc-x: 4; --tc-y: 51; --tc-w: 44; }
+[data-format="9x16"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-6"] { --tc-x: 52; --tc-y: 53; --tc-w: 44; }
+[data-format="9x16"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-7"] { --tc-x: 52; --tc-y: 75.5; --tc-w: 44; }
+[data-format="9x16"] .canvas-tour:has([data-slot="card-7"]:not([data-empty])) [data-slot="card-8"] { --tc-x: 4; --tc-y: 73.5; --tc-w: 44; }
+

@@ -8,7 +8,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { openPiece } from '../../scripts/lib/browser.mjs';
-import { kitSpecifier, newPiece } from '../../scripts/new.mjs';
+import { MICE, kitSpecifier, newPiece } from '../../scripts/new.mjs';
 import { ROOT, mm, readJson } from './cli-helpers.mjs';
 
 const work = join(ROOT, `.tmp-cli-new-${process.pid}`);
@@ -25,6 +25,7 @@ test('new film in --dir: skeleton files, style copied in, fonts copied with rela
   assert.equal(readJson(join(dir, 'story.json')).id, 'film', 'id defaults to the folder name');
   const style = readJson(join(dir, 'style.json'));
   assert.deepEqual(style.from, readJson(join(ROOT, 'styles/presets/editorial.json')).from, 'from is kept');
+  assert.ok(MICE.includes(style.patterns['sound/click'].variant), 'one mouse for the whole film, written where it can be changed');
   const srcs = Object.values(style.type).flatMap((f) => f.files.map((x) => x.src));
   assert.ok(srcs.length >= 6);
   for (const src of srcs) {

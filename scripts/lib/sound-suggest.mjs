@@ -42,10 +42,10 @@ export const DEFAULTS = {
   holdS: 0.5,                // a scene's settle is a moment when the scene then holds this long
   fallbackDurS: 0.15,        // a cue whose length is unknown sounds this long
   weights: { cut: 1, count: 0.85, press: 0.8, type: 0.75, entrance: 0.7, settle: 0.55, exit: 0.4 },
-  cues: { entrance: 'pop-in', type: 'key', count: 'counter', cut: 'whoosh', hit: 'cut-hit', tap: 'tap', click: 'click', settle: 'ready', exit: 'swipe' },
+  cues: { entrance: 'pop-in', type: 'key-desktop', count: 'counter', cut: 'whoosh', hit: 'cut-hit', tap: 'tap', click: 'click', settle: 'ready', exit: 'swipe' },
 };
 
-const TYPE_FX = new Set(['entrances/typewriter']);
+const TYPE_FX = new Set(['entrances/typewriter', 'text/typed-line']);
 const COUNT_FX = new Set(['entrances/count', 'data/counter', 'data/odometer', 'data/stat-tile']);
 const PRESS_PATTERNS = new Set(['screen/tap']);
 const TOUCH_FX = ['devices/phone', 'devices/tablet'];
@@ -135,7 +135,7 @@ export function momentsOf({ schedule, story, style, cueMeta = () => ({}) }) {
     const hero = beat.slot === 'headline' || (b.si === 0 && b.index === 0);
     const base = { scene, slot: it.slot, selector: it.selector, hero };
     const label = `${it.fx}${it.slot ? ` in ${it.slot}` : ''}, scene ${scene}`;
-    if (TYPE_FX.has(it.fx)) {
+    if (TYPE_FX.has(it.fx) && (beat.params?.kind ?? 'command') === 'command') {
       const groups = Math.max(1, Math.ceil(it.d / cfg.typeGroupS - 1e-9));
       for (let k = 0; k < groups; k++) add({ ...base, kind: 'type', t: it.start + k * cfg.typeGroupS, cue: cfg.cues.type, strength: 0.8, why: `a line typed out (${label})${groups > 1 ? `, stroke group ${k + 1} of ${groups}` : ''}` }, k === 0 ? [b] : []);
     } else if (COUNT_FX.has(it.fx)) {

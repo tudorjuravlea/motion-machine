@@ -1,0 +1,4 @@
+/* entrances/talking-object: the rig paints itself from the palette; the slot only gives it room. In clay the flat
+   highlight and the painted shade give way to the light of the filter. */
+.talking-object { display: block; }
+.talking-object--clay .mm-rig__body > g[clip-path] { display: none; }

@@ -1,0 +1,25 @@
+{
+  "id": "demo-entrances-lay-down",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: entrances/lay-down",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/flat-lay",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.3, "slot": "item-1", "fx": "entrances/lay-down", "text": "Box", "params": { "shape": "box" } },
+        { "at": 0.8, "slot": "item-2", "fx": "entrances/lay-down", "text": "Letter", "params": { "shape": "envelope" } },
+        { "at": 1.3, "slot": "item-3", "fx": "entrances/lay-down", "text": "Tin", "params": { "shape": "tin", "tone": "accent" } }
+      ],
+      "say": "Things are set down one after another and their shadows close in."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

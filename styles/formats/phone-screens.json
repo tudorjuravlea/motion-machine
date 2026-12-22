@@ -1,0 +1,441 @@
+{
+  "name": "phone-screens",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "an instructional film about a phone's own screens: a large upright handset whose lock screen, home screen, settings and notifications are drawn from simple shapes",
+      "one step a scene: a tap ring lands, then the screen moves on (an icon lifts, a list pushes in, a toggle flips); a short card names the step on its word",
+      "the phone keeps its place across every cut, and the film ends on the result: the setting on, the icon in place"
+    ],
+    "notLike": [
+      "a recording of an app's own screens",
+      "a copy of a real operating system's icons, wallpapers or fonts",
+      "a feature tour with no steps to follow"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "a large upright generic handset showing the system's own screens, never a real maker's or system's art",
+        "pattern": "devices/phone-os"
+      },
+      {
+        "what": "the step card beside or above the phone, the phone in the same place in every scene",
+        "pattern": "layouts/phone-side"
+      },
+      {
+        "what": "a tap ring lands before anything on the screen changes"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "4x5",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "unlock",
+        "find",
+        "arrange",
+        "go",
+        "switch",
+        "notify"
+      ],
+      "count": [
+        3,
+        6
+      ]
+    },
+    {
+      "part": "result",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/phone-side",
+      "beat": "hook",
+      "lengthS": [
+        2.2,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "phone": {
+          "enter": "devices/phone-os",
+          "at": "start",
+          "required": true,
+          "cue": null,
+          "enterParams": {
+            "screen": "lock",
+            "action": "wake",
+            "rise": true
+          }
+        },
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 36,
+          "maxLines": 2,
+          "required": true
+        },
+        "path": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.3,
+          "maxChars": 44
+        }
+      },
+      "say": "What we will do, on the lock screen as the phone wakes."
+    },
+    "unlock": {
+      "layout": "layouts/phone-side",
+      "beat": "proof",
+      "lengthS": [
+        3,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "phone": {
+          "enter": "devices/phone-os",
+          "at": "start",
+          "required": true,
+          "cue": "swipe",
+          "enterParams": {
+            "screen": "lock",
+            "action": "unlock"
+          }
+        },
+        "step": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 12,
+          "required": true,
+          "instant": true
+        },
+        "headline": {
+          "enter": "entrances/mask-reveal",
+          "at": "word",
+          "maxChars": 28,
+          "maxLines": 2,
+          "required": true
+        },
+        "path": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 44
+        }
+      },
+      "say": "Swipe up to open the phone."
+    },
+    "find": {
+      "layout": "layouts/phone-side",
+      "beat": "proof",
+      "lengthS": [
+        3,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "phone": {
+          "enter": "devices/phone-os",
+          "at": "start",
+          "required": true,
+          "cue": "tap",
+          "enterParams": {
+            "screen": "home",
+            "action": "find"
+          }
+        },
+        "step": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 12,
+          "required": true,
+          "instant": true
+        },
+        "headline": {
+          "enter": "entrances/mask-reveal",
+          "at": "word",
+          "maxChars": 28,
+          "maxLines": 2,
+          "required": true
+        },
+        "path": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 44
+        }
+      },
+      "say": "Find the app's icon on the home screen."
+    },
+    "arrange": {
+      "layout": "layouts/phone-side",
+      "beat": "proof",
+      "lengthS": [
+        4,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "phone": {
+          "enter": "devices/phone-os",
+          "at": "start",
+          "required": true,
+          "cue": "tap",
+          "enterParams": {
+            "screen": "home",
+            "action": "move"
+          }
+        },
+        "step": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 12,
+          "required": true,
+          "instant": true
+        },
+        "headline": {
+          "enter": "entrances/mask-reveal",
+          "at": "word",
+          "maxChars": 28,
+          "maxLines": 2,
+          "required": true
+        },
+        "path": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 44
+        }
+      },
+      "say": "Hold the icon until the icons wiggle, then carry it to the dock."
+    },
+    "go": {
+      "layout": "layouts/phone-side",
+      "beat": "proof",
+      "lengthS": [
+        3,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "phone": {
+          "enter": "devices/phone-os",
+          "at": "start",
+          "required": true,
+          "cue": "tap",
+          "enterParams": {
+            "screen": "settings",
+            "action": "push"
+          }
+        },
+        "step": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 12,
+          "required": true,
+          "instant": true
+        },
+        "headline": {
+          "enter": "entrances/mask-reveal",
+          "at": "word",
+          "maxChars": 28,
+          "maxLines": 2,
+          "required": true
+        },
+        "path": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 44
+        }
+      },
+      "say": "Tap a row and the next list slides in."
+    },
+    "switch": {
+      "layout": "layouts/phone-side",
+      "beat": "proof",
+      "lengthS": [
+        3,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "phone": {
+          "enter": "devices/phone-os",
+          "at": "start",
+          "required": true,
+          "cue": "toggle-on",
+          "enterParams": {
+            "screen": "settings",
+            "action": "toggle"
+          }
+        },
+        "step": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 12,
+          "required": true,
+          "instant": true
+        },
+        "headline": {
+          "enter": "entrances/mask-reveal",
+          "at": "word",
+          "maxChars": 28,
+          "maxLines": 2,
+          "required": true
+        },
+        "path": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 44
+        }
+      },
+      "say": "Turn the setting on."
+    },
+    "notify": {
+      "layout": "layouts/phone-side",
+      "beat": "proof",
+      "lengthS": [
+        3,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "phone": {
+          "enter": "devices/phone-os",
+          "at": "start",
+          "required": true,
+          "cue": "ding",
+          "enterParams": {
+            "screen": "home",
+            "action": "banner"
+          }
+        },
+        "step": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 12,
+          "required": true,
+          "instant": true
+        },
+        "headline": {
+          "enter": "entrances/mask-reveal",
+          "at": "word",
+          "maxChars": 28,
+          "maxLines": 2,
+          "required": true
+        },
+        "path": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 44
+        }
+      },
+      "say": "A notification drops from the top."
+    },
+    "result": {
+      "layout": "layouts/phone-side",
+      "beat": "payoff",
+      "lengthS": [
+        2.2,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "move": "moves/push-in",
+      "slots": {
+        "phone": {
+          "enter": "devices/phone-os",
+          "at": "start",
+          "required": true,
+          "cue": "pop-in",
+          "enterParams": {
+            "screen": "home",
+            "action": "badge"
+          }
+        },
+        "step": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 12,
+          "instant": true
+        },
+        "headline": {
+          "enter": "entrances/mask-reveal",
+          "at": "word",
+          "maxChars": 28,
+          "maxLines": 2,
+          "required": true
+        },
+        "path": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 44
+        }
+      },
+      "say": "The result: the setting on, the icon in place."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 4
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 4
+  },
+  "ending": {
+    "part": "result",
+    "loop": false
+  }
+}

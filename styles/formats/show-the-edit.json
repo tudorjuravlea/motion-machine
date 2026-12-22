@@ -1,0 +1,141 @@
+{
+  "name": "show-the-edit",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "the spoken words stand large on a dark ground, each on its word, with a row of sound bars under it",
+      "a filler word or a repeat is struck through in the accent as the sound is cut, its bars fall, and the line closes up into the clean sentence",
+      "one sentence a scene; it ends on a short line of its own"
+    ],
+    "notLike": [
+      "captions under a face",
+      "a quote card",
+      "a list of tips"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the line is the spoken words with sound bars under each, and each word comes on its spoken word",
+        "pattern": "text/edit-line"
+      },
+      {
+        "what": "a cut word is struck through in the accent, its bars fall, and the line closes up over it"
+      },
+      {
+        "what": "the ground is the dark side of the brand's palette"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      8,
+      60
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "line",
+      "count": [
+        1,
+        8
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "line": {
+      "layout": "layouts/statement",
+      "scheme": "dark",
+      "beat": "stake",
+      "lengthS": [
+        1.0,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "text/edit-line",
+          "at": "start",
+          "maxChars": 100,
+          "required": true
+        }
+      },
+      "say": "One sentence as it was said, with the words to cut in braces."
+    },
+    "close": {
+      "layout": "layouts/endcard",
+      "scheme": "dark",
+      "beat": "action",
+      "lengthS": [
+        1.6,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 50,
+          "required": true,
+          "enterParams": {
+            "dur": "quick"
+          }
+        },
+        "body": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 70
+        }
+      },
+      "say": "A short line of its own."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "free",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 2
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 1
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

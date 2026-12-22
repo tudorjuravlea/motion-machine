@@ -1,0 +1,178 @@
+{
+  "name": "collage-explainer",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "black-and-white halftone cut-outs, a coarse printed dot and a rough white border, stuck on one flat colour a scene; the colour changes with the scene",
+      "a marker rings, points and underlines, and one object comes back in every scene, a little changed each time"
+    ],
+    "notLike": [
+      "a photo slideshow in colour",
+      "a paper-table collage with torn sheets"
+    ]
+  },
+  "brandable": {
+    "level": "half",
+    "fixed": [
+      {
+        "what": "every picture is a black-and-white halftone cut-out with a white border",
+        "pattern": "entrances/halftone-cut"
+      },
+      {
+        "what": "one flat palette colour fills a scene, no gradient and no texture",
+        "pattern": "layouts/cutout-board"
+      },
+      {
+        "what": "the marker marks are strokes only, drawn by a pen, never letters",
+        "pattern": "entrances/pen"
+      },
+      {
+        "what": "one object returns in every scene"
+      },
+      {
+        "what": "the picture holds each step for three frames",
+        "style": {
+          "motion.frameHold": 3
+        }
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      60
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "scene",
+      "count": [
+        3,
+        8
+      ]
+    }
+  ],
+  "parts": {
+    "scene": {
+      "layout": "layouts/cutout-board",
+      "beat": "proof",
+      "lengthS": [
+        2.5,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "ground": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 28,
+          "required": true
+        },
+        "cutout-1": {
+          "enter": "entrances/halftone-cut",
+          "at": "word",
+          "cue": "tap",
+          "maxChars": 30,
+          "required": true
+        },
+        "cutout-2": {
+          "enter": "entrances/halftone-cut",
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 30
+        },
+        "returning": {
+          "enter": "entrances/halftone-cut",
+          "at": "word",
+          "gapS": 0.3,
+          "cue": "tap",
+          "maxChars": 30,
+          "required": true
+        },
+        "ring": {
+          "enter": "entrances/pen",
+          "enterParams": {
+            "dur": "slow"
+          },
+          "at": "after",
+          "gapS": 0.2,
+          "cue": "tick",
+          "maxChars": 30
+        },
+        "arrow": {
+          "enter": "entrances/pen",
+          "enterParams": {
+            "dur": "slow"
+          },
+          "at": "after",
+          "gapS": 0.2,
+          "cue": "tick",
+          "maxChars": 30
+        },
+        "underline": {
+          "enter": "entrances/pen",
+          "enterParams": {
+            "dur": "standard"
+          },
+          "at": "after",
+          "gapS": 1.0,
+          "cue": "tick",
+          "maxChars": 30
+        }
+      },
+      "say": "One colour, one hero cut-out, the returning object, and a marker round what is said."
+    }
+  },
+  "captions": {
+    "show": "always",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 4,
+      "size": "subhead",
+      "chars": 26
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 7
+    },
+    "music": {}
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "scene",
+    "loop": false
+  }
+}

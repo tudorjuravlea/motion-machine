@@ -1,0 +1,102 @@
+{
+  "id": "demo-entrances-halftone-cut",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/halftone-cut",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "board",
+      "layout": "layouts/cutout-board",
+      "duration": 7,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "ground",
+          "fx": "entrances/fade",
+          "params": {
+            "tone": "accent",
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Six o'clock",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0.6,
+          "slot": "cutout-1",
+          "fx": "entrances/halftone-cut",
+          "asset": "assets/mug.svg",
+          "text": "A cup of coffee",
+          "cue": "tap"
+        },
+        {
+          "at": 1.6,
+          "slot": "cutout-2",
+          "fx": "entrances/halftone-cut",
+          "asset": "assets/books.svg",
+          "text": "A stack of books",
+          "cue": "tap"
+        },
+        {
+          "at": 2.4,
+          "slot": "returning",
+          "fx": "entrances/halftone-cut",
+          "asset": "assets/clock-1.svg",
+          "text": "The clock",
+          "cue": "tap"
+        },
+        {
+          "at": 3.4,
+          "slot": "ring",
+          "fx": "entrances/pen",
+          "params": {
+            "dur": 0.7
+          },
+          "cue": "tick"
+        },
+        {
+          "at": 4.4,
+          "slot": "arrow",
+          "fx": "entrances/pen",
+          "params": {
+            "dur": 0.7
+          },
+          "cue": "tick"
+        },
+        {
+          "at": 5.3,
+          "slot": "underline",
+          "fx": "entrances/pen",
+          "params": {
+            "dur": 0.6
+          },
+          "cue": "tick"
+        }
+      ],
+      "say": "Cut-outs snap onto one flat colour; a marker rings, points and underlines."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

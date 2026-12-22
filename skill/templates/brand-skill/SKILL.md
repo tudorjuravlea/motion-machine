@@ -24,6 +24,17 @@ If neither is available, stop and say so. Do not improvise the workflow from thi
 
 {{engine_made_with}}
 
+## Start by choosing, not by typing
+
+For every new film, unless the request already says all of it, open the two pages before any work, from the engine's checkout:
+
+1. `mm pick --brand <this skill folder>/{{brand_path}} --open`: styles, effects, pace, sound and shape as radio buttons, drawn in this
+   brand's colours. It waits, then prints the person's request.
+2. `mm storyboard <piece> --open`: one row a scene with three finished pictures to choose between, after you have written the
+   piece's `board.json`. Their picks become the story.
+
+The person never needs to know a command or a pattern's name. If they are on another machine, add `--page` and send them the file.
+
 ## The style is pinned
 
 Every piece made with this skill uses the composed style at `{{style_path}}` (relative to this

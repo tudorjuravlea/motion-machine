@@ -1,0 +1,27 @@
+{
+  "id": "demo-layouts-six-grid",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: layouts/six-grid",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/six-grid",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "entrances/fade", "text": "Six columns", "params": { "instant": true } },
+        { "at": 0.3, "slot": "block-1", "fx": "entrances/mask-reveal", "text": "Quarter", "params": { "col": 1, "span": 3, "row": 2, "rows": 2 } },
+        { "at": 0.6, "slot": "block-2", "fx": "entrances/mask-reveal", "text": "Eighth", "params": { "col": 4, "span": 3, "row": 3, "rows": 2, "tone": "accent", "side": "right" } },
+        { "at": 0.9, "slot": "block-3", "fx": "entrances/mask-reveal", "text": "Bar", "params": { "col": 1, "span": 2, "row": 5, "rows": 2, "tone": "line", "side": "bottom" } },
+        { "at": 1.5, "slot": "rebel", "fx": "entrances/slam", "text": "One", "params": { "place": "bottom-right" } }
+      ],
+      "say": "Blocks sit on six columns; one disc does not."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

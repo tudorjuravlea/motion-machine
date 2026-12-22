@@ -465,7 +465,7 @@ export function formatStory({ format, content, words = [], duration = null, grid
         if (given.items.length > family.numbered) fail(`${where}: ${given.items.length} items, but ${part.layout} has ${family.numbered} numbered slots`);
         targets.forEach((tg, k) => limit(tg.text, `item ${k + 1} has `));
       } else if (given.text != null) limit(given.text);
-      const settleOf = (fx, params) => (settle ? settle(fx, params) : SETTLE);
+      const settleOf = (fx, params) => (settle ? settle(fx, params) : typeof params.dur === 'number' ? params.dur : SETTLE);   // a length given in seconds is how long it takes
       const params = { ...(def.enterParams ?? {}), ...(given.params ?? {}) };
       if (def.instant) params.instant = true;
       const base = def.at === 'start' ? 0 : cursor;
@@ -505,7 +505,7 @@ export function formatStory({ format, content, words = [], duration = null, grid
         if (def.cue) beat.cue = def.cue;
         beats.push(beat);
         prevAt = at;
-        cursor = at + settleOf(def.enter, beat.params ?? {});
+        cursor = r3(at + settleOf(def.enter, beat.params ?? {}));
       });
       prevSlot = key;
     }
@@ -525,9 +525,10 @@ export function formatStory({ format, content, words = [], duration = null, grid
   });
 
   const loop = format.fits.kind === 'loop' || format.ending.loop;
+  // music with no voice over it is the film's own track; audio.music is music under a voice
   const story = {
     id, kind: loop ? 'loop' : 'film', ...(loop ? { autoReturn: true } : {}), generator, formats: [...format.fits.formats], ...(platform ? { platform } : {}), title: content.title, language: content.language, facts: [],
-    audio: { track: track ?? null, bpm: music?.bpm ?? null, beats: music?.beats ?? null, ...(music ? { music: { track: music.track, ...(format.sound.music?.gain != null ? { gain: format.sound.music.gain } : {}) } } : {}) },
+    audio: { track: track ?? music?.track ?? null, bpm: music?.bpm ?? null, beats: music?.beats ?? null, ...(music && track ? { music: { track: music.track, ...(format.sound.music?.gain != null ? { gain: format.sound.music.gain } : {}) } } : {}) },
     ...(asset ? { footage: { asset: `assets/${asset}/` } } : {}),
     scenes: builtScenes, cta: { text: content.title, url: '' },
   };

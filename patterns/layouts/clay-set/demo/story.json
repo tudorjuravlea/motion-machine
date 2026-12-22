@@ -1,0 +1,86 @@
+{
+  "id": "demo-layouts-clay-set",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/clay-set",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "layout": "layouts/clay-set",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "thing",
+          "fx": "entrances/talking-object",
+          "params": {
+            "what": "mug",
+            "mood": "happy",
+            "made": "clay"
+          }
+        },
+        {
+          "at": 0.4,
+          "slot": "headline",
+          "fx": "text/clay",
+          "text": "Hello"
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "two",
+      "layout": "layouts/clay-set",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "thing",
+          "fx": "entrances/talking-object",
+          "params": {
+            "what": "envelope",
+            "mood": "worried",
+            "made": "clay"
+          }
+        },
+        {
+          "at": 0.2,
+          "slot": "other",
+          "fx": "entrances/talking-object",
+          "params": {
+            "what": "battery",
+            "made": "clay",
+            "speaks": false,
+            "look": "left"
+          }
+        },
+        {
+          "at": 0.4,
+          "slot": "headline",
+          "fx": "text/clay",
+          "text": "Too many"
+        }
+      ],
+      "say": "A demo of the pattern."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

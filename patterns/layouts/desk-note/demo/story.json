@@ -1,0 +1,29 @@
+{
+  "id": "demo-layouts-desk-note",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: layouts/desk-note",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "week",
+      "layout": "layouts/desk-note",
+      "duration": 6.5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "label", "fx": "entrances/fade", "text": "Planning", "params": { "instant": true } },
+        { "at": 0, "slot": "headline", "fx": "entrances/fade", "text": "A calmer week", "params": { "instant": true } },
+        { "at": 0, "slot": "item-1", "fx": "entrances/fade", "text": "Write the plan", "params": { "instant": true } },
+        { "at": 0, "slot": "item-2", "fx": "entrances/fade", "text": "Send it round", "params": { "instant": true } },
+        { "at": 0, "slot": "item-3", "fx": "entrances/fade", "text": "Take Friday off", "params": { "instant": true } },
+        { "at": 1.2, "slot": "done-1", "fx": "entrances/pop" },
+        { "at": 2.8, "slot": "done-2", "fx": "entrances/pop" }
+      ],
+      "say": "A list that is not finished: two rings are filled."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

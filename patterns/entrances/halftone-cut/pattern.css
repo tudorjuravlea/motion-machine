@@ -1,0 +1,4 @@
+/* halftone-cut: the dots and the border are made by an SVG filter written on the slot's picture by pattern.js; the filter's
+   defs sit in the slot and take no room. */
+.mm-halftone__defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+[data-fx="entrances/halftone-cut"] img { display: block; width: 100%; height: 100%; object-fit: contain; }

@@ -1,0 +1,67 @@
+{
+  "id": "demo-phone-os",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: devices/phone-os",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "lock",
+      "layout": "layouts/stage",
+      "duration": 3.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "stage", "fx": "devices/phone-os", "params": { "screen": "lock", "action": "banner", "rise": true, "note": "Alerts are on", "time": "10:00" } }
+      ],
+      "say": "The lock screen and a notification."
+    },
+    {
+      "id": "home",
+      "layout": "layouts/stage",
+      "duration": 3.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "stage", "fx": "devices/phone-os", "params": { "screen": "home", "action": "move", "mark": "Y" } }
+      ],
+      "say": "The brand's icon moves to the dock."
+    },
+    {
+      "id": "push",
+      "layout": "layouts/stage",
+      "duration": 2.8,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "stage", "fx": "devices/phone-os", "params": { "screen": "settings", "action": "push", "rows": "Notifications|Sounds|Display|Privacy|Battery", "tap": 1, "next": "Notifications", "nextRows": "Your app|Messages|Calendar|Weather" } }
+      ],
+      "say": "A row is tapped and the next list pushes in."
+    },
+    {
+      "id": "toggle",
+      "layout": "layouts/stage",
+      "duration": 2.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "stage", "fx": "devices/phone-os", "params": { "screen": "settings", "action": "toggle", "title": "Your app", "back": "Notifications", "rows": "Allow alerts:off|Sounds:on|Badges:on|Previews", "tap": 1 } }
+      ],
+      "say": "A toggle flips on."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

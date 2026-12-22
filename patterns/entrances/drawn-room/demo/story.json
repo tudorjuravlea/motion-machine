@@ -1,0 +1,113 @@
+{
+  "id": "demo-entrances-drawn-room",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/drawn-room",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "study",
+      "layout": "layouts/stage",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/drawn-room",
+          "params": {
+            "kind": "study"
+          }
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "kitchen",
+      "layout": "layouts/stage",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/drawn-room",
+          "params": {
+            "kind": "kitchen"
+          }
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "street",
+      "layout": "layouts/stage",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/drawn-room",
+          "params": {
+            "kind": "street"
+          }
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "shop",
+      "layout": "layouts/stage",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/drawn-room",
+          "params": {
+            "kind": "shop"
+          }
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "stage",
+      "layout": "layouts/stage",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/drawn-room",
+          "params": {
+            "kind": "stage"
+          }
+        }
+      ],
+      "say": "A demo of the pattern."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

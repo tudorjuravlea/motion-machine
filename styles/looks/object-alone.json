@@ -1,0 +1,14 @@
+{
+  "name": "object-alone",
+  "line": "One object from your picture, whole, on white: the start of a cut-out or a 3D model.",
+  "brandable": "nearly-all",
+  "needs": "image",
+  "palette": false,
+  "open": "The object named here, taken from the attached picture, alone on a pure white ground.",
+  "material": "Keep its exact shape, proportions, materials and colours; complete the parts that something else covered.",
+  "light": "Even light from all sides, no shadow on the ground.",
+  "lens": "Three-quarter view from slightly above, the whole object in frame with a margin all round.",
+  "motion": "The object turns once around its upright axis at an even speed; the camera stays still.",
+  "close": "Nothing else is in the picture.",
+  "avoid": "a shadow, a background, a second object, cropped edges"
+}

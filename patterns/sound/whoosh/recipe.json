@@ -6,12 +6,12 @@
   "knobs": ["variant", "durS"],
   "variants": {
     "short": {
-      "masterGain": 0.1363,
+      "masterGain": 0.1227,
       "durationS": 0.2,
       "layers": { "0": { "lengthS": 0.18, "apexAt": 0.6, "f": 700, "downOct": 1.8, "lpRatio": 3, "low": { "db": -14, "f": 150 }, "sub": { "db": -30, "f": 60 }, "hiss": { "db": -18, "hpHz": 2600, "open": 1 } } }
     },
     "long": {
-      "masterGain": 0.0797,
+      "masterGain": 0.0717,
       "durationS": 1.18,
       "layers": { "0": { "lengthS": 1.15, "apexAt": 0.65, "f": 300, "upOct": 1.6, "downOct": 2.6, "low": { "db": -4, "f": 110 }, "sub": { "db": -8, "f": 50, "glideOct": 0.6 }, "hiss": { "db": -26, "hpHz": 2200, "open": 1.4 } } }
     }
@@ -26,5 +26,6 @@
     }
   ],
   "room": { "send": -22, "predelayS": 0.008, "sizeS": 0.25, "lowpassHz": 3500 },
-  "masterGain": 0.0883
+  "vary": { "force": 0.12, "octaves": 0.4, "length": 0.2, "apex": 0.25 },
+  "masterGain": 0.0795
 }

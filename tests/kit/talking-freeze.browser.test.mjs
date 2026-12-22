@@ -1,6 +1,6 @@
-// A picture that stops (layouts/talking-freeze) and a board over the speaker (layouts/talking-board), in Chromium, on the
+// A picture that stops (layouts/talking-freeze) and words over the speaker's head (layouts/talking-board), in Chromium, on the
 // synthetic recording whose frames carry their number: the freeze holds its scene's first source frame while the recording
-// beside it runs on, and a seek back draws the same; the ring stands round the face box; the board leaves the speaker the lower half.
+// beside it runs on, and a seek back draws the same; the ring stands round the face box; what is written ends above the head.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { launchBrowser, openPiece, serveRoot } from '../../scripts/lib/browser.mjs';
@@ -51,12 +51,14 @@ test('the ring stands round the face box', async () => {
   assert.ok(Math.abs(r.y + r.h / 2 - r.cy) < r.h * 0.2, JSON.stringify(r));
 });
 
-test('the board ends above the speaker', async () => {
+test('what is written ends above the head, and no layer covers the face', async () => {
   const r = await o.page.evaluate(() => {
     window.mm.seek(0.5);
-    const sec = document.querySelector('[data-scene="board"]');
-    return { board: sec.querySelector('[data-slot="board"]').getBoundingClientRect().bottom, speaker: sec.querySelector('img[data-footage]').getBoundingClientRect().top, warnings: window.mm.warnings };
+    const sec = document.querySelector('[data-scene="board"]'), st = document.querySelector('.mm-stage').getBoundingClientRect(), k = document.querySelector('.mm-stage').offsetHeight / st.height;
+    const at = (el) => (el.getBoundingClientRect().bottom - st.top) * k;
+    return { words: at(sec.querySelector('[data-slot="item-1"]')), board: at(sec.querySelector('[data-slot="board"]')), head: parseFloat(sec.style.getPropertyValue('--mm-head-top')), face: parseFloat(sec.style.getPropertyValue('--mm-face-y')), warnings: window.mm.warnings };
   });
-  assert.ok(r.board <= r.speaker + 2, JSON.stringify(r));
+  assert.ok(r.head > 0, JSON.stringify(r));
+  assert.ok(r.words <= r.board + 1 && r.board < r.head && r.head <= r.face + 1, JSON.stringify(r));
   assert.deepEqual(r.warnings, []);
 });

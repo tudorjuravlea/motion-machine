@@ -1,9 +1,15 @@
-/* talking-board: the frame in two. A board (the surface role) fills the part above the speaker, edge to
-   edge, and what is said is written on it; the speaker (an <img data-footage>, the kit's `bottom` frame)
-   fills the part below; the caption stands on a strip across the seam between them. With a `side` frame
-   the board takes the rest of the frame beside the column and the strip runs along its foot. */
+/* talking-board: what is said is written above the speaker's head. From back to front: the recording (the
+   kit's `bottom` frame, fitted from its top edge, so the head is never cut), a fade that comes up from behind
+   the shoulders and is solid ground at the top, the speaker again cut out of the recording (only when the
+   footage has a matte), then the words, which float on the ground and end above the head (--mm-head-top, one
+   value for the whole scene). With no matte the fade ends where the head begins, so it never veils the face.
+   The ground is the canvas role (dark in a dark scheme, light in a light one). With a `side` frame the fade
+   comes from the column's edge and the words take the rest of the frame. */
 .talking-board {
-  --mm-tb-seam: calc(var(--mm-size-h2) * 1.9);
+  --mm-tb-clear: calc(var(--mm-head-top, 46%) - var(--mm-space-4));   /* where the words end */
+  --mm-tb-ground: var(--mm-color-canvas);
+  /* while the speaker still slides into place the ground and the words are pushed ahead of the head, never over it */
+  --mm-tb-ride: min(0px, calc(var(--mm-face-y, 0px) - var(--mm-head-top, 0px)));
   position: absolute;
   inset: 0;
   font-family: var(--mm-font-text);
@@ -20,28 +26,47 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 0%;
 }
+.talking-board__footage--front { z-index: 2; }
 .talking-board__footage:not([src]) { visibility: hidden; }
-.talking-board__board {
+/* the fade: solid down to the head, gone at the shoulders (the face box is the head, padded) */
+.talking-board__fade {
+  --mm-tb-from: var(--mm-tb-clear);
+  --mm-tb-to: var(--mm-head-top, 46%);
   position: absolute;
   z-index: 1;
+  inset: 0;
+  transform: translateY(var(--mm-tb-ride));
+  background: linear-gradient(to bottom,
+    var(--mm-tb-ground) var(--mm-tb-from),
+    color-mix(in srgb, var(--mm-tb-ground) 82%, transparent) calc(var(--mm-tb-from) + (var(--mm-tb-to) - var(--mm-tb-from)) * 0.3),
+    color-mix(in srgb, var(--mm-tb-ground) 38%, transparent) calc(var(--mm-tb-from) + (var(--mm-tb-to) - var(--mm-tb-from)) * 0.65),
+    transparent var(--mm-tb-to));
+}
+.talking-board:not(:has(> [data-matted])) { --mm-tb-clear: calc(var(--mm-head-top, 46%) - var(--mm-face-h, 20%) * 0.3); }
+.talking-board:has(> [data-matted]) .talking-board__fade {
+  --mm-tb-from: calc(var(--mm-head-top, 46%) + var(--mm-face-h, 20%) * 0.1);
+  --mm-tb-to: calc(var(--mm-head-top, 46%) + var(--mm-face-h, 20%) * 1.35);
+}
+.talking-board__board {
+  position: absolute;
+  z-index: 3;
   box-sizing: border-box;
   left: 0;
   top: 0;
   width: 100%;
-  height: var(--mm-speaker-y, 46%);
-  padding: var(--mm-safe) var(--mm-safe) calc(var(--mm-tb-seam) / 2 + var(--mm-space-3));
+  height: var(--mm-tb-clear);
+  padding: calc(var(--mm-safe) + var(--mm-space-2)) var(--mm-safe) 0;
   display: flex;
   flex-direction: column;
-  justify-content: safe center;
   align-items: flex-start;
   gap: var(--mm-space-4);
-  background: var(--mm-color-surface);
-  color: var(--mm-color-surfaceInk);
-  overflow: hidden;
+  background: var(--mm-tb-ground);
+  transform: translateY(var(--mm-tb-ride));
 }
 .talking-board [data-empty]:not(.talking-board__board) { display: none; }
-.talking-board__board[data-empty] { visibility: inherit; }   /* a board with no beat of its own is there from the first frame */
+.talking-board__board[data-empty] { visibility: inherit; }   /* with no beat of its own the place for the words is there from the first frame */
 [data-platform] .talking-board__board { padding-top: max(var(--mm-safe), calc(var(--mm-zone-top) + var(--mm-space-3))); }
 .talking-board__headline {
   margin: 0;
@@ -49,7 +74,7 @@
   font-family: var(--mm-font-display);
   font-weight: var(--mm-weight-display);
   letter-spacing: var(--mm-tracking-display);
-  font-size: calc(var(--mm-size-h2) * var(--mm-headline-scale) * 1.15);
+  font-size: calc(var(--mm-size-h2) * var(--mm-headline-scale) * 1.45);
   line-height: 1.08;
   overflow-wrap: break-word;
   text-wrap: balance;
@@ -103,43 +128,25 @@
   stroke-dashoffset: 0;
 }
 .talking-board__item > .mm-mark--tick { stroke: var(--mm-color-accent); }
-.talking-board__item > .mm-mark--cross { stroke: var(--mm-surface-muted); }
-/* the strip on the seam */
-.talking-board__seam {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  top: calc(var(--mm-speaker-y, 46%) - var(--mm-tb-seam) / 2);
-  height: var(--mm-tb-seam);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  padding: 0 var(--mm-safe);
-  background: var(--mm-color-canvas);
-}
-.talking-board__seam:has(> [data-empty]) { display: none; }
+.talking-board__item > .mm-mark--cross { stroke: var(--mm-color-muted); }
+/* the spoken words: the last line above the head */
 .talking-board__caption {
-  margin: 0;
+  margin: auto 0 0;
+  align-self: center;
   max-width: 100%;
-  font-size: var(--mm-size-body);
+  padding-top: var(--mm-space-3);
+  font-size: calc(var(--mm-size-body) * 1.15);
   line-height: 1.2;
   text-align: center;
   will-change: opacity;
 }
+[data-frame="side"] .talking-board { --mm-tb-ride: 0px; }
 [data-frame="side"] .talking-board__board {
+  background: none;
   left: calc(var(--mm-panel-x) - var(--mm-safe));
   width: calc(var(--mm-panel-w) + var(--mm-safe) * 2);
   height: 100%;
-  padding-bottom: calc(var(--mm-tb-seam) + var(--mm-space-4));
+  padding-bottom: var(--mm-safe);
 }
-[data-frame="side"] .talking-board__seam {
-  left: calc(var(--mm-panel-x) - var(--mm-safe));
-  right: auto;
-  width: calc(var(--mm-panel-w) + var(--mm-safe) * 2);
-  top: auto;
-  bottom: var(--mm-safe);
-}
-[data-frame="hero"] .talking-board__board, [data-frame="hidden"] .talking-board__board { height: 46%; }
-[data-frame="hero"] .talking-board__seam, [data-frame="hidden"] .talking-board__seam { top: calc(46% - var(--mm-tb-seam) / 2); }
+[data-frame="side"] .talking-board__fade { background: linear-gradient(to right, var(--mm-tb-ground) calc(var(--mm-speaker-x) - var(--mm-space-5)), transparent calc(var(--mm-speaker-x) + var(--mm-speaker-w) * 0.35)); }
+[data-frame="side"] .talking-board:not(:has(> [data-matted])) .talking-board__fade { background: linear-gradient(to right, var(--mm-tb-ground) var(--mm-speaker-x), transparent calc(var(--mm-speaker-x) + var(--mm-space-5))); }

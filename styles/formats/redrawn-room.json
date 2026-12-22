@@ -1,0 +1,308 @@
+{
+  "name": "redrawn-room",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a real person talks inside a room that is only drawn: wobbling pen lines behind them, a drawn table in front of them",
+      "every thought is another room and one large handwritten word over the head"
+    ],
+    "notLike": [
+      "a speaker in their own room",
+      "a cartoon with no real person in it"
+    ]
+  },
+  "brandable": {
+    "level": "least",
+    "fixed": [
+      {
+        "what": "the speaker is cut out with a pale edge and everything round them is drawn",
+        "pattern": "layouts/talking-drawn"
+      },
+      {
+        "what": "the lines wander and shiver, as if drawn by hand",
+        "pattern": "entrances/drawn-room"
+      },
+      {
+        "what": "one or two words a scene, never a sentence, in letters that shiver with the drawing",
+        "pattern": "text/boil"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "room",
+        "colour",
+        "dark"
+      ],
+      "count": [
+        2,
+        16
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-drawn",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "room": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "study"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "table": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "study",
+            "place": "front"
+          },
+          "at": "start",
+          "required": true,
+          "instant": true
+        },
+        "word": {
+          "enter": "text/boil",
+          "at": "start",
+          "cue": null,
+          "maxChars": 16,
+          "maxLines": 1,
+          "required": true,
+          "instant": true
+        }
+      },
+      "say": "The speaker at a drawn desk, the first word already there.",
+      "beat": "hook"
+    },
+    "room": {
+      "layout": "layouts/talking-drawn",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "room": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "kitchen"
+          },
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        },
+        "table": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "kitchen",
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "word": {
+          "enter": "text/boil",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 16,
+          "maxLines": 1,
+          "required": true
+        }
+      },
+      "say": "Another room; name it in the content (study, kitchen, street, shop, stage) on both slots."
+    },
+    "colour": {
+      "layout": "layouts/talking-drawn",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "room": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "street",
+            "ground": "accent"
+          },
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        },
+        "table": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "street",
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "word": {
+          "enter": "text/boil",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 16,
+          "maxLines": 1,
+          "required": true
+        }
+      },
+      "say": "A room on the accent."
+    },
+    "dark": {
+      "layout": "layouts/talking-drawn",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "room": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "shop",
+            "ground": "ink"
+          },
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        },
+        "table": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "shop",
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "word": {
+          "enter": "text/boil",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 16,
+          "maxLines": 1,
+          "required": true
+        }
+      },
+      "say": "A room drawn in light on dark."
+    },
+    "ask": {
+      "layout": "layouts/talking-drawn",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "room": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "stage"
+          },
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        },
+        "table": {
+          "enter": "entrances/drawn-room",
+          "enterParams": {
+            "kind": "stage",
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "word": {
+          "enter": "text/boil",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 16,
+          "maxLines": 1,
+          "required": true
+        }
+      },
+      "say": "One thing to do, on a drawn stage.",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "body"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 4
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

@@ -170,10 +170,48 @@ const interval = (from, to) => {
   return ((((b - a) % 12) + 12 + 6) % 12) - 6;      // the shortest way, -6 up to +5 semitones
 };
 
+const TAKE_STEP = 101;          // the seeds of two takes in a row are this far apart
+/** The seed of a cue's `n`th sound in a film: an input cue rings through `cycle` seeds in turn, a swoosh (`fresh`) never comes back to one. */
+export const takeSeed = (seed, n, { fresh = false, cycle = 4 } = {}) => (Number(seed) + (fresh ? n : n % cycle) * TAKE_STEP) >>> 0;
+/**
+ * How one take of a swoosh differs from the next: three draws from -1 to 1 (pitch, length, where it is loudest) for a seed.
+ * The cue's own seed draws three zeros, the sound as written; each take after it lands far from the ones before (an additive
+ * low-discrepancy sequence), so two in a row are never near twins the way two random draws can be.
+ */
+export function takeDraws(seed, own) {
+  const n = ((seed >>> 0) - (own >>> 0)) / TAKE_STEP;
+  return [0.8191725134, 0.6710436067, 0.5497004779].map((a) => { const x = n * a + 0.5; return 2 * (x - Math.floor(x)) - 1; });
+}
+// A layer whose loudest moment comes `k` times as late, its start and its end staying where they are.
+function moveApex(l, k) {
+  if (l.kind === 'pass') { l.apexAt = Math.min(0.8, Math.max(0.15, (l.apexAt ?? PASS_DEFAULTS.apexAt) * k)); return; }
+  if (!l.envelope) return;
+  const end = l.envelope[l.envelope.length - 1][0], from = l.envelope.reduce((a, b) => (b[1] > a[1] ? b : a))[0], to = Math.min(0.8 * end, from * k);
+  if (!(from > 0 && from < end)) return;
+  l.envelope = l.envelope.map(([t, db]) => [t <= from ? (t * to) / from : to + ((t - from) * (end - to)) / (end - from), db]);
+}
+// One take of a swoosh (a recipe whose `vary` has `octaves`, `length` or `apex`): every frequency, every time and the apex move.
+function takeOf(recipe, seed) {
+  const V = recipe.vary, [p, d, a] = takeDraws(seed, seedOf(recipe.name));
+  if (!p && !d && !a) return recipe;
+  const r = scaleRecipeTime(recipe, 1 + (V.length ?? 0) * d), up = 2 ** ((V.octaves ?? 0) * p);
+  for (const l of r.layers) {
+    if (l.f !== undefined || l.kind === 'pass') l.f = (l.f ?? PASS_DEFAULTS.f) * up;
+    if (typeof l.glideTo === 'number') l.glideTo *= up;
+    if (l.filter?.f !== undefined) l.filter.f *= up;
+    if (l.sweep) l.sweep = l.sweep.map(([t, hz]) => [t, hz * up]);
+    moveApex(l, 1 + (V.apex ?? 0) * a);
+  }
+  return r;
+}
+/** Whether a recipe is a swoosh: every take of it differs in pitch, length and shape. */
+export const isFresh = (recipe) => Boolean(recipe?.vary && (recipe.vary.octaves || recipe.vary.length || recipe.vary.apex));
+
 /**
  * The recipe a render starts from, given a beat's knobs: `variant` merges one of the recipe's `variants` over its layers
  * (the base is the default variant); `key` moves the layers marked `keyed` from the recipe's own key (`key`, C by default)
- * to that pitch class by the shortest interval; `durS` aims the cue at that length (see aim.js). Pure; a recipe with no
+ * to that pitch class by the shortest interval; `seed` picks the take of a swoosh (see takeDraws); `durS` aims the cue at
+ * that length (see aim.js). Pure; a recipe with no
  * knobs set comes back unchanged.
  */
 export function resolveRecipe(recipe, opts = {}) {
@@ -205,6 +243,7 @@ export function resolveRecipe(recipe, opts = {}) {
       }
     }
   }
+  if (opts.seed !== undefined && isFresh(r)) r = takeOf(r, Number(opts.seed));
   if (Number(opts.durS) > 0) r = aim(r, { durS: Number(opts.durS) });
   return r;
 }

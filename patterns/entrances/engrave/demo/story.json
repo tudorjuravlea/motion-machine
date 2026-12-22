@@ -1,0 +1,50 @@
+{
+ "id": "demo-entrances-engrave",
+ "kind": "film",
+ "formats": [
+  "9x16",
+  "1x1",
+  "16x9"
+ ],
+ "title": "entrances/engrave demo",
+ "language": "en",
+ "facts": [],
+ "audio": {
+  "track": null,
+  "bpm": null,
+  "beats": null
+ },
+ "scenes": [
+  {
+   "id": "demo",
+   "layout": "layouts/engraving",
+   "duration": 5,
+   "cut": "transitions/hard-cut",
+   "move": null,
+   "beats": [
+    {
+     "at": 0,
+     "slot": "headline",
+     "fx": "entrances/fade",
+     "text": "Drawn line by line",
+     "params": {
+      "instant": true
+     }
+    },
+    {
+     "at": 0.2,
+     "slot": "plate",
+     "fx": "entrances/engrave",
+     "params": {
+      "subject": "key"
+     }
+    }
+   ],
+   "say": "A key engraved line by line."
+  }
+ ],
+ "cta": {
+  "text": "motion-machine",
+  "url": "github.com/tudorjuravlea/motion-machine"
+ }
+}

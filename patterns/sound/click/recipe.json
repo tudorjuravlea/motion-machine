@@ -6,10 +6,76 @@
   "knobs": ["variant", "durS"],
   "variants": {
     "press": {
-      "masterGain": 0.1888,
+      "masterGain": 0.1802,
       "durationS": 0.05,
       "layers": { "4": { "peak": 0 }, "5": { "peak": 0 } },
       "finish": { "gate": { "atS": 0.045, "dropDb": 90, "releaseS": 0.008 } }
+    },
+    "full": {
+      "masterGain": 0.1007,
+      "durationS": 0.14,
+      "layers": {
+        "0": { "filter": { "type": "bandpass", "f": 7500, "q": 0.5 }, "t60": 0.012, "peak": 0.8 },
+        "1": { "f": 4800, "partials": [[1, 0], [1.63, -3], [2.42, -2]], "t60": 0.014, "peak": 0.3 },
+        "2": { "f": 820, "glideTo": 800, "partials": [[1, 0], [2.02, -4], [3.56, -9]], "t60": 0.05, "peak": 0.7, "offsetS": 0.022 },
+        "3": { "filter": { "type": "bandpass", "f": 2400, "q": 0.6 }, "t60": 0.035, "peak": 0.2, "offsetS": 0.022 },
+        "4": { "filter": { "type": "bandpass", "f": 5000, "q": 0.6 }, "t60": 0.014, "peak": 0.5, "offsetS": 0.085 },
+        "5": { "f": 4600, "partials": [[1, 0], [1.63, -4]], "t60": 0.012, "peak": 0.2, "offsetS": 0.085 },
+        "7": { "f": 700, "partials": [[1, 0], [3.65, -5]], "t60": 0.045, "peak": 0.65, "offsetS": 0.1 }
+      },
+      "finish": { "gate": { "atS": 0.132, "dropDb": 90, "releaseS": 0.008 } }
+    },
+    "crisp": {
+      "masterGain": 0.0889,
+      "layers": {
+        "0": { "filter": { "type": "highpass", "f": 9000, "q": 0.7 }, "t60": 0.01, "peak": 0.5 },
+        "1": { "f": 3280, "partials": [[1, -13], [2.19, -10], [3.84, 0], [4.68, -5]], "t60": 0.022, "peak": 0.6 },
+        "2": { "peak": 0 },
+        "3": { "peak": 0.02 },
+        "4": { "filter": { "type": "highpass", "f": 8000, "q": 0.7 }, "t60": 0.01, "peak": 0.55, "offsetS": 0.076 },
+        "5": { "f": 3280, "partials": [[1, -9], [2.19, -4], [3.8, 0], [4.7, -4]], "t60": 0.024, "peak": 0.6, "offsetS": 0.076 }
+      }
+    },
+    "clack": {
+      "masterGain": 0.1859,
+      "durationS": 0.09,
+      "layers": {
+        "0": { "filter": { "type": "bandpass", "f": 8500, "q": 1.5 }, "t60": 0.014, "peak": 0.45 },
+        "1": { "f": 2050, "partials": [[1, 0], [1.4, 0], [3.1, -10]], "t60": 0.012, "peak": 0.45, "offsetS": 0.049 },
+        "2": { "f": 730, "glideTo": 700, "t60": 0.02, "peak": 0.09 },
+        "3": { "peak": 0 },
+        "4": { "filter": { "type": "bandpass", "f": 2500, "q": 1.1 }, "t60": 0.012, "peak": 1, "offsetS": 0.049 },
+        "5": { "peak": 0 }
+      },
+      "finish": { "dip": { "f": 3200, "db": 0, "q": 1.2 }, "gate": { "atS": 0.078, "dropDb": 90, "releaseS": 0.008 } }
+    },
+    "firm": {
+      "masterGain": 0.1428,
+      "durationS": 0.175,
+      "layers": {
+        "0": { "filter": { "type": "highpass", "f": 9000, "q": 0.7 }, "t60": 0.012, "peak": 0.6 },
+        "1": { "f": 3900, "partials": [[1, 0], [1.42, -6], [2.65, -7], [3.47, -4]], "t60": 0.02, "peak": 0.5 },
+        "2": { "f": 1060, "glideTo": 1000, "t60": 0.016, "peak": 0.12 },
+        "3": { "filter": { "type": "bandpass", "f": 5200, "q": 0.7 }, "t60": 0.02, "peak": 0.12 },
+        "4": { "filter": { "type": "highpass", "f": 8500, "q": 0.7 }, "t60": 0.022, "peak": 0.6, "offsetS": 0.126 },
+        "5": { "f": 3580, "partials": [[1, 0], [1.1, 0], [3.0, -3], [3.88, -2]], "t60": 0.03, "peak": 0.35, "offsetS": 0.126 },
+        "7": { "f": 1000, "t60": 0.02, "peak": 0.14, "offsetS": 0.126 }
+      },
+      "finish": { "gate": { "atS": 0.166, "dropDb": 90, "releaseS": 0.008 } }
+    },
+    "soft": {
+      "masterGain": 0.3197,
+      "durationS": 0.09,
+      "layers": {
+        "0": { "filter": { "type": "bandpass", "f": 3300, "q": 0.6 }, "t60": 0.014, "peak": 0.45 },
+        "1": { "f": 3760, "partials": [[1, 0], [1.6, -9], [2.9, -14]], "t60": 0.014, "peak": 0.25 },
+        "2": { "f": 1060, "glideTo": 1000, "t60": 0.02, "peak": 0.27, "offsetS": 0.04 },
+        "3": { "filter": { "type": "bandpass", "f": 1800, "q": 0.5 }, "t60": 0.045, "peak": 0.14, "offsetS": 0.01 },
+        "4": { "filter": { "type": "bandpass", "f": 3800, "q": 0.7 }, "t60": 0.018, "peak": 0.45, "offsetS": 0.041 },
+        "5": { "f": 3520, "partials": [[1, 0], [1.88, -7]], "t60": 0.012, "peak": 0.12, "offsetS": 0.041 },
+        "6": { "peak": 0.03 }
+      },
+      "finish": { "gate": { "atS": 0.08, "dropDb": 90, "releaseS": 0.008 } }
     }
   },
   "layers": [
@@ -19,10 +85,10 @@
     { "kind": "noise", "filter": { "type": "bandpass", "f": 3200, "q": 0.6 }, "attackS": 0.0008, "t60": 0.028, "peak": 0.08, "from": 1 },
     { "kind": "noise", "filter": { "type": "bandpass", "f": 7000, "q": 0.9 }, "attackS": 0.0005, "t60": 0.003, "peak": 0.63, "offsetS": 0.085 },
     { "kind": "tone", "f": 7300, "attackS": 0.0005, "t60": 0.012, "partials": [[1, 0], [1.62, -5]], "peak": 0.4, "offsetS": 0.085 },
-    { "kind": "noise", "filter": { "type": "highpass", "f": 8000, "q": 0.7 }, "attackS": 0.0005, "t60": 0.008, "peak": 0.12, "from": 2 }
+    { "kind": "noise", "filter": { "type": "highpass", "f": 8000, "q": 0.7 }, "attackS": 0.0005, "t60": 0.008, "peak": 0.12, "from": 2 },
+    { "kind": "tone", "f": 700, "attackS": 0.0005, "t60": 0.03, "partials": [[1, 0]], "peak": 0, "offsetS": 0.1 }
   ],
   "room": { "send": -30, "predelayS": 0.008, "sizeS": 0.25, "lowpassHz": 3500 },
   "finish": { "highpassHz": 200, "dip": { "f": 3200, "db": -3, "q": 1.2 }, "drive": 0.4, "gate": { "atS": 0.1, "dropDb": 90, "releaseS": 0.008 } },
-  "vary": { "pitch": 0.02, "force": 0.1 },
-  "masterGain": 0.1558
+  "masterGain": 0.1491
 }

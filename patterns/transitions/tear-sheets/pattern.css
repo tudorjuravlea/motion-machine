@@ -1,0 +1,7 @@
+/* tear-sheets: the pieces of a ripped sheet (built by pattern.js). One hard shadow, down and to the
+   right, as paper has in entrances/paper-land; the layout's root is copied without what it paints. */
+[data-torn] { background: none; }
+[data-torn]::before, [data-torn]::after { content: none !important; }
+.mm-tx-tear-sheets {
+  filter: drop-shadow(calc(var(--mm-space-1) * 1.5) calc(var(--mm-space-1) * 1.5) 0 color-mix(in srgb, var(--mm-color-ink) 26%, transparent));
+}

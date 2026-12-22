@@ -1,0 +1,2 @@
+/* number-dock: the number is a plain text slot; the entrance writes translate and scale on it and leaves the look to its layout. */
+[data-fx="entrances/number-dock"] { will-change: translate, scale; }

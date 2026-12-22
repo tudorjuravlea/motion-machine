@@ -1,0 +1,66 @@
+/* newsprint: a page of grey newsprint (grain, a coarse dot field, a crease, worn edges), one large picture printed on it in
+   black dots, one small object in the accent beside it, a small typewritten label of a place or a date, and a bottom caption
+   that carries the long narration. Everything but the accent is grey: the page is the canvas role with the ink laid over it as
+   shades, and the dots are the ink role. The pictures are printed straight on the page (no white border). */
+.newsprint {
+  position: absolute;
+  inset: 0;
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-body);
+  color: var(--mm-color-ink);
+  background: var(--mm-color-canvas);
+}
+.newsprint::before,
+.newsprint::after { content: ""; position: absolute; inset: -6%; pointer-events: none; }   /* the page runs past the frame, so a moving camera never shows its edge */
+.newsprint::before {
+  background:
+    radial-gradient(ellipse at 50% 46%, transparent 52%, color-mix(in srgb, var(--mm-color-ink) 24%, transparent) 100%),
+    linear-gradient(90deg, transparent 49.7%, color-mix(in srgb, var(--mm-color-ink) 12%, transparent) 49.85%, color-mix(in srgb, var(--mm-color-surface) 40%, transparent) 50.1%, transparent 50.4%),
+    radial-gradient(circle, color-mix(in srgb, var(--mm-color-ink) 11%, transparent) 0 1.1px, transparent 1.6px) 0 0 / 7px 7px,
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--mm-color-ink) 4%, transparent) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--mm-color-ink) 3%, transparent) 0 1px, transparent 1px 9px),
+    color-mix(in srgb, var(--mm-color-ink) 20%, transparent);
+}
+.newsprint::after { z-index: 6; box-shadow: inset 0 0 calc(var(--mm-space-5)) color-mix(in srgb, var(--mm-color-ink) 22%, transparent); }
+.newsprint [data-empty] { display: none; }
+.newsprint [data-text] { display: none; }
+.newsprint__label {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--mm-safe) * 1.1);
+  top: calc(var(--mm-safe) * 1.2);
+  margin: 0;
+  padding-top: var(--mm-space-2);
+  border-top: calc(var(--mm-space-1) * 0.7) solid var(--mm-color-ink);
+  font-size: var(--mm-size-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+[data-platform] .newsprint__label { top: max(calc(var(--mm-safe) * 1.2), calc(var(--mm-zone-top) + var(--mm-space-3))); }
+.newsprint__print { position: absolute; z-index: 1; left: calc(var(--mm-safe) * 0.7); right: calc(var(--mm-safe) * 0.7); top: 13%; height: 56%; }
+.newsprint__print > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.newsprint__spot { position: absolute; z-index: 2; right: calc(var(--mm-safe) * 1.2); top: 55%; width: 46%; aspect-ratio: 1; }
+.newsprint__spot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.newsprint__caption {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--mm-safe) * 1.1);
+  right: calc(var(--mm-safe) * 1.1);
+  bottom: calc(var(--mm-safe) * 1.3);
+  margin: 0;
+  max-width: 34em;
+  text-wrap: balance;
+  font-size: calc(var(--mm-size-body) * 1.25);
+  line-height: 1.3;
+  will-change: opacity;
+}
+[data-platform] .newsprint__caption { bottom: max(calc(var(--mm-safe) * 1.3), var(--mm-zone-bottom)); right: max(calc(var(--mm-safe) * 1.1), var(--mm-zone-side)); }
+[data-format="1x1"] .newsprint__print { top: 17%; height: 44%; left: calc(var(--mm-safe) * 0.9); right: 36%; }
+[data-format="1x1"] .newsprint__spot { top: 36%; width: 32%; right: calc(var(--mm-safe) * 0.9); }
+[data-format="16x9"] .newsprint__print { top: 20%; height: 52%; left: calc(var(--mm-safe) * 1.1); right: 40%; }
+[data-format="16x9"] .newsprint__spot { top: 22%; right: calc(var(--mm-safe) * 1.6); width: 26%; }
+[data-format="16x9"] .newsprint__caption { right: 36%; }

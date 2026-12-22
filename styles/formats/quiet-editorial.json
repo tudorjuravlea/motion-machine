@@ -1,0 +1,300 @@
+{
+  "name": "quiet-editorial",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "calm paper with a small label, one large headline in the display face at its regular weight, and one small working object under it: a list whose dots fill in the accent as things get done",
+      "very little moves: a scene is the same page with one more dot filled; one colour, the accent, means done"
+    ],
+    "notLike": [
+      "a dashboard with many colours and moving parts",
+      "a slide full of bullets",
+      "a checklist that bounces and flashes"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "a small label, one large headline at its regular weight and one small working object: nothing else is on the page",
+        "pattern": "layouts/desk-note"
+      },
+      {
+        "what": "the accent means done and nothing else: a dot fills, no other thing takes the accent"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      15,
+      45
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "step",
+      "count": [
+        1,
+        4
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/desk-note",
+      "beat": "hook",
+      "lengthS": [
+        3,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "label": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 24
+        },
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "maxLines": 3,
+          "required": true
+        },
+        "item-1": {
+          "enter": "entrances/rise",
+          "at": "stagger",
+          "maxChars": 34,
+          "required": true,
+          "gapS": 0.7
+        },
+        "item-2": {
+          "enter": "entrances/rise",
+          "at": "stagger",
+          "maxChars": 34,
+          "gapS": 0.7
+        },
+        "item-3": {
+          "enter": "entrances/rise",
+          "at": "stagger",
+          "maxChars": 34,
+          "gapS": 0.7
+        },
+        "item-4": {
+          "enter": "entrances/rise",
+          "at": "stagger",
+          "maxChars": 34,
+          "gapS": 0.7
+        },
+        "done-1": {
+          "enter": "entrances/pop",
+          "at": "start"
+        },
+        "done-2": {
+          "enter": "entrances/pop",
+          "at": "start"
+        },
+        "done-3": {
+          "enter": "entrances/pop",
+          "at": "start"
+        },
+        "done-4": {
+          "enter": "entrances/pop",
+          "at": "start"
+        }
+      },
+      "say": "The page as it starts: the label, the headline and the list, nothing done yet."
+    },
+    "step": {
+      "layout": "layouts/desk-note",
+      "beat": "stake",
+      "lengthS": [
+        2.6,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "label": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 24
+        },
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "instant": true,
+          "maxChars": 44,
+          "maxLines": 3,
+          "required": true
+        },
+        "item-1": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 34,
+          "required": true
+        },
+        "item-2": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 34
+        },
+        "item-3": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 34
+        },
+        "item-4": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 34
+        },
+        "done-1": {
+          "enter": "entrances/pop",
+          "at": "start"
+        },
+        "done-2": {
+          "enter": "entrances/pop",
+          "at": "start"
+        },
+        "done-3": {
+          "enter": "entrances/pop",
+          "at": "start"
+        },
+        "done-4": {
+          "enter": "entrances/pop",
+          "at": "start"
+        }
+      },
+      "say": "One more thing done: its dot fills, said in one calm line."
+    },
+    "close": {
+      "layout": "layouts/desk-note",
+      "beat": "payoff",
+      "lengthS": [
+        3,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "label": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 24
+        },
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 44,
+          "maxLines": 3,
+          "required": true
+        },
+        "item-1": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 34
+        },
+        "item-2": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 34
+        },
+        "item-3": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 34
+        },
+        "item-4": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 34
+        },
+        "done-1": {
+          "enter": "entrances/pop",
+          "at": "start"
+        },
+        "done-2": {
+          "enter": "entrances/pop",
+          "at": "start"
+        },
+        "done-3": {
+          "enter": "entrances/pop",
+          "at": "start"
+        },
+        "done-4": {
+          "enter": "entrances/pop",
+          "at": "start"
+        }
+      },
+      "say": "The card is gone: the last words stand alone, large.",
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.05
+      }
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 2
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 4
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

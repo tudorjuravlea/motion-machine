@@ -1,0 +1,17 @@
+{
+  "name": "key-desktop",
+  "meaning": "a key of a desktop or laptop keyboard: pressed to the bottom, then let go",
+  "durationS": 0.14,
+  "layers": [
+    { "kind": "noise", "filter": { "type": "bandpass", "f": 4300, "q": 0.8 }, "attackS": 0.0005, "t60": 0.009, "peak": 0.8 },
+    { "kind": "noise", "filter": { "type": "bandpass", "f": 1900, "q": 0.8 }, "attackS": 0.0008, "t60": 0.024, "peak": 1, "offsetS": 0.006 },
+    { "kind": "tone", "f": 430, "attackS": 0.0008, "t60": 0.028, "partials": [[1, 0], [2.3, -4], [3.9, -8]], "peak": 0.2, "offsetS": 0.006 },
+    { "kind": "tone", "f": 190, "glideTo": 145, "glideS": 0.03, "attackS": 0.001, "t60": 0.045, "peak": 0.16, "offsetS": 0.006, "from": 1 },
+    { "kind": "noise", "filter": { "type": "bandpass", "f": 3600, "q": 0.8 }, "attackS": 0.0005, "t60": 0.012, "peak": 0.4, "offsetS": 0.088 },
+    { "kind": "tone", "f": 640, "attackS": 0.0005, "t60": 0.018, "partials": [[1, 0], [2.4, -6]], "peak": 0.06, "offsetS": 0.088, "from": 1 },
+    { "kind": "noise", "filter": { "type": "highpass", "f": 7000, "q": 0.7 }, "attackS": 0.0005, "t60": 0.008, "peak": 0.25, "from": 2 }
+  ],
+  "room": {"send": -34, "predelayS": 0.006, "sizeS": 0.18, "lowpassHz": 3500},
+  "vary": {"pitch": 0.07, "force": 0.2},
+  "masterGain": 0.3823
+}

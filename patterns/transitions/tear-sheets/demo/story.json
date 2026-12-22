@@ -1,0 +1,212 @@
+{
+  "id": "demo-transitions-tear-sheets",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
+  "title": "transitions/tear-sheets demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "layout": "layouts/paper-collage",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Sheets on a table",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "card-1",
+          "fx": "entrances/fade",
+          "text": "One",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "card-2",
+          "fx": "entrances/fade",
+          "text": "Two",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "Sheets on a table"
+    },
+    {
+      "id": "down",
+      "layout": "layouts/paper-collage",
+      "duration": 2.4,
+      "cut": "transitions/tear-sheets",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.5,
+          "slot": "headline",
+          "fx": "entrances/paper-land",
+          "text": "Ripped in two"
+        },
+        {
+          "at": 0.8,
+          "slot": "card-1",
+          "fx": "entrances/paper-land",
+          "text": "From the top",
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "at": 0.9,
+          "slot": "card-2",
+          "fx": "entrances/paper-land",
+          "text": "To the foot",
+          "params": {
+            "from": "right"
+          }
+        }
+      ],
+      "say": "Ripped in two",
+      "cutParams": {
+        "rip": "down",
+        "seed": 4
+      }
+    },
+    {
+      "id": "across",
+      "layout": "layouts/paper-collage",
+      "duration": 2.4,
+      "cut": "transitions/tear-sheets",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.5,
+          "slot": "headline",
+          "fx": "entrances/paper-land",
+          "text": "Ripped across"
+        },
+        {
+          "at": 0.8,
+          "slot": "card-1",
+          "fx": "entrances/paper-land",
+          "text": "Side",
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "at": 0.9,
+          "slot": "card-2",
+          "fx": "entrances/paper-land",
+          "text": "To side",
+          "params": {
+            "from": "right"
+          }
+        }
+      ],
+      "say": "Ripped across",
+      "cutParams": {
+        "rip": "across",
+        "seed": 6
+      }
+    },
+    {
+      "id": "corner",
+      "layout": "layouts/paper-collage",
+      "duration": 2.4,
+      "cut": "transitions/tear-sheets",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.5,
+          "slot": "headline",
+          "fx": "entrances/paper-land",
+          "text": "On a slant"
+        },
+        {
+          "at": 0.8,
+          "slot": "card-1",
+          "fx": "entrances/paper-land",
+          "text": "Corner",
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "at": 0.9,
+          "slot": "card-2",
+          "fx": "entrances/paper-land",
+          "text": "To corner",
+          "params": {
+            "from": "right"
+          }
+        }
+      ],
+      "say": "On a slant",
+      "cutParams": {
+        "rip": "corner",
+        "seed": 6
+      }
+    },
+    {
+      "id": "quarters",
+      "layout": "layouts/paper-collage",
+      "duration": 2.4,
+      "cut": "transitions/tear-sheets",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.5,
+          "slot": "headline",
+          "fx": "entrances/paper-land",
+          "text": "In four"
+        },
+        {
+          "at": 0.8,
+          "slot": "card-1",
+          "fx": "entrances/paper-land",
+          "text": "And off",
+          "params": {
+            "from": "left"
+          }
+        },
+        {
+          "at": 0.9,
+          "slot": "card-2",
+          "fx": "entrances/paper-land",
+          "text": "The table",
+          "params": {
+            "from": "right"
+          }
+        }
+      ],
+      "say": "In four",
+      "cutParams": {
+        "rip": "quarters",
+        "seed": 8
+      }
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

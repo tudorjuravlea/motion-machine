@@ -1,0 +1,24 @@
+{
+  "id": "demo-text-edit-line",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "text/edit-line demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "edit",
+      "layout": "layouts/statement",
+      "duration": 7,
+      "cut": "transitions/hard-cut",
+      "scheme": "dark",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "text/edit-line", "text": "So {um} we start {we start} now", "params": { "pace": 0.4 } }
+      ],
+      "say": "The line arrives word by word with sound bars; the um and the repeat are struck and the sentence closes up."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "example.com/motion-machine" }
+}

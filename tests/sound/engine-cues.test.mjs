@@ -1,4 +1,4 @@
-// The eleven cues the engine's newer layers make (patterns/sound/<name>/recipe.json): whoosh, downlifter, pop-in, key, counter,
+// The cues the engine's newer layers make (patterns/sound/<name>/recipe.json): whoosh, downlifter, pop-in, key, counter,
 // ding, click, sub-drop, cut-hit, sting. Each is measured against what its card says, and held to the shipped profiles'
 // bands (W-PALETTE's own measure) or listed here with the reason it cannot be.
 import { test, before, after } from 'node:test';
@@ -11,7 +11,7 @@ import { loadProfile } from '../../scripts/lib/sound-profile.mjs';
 import { judgeCue, misses, powerUnder } from '../../scripts/lib/sound-palette.mjs';
 import { CUE_ROLE, roleOf } from '../../scripts/lib/sound-roles.mjs';
 import { variantsOf } from '../../scripts/sound-listen.mjs';
-import { cueDurationS, layerEndS, plan, recipeModule, renderRecipe, resolveRecipe } from '../../runtime/kit/synth.js';
+import { cueDurationS, isFresh, layerEndS, plan, recipeModule, renderRecipe, resolveRecipe, seedOf, takeSeed } from '../../runtime/kit/synth.js';
 import { measureCue } from '../../runtime/kit/aim.js';
 import { openRenderer } from '../../scripts/lib/cue-render.mjs';
 import { buildSound } from '../../scripts/sound.mjs';
@@ -19,7 +19,7 @@ import { ensurePiece, variant as pieceVariant, withPicture } from '../../fixture
 import * as M from '../../scripts/lib/audio-measure.mjs';
 
 const SR = 48000;
-const NEW = ['whoosh', 'downlifter', 'pop-in', 'key', 'counter', 'ding', 'click', 'sub-drop', 'cut-hit', 'sting'];
+const NEW = ['whoosh', 'downlifter', 'pop-in', 'key', 'counter', 'ding', 'click', 'sub-drop', 'cut-hit', 'sting', 'key-desktop', 'key-phone', 'slide', 'check'];
 const recipe = (n) => JSON.parse(readFileSync(join(ROOT, 'patterns/sound', n, 'recipe.json'), 'utf8'));
 const R = Object.fromEntries(NEW.map((n) => [n, recipe(n)]));
 const profiles = { glass: loadProfile('glass'), 'soft-ui': loadProfile('soft-ui') };
@@ -30,6 +30,11 @@ const render = (n, o = {}) => renderRecipe(R[n], { sampleRate: SR, ...o });
 // What a profile may say about a cue and why. A cue not here passes both profiles at every emphasis and version.
 const MAY_MISS = {
   key: { glass: ['register', 'level', 'peak'], 'soft-ui': ['register', 'level'] },        // high-passed noise at 3-12 kHz is the cue; a profile that keeps every centre under 5 kHz (2.5 kHz) cannot hold it, and a 5 ms burst at the matched loudness peaks over -13 dBFS
+  'key-desktop': { glass: ['peak'], 'soft-ui': ['register'] },                              // a real key is a 6 ms click over a small thud: it peaks high for its loudness, and dulled to 2.5 kHz it would not be a keyboard
+  'key-phone': { glass: ['peak'] },                                                       // a 4 ms tick at the matched loudness
+  'click:crisp': { glass: ['register'], 'soft-ui': ['register', 'level'] },                    // a small mouse clicks at 12 kHz and nothing under it
+  'click:firm': { glass: ['register'], 'soft-ui': ['register', 'level'] },                     // half of it is air over 9 kHz
+  'click:clack': { glass: ['peak'], 'soft-ui': ['register'] },                               // a 4 ms burst at the matched loudness
   'sub-drop': { 'soft-ui': ['level'] },                                                   // soft-ui lifts the sub an octave (its floor is 70 Hz) and K-weighting hears it 2 dB louder
 };
 
@@ -37,7 +42,7 @@ let renderer;
 before(async () => { await ensurePiece(); renderer = await openRenderer(); });
 after(async () => { await renderer?.close(); });
 
-test('all ten are recipes that validate, named for their folder, with a role where the placement lot reads one', () => {
+test('all are recipes that validate, named for their folder, with a role where the placement lot reads one', () => {
   const { soundRecipe } = validators();
   for (const n of NEW) {
     assert.ok(soundRecipe(R[n]), `${n}: ${JSON.stringify(soundRecipe.errors)}`);
@@ -45,8 +50,9 @@ test('all ten are recipes that validate, named for their folder, with a role whe
     assert.ok(existsSync(join(ROOT, 'patterns/sound', n, 'PATTERN.md')) && existsSync(join(ROOT, 'patterns/sound', n, 'demo/cue.json')), `${n}: card and demo`);
     assert.ok(R[n].masterGain > 0 && R[n].masterGain !== 1, `${n}: calibrated`);
   }
-  for (const n of ['whoosh', 'pop-in', 'key', 'counter', 'click', 'sub-drop', 'cut-hit', 'sting']) assert.ok(CUE_ROLE[n], `${n} has a role`);
+  for (const n of ['whoosh', 'pop-in', 'key', 'counter', 'click', 'sub-drop', 'cut-hit', 'sting', 'key-desktop', 'key-phone']) assert.ok(CUE_ROLE[n], `${n} has a role`);
   assert.equal(roleOf('whoosh').anchor, 'apex');
+  assert.equal(roleOf('slide').anchor, 'apex', 'its takes differ in length, so its loudest moment is what is placed');
 });
 
 test('a recipe lasts as long as it says, in every version: durationS covers the layers that play', () => {
@@ -64,11 +70,33 @@ test('every cue sounds the same twice and differently for another seed (the ones
   }
 });
 
+test('every swoosh is a new take: another pitch, length and shape each time, near the same loudness, the first as written', () => {
+  for (const n of ['slide', 'whoosh']) for (const o of versions(n)) {
+    assert.ok(isFresh(R[n]), n);
+    const own = seedOf(n), takes = Array.from({ length: 12 }, (_, i) => resolveRecipe(R[n], { ...o, seed: takeSeed(own, i, { fresh: true }) }));
+    assert.deepEqual(takes[0].layers, resolveRecipe(R[n], o).layers, `${n}: the first take is the recipe`);
+    const read = (r) => { const l = r.layers[0]; return { f: l.f ?? l.filter.f, len: r.durationS, apex: l.apexAt ?? l.envelope.find(([, db]) => db === 0)[0] / l.envelope.at(-1)[0] }; };
+    const far = (a, b) => Math.abs(Math.log2(a.f / b.f)) > 0.1 || Math.abs(a.len / b.len - 1) > 0.08 || Math.abs(a.apex / b.apex - 1) > 0.08;
+    const seen = takes.map(read);
+    seen.forEach((a, i) => seen.slice(i + 1).forEach((b, j) => assert.ok(far(a, b), `${n} takes ${i} and ${i + 1 + j} are twins: ${JSON.stringify([a, b])}`)));
+    const loud = takes.slice(0, 8).map((_, i) => M.loudest100ms(render(n, { ...o, seed: takeSeed(own, i, { fresh: true }) }).channels, SR)).map((x) => x.lufs ?? x);
+    assert.ok(Math.max(...loud) - Math.min(...loud) < 5, `${n}: ${loud.map((x) => x.toFixed(1))}`);
+    assert.ok(Math.abs(resolveRecipe(R[n], { ...o, durS: 0.4, seed: takeSeed(own, 3, { fresh: true }) }).durationS - 0.4) < 0.1, 'an aimed swoosh keeps its length');
+  }
+  assert.ok(!isFresh(R['key-phone']) && takeSeed(5, 4) === 5, 'an input cue comes back to its first seed');
+});
+
+test('a clip has one mouse: click never varies by itself, and its versions are different mice', () => {
+  assert.equal(R.click.vary, undefined);
+  const hashes = versions('click').map((o) => hash(render('click', o)));
+  assert.equal(new Set(hashes).size, 7);
+});
+
 test('every cue sits on the profile\'s level band and passes W-PALETTE\'s measure under both shipped profiles, or the table says why not', () => {
   for (const n of NEW) for (const o of versions(n)) for (const [pn, profile] of Object.entries(profiles)) for (const emphasis of ['subtle', 'normal', 'strong']) {
     const { channels } = render(n, { emphasis, profile, ...o });
     const j = judgeCue(channels, SR, profile, { durationS: cueDurationS(R[n], profile, o), emphasis });
-    const allowed = MAY_MISS[n]?.[pn] ?? [];
+    const allowed = (MAY_MISS[`${n}:${o.variant}`] ?? MAY_MISS[n])?.[pn] ?? [];
     const bad = misses(j).filter((c) => !allowed.includes(c.check));
     assert.deepEqual(bad.map((c) => `${c.check}: ${c.message}`), [], `${n} ${JSON.stringify(o)} (${emphasis}) under ${pn}`);
   }
@@ -106,9 +134,15 @@ test('downlifter: it falls, in pitch and in the centre of its sound, and it lets
   assert.ok(m.apexS < 0.2, 'the push comes first');
 });
 
-test('pop-in: a thump at 80 to 150 Hz with a tick 30 to 40 dB under it, 0.14 to 0.27 s, in each version', () => {
+test('pop-in: a thump at 80 to 150 Hz with a tick 30 to 40 dB under it, 0.14 to 0.27 s; clear, for a small speaker, is over 400 Hz', () => {
   for (const o of versions('pop-in')) {
     const m = measureCue(R['pop-in'], o);
+    if (o.variant === 'clear') {
+      assert.ok(m.durS >= 0.1 && m.durS <= 0.27 && m.pitchHz >= 400 && m.pitchHz <= 700, `clear: ${m.durS.toFixed(3)} s at ${m.pitchHz.toFixed(0)} Hz`);
+      const { channels } = render('pop-in', o);
+      assert.ok(powerUnder(channels, SR, 300) < 0.3, 'most of it is where a phone plays');
+      continue;
+    }
     assert.ok(m.durS >= 0.14 && m.durS <= 0.27, `${JSON.stringify(o)}: ${m.durS.toFixed(3)} s`);
     assert.ok(m.pitchHz >= 80 && m.pitchHz <= 150, `${JSON.stringify(o)}: thump at ${m.pitchHz.toFixed(0)} Hz`);
   }
@@ -130,6 +164,24 @@ test('key: noise at 3 to 12 kHz with under 2 % of its power under 2 kHz, and eac
   assert.equal(new Set(strokes).size, 4, 'four strokes, four renders');
   const m = M.measure(channels, SR);
   assert.ok(m.audibleS < 0.1, 'a key is 50 to 100 ms');
+});
+
+test('a desk key and a phone key are told apart: the desk key has a thud, a wide click and a release; the phone key is one short bright tick', () => {
+  const share = (n, lo, hi) => { const { channels } = render(n); return powerUnder(channels, SR, hi) - powerUnder(channels, SR, lo); };
+  assert.ok(share('key-desktop', 0, 300) > 0.08 && share('key-desktop', 0, 300) < 0.4, `thud ${share('key-desktop', 0, 300).toFixed(2)}`);
+  assert.ok(share('key-desktop', 2000, 10000) > 0.3, `click ${share('key-desktop', 2000, 10000).toFixed(2)}`);
+  assert.ok(share('key-phone', 1400, 2200) > 0.7 && share('key-phone', 0, 300) < 0.02, 'one pitch near 1.8 kHz, nothing low');
+  const level = (n, a, b) => { const c = render(n).channels[0]; let e = 0; for (let i = Math.round(a * SR); i < Math.round(b * SR); i++) e += c[i] * c[i]; return 10 * Math.log10(e / ((b - a) * SR) + 1e-12); };
+  assert.ok(level('key-desktop', 0.086, 0.1) - level('key-desktop', 0.05, 0.08) > 15, 'let go: a second, quieter click');
+  const over = level('key-phone', 0.006, 0.012) - level('key-phone', 0, 0.004);
+  assert.ok(over < -30, `over in a few milliseconds: ${over.toFixed(1)} dB`);
+});
+
+test('check: two notes, up; slide: it sets off at once and dies away', () => {
+  const [a, b] = R.check.layers;
+  assert.ok(b.f > a.f && b.offsetS > 0.05);
+  const m = measureCue(R.slide);
+  assert.ok(m.apexS < 0.12 && m.durS < 0.3, `apex ${m.apexS.toFixed(3)}, ${m.durS.toFixed(3)} s`);
 });
 
 test('counter: a short tick that lands, in the input family', () => {

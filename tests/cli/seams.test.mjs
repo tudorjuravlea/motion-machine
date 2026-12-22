@@ -57,6 +57,7 @@ test('inside a transition a frame that repeats the one before, between two movin
   const stall = [0.8, 0.7, 0.55, 0.55, 0.4, 0.3].map((v, k) => frame(28 + k, v));
   const r = judgeFilmSeam(stall, { first: 29, hard: false, transitionFrames: 5 });
   assert.deepEqual(r.issues.map((i) => [i.kind, i.frame]), [['repeat', 31]]);
+  assert.deepEqual(judgeFilmSeam(stall, { first: 29, hard: false, transitionFrames: 5, held: true }).issues, [], 'a style that draws on threes holds frames on purpose');
   assert.ok(DUP_DIFF > 0);
 });
 

@@ -1,0 +1,96 @@
+{
+  "id": "demo-layouts-article",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/article",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "sheet",
+      "layout": "layouts/article",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "masthead",
+          "fx": "entrances/fade",
+          "text": "The Desk Notes",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "label",
+          "fx": "entrances/fade",
+          "text": "An article of our own",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Rents are rising faster than pay",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "phrase-1",
+          "fx": "entrances/fade",
+          "text": "a third of the pay",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "phrase-2",
+          "fx": "entrances/fade",
+          "text": "two months of wages",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "phrase-3",
+          "fx": "entrances/fade",
+          "text": "the lease runs out",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "phrase-4",
+          "fx": "entrances/fade",
+          "text": "one more year",
+          "params": {
+            "instant": true
+          }
+        }
+      ],
+      "say": "The article, with four phrases set among the rules."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

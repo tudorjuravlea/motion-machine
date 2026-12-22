@@ -13,7 +13,7 @@ import { applyEdits, EditRefused, roundTime } from '../ops.js';
 import { createHistory } from '../history.js';
 import { pathForSelector } from '../model.js';
 import { forFormat } from '../../../runtime/kit/schedule.js';
-import { getJournal, getPiece, listen, postEdit, postUndo, putSelection } from './api.js';
+import { getJournal, getPiece, getSound, listen, postEdit, postUndo, putSelection } from './api.js';
 import { countsOf, createEngine, eachFromSchedule } from './engine.js';
 import { createStage } from './stage.js';
 import { barBeat, clock, createTransport, FPS } from './transport.js';
@@ -27,6 +27,7 @@ import { createExport } from './export.js';
 import { createReview } from './review.js';
 import { createVersions } from './versions.js';
 import { createComments } from './comments.js';
+import { createSound } from './sound.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -115,6 +116,8 @@ const comments = createComments({ stageRoot: $('#stage'), section: $('#comments'
   pause: () => transport.pause(), toast, onChange: () => versions.onComments(),
   onGo: async (c) => { if (c.format && c.format !== S.format && current().story?.formats?.includes(c.format)) await setFormat(c.format); transport.pause(); transport.seek(c.t); } });
 
+const sound = createSound({ button: $('#sound-btn'), transport, getSound, toast });
+
 const PAUSED = 'Edits are paused while the export runs: the story the gate checked is the story it renders.';
 /** Pauses editing while an export runs (the server refuses edits meanwhile too): read-only, a banner, then back. */
 function setPaused(on) {
@@ -165,6 +168,7 @@ function readout(t) {
 
 function onTime(t) {
   stage.seek(t);
+  sound.update();
   comments.onTime(t);
   timeline.playhead(t);
   timeline.setMarks(transport.marks);
@@ -669,6 +673,7 @@ document.addEventListener('keydown', (e) => {
     case '.': case '>': transport.step(k === '>' ? 1 : 1 / FPS); break;
     case 'Home': e.preventDefault(); transport.home(); break;
     case 'End': e.preventDefault(); transport.end(); break;
+    case 'm': case 'M': sound.toggle(); break;
     case 'i': case 'I': transport.markIn(); break;
     case 'o': case 'O': transport.markOut(); break;
     case 'x': case 'X': transport.clearMarks(); break;
@@ -743,7 +748,7 @@ window.studio = {
     return JSON.parse(JSON.stringify({
       piece: S.piece, version: S.version, stageVersion: S.stageVersion, format: S.format,
       busy: S.saving > 0 || S.syncing || S.loading > 0 || S.computing > 0,
-      t: transport.t, playing: transport.playing, marks: transport.marks, readOnly: S.readOnly, snap: S.snap,
+      t: transport.t, playing: transport.playing, sound: sound.state(), marks: transport.marks, readOnly: S.readOnly, snap: S.snap,
       offline: S.offline, selection: S.selection, view: timeline.view(), schedMatch: S.schedMatch, error: S.error,
       counts: countsOf(S.view?.verdicts ?? []), verdicts: (S.view?.verdicts ?? []).map((r) => ({ id: r.id, status: r.status })),
       model: m ? {
@@ -762,14 +767,15 @@ window.studio = {
 /** The live connection: changes as they land, a refusal named in a banner, an unreachable server shown as disconnected. */
 function connect() {
   listen({
-    onChanged: (ev) => { versions.onEvent(); outside(ev).catch((e) => toast(String(e.message ?? e), 'error')); },
-    onExport: (ev) => { exporter.onEvent(ev); if (ev.state === 'done') versions.onEvent(); },
+    onChanged: (ev) => { versions.onEvent(); sound.refresh(); outside(ev).catch((e) => toast(String(e.message ?? e), 'error')); },
+    onExport: (ev) => { exporter.onEvent(ev); if (ev.state === 'done') { versions.onEvent(); sound.refresh(); } },
     onVersions: () => versions.onEvent(),
     onComments: () => comments.refresh(),
     onHello: (ev) => {
       $('#live').hidden = true;
       exporter.reconcile();   // a run this page follows may be gone (a restarted server), or one may have started elsewhere
       comments.refresh();
+      sound.refresh();
       if (S.offline) { online(); afterSaves(() => { chain = sync(); }); return; }
       if (ev.version !== S.version) outside({ file: 'story.json', version: ev.version, by: 'outside' }).catch(() => {});
     },
@@ -800,6 +806,7 @@ async function boot() {
   if (!S.readOnly) await seedHistory();
   S.anchor = S.version;
   updateButtons();
+  await sound.refresh();
   const t0 = Number(params.get('t'));
   if (Number.isFinite(t0) && t0 > 0) transport.seek(t0);
   await runStage();

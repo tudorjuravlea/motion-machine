@@ -1,0 +1,17 @@
+/* entrances/iso-machine: every face is the surface colour with a share of ink over it: top, left and right give
+   three tones, openings the fourth. The lit part has the accent under the same shares; what the machine handles is ink. */
+.iso-machine { position: absolute; inset: 0; display: block; overflow: visible; }
+.iso-machine__face { fill: var(--mm-color-surface); stroke: var(--mm-color-surface); stroke-width: 1px; stroke-linejoin: round; }
+.iso-machine__light { fill: var(--mm-color-accent); stroke: var(--mm-color-accent); stroke-width: 1px; }
+.iso-machine__shade { fill: var(--mm-color-ink); stroke: none; }
+.iso-machine__shade--top { fill-opacity: 0.05; }
+.iso-machine__shade--left { fill-opacity: 0.2; }
+.iso-machine__shade--right { fill-opacity: 0.36; }
+.iso-machine__shade--dark { fill-opacity: 0.8; }
+.iso-machine__shade--liquid { fill: var(--mm-color-accent); }
+.iso-machine__solid--base .iso-machine__shade--top { fill-opacity: 0.16; }
+.iso-machine__solid--base .iso-machine__shade--left { fill-opacity: 0.3; }
+.iso-machine__solid--base .iso-machine__shade--right { fill-opacity: 0.45; }
+.iso-machine__solid--thing .iso-machine__shade--top { fill-opacity: 0.72; }
+.iso-machine__solid--thing .iso-machine__shade--left { fill-opacity: 0.86; }
+.iso-machine__solid--thing .iso-machine__shade--right { fill-opacity: 1; }

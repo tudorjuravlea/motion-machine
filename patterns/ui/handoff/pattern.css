@@ -34,3 +34,6 @@
 }
 .mm-ui-handoff__figure { font-weight: var(--mm-weight-display); text-align: right; }
 .mm-ui-handoff__chip { position: absolute; background: var(--mm-color-surface); pointer-events: none; }
+/* tall film: the card fills the height it is given, with the source on top and the list under it */
+[data-format="9x16"] .mm-ui-handoff[data-layout='col'] { min-height: calc(var(--mm-frame-h) * 0.58); grid-template-rows: auto 1fr; }
+.mm-ui-handoff__row--fresh { padding: var(--mm-space-2) var(--mm-space-3); border: 1px dashed var(--mm-color-line); border-radius: var(--mm-radius-3); }

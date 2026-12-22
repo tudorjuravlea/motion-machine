@@ -1,0 +1,10 @@
+/* step-drawing: lines and flat shapes in the palette roles, filling the element's box. */
+.mm-step-drawing { display: block; width: 100%; height: 100%; }
+.mm-step-drawing .sd { display: block; width: 100%; height: 100%; overflow: visible; }
+.sd-line { fill: none; stroke: var(--mm-color-ink); stroke-linecap: round; stroke-linejoin: round; }
+.sd-accent-line { fill: none; stroke: var(--mm-color-accent); stroke-linecap: round; }
+.sd-accent { fill: var(--mm-color-accent); stroke: var(--mm-color-ink); stroke-linejoin: round; }
+.sd-surface { fill: var(--mm-color-surface); stroke: var(--mm-color-ink); stroke-linejoin: round; }
+.sd-ink { fill: var(--mm-color-ink); stroke: none; }
+.sd-water { fill: color-mix(in srgb, var(--mm-color-accent) 26%, transparent); stroke: none; }
+.sd-ice { fill: color-mix(in srgb, var(--mm-color-surface) 90%, transparent); stroke: var(--mm-color-ink); stroke-linejoin: round; }

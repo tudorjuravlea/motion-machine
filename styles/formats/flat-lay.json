@@ -1,0 +1,242 @@
+{
+  "name": "flat-lay",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "seen from above: things laid out neatly on one surface, every shadow falling the same way",
+      "each thing is opened in turn, paper flaps turning back in perspective, with one short line",
+      "the film ends on the whole layout again"
+    ],
+    "notLike": [
+      "a grid of cards",
+      "a product carousel",
+      "a list of bullet points"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the view from above, on one tinted surface, and one soft shadow direction for every item"
+      },
+      {
+        "what": "an opened thing: four paper flaps turning back around their edges in perspective, the thing inside rising",
+        "pattern": "entrances/unwrap"
+      },
+      {
+        "what": "things are set down, not faded in: a little larger and turned, the shadow closing in",
+        "pattern": "entrances/lay-down"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      40
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "lay",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "open",
+      "count": [
+        2,
+        6
+      ]
+    },
+    {
+      "part": "whole",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "lay": {
+      "layout": "layouts/flat-lay",
+      "scheme": "base",
+      "lengthS": [
+        2.6,
+        7
+      ],
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.06
+      },
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 26,
+          "maxLines": 2
+        },
+        "item-1": {
+          "enter": "entrances/lay-down",
+          "at": "word",
+          "maxLines": 1
+        },
+        "item-2": {
+          "enter": "entrances/lay-down",
+          "at": "word",
+          "maxLines": 1
+        },
+        "item-3": {
+          "enter": "entrances/lay-down",
+          "at": "word",
+          "maxLines": 1
+        },
+        "item-4": {
+          "enter": "entrances/lay-down",
+          "at": "word",
+          "maxLines": 1
+        },
+        "item-5": {
+          "enter": "entrances/lay-down",
+          "at": "word",
+          "maxLines": 1
+        },
+        "item-6": {
+          "enter": "entrances/lay-down",
+          "at": "word",
+          "maxLines": 1
+        }
+      },
+      "say": "Everything laid out on the surface, one item after another."
+    },
+    "open": {
+      "layout": "layouts/flat-lay",
+      "scheme": "base",
+      "lengthS": [
+        1.4,
+        3.4
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "opened": {
+          "enter": "entrances/unwrap",
+          "at": "start",
+          "cue": "hit"
+        },
+        "note": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 24,
+          "maxLines": 2,
+          "required": true
+        }
+      },
+      "say": "One thing opened, with one short line.",
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.08
+      }
+    },
+    "whole": {
+      "layout": "layouts/flat-lay",
+      "scheme": "base",
+      "lengthS": [
+        2.6,
+        6
+      ],
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.08
+      },
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 26,
+          "maxLines": 2
+        },
+        "item-1": {
+          "enter": "entrances/lay-down",
+          "at": "stagger",
+          "gapS": 0.3,
+          "maxLines": 1
+        },
+        "item-2": {
+          "enter": "entrances/lay-down",
+          "at": "stagger",
+          "gapS": 0.3,
+          "maxLines": 1
+        },
+        "item-3": {
+          "enter": "entrances/lay-down",
+          "at": "stagger",
+          "gapS": 0.3,
+          "maxLines": 1
+        },
+        "item-4": {
+          "enter": "entrances/lay-down",
+          "at": "stagger",
+          "gapS": 0.3,
+          "maxLines": 1
+        },
+        "item-5": {
+          "enter": "entrances/lay-down",
+          "at": "stagger",
+          "gapS": 0.3,
+          "maxLines": 1
+        },
+        "item-6": {
+          "enter": "entrances/lay-down",
+          "at": "stagger",
+          "gapS": 0.3,
+          "maxLines": 1
+        }
+      },
+      "say": "The whole layout again, now that each thing is known."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "free",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 3
+    },
+    "music": {
+      "gain": -8
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 1.5
+  },
+  "ending": {
+    "part": "whole",
+    "loop": false
+  }
+}

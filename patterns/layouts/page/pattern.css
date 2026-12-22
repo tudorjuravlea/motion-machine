@@ -1,0 +1,56 @@
+/* page: one leaf of a book. A sheet of paper lies on the ground with a narrow margin of it showing; the text is set at the
+   page's left edge and fills the leaf like a book spread, ragged on the right; a running line stands at the foot over a
+   hairline. A leaf whose text slot carries the param `tone: grey` is the grey page: the same paper with the muted role laid
+   over it, so the turn of a story is a leaf of another tone and nothing else. The text keeps its place from the first frame:
+   the words are set before they are said. */
+.page {
+  --mm-page-gutter: calc(var(--mm-safe) * 0.32);
+  --mm-page-pad: calc(var(--mm-safe) * 0.95);
+  position: absolute;
+  inset: var(--mm-page-gutter);
+  box-sizing: border-box;
+  padding: var(--mm-page-pad) var(--mm-page-pad) calc(var(--mm-safe) - var(--mm-page-gutter) + var(--mm-space-1));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--mm-space-4);
+  background: var(--mm-color-surface);
+  color: var(--mm-color-surfaceInk);
+  box-shadow: 0 0 0 calc(var(--mm-space-0) / 2) color-mix(in srgb, var(--mm-color-ink) 22%, transparent);
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+}
+[data-platform] .page { padding-top: max(var(--mm-page-pad), calc(var(--mm-zone-top) + var(--mm-space-3))); padding-bottom: max(calc(var(--mm-safe) - var(--mm-page-gutter) + var(--mm-space-1)), var(--mm-zone-bottom)); }
+.page::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.page:has([data-p-tone="grey"])::before { background: color-mix(in srgb, var(--mm-color-muted) 38%, transparent); }
+.page [data-empty] { display: none; }
+.page__text {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  text-align: left;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.6);
+  line-height: 1.16;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  hyphens: manual;
+  position: relative;
+}
+.page__folio {
+  position: relative;
+  flex: none;
+  margin: 0;
+  padding-top: var(--mm-space-3);
+  border-top: calc(var(--mm-space-0) / 2) solid color-mix(in srgb, var(--mm-color-surfaceInk) 40%, transparent);
+  font-size: var(--mm-size-body);
+  line-height: 1.2;
+  letter-spacing: var(--mm-tracking-text);
+  color: var(--mm-color-surfaceInk);
+}
+[data-format="16x9"] .page { --mm-page-pad: calc(var(--mm-safe) * 0.8); }
+[data-format="16x9"] .page__text { font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 2.3); max-width: 94%; }
+[data-format="1x1"] .page__text { font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.25); }

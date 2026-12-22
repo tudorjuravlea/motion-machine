@@ -1,0 +1,24 @@
+{
+  "id": "demo-text-ticker-roll",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: text/ticker-roll",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "roll",
+      "layout": "layouts/news-desk",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "ticker-tag", "fx": "entrances/fade", "text": "Latest", "params": { "instant": true } },
+        { "at": 0, "slot": "ticker", "fx": "text/ticker-roll", "text": "Example story, not news|Doors stay open until ten|Example data throughout", "params": { "span": 5 } }
+      ],
+      "say": "Three lines roll up one at a time and the last stays."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

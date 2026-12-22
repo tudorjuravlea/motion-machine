@@ -1,0 +1,107 @@
+{
+  "id": "demo-layouts-torn-scene",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/torn-scene",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "layout": "layouts/torn-scene",
+      "duration": 4,
+      "cut": "transitions/tear-sheets",
+      "cutParams": {
+        "rip": "corner",
+        "seed": 2
+      },
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "ground",
+          "fx": "entrances/fade",
+          "params": {
+            "tone": "accent",
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/paper-land",
+          "text": "A house on a hill",
+          "params": {
+            "from": "top"
+          },
+          "cue": "tap"
+        },
+        {
+          "at": 0.8,
+          "slot": "subject",
+          "fx": "entrances/paper-land",
+          "asset": "assets/house.svg",
+          "text": "A house",
+          "params": {
+            "from": "bottom"
+          },
+          "cue": "tap"
+        }
+      ],
+      "say": "A coloured sheet, a strip with the line, one cut-out."
+    },
+    {
+      "id": "two",
+      "layout": "layouts/torn-scene",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "ground",
+          "fx": "entrances/fade",
+          "params": {
+            "tone": "muted",
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/paper-land",
+          "text": "A tree beside it",
+          "params": {
+            "from": "top"
+          },
+          "cue": "tap"
+        },
+        {
+          "at": 0.8,
+          "slot": "subject",
+          "fx": "entrances/paper-land",
+          "asset": "assets/tree.svg",
+          "text": "A tree",
+          "params": {
+            "from": "bottom"
+          },
+          "cue": "tap"
+        }
+      ],
+      "say": "The next scene, another colour, another picture."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

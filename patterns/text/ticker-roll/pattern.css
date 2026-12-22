@@ -1,0 +1,4 @@
+/* text/ticker-roll: the strip clips its rows; the first row sets the strip's height, the others lie over it. */
+.mm-ticker { position: relative; display: block; overflow: hidden; line-height: 1.3; }
+.mm-ticker__row { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mm-ticker__row ~ .mm-ticker__row { position: absolute; left: 0; right: 0; top: 0; }

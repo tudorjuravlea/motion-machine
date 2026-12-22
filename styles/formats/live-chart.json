@@ -1,0 +1,136 @@
+{
+  "name": "live-chart",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "one large chart fills the frame and is drawn by a visible pencil while the voice explains it: the axis first, then the line or the bars to each figure on the word that says it",
+      "each mark gets its figure beside it as it lands; one mark is picked out in the accent and the others fall back to muted, and the source line stays under the chart the whole time"
+    ],
+    "notLike": [
+      "a finished chart that fades in",
+      "a dashboard of several charts",
+      "decoration: every figure comes from the story's own data"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "the chart is drawn by a visible pencil whose tip is on the end of the stroke being drawn",
+        "pattern": "data/pencil-chart"
+      },
+      {
+        "what": "the source line stays under the chart for the whole scene"
+      },
+      {
+        "what": "the scale starts at zero"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "chart",
+      "count": [
+        1,
+        3
+      ]
+    }
+  ],
+  "parts": {
+    "chart": {
+      "layout": "layouts/chart-sheet",
+      "beat": "proof",
+      "lengthS": [
+        7,
+        30
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 60,
+          "required": true
+        },
+        "chart": {
+          "enter": "data/pencil-chart",
+          "at": "after",
+          "required": true,
+          "cue": "tick",
+          "gapS": 0.4
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "maxChars": 60,
+          "required": true,
+          "gapS": 1.8
+        },
+        "mark": {
+          "enter": "data/pencil-chart",
+          "enterParams": {
+            "dur": "quick"
+          },
+          "at": "word",
+          "gapS": 0.6,
+          "cue": "tick",
+          "maxChars": 14,
+          "required": true
+        },
+        "closing": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "instant": true,
+          "gapS": 1,
+          "maxChars": 40
+        }
+      },
+      "say": "Name each figure as the pencil reaches it; the last one is the point."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 9
+    },
+    "music": {
+      "gain": -22
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 5
+  },
+  "ending": {
+    "part": "chart",
+    "loop": false
+  }
+}

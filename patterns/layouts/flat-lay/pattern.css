@@ -1,0 +1,125 @@
+/* flat-lay: seen from above, things laid out neatly on a surface. The items (`item-1` to `item-6`) are drawn by the layout (`shape`: box,
+   envelope, tin, tape, card) or are the user's picture (an asset); `opened` is one large item in the middle, for the scene that opens
+   one thing: `shape` and `inside` (`dot`, `line`, `none`) as beat params, and `entrances/unwrap` opens it. All the soft shadows fall
+   the same way, down and to the right. The surface is the canvas, tinted by the accent. The places of items that have not arrived are kept. */
+.flat-lay {
+  --mm-lay-shadow: drop-shadow(var(--mm-lay-cast, var(--mm-space-1)) calc(var(--mm-lay-cast, var(--mm-space-1)) * 1.6) var(--mm-lay-blur, var(--mm-space-3)) color-mix(in srgb, var(--mm-color-ink) 22%, transparent));
+  --mm-lay-tint: color-mix(in srgb, var(--mm-color-accent) 9%, transparent);
+  --mm-lay-surface: linear-gradient(var(--mm-lay-tint), var(--mm-lay-tint)), var(--mm-color-canvas);
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: var(--mm-safe);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--mm-space-4) * var(--mm-density));
+  background: var(--mm-lay-surface);
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-body);
+  color: var(--mm-color-ink);
+}
+[data-platform] .flat-lay { padding: max(var(--mm-safe), calc(var(--mm-zone-top) + var(--mm-space-3))) max(var(--mm-safe), var(--mm-zone-side)) max(var(--mm-safe), var(--mm-zone-bottom)); }
+.flat-lay [data-empty] { display: none; }
+.flat-lay__headline {
+  flex: none;
+  margin: 0;
+  min-height: 1.1em;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale));
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.flat-lay__table {
+  container-type: size;
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  column-gap: calc(var(--mm-space-5) * var(--mm-density));
+  row-gap: calc(var(--mm-size-body) * 2.4);
+  align-items: center;
+  justify-items: center;
+  padding-bottom: calc(var(--mm-size-body) * 2);
+}
+[data-format="1x1"] .flat-lay__table { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); }
+/* wide: three columns over the whole frame, two rows; with a note beside it the table keeps the left part */
+[data-format="16x9"] .flat-lay__table { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); row-gap: calc(var(--mm-size-body) * 1.6); }
+[data-format="16x9"] .flat-lay:not(:has(.flat-lay__note:not([data-empty]))) .flat-lay__table { grid-column: 1 / -1; }
+[data-format="16x9"] .flat-lay__label { font-size: calc(var(--mm-size-h2) * 1.1); }
+[data-format="1x1"] .flat-lay__table { row-gap: calc(var(--mm-size-body) * 1.6); }
+[data-format="1x1"] .flat-lay__item { width: auto; height: 78%; }
+[data-format="1x1"] .flat-lay__label { font-size: calc(var(--mm-size-h2) * 0.9); }
+[data-format="16x9"] .flat-lay__item { width: auto; height: 74%; }
+.flat-lay__item { position: relative; width: 94%; aspect-ratio: 1; max-height: 100%; display: grid; place-items: center; }
+.flat-lay__thing, .flat-lay__item img, .flat-lay__opened img { grid-area: 1 / 1; }
+.flat-lay__item img, .flat-lay__opened img { width: 100%; height: 100%; object-fit: contain; filter: var(--mm-lay-shadow); }
+.flat-lay__item img:not([src]), .flat-lay__opened img:not([src]) { display: none; }
+.flat-lay__thing { position: relative; display: block; width: 100%; height: 100%; filter: var(--mm-lay-shadow); }
+.flat-lay__item:has(img[src]) .flat-lay__thing, .flat-lay__opened:has(img[src]) .flat-lay__thing { display: none; }
+.flat-lay__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--mm-space-2) * -1);
+  transform: translateY(100%);
+  text-align: center;
+  font-size: var(--mm-size-body);
+  color: var(--mm-color-ink);
+  line-height: 1.1;
+}
+.flat-lay__label:empty { display: none; }
+/* the drawn things, by `shape`; `tone` as the paper: surface (default), accent, ink, line */
+.flat-lay__thing::before, .flat-lay__thing::after { content: ""; position: absolute; display: block; }
+.flat-lay__thing { --mm-lay-paper: var(--mm-color-surface); --mm-lay-on: var(--mm-color-surfaceInk); }
+[data-p-tone="accent"] .flat-lay__thing { --mm-lay-paper: var(--mm-color-accent); --mm-lay-on: var(--mm-color-accentInk); }
+[data-p-tone="ink"] .flat-lay__thing { --mm-lay-paper: var(--mm-color-ink); --mm-lay-on: var(--mm-color-canvas); }
+[data-p-tone="line"] .flat-lay__thing { --mm-lay-paper: var(--mm-color-line); --mm-lay-on: var(--mm-color-ink); }
+/* box: a lidded box with a band of tape across it */
+.flat-lay__thing { background: var(--mm-lay-paper); border-radius: var(--mm-radius-2); }
+.flat-lay__thing::before { left: 44%; width: 12%; top: 0; bottom: 0; background: color-mix(in srgb, var(--mm-lay-on) 22%, transparent); }
+.flat-lay__thing::after { left: 0; right: 0; top: 18%; height: 3%; background: color-mix(in srgb, var(--mm-lay-on) 14%, transparent); }
+/* envelope: a rectangle with the flap folded down over its front */
+[data-p-shape="envelope"] .flat-lay__thing { height: 72%; align-self: center; }
+[data-p-shape="envelope"] .flat-lay__thing::before { inset: 0; left: 0; width: auto; background: color-mix(in srgb, var(--mm-lay-on) 16%, transparent); clip-path: polygon(0 0, 100% 0, 50% 62%); border-radius: var(--mm-radius-2) var(--mm-radius-2) 0 0; }
+[data-p-shape="envelope"] .flat-lay__thing::after { display: none; }
+/* tin: a round lid with a rim */
+[data-p-shape="tin"] .flat-lay__thing { border-radius: 50%; }
+[data-p-shape="tin"] .flat-lay__thing::before { inset: 9%; left: 9%; width: auto; top: 9%; bottom: 9%; border-radius: 50%; background: none; border: var(--mm-space-1) solid color-mix(in srgb, var(--mm-lay-on) 30%, transparent); }
+[data-p-shape="tin"] .flat-lay__thing::after { left: 40%; right: 40%; top: 40%; height: auto; bottom: 40%; border-radius: 50%; background: color-mix(in srgb, var(--mm-lay-on) 24%, transparent); }
+/* tape: a roll seen from above, a ring with a hole that shows the surface */
+[data-p-shape="tape"] .flat-lay__thing { border-radius: 50%; background: var(--mm-color-accent); }
+[data-p-shape="tape"] .flat-lay__thing::before { inset: 28%; left: 28%; width: auto; top: 28%; bottom: 28%; border-radius: 50%; background: var(--mm-lay-surface); }
+[data-p-shape="tape"] .flat-lay__thing::after { left: 82%; width: 22%; top: 46%; height: 10%; background: var(--mm-color-accent); border-radius: 0 var(--mm-radius-1) var(--mm-radius-1) 0; }
+/* card: a card with a coloured edge and two lines of print */
+[data-p-shape="card"] .flat-lay__thing { height: 64%; align-self: center; }
+[data-p-shape="card"] .flat-lay__thing::before { left: 0; width: 14%; top: 0; bottom: 0; background: var(--mm-color-accent); border-radius: var(--mm-radius-2) 0 0 var(--mm-radius-2); }
+[data-p-shape="card"] .flat-lay__thing::after { left: 26%; right: 14%; top: 30%; height: 10%; background: color-mix(in srgb, var(--mm-lay-on) 26%, transparent); border-radius: var(--mm-radius-1); box-shadow: 0 calc(var(--mm-space-4) * 1.2) 0 color-mix(in srgb, var(--mm-lay-on) 14%, transparent); }
+/* the opened one: large, in the middle of the table, over the other places (which are empty in a scene that opens one thing); its words are the `note`, under it on the table, never over the thing */
+.flat-lay__opened { position: absolute; inset: 0 0 calc(var(--mm-size-body) * 2) 0; margin: auto; width: min(46cqw, 46cqh); height: min(46cqw, 46cqh); aspect-ratio: 1; display: grid; place-items: center; }
+/* the open flaps reach half the object's side beyond each edge, so the object is under half the room in each direction and the opened paper stays inside the table */
+.flat-lay__inside { position: absolute; display: none; z-index: 0; }
+.flat-lay__opened[data-p-inside="dot"] .flat-lay__inside { display: block; left: 34%; top: 34%; width: 32%; height: 32%; border-radius: 50%; background: var(--mm-color-accent); }
+.flat-lay__opened[data-p-inside="line"] .flat-lay__inside { display: block; left: 14%; right: 14%; top: 74%; height: 7%; border-radius: var(--mm-radius-1); background: var(--mm-color-accent); }
+.flat-lay__opened .flat-lay__thing { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flat-lay__note {
+  flex: none;
+  margin: 0;
+  min-height: 1.1em;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale));
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+[data-format="16x9"] .flat-lay { display: grid; grid-template-columns: 1.15fr 0.85fr; grid-template-rows: auto 1fr; column-gap: calc(var(--mm-space-6) * var(--mm-density)); }
+[data-format="16x9"] .flat-lay__headline { grid-column: 1 / -1; grid-row: 1; }
+[data-format="16x9"] .flat-lay__table { grid-column: 1; grid-row: 2; }
+[data-format="16x9"] .flat-lay__note { grid-column: 2; grid-row: 2; align-self: center; text-align: left; }

@@ -1,0 +1,217 @@
+{
+  "name": "terminal",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a command window fills most of the frame: a dark panel in every brand, mono type, a prompt, a block cursor",
+      "commands are typed at an uneven, human pace, and each is answered by a short output that ends in a tick in the accent",
+      "then the window goes and one large word stands alone in the same mono face, its cursor blinking after it"
+    ],
+    "notLike": [
+      "a code walkthrough with syntax colours",
+      "a screen recording of a real terminal",
+      "a list of features"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "the command window: a dark panel whatever the brand (the darker of its two grounds), mono type, a prompt before each command",
+        "pattern": "layouts/terminal"
+      },
+      {
+        "what": "the typing: uneven, human, under a block cursor",
+        "pattern": "text/typed-line",
+        "params": {
+          "pace": "human",
+          "cursor": "block"
+        }
+      },
+      {
+        "what": "after the window, one large word stands alone on the dark ground in the mono face, typed, its block cursor blinking after it",
+        "pattern": "text/typed-line",
+        "params": {
+          "end": "blink"
+        }
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "16x9",
+      "1x1",
+      "9x16"
+    ],
+    "lengthS": [
+      6,
+      40
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "window",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "word",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "window": {
+      "layout": "layouts/terminal",
+      "scheme": "light",
+      "beat": "hook",
+      "lengthS": [
+        5,
+        24
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "title": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 30,
+          "required": false
+        },
+        "line-1": {
+          "enter": "text/typed-line",
+          "enterParams": {
+            "kind": "command",
+            "dur": 1.5
+          },
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 30,
+          "required": true,
+          "cue": "key-desktop"
+        },
+        "line-2": {
+          "enter": "text/typed-line",
+          "enterParams": {
+            "kind": "ok",
+            "mark": "tick"
+          },
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 34,
+          "required": true,
+          "cue": "check"
+        },
+        "line-3": {
+          "enter": "text/typed-line",
+          "enterParams": {
+            "kind": "command",
+            "dur": 1.5
+          },
+          "at": "after",
+          "gapS": 0.1,
+          "maxChars": 30,
+          "cue": "key-desktop"
+        },
+        "line-4": {
+          "enter": "text/typed-line",
+          "enterParams": {
+            "kind": "ok",
+            "mark": "tick"
+          },
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 34,
+          "cue": "check"
+        },
+        "line-5": {
+          "enter": "text/typed-line",
+          "enterParams": {
+            "kind": "command",
+            "dur": 1.5
+          },
+          "at": "after",
+          "gapS": 0.1,
+          "maxChars": 30,
+          "cue": "key-desktop"
+        },
+        "line-6": {
+          "enter": "text/typed-line",
+          "enterParams": {
+            "kind": "ok",
+            "mark": "tick"
+          },
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 34,
+          "cue": "check"
+        }
+      },
+      "say": "Up to three commands, each answered by a short output that ends in a tick."
+    },
+    "word": {
+      "layout": "layouts/statement",
+      "scheme": "dark",
+      "beat": "payoff",
+      "lengthS": [
+        1.5,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "text/typed-line",
+          "enterParams": {
+            "dur": 0.9,
+            "end": "blink",
+            "blink": 1,
+            "pace": "human"
+          },
+          "at": "start",
+          "maxChars": 14,
+          "maxLines": 1,
+          "required": true
+        }
+      },
+      "say": "One plain word."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "free",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 4
+    },
+    "music": {
+      "gain": -18
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 1
+  },
+  "ending": {
+    "part": "word",
+    "loop": false
+  }
+}

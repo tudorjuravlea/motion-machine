@@ -1,0 +1,276 @@
+{
+  "name": "room-words",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "large words stand in the speaker's own room, behind their head, as if painted on the wall",
+      "three sizes of words only: huge behind, a small line, one word on the chest",
+      "short things said in a row circle the head on cards"
+    ],
+    "notLike": [
+      "words on a plate over the picture",
+      "a speaker cut out on a plain ground"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the word stands between the speaker and the wall, and the head covers part of it",
+        "pattern": "layouts/talking-depth"
+      },
+      {
+        "what": "three sizes of words, never a fourth"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "word",
+        "see",
+        "ring",
+        "chest"
+      ],
+      "count": [
+        2,
+        16
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-depth",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "behind": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "cue": null,
+          "maxChars": 12,
+          "maxLines": 1,
+          "required": true,
+          "instant": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 40
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "The subject in one huge word behind the speaker, there from the first frame.",
+      "beat": "hook"
+    },
+    "word": {
+      "layout": "layouts/talking-depth",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "behind": {
+          "enter": "entrances/rise",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 40
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "A huge word lands behind the head as it is said."
+    },
+    "see": {
+      "layout": "layouts/talking-depth",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "behind": {
+          "enter": "entrances/rise",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1,
+          "required": true,
+          "enterParams": {
+            "see": "through",
+            "tone": "accent"
+          }
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 40
+        }
+      },
+      "say": "The word in the accent, with the wall showing through it."
+    },
+    "ring": {
+      "layout": "layouts/talking-depth",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "item": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "gapS": 0.15,
+          "cue": "pop-in",
+          "maxChars": 18,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 40
+        }
+      },
+      "say": "Three to eight short things circle the head on cards.",
+      "move": "moves/ring"
+    },
+    "chest": {
+      "layout": "layouts/talking-depth",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 40
+        }
+      },
+      "say": "Only the word on the chest."
+    },
+    "ask": {
+      "layout": "layouts/talking-depth",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 40
+        }
+      },
+      "say": "One thing to do, on the chest.",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "body"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 8
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

@@ -1,0 +1,5 @@
+/* text/marker-sweep: the words are spans in the flow; the stroke is an SVG behind them (the slot isolates its own stacking, so the stroke sits over the paper and under the type). */
+.mm-marker-sweep__w { display: inline; }
+.mm-marker-sweep__svg { position: absolute; left: 0; top: 0; z-index: -1; overflow: visible; pointer-events: none; }
+.mm-marker-sweep__svg path { fill: color-mix(in srgb, var(--mm-color-accent) calc(var(--mm-ms-strength, 0.34) * 100%), transparent); stroke: none; }
+[data-slot]:has(> .mm-marker-sweep__svg) { position: relative; isolation: isolate; }

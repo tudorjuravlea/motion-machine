@@ -1,0 +1,241 @@
+{
+  "name": "numbered-steps",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a giant number fills the frame, stands for half a second, then shrinks to its corner and the step is shown beside it",
+      "the setting changes every one to two seconds: the number and the content swap sides, and the ground goes base, inverse, accent",
+      "each step is words, a picture, or words on a card, and lands on its spoken word"
+    ],
+    "notLike": [
+      "a list that sits on one screen",
+      "a calm explainer: it never rests for more than a couple of seconds"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the number fills the frame first, then shrinks to its corner",
+        "pattern": "entrances/number-dock"
+      },
+      {
+        "what": "number and content swap sides from step to step; every third step is on the accent colour",
+        "pattern": "layouts/step"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      8,
+      40
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "any": [
+        "step",
+        "picture",
+        "card"
+      ],
+      "count": [
+        3,
+        12
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "step": {
+      "layout": "layouts/step",
+      "scheme": "alternate",
+      "beat": "proof",
+      "lengthS": [
+        1.2,
+        3
+      ],
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.04
+      },
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "number": {
+          "enter": "entrances/number-dock",
+          "at": "start",
+          "cue": "hit",
+          "maxChars": 3,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "dur": "quick"
+          },
+          "at": "word",
+          "maxChars": 40,
+          "maxLines": 3,
+          "required": true
+        },
+        "note": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.1,
+          "maxChars": 60
+        }
+      },
+      "say": "The number, then the step in a few words."
+    },
+    "picture": {
+      "layout": "layouts/step",
+      "scheme": "alternate",
+      "beat": "proof",
+      "lengthS": [
+        1.2,
+        3
+      ],
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.04
+      },
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "number": {
+          "enter": "entrances/number-dock",
+          "at": "start",
+          "maxChars": 3,
+          "required": true
+        },
+        "picture": {
+          "enter": "entrances/pop",
+          "at": "stagger",
+          "gapS": 0.8,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "dur": "quick"
+          },
+          "at": "word",
+          "maxChars": 30,
+          "maxLines": 2,
+          "required": true
+        }
+      },
+      "say": "The number, then a picture that shows the step, and a few words."
+    },
+    "card": {
+      "layout": "layouts/step",
+      "scheme": "alternate",
+      "beat": "proof",
+      "lengthS": [
+        1.2,
+        3
+      ],
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.04
+      },
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "number": {
+          "enter": "entrances/number-dock",
+          "at": "start",
+          "maxChars": 3,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/pop",
+          "enterParams": {
+            "look": "card"
+          },
+          "at": "word",
+          "maxChars": 40,
+          "maxLines": 3,
+          "required": true
+        },
+        "note": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.1,
+          "maxChars": 60
+        }
+      },
+      "say": "The number, then the step on a card."
+    },
+    "close": {
+      "layout": "layouts/step",
+      "scheme": "inverse",
+      "beat": "action",
+      "lengthS": [
+        1.5,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/punch",
+          "at": "word",
+          "maxChars": 40,
+          "required": true,
+          "enterParams": {
+            "size": "display"
+          }
+        },
+        "note": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.2,
+          "maxChars": 70
+        }
+      },
+      "say": "What you have now."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 3
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": false,
+    "changeByS": 1.5
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

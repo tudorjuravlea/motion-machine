@@ -14,6 +14,7 @@ export const ROLES = {
   pop:    { anchor: 'onset', offsetMs: 4, minGapMs: 114 },
   popin:  { anchor: 'onset', offsetMs: 30, minGapMs: 114 },
   whoosh: { anchor: 'apex', offsetMs: 37, minGapMs: 250 },
+  slide:  { anchor: 'apex', offsetMs: 60, minGapMs: 150 },    // takes differ in length: each is at its loudest as the thing is on its way
   riser:  { anchor: 'end', offsetMs: -23, minGapMs: 1000 },
   hit:    { anchor: 'onset', offsetMs: 0, minGapMs: 400 },
   drop:   { anchor: 'apex', offsetMs: 0, minGapMs: 1000 },
@@ -23,8 +24,8 @@ export const ROLES = {
 // The role of each shipped cue; a cue not listed plays as a `tone`.
 export const CUE_ROLE = {
   tap: 'tap', press: 'click', 'toggle-on': 'click', 'toggle-off': 'click', step: 'click', click: 'click',
-  tick: 'tick', counter: 'tick', key: 'key', open: 'pop', close: 'pop', 'pop-in': 'popin',
-  swipe: 'whoosh', whoosh: 'whoosh', riser: 'riser', hit: 'hit', 'cut-hit': 'hit', 'sub-drop': 'drop', sting: 'drop',
+  tick: 'tick', counter: 'tick', key: 'key', 'key-desktop': 'key', 'key-phone': 'key', open: 'pop', close: 'pop', 'pop-in': 'popin',
+  swipe: 'whoosh', whoosh: 'whoosh', slide: 'slide', riser: 'riser', hit: 'hit', 'cut-hit': 'hit', 'sub-drop': 'drop', sting: 'drop',
 };
 
 export const roleOf = (cue) => ROLES[CUE_ROLE[String(cue).replace(/^sound\//, '')] ?? 'tone'];

@@ -1,7 +1,7 @@
 // ui/handoff: a button is pressed, a chip buds off it and flies to a list, landing as a new row's
 // pill, and the total rolls to its new value. The row is laid out from the first frame at opacity 0,
 // so nothing else ever moves; the flying chip is the pill's twin and is swapped for it unseen.
-import { arrive, bar, drawCursor, cursorAt, elapsed, pointIn, part, panel, pressAt, scaleOf, timeline } from '../../../runtime/kit/ui.js';
+import { arrive, bar, drawCursor, cursorAt, elapsed, enters, heard, pointIn, part, panel, pressAt, scaleOf, timeline } from '../../../runtime/kit/ui.js';
 import { count } from '../../../runtime/kit/count.js';
 import { glass } from '../../../runtime/kit/surface.js';
 
@@ -28,6 +28,7 @@ export default {
   group: 'ui',
   dur: DUR,
   steps: ['press', 'bud', 'fly', 'total'].map(TL.start),
+  contactsOf: () => heard(enters(), { t: TL.start('press') }, { t: TL.start('fly') + 0.15, cue: 'slide' }, { t: TL.end('fly'), cue: 'pop-in', variant: 'clear' }),   // what is heard: the press, the chip on its way, and the chip landing
   params: {
     action: { type: 'string', default: 'Add to order', meaning: 'the button that is pressed' },
     item: { type: 'string', default: 'Desk lamp', meaning: 'the chip that flies and the label of the new row' },
@@ -56,8 +57,10 @@ export default {
       const r = part(list, 'mm-ui-handoff__row');
       return { r, lead: part(r, 'mm-ui-handoff__lead'), tail: bar(r, w) };
     };
-    for (const w of [4, 6]) bar(rowOf(w).lead, 4.5, 'mm-ui-handoff__ghost');
+    // the new row comes first, right under the button: its slot (a dashed line) is drawn from the first frame
     const fresh = rowOf(5);
+    fresh.r.classList.add('mm-ui-handoff__row--fresh');
+    for (const w of [4, 6]) bar(rowOf(w).lead, 4.5, 'mm-ui-handoff__ghost');
     const pill = part(fresh.lead, 'mm-ui__chip', String(prm.item));
     const totalRow = part(list, 'mm-ui-handoff__total');
     part(totalRow, 'mm-ui__muted', 'Total');
@@ -70,14 +73,15 @@ export default {
     chip.style.left = `${corner.x}px`;
     chip.style.top = `${corner.y}px`;
     const wide = root.dataset.layout === 'row';
-    const edge = pointIn(button, root, wide ? 1 : 0.5, wide ? 0.5 : 1);
-    const from = { x: edge.x + (wide ? chip.offsetWidth / 2 : 0), y: edge.y + (wide ? 0 : chip.offsetHeight / 2) };
+    // the chip buds up out of the button's top, so it never rests on the button's edge
+    const top = pointIn(button, root, 0.5, 0);
+    const from = { x: top.x, y: top.y - chip.offsetHeight * 0.9 };
     const dx = from.x - end.x, dy = from.y - end.y, dist = Math.hypot(dx, dy) || 1;
 
     const bud = ctx.ease('enter', TL.at('bud', t));
     const q = TL.at('fly', t);
     const e = clamp01(ctx.ease('move', q));
-    const bow = Math.sin(Math.PI * e) * dist * 0.1;
+    const bow = Math.sin(Math.PI * e) * dist * 0.32;   // a clear arc, up and over, not a straight slide
     const landed = q >= 1;
     const flying = TL.at('bud', t) > 0 && !landed;
     const px = dx * (1 - e) - (dy / dist) * bow, py = dy * (1 - e) + (dx / dist) * bow;
@@ -85,7 +89,8 @@ export default {
     chip.style.opacity = flying ? String(r3(q > 0 ? 1 : bud)) : '0';
     chip.style.transform = `translate(${r1(px)}px, ${r1(py)}px) scale(${r3(s)})`;
     pill.style.opacity = landed ? '1' : '0';
-    fresh.r.style.opacity = String(r3(ctx.ease('enter', TL.at('row', t))));
+    // the row opens for the chip: its slot is there while the chip is still in the air
+    fresh.tail.style.opacity = String(r3(ctx.ease('enter', Math.max(TL.at('row', t), TL.at('bud', t)))));
 
     count(figure, Number(prm.from), Number(prm.to), ctx.ease('move', TL.at('total', t)), { prefix: String(prm.prefix), suffix: String(prm.suffix) });
 

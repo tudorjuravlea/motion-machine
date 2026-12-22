@@ -91,6 +91,22 @@ brand. It costs like any run, so it is a plan first, then `--yes` on a later run
 same line sends nothing the first time, a failed run or a changed brand plans again, and a retry is never
 automatic. A replay of an unchanged request is a cache hit and costs nothing.
 
+### Looks: a recognisable style, in the brand's colours
+
+`--look <name>` asks for a picture or a clip in one of the kinds in `styles/looks/`: `clay`, `cut-paper`, `collage`,
+`newsprint`, `engraving`, `isometric`, `product-hero`, `object-alone`, `empty-room`. Type only the thing and what it
+does ("a small teapot beside an open laptop"). The look writes the rest, always in the same words: what the world is
+made of, the light, the lens, the movement (clips only), what must never appear. The brand sets the colours, given as
+shares of the picture, and the mood; its own material words (`imagery.style`) step aside, because two materials
+in one prompt fight. A wrong name prints the list.
+
+- Use one look for a whole piece, and the first good picture as `--ref` for the next ones.
+- `product-hero`, `object-alone` and `empty-room` start from the person's own picture (`--image`).
+- **A picture turned into an object**: `object-alone` takes one thing out of the picture, whole, on white;
+  `empty-room` gives the picture back without it. The first can go to a picture-to-3D tool the person has
+  (`3d/object` shows the `.glb` it returns), and the second stands behind it.
+- Each of these is a paid call: the plan first, `--yes` only when the person has agreed.
+
 `imagery.tone` grades a picture or clip after it lands: `duotone` maps luma from the palette's ink to its
 canvas, `palette` pulls gently toward that map, `none` leaves it. The record says which was applied.
 

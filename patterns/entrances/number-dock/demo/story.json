@@ -1,0 +1,25 @@
+{
+  "id": "demo-entrances-number-dock",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: entrances/number-dock",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/step",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "number", "fx": "entrances/number-dock", "text": "1" },
+        { "at": 0.9, "slot": "headline", "fx": "entrances/rise", "text": "Write one line" },
+        { "at": 1.4, "slot": "note", "fx": "entrances/fade", "text": "Example text" }
+      ],
+      "say": "A number fills the frame, then shrinks to its corner and the step arrives beside it."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

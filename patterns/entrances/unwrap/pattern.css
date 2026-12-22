@@ -1,0 +1,21 @@
+/* unwrap: four triangles of paper over the element, turned back about their outer edges in perspective. The paper is one colour
+   of the palette (the element it opens must be positioned: relative or absolute); a flap goes darker as it turns over (--mm-unwrap-shade, written by pattern.js); one soft shadow, down and to the right. */
+.mm-unwrap {
+  position: absolute;
+  inset: 0;
+  perspective: calc(var(--mm-frame-w) * 1.6);
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(var(--mm-space-1) var(--mm-space-2) var(--mm-space-3) color-mix(in srgb, var(--mm-color-ink) 24%, transparent));
+}
+.mm-unwrap__flap {
+  position: absolute;
+  inset: 0;
+  display: block;
+  --mm-unwrap-paper: var(--mm-color-surface);
+  background: var(--mm-unwrap-paper);
+  border: 0;
+}
+.mm-unwrap__flap::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--mm-color-ink) calc(var(--mm-unwrap-shade, 0) * 16%), transparent); }
+.mm-unwrap[data-paper="line"] .mm-unwrap__flap { --mm-unwrap-paper: var(--mm-color-line); }
+.mm-unwrap[data-paper="accent"] .mm-unwrap__flap { --mm-unwrap-paper: var(--mm-color-accent); }

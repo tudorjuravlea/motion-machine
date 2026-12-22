@@ -1,0 +1,12 @@
+/* text/typed-line: the keys not yet typed keep their room, hidden, so the line never reflows; the cursor is a block as tall as the line. */
+[data-fx="text/typed-line"][data-fx], .mm-typed__t, .mm-typed__rest { font-family: var(--mm-font-mono); font-weight: var(--mm-weight-mono); letter-spacing: var(--mm-tracking-mono); font-kerning: none; }
+.mm-typed__rest { visibility: hidden; }
+.mm-typed__cursor {
+  display: inline-block;
+  width: 0.58em;
+  height: 1.05em;
+  margin-left: 0.04em;
+  margin-right: -0.62em;
+  vertical-align: text-bottom;
+  background: currentColor;
+}

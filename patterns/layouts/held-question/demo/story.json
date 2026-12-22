@@ -1,0 +1,26 @@
+{
+  "id": "demo-layouts-held-question",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: layouts/held-question",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/held-question",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "title", "fx": "entrances/fade", "text": "Why does ice float?", "params": { "instant": true } },
+        { "at": 0, "slot": "tag", "fx": "entrances/fade", "text": "Step 1", "params": { "instant": true } },
+        { "at": 0.3, "slot": "drawing", "fx": "data/step-drawing", "params": { "subject": "float" } },
+        { "at": 1.2, "slot": "headline", "fx": "entrances/rise", "text": "Ice sits high in the water" }
+      ],
+      "say": "The question held at the top, a pill, a glass with ice and one line."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

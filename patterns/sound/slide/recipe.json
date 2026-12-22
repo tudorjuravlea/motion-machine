@@ -1,0 +1,28 @@
+{
+  "name": "slide",
+  "meaning": "a card, a row, a chip or a sheet slides to a new place on the screen and settles",
+  "durationS": 0.27,
+  "variant": "card",
+  "knobs": ["variant"],
+  "variants": {
+    "window": {
+      "masterGain": 0.1454,
+      "durationS": 0.37,
+      "layers": {
+        "0": {"filter": {"type": "bandpass", "f": 780, "q": 0.8}, "envelope": [[0, -44], [0.03, -15], [0.1, 0], [0.19, -6], [0.28, -24], [0.35, -60]]},
+        "1": {"filter": {"type": "bandpass", "f": 330, "q": 0.7}, "envelope": [[0, -50], [0.035, -13], [0.11, 0], [0.21, -9], [0.34, -60]], "peak": 0.8},
+        "2": {"f": 160, "glideTo": 125, "t60": 0.09, "peak": 0.3, "offsetS": 0.24},
+        "3": {"filter": {"type": "bandpass", "f": 1700, "q": 0.8}, "envelope": [[0, -50], [0.04, -10], [0.1, 0], [0.22, -30], [0.31, -60]]}
+      }
+    }
+  },
+  "layers": [
+    {"kind": "noise", "filter": {"type": "bandpass", "f": 1200, "q": 0.9}, "envelope": [[0, -44], [0.02, -15], [0.07, 0], [0.13, -5], [0.2, -22], [0.25, -60]], "peak": 1},
+    {"kind": "noise", "filter": {"type": "bandpass", "f": 480, "q": 0.7}, "envelope": [[0, -50], [0.025, -13], [0.08, 0], [0.15, -9], [0.24, -60]], "peak": 0.6, "from": 1},
+    {"kind": "tone", "f": 210, "glideTo": 165, "glideS": 0.03, "attackS": 0.002, "t60": 0.07, "peak": 0.22, "offsetS": 0.17, "from": 1},
+    {"kind": "noise", "filter": {"type": "bandpass", "f": 2300, "q": 0.8}, "envelope": [[0, -50], [0.03, -10], [0.07, 0], [0.16, -30], [0.22, -60]], "peak": 0.2, "from": 2}
+  ],
+  "room": {"send": -26, "predelayS": 0.006, "sizeS": 0.18, "lowpassHz": 3500},
+  "vary": {"force": 0.12, "octaves": 0.4, "length": 0.25, "apex": 0.35},
+  "masterGain": 0.1363
+}

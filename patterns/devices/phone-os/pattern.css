@@ -1,0 +1,273 @@
+/* devices/phone-os: devices/phone's own body and finish (its stylesheet, imported, not copied), and the
+   phone's own screens drawn inside its glass from simple shapes in palette roles: a wallpaper, rounded
+   icons, a dock, a list with chevrons and toggles, a banner, a tap ring. Sizes are shares of the screen
+   (container units) and of the format's body size, so every shape keeps its proportions. */
+@import url("../phone/pattern.css");
+
+.pos {
+  --pos-cols: 4;
+  --pos-rows: 5;
+  --pos-corner: 0.26;
+  --pos-pad: 5cqw;
+  --pos-cell: calc((100cqw - 2 * var(--pos-pad)) / var(--pos-cols));
+  --pos-icon: calc(var(--pos-cell) * 0.68);
+  --pos-hair: calc(var(--mm-frame-h) * 0.0009);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  container-type: size;
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  font-size: var(--mm-size-body);
+  line-height: 1.15;
+  color: var(--mm-color-surfaceInk);
+  background: var(--mm-color-ink);
+}
+.pos[data-view="settings"] { background: var(--mm-color-surface); }
+/* the status bar reads over the wallpaper; the glass under it is the wallpaper's role */
+.phone__screen:is([data-os-view="home"], [data-os-view="lock"]) { background: var(--mm-color-ink); }
+.phone__screen:is([data-os-view="home"], [data-os-view="lock"]) > .phone__status { color: var(--mm-color-canvas); }
+.pos > * { position: absolute; }
+
+/* the wallpaper: the ink role, with two soft blobs of the accent and the muted role laid over it */
+.pos__wall { inset: 0; background: var(--mm-color-ink); }
+.pos[data-wallpaper="blobs"] .pos__wall {
+  background:
+    radial-gradient(ellipse 75cqw 38cqh at 10% 8%, color-mix(in srgb, var(--mm-color-accent) 55%, transparent), transparent 70%),
+    radial-gradient(ellipse 90cqw 45cqh at 100% 78%, color-mix(in srgb, var(--mm-color-muted) 70%, transparent), transparent 72%),
+    var(--mm-color-ink);
+}
+
+/* the home grid's cells and the dock: geometry only, the icons are placed on them */
+.pos__grid {
+  top: 12.5cqh;
+  left: var(--pos-pad);
+  right: var(--pos-pad);
+  height: 63cqh;
+  display: grid;
+  grid-template-columns: repeat(var(--pos-cols), 1fr);
+  grid-template-rows: repeat(var(--pos-rows), 1fr);
+}
+.pos__dock {
+  left: 4cqw;
+  right: 4cqw;
+  bottom: 3.2cqh;
+  height: calc(var(--pos-icon) * 1.42);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: calc(var(--pos-icon) * (var(--pos-corner) + 0.12));
+  background: color-mix(in srgb, var(--mm-color-surface) 24%, transparent);
+}
+.pos__cell--dock { width: var(--pos-cell); height: 100%; }
+.pos__bar {
+  left: 50%;
+  bottom: 1.1cqh;
+  width: 34cqw;
+  height: 0.55cqh;
+  translate: -50% 0;
+  border-radius: 1cqh;
+  background: color-mix(in srgb, var(--mm-color-canvas) 80%, transparent);
+}
+.pos[data-view="settings"] .pos__bar { background: var(--mm-color-surfaceInk); }
+
+/* an icon: a rounded tile in one role with a glyph in another; the brand's is the accent with its mark */
+.pos__icon {
+  left: 0;
+  top: 0;
+  width: var(--pos-icon);
+  height: var(--pos-icon);
+  border-radius: calc(var(--pos-icon) * var(--pos-corner));
+  display: grid;
+  place-items: center;
+  color: var(--mm-color-ink);
+  box-shadow: 0 calc(var(--pos-icon) * 0.03) calc(var(--pos-icon) * 0.08) color-mix(in srgb, var(--mm-color-ink) 22%, transparent);
+}
+.pos__icon > * { grid-area: 1 / 1; }
+.pos__icon--surface { background: var(--mm-color-surface); color: var(--mm-color-muted); }
+.pos__icon--muted { background: var(--mm-color-muted); color: var(--mm-color-surface); }
+.pos__icon--line { background: var(--mm-color-line); color: var(--mm-color-ink); }
+.pos__icon--canvas { background: var(--mm-color-canvas); color: var(--mm-color-ink); }
+.pos__icon--brand { z-index: 2; background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.pos__icon--lifted { box-shadow: 0 calc(var(--pos-icon) * 0.12) calc(var(--pos-icon) * 0.24) color-mix(in srgb, var(--mm-color-ink) 45%, transparent); }
+.pos__icon--small { position: relative; flex: none; --pos-icon: 1.55em; }
+
+/* the glyphs: six simple shapes, none of them any app's */
+.pos__g { width: 46%; height: 46%; background: currentColor; }
+.pos__g--0 { border-radius: 50%; }
+.pos__g--1 { border-radius: 22%; width: 40%; height: 40%; rotate: 45deg; }
+.pos__g--2 { height: 12%; width: 52%; border-radius: 1em; box-shadow: 0 calc(var(--pos-icon) * 0.12) 0 currentColor, 0 calc(var(--pos-icon) * -0.12) 0 currentColor; }
+.pos__g--3 { background: none; border: calc(var(--pos-icon) * 0.08) solid currentColor; border-radius: 50%; box-sizing: border-box; }
+.pos__g--4 { border-radius: 50% 50% 0 0; height: 26%; translate: 0 -20%; }
+.pos__g--5 { background: radial-gradient(circle closest-side, currentColor 92%, transparent) 0 0 / 50% 50%; }
+.pos__mark { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); font-size: max(var(--mm-size-micro), calc(var(--pos-icon) * 0.42)); line-height: 1; letter-spacing: var(--mm-tracking-display); }
+.pos__mark-ring { width: 56%; height: 56%; box-sizing: border-box; border: calc(var(--pos-icon) * 0.1) solid currentColor; border-radius: 50%; }
+.pos__mark-dot { width: 18%; height: 18%; border-radius: 50%; background: currentColor; translate: 70% -70%; }
+.pos__ri .pos__mark-ring, .pos__ri .pos__mark-dot { --pos-icon: 1.15em; }
+
+/* labels: a quiet bar under each abstract app, the brand's own name under its own */
+.pos__label {
+  left: 0;
+  top: 0;
+  font-size: var(--mm-size-micro);
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--mm-color-canvas);
+}
+.pos__label--bar { margin-top: calc(var(--pos-icon) * 0.06); width: calc(var(--pos-icon) * 0.62); height: calc(var(--pos-icon) * 0.07); border-radius: 1em; background: color-mix(in srgb, var(--mm-color-canvas) 42%, transparent); }
+
+/* the badge: a count on the brand's icon, its corner */
+.pos__badge {
+  position: absolute;
+  right: -0.26em;
+  top: -0.26em;
+  min-width: 1.15em;
+  height: 1.15em;
+  padding: 0 0.25em;
+  box-sizing: border-box;
+  border-radius: 1em;
+  display: grid;
+  place-items: center;
+  font-size: var(--mm-size-micro);
+  font-weight: var(--mm-weight-display);
+  line-height: 1;
+  background: var(--mm-color-surface);
+  color: var(--mm-color-surfaceInk);
+  box-shadow: 0 0 0 calc(var(--pos-icon) * 0.035) var(--mm-color-accent);
+}
+
+/* the lock screen */
+.pos__lock { inset: 0; }
+.pos__lock > * { position: absolute; }
+.pos__time {
+  left: 0;
+  right: 0;
+  top: 13cqh;
+  text-align: center;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: min(calc(var(--mm-size-body) * 3.4), 23cqw);
+  line-height: 1;
+  color: var(--mm-color-canvas);
+}
+.pos__key {
+  bottom: 7cqh;
+  width: 13cqw;
+  height: 13cqw;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mm-color-surface) 26%, transparent);
+}
+.pos__key::after { content: ''; position: absolute; inset: 34%; border-radius: 30%; background: color-mix(in srgb, var(--mm-color-canvas) 85%, transparent); }
+.pos__key--start { left: 11cqw; }
+.pos__key--end { right: 11cqw; }
+.pos__key--end::after { border-radius: 50%; }
+.pos__off { inset: 0; background: var(--mm-device-glass); }
+
+/* the banner: the brand's icon, its name, one line */
+.pos__banner {
+  left: 3.5cqw;
+  right: 3.5cqw;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 0.6em;
+  border-radius: 0.7em;
+  background: var(--mm-color-surface);
+  color: var(--mm-color-surfaceInk);
+  box-shadow: 0 0.2em 0.6em color-mix(in srgb, var(--mm-color-ink) 28%, transparent);
+  z-index: 4;
+}
+.pos__banner--top { top: 6.6cqh; }
+.pos__banner--lock { top: 38cqh; }
+.pos__banner-words { min-width: 0; display: flex; flex-direction: column; gap: 0.1em; }
+.pos__banner-title { font-weight: var(--mm-weight-display); }
+.pos__banner-note { color: var(--mm-color-surfaceInk); overflow-wrap: anywhere; }
+
+/* settings: a list on the surface, rows with a hairline, a chevron or a toggle */
+.pos__pane {
+  inset: 0;
+  padding-top: 12cqh;
+  box-sizing: border-box;
+  background: var(--mm-color-surface);
+}
+.pos__pane--next { box-shadow: calc(var(--pos-icon) * -0.1) 0 calc(var(--pos-icon) * 0.3) color-mix(in srgb, var(--mm-color-ink) 22%, transparent); }
+.pos__shade { position: absolute; inset: 0; background: color-mix(in srgb, var(--mm-color-ink) 14%, transparent); }
+.pos__back { display: flex; align-items: center; gap: 0.15em; margin: 0 var(--pos-pad) 0.15em; color: var(--mm-color-accent); font-size: var(--mm-size-micro); }
+.pos__back-chevron { width: 0.75em; height: 0.75em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pos__title {
+  margin: 0 var(--pos-pad) 0.4em;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-body) * 1.45);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pos__rows { border-top: var(--pos-hair) solid var(--mm-color-line); }
+.pos__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: max(2.2em, 8.6cqh);
+  padding: 0 4cqw;
+  border-bottom: var(--pos-hair) solid var(--mm-color-line);
+}
+.pos__press { position: absolute; inset: 0; background: color-mix(in srgb, var(--mm-color-ink) 9%, transparent); }
+.pos__ri {
+  --pos-icon: 1.15em;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: calc(1.15em * var(--pos-corner));
+  display: grid;
+  place-items: center;
+}
+.pos__ri > * { grid-area: 1 / 1; }
+.pos__ri--accent { background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.pos__ri--ink { background: var(--mm-color-ink); color: var(--mm-color-canvas); }
+.pos__ri--muted { background: var(--mm-color-muted); color: var(--mm-color-surface); }
+.pos__ri--brand { background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.pos__row-label { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pos__chevron { flex: none; width: 0.6em; height: 0.6em; fill: none; stroke: var(--mm-color-muted); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pos__toggle {
+  position: relative;
+  flex: none;
+  width: 1.75em;
+  height: 1.05em;
+  border-radius: 1em;
+  background: var(--mm-color-line);
+}
+.pos__toggle-on { position: absolute; inset: 0; border-radius: inherit; background: var(--mm-color-accent); }
+.pos__knob {
+  position: absolute;
+  left: 0.1em;
+  top: 0.1em;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 50%;
+  background: var(--mm-color-surface);
+  box-shadow: 0 0.04em 0.12em color-mix(in srgb, var(--mm-color-ink) 35%, transparent);
+}
+
+/* the finger: a ring in the accent with a translucent fill, and its ripple */
+.pos__ring, .pos__ripple {
+  left: 0;
+  top: 0;
+  width: 15cqw;
+  height: 15cqw;
+  box-sizing: border-box;
+  border-radius: 50%;
+  z-index: 5;
+}
+.pos__ring {
+  border: calc(var(--pos-icon) * 0.05) solid var(--mm-color-accent);
+  background: color-mix(in srgb, var(--mm-color-accent) 30%, transparent);
+  box-shadow: 0 0 0 calc(var(--pos-icon) * 0.03) color-mix(in srgb, var(--mm-color-surface) 70%, transparent);
+}
+.pos__ripple { border: calc(var(--pos-icon) * 0.03) solid var(--mm-color-accent); }

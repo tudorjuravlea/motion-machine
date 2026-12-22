@@ -18,10 +18,13 @@
     "masterGain": { "type": "number", "exclusiveMinimum": 0, "maximum": 8, "description": "a linear gain on the whole cue, set by measuring so its loudest 100 ms lands on the matched level (-30 LUFS) rendered as written; 1 by default" },
     "vary": {
       "type": "object", "additionalProperties": false,
-      "description": "a cue that sounds many times (an input cue) varies a little each time, pitch and force together (one seeded draw for both); an outcome cue leaves it out and is identical every time",
+      "description": "a cue that sounds many times (an input cue) varies a little each time, pitch and force together (one seeded draw for both); a swoosh (`octaves`, `length`, `apex`) is a new take every time; an outcome cue leaves it out and is identical every time",
       "properties": {
         "pitch": { "type": "number", "minimum": 0, "maximum": 0.1, "description": "the largest shift of every frequency, as a fraction (0.02 is 2 %)" },
-        "force": { "type": "number", "minimum": 0, "maximum": 0.5, "description": "the largest change of the cue's level, as a fraction" }
+        "force": { "type": "number", "minimum": 0, "maximum": 0.5, "description": "the largest change of the cue's level, as a fraction" },
+        "octaves": { "type": "number", "minimum": 0, "maximum": 1, "description": "a swoosh: how far a take's pitch moves up or down, in octaves" },
+        "length": { "type": "number", "minimum": 0, "maximum": 0.5, "description": "a swoosh: how much longer or shorter a take is, as a fraction" },
+        "apex": { "type": "number", "minimum": 0, "maximum": 0.5, "description": "a swoosh: how much earlier or later a take is at its loudest, as a fraction" }
       }
     },
     "emphasis": {

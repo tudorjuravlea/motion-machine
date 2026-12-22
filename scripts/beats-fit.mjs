@@ -23,14 +23,14 @@ const SR = 48000;
 const fail = (message, exitCode = 2) => Object.assign(new Error(message), { exitCode });
 
 /** A float WAV (stereo 32-bit): no rounding of the fitted music. */
-function floatWav(chans, sr) {
+export function floatWav(chans, sr) {
   const n = chans[0].length, ch = chans.length, buf = Buffer.alloc(44 + n * ch * 4);
   buf.write('RIFF', 0); buf.writeUInt32LE(36 + n * ch * 4, 4); buf.write('WAVEfmt ', 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(3, 20); buf.writeUInt16LE(ch, 22);
   buf.writeUInt32LE(sr, 24); buf.writeUInt32LE(sr * ch * 4, 28); buf.writeUInt16LE(ch * 4, 32); buf.writeUInt16LE(32, 34); buf.write('data', 36); buf.writeUInt32LE(n * ch * 4, 40);
   for (let i = 0; i < n; i++) for (let c = 0; c < ch; c++) buf.writeFloatLE(chans[c][i], 44 + (i * ch + c) * 4);
   return buf;
 }
-const atomic = (file, data) => { writeFileSync(`${file}.partial`, data); renameSync(`${file}.partial`, file); };
+export const atomic = (file, data) => { writeFileSync(`${file}.partial`, data); renameSync(`${file}.partial`, file); };
 const json = (file, v) => atomic(file, `${JSON.stringify(v, null, 2)}\n`);
 
 /** The source's licence record, wherever the asset audit or the sample reader would find it: `<stem>.licence.json`, else a sample record `<stem>.json`. */

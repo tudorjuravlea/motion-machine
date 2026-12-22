@@ -79,6 +79,10 @@ svg { width: 16px; height: 16px; fill: currentColor; display: block; }
 .toggle { color: var(--ink-3); }
 .toggle[aria-pressed="true"] { color: var(--accent); border-color: oklch(0.76 0.12 248 / 0.45); background: var(--accent-soft); }
 
+.sound[aria-pressed="true"] { color: var(--ink); }
+.sound .s-on, .sound[aria-pressed="true"] .s-off { display: none; }
+.sound[aria-pressed="true"] .s-on { display: block; }
+.sound[data-stale="true"] { opacity: 0.7; }
 .play { width: 32px; height: 32px; border-radius: 50%; color: var(--ink); background: var(--raise-2); }
 .play .i-pause, .play[aria-pressed="true"] .i-play { display: none; }
 .play[aria-pressed="true"] .i-pause { display: block; }

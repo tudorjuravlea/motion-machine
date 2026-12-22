@@ -33,14 +33,18 @@ The heuristics the skill applies and the reviewer checks, with the reasoning beh
 
 ## H-BEAT: with music, the picture moves on the beat
 
+- A beat in the background only makes sense when the picture moves on it: in every scene something enters or leaves the screen on the beat, and something else moves on it. When a film cannot do that (a demo with its own timing, a person talking), take music without a beat: gentle notes that keep moving, never a held drone, which sounds eerie, or none (W-BEAT)
 - A film with a music track is timed to that track: every scene lands at least two moves on the beat, with their sounds (W-CUE counts them per scene)
 - On the beat means the impact is on the beat: a sprung arrival lands about 0.13 s after it starts, so start it a sixteenth early and place its sound on the impact; scenes start on beats, and the clicks inside a recorded screen are timed to the grid too
 - A detected grid is a guess until checked: when `mm beats` marks a grid not usable, measure where the track's own hits fall (fold its strongest onsets over one beat) and write the grid from that phase; a stock track can sit a sixteenth off the grid a detector names, and then every move falls between its hits
-- Choose music with a pulse the motion can follow (a stomp, claps); a pad that only swells gives the picture nothing to land on
+- Choose before the timing: either music with a pulse the motion will follow (a stomp, claps), or a pad with no beat for a film that keeps its own time
 - Measure the sync on the mix, not by eye: each sound's onset, or a swoosh's apex, against the beats
 
 ## H-SOUND: a sound belongs to an element, and it is heard
 
+- In an interface every click is heard, and typing is heard key by key, softer than a click
+- Typing sounds like the device typed on: `key-desktop` for a computer's keyboard, `key-phone` for the one on a phone's screen, never one for the other
+- A checkmark drawn, a card that moves and a swipe always have a sound of their own (`check`, `slide`), beside the click that set them off
 - One discrete sound per element, on its own motion: a short swoosh for what travels, a pop or a click for what lands; vary the takes so neighbours never sound alike; never one swoosh on everything, never notes that climb from item to item
 - Effects sit over the music softly but audibly: never masked by it (W-AUDIBLE); when the beat's loudest hit covers a small sound, give that moment a travel sound or move it off the hit
 - A director's own licensed sample library is used before synthesis when it is offered; each sample carries its licence record
@@ -51,6 +55,13 @@ The heuristics the skill applies and the reviewer checks, with the reasoning beh
 - Centre content under the header row and slightly above the middle; never pool it low like a poster
 - Every frame must pass as a legal still, because the viewer pauses and the stills are what the reviewer sees
 - Brand guidelines specify still pages; time, scale and camera movement are left open, which leaves a film to decide those for itself
+
+## H-UPRIGHT: an upright film alternates, it does not share
+
+- In a story, a reel or any upright film the speaker is never made smaller to make room for a graphic, as a landscape film may do. Alternate: the speaker, then an animation that takes the whole screen while only the voice goes on
+- Use the height: generous space between the header, the title and the content; a title is never squeezed into tilted labels in a corner
+- Write a thing once on the screen: a title, a label and a caption never say the same words at the same time. A graphic shows what the voice says; where it has to write it, the caption waits
+- A caption over a person has no plate behind it; with a plate, it stands under the video
 
 ## H-FACTS: every number cites a story fact with a source
 

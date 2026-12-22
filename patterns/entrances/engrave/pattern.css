@@ -1,0 +1,4 @@
+/* entrances/engrave: the drawing fills its slot; the paper of each part is the plate's own paper, the ink the ink role. */
+.mm-engrave { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mm-engrave__paper { fill: var(--mm-eng-paper, var(--mm-color-surface)); fill-rule: evenodd; stroke: none; }
+.mm-engrave__ink { fill: var(--mm-color-ink); stroke: none; }

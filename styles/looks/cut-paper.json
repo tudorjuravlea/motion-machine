@@ -1,0 +1,12 @@
+{
+  "name": "cut-paper",
+  "line": "Layers of cut paper with real thickness and shadows.",
+  "brandable": "half",
+  "open": "Papercraft scene built from layers of cut paper.",
+  "material": "Visible paper grain and fibre, cut edges that show the thickness of the sheet, slight unevenness where a hand has cut.",
+  "light": "One hard light from the upper left, so every layer throws a clean shadow on the one behind.",
+  "lens": "Camera square to the paper and inside the scene, no perspective tricks.",
+  "motion": "Pieces slide and turn flat in their own plane, in small steps; the camera stays still.",
+  "close": "Everything is paper, people and products too.",
+  "avoid": "a visible table or box around the scene, clay, plastic, smooth gradients, glow"
+}

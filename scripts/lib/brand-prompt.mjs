@@ -63,7 +63,13 @@ export function paletteSentence(color = {}) {
   return parts.length ? `Palette: ${parts.join(', ')}.` : '';
 }
 
-const stop = (s) => (/[.!?"”]$/.test(s) ? s : `${s}.`);
+/** The palette as shares of the picture, for a look: the ground first, then ink, then the accent on one thing. */
+export function paletteSplit(color = {}) {
+  const parts = [phrase(color.canvas, 'for the ground, about seven tenths of the picture'), phrase(color.ink, 'for the darkest parts'), phrase(color.accent, 'on the one thing that matters, about a tenth')].filter(Boolean);
+  return parts.length ? `Colours: ${parts.join('; ')}; no other strong colour` : '';
+}
+
+const stop = (s) => (/[.!?:"”]$/.test(s) ? s : `${s}.`);
 const join = (typed, extra) => { const add = extra.filter(Boolean); return add.length ? [stop(typed.trim()), ...add.map(stop)].join(' ') : typed; };
 
 const STEERED = new Set(['image', 'video', 'replace', 'music', 'sfx', 'voice']);
@@ -74,15 +80,27 @@ const STEERED = new Set(['image', 'video', 'replace', 'music', 'sfx', 'voice']);
  * hold; `refs` the brand's reference pictures resolved against `styleDir`; `voice` the narration voice
  * ({ provider, id, model?, language?, stability?, similarity?, style?, speed? }); `parts` the pieces a
  * provider may place itself (the style words, the tempo); `notes` what the person should be told.
+ * With a `look` (styles/looks/) a picture or clip is written from the look's parts round what was typed: its words are
+ * fixed, the brand sets the palette and the mood, and the brand's own material words (`imagery.style`) step aside.
  */
-export function steer(kind, prompt, style, { brand = true, voice: voiceId, styleDir } = {}) {
+export function steer(kind, prompt, style, { brand = true, voice: voiceId, styleDir, look = null } = {}) {
   style ??= {};
+  if (look && kind !== 'image' && kind !== 'video') throw new SteerError(`a look is for a picture or a clip, not for ${kind}`);
   const out = { prompt, negative: '', refs: [], voice: null, parts: {}, notes: [] };
   if (kind === 'voice') {
     const base = brand ? style.voice : null;
     if (!base && !voiceId) throw new SteerError('mm gen voice needs a voice: pass --voice <id>, or set a brand voice (a `voice` block with provider and id in the brand half)');
     out.voice = { provider: 'elevenlabs', ...(base ?? {}), ...(voiceId ? { id: voiceId } : {}) };
     if (!brand) out.notes.push('brand off: the voice is the one named by --voice, with the provider\'s default delivery');
+    return out;
+  }
+  if (look) {
+    const im = brand ? style.imagery : null, palette = look.palette === false || !brand ? '' : paletteSplit(style.color);
+    out.parts = { look: look.name, style: look.open, mood: im?.mood && look.palette !== false ? `Mood: ${im.mood}` : '', palette };
+    out.prompt = [look.open, prompt, palette, out.parts.mood, look.material, look.light, look.lens, kind === 'video' ? look.motion : '', look.close].filter(Boolean).map((s) => stop(s.trim())).join(' ');
+    out.negative = [look.avoid, im?.avoid, ASKS_FOR_TEXT.test(prompt) ? 'no logos, no watermarks' : BAN].filter(Boolean).join(', ');
+    if (im?.style) out.notes.push(`the look ${look.name} sets the material, so the brand's own ("${im.style}") is left out`);
+    if (!brand) out.notes.push('brand off: the look is sent with no palette');
     return out;
   }
   if (!brand) { if (STEERED.has(kind)) out.notes.push('brand off: the prompt is sent untouched'); return out; }

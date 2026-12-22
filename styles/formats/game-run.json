@@ -1,0 +1,276 @@
+{
+  "name": "game-run",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a story told as a side-view video game: a small pixel hero runs through a world of big square pixels, with a game's overlay on top that counts the story's real progress",
+      "each step is a level the hero hops onto, each problem a crate that drops and costs a heart, the goal a flag, the end a level clear with the takeaway and the counters ticking up",
+      "it is known in one frame with the sound off: chunky pixels, hills behind, a ground, the hero, a level label, hearts, a score and a bar that fills"
+    ],
+    "notLike": [
+      "a retro pastiche of any existing game: the hero, blocks, levels and sounds are our own",
+      "a pixel font on the words: the words are the brand's own type",
+      "a list of tips: it is one run, level after level, toward a flag"
+    ]
+  },
+  "brandable": {
+    "level": "half",
+    "fixed": [
+      {
+        "what": "the pixel world stays: big square pixels, hills, a ground, blocks, a hero with two eyes and legs; its colours are the brand's",
+        "pattern": "entrances/pixel-run"
+      },
+      {
+        "what": "the game's overlay stays: a level label, hearts, a score that counts and a bar that fills to scene n of N",
+        "pattern": "layouts/game-run"
+      },
+      {
+        "what": "the hero moves on a stepped clock of twelve frames a second while the camera and the words move smoothly"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      45
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "title",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "level",
+      "count": [
+        1,
+        5
+      ]
+    },
+    {
+      "part": "trouble",
+      "count": [
+        0,
+        1
+      ]
+    },
+    {
+      "part": "goal",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "clear",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "title": {
+      "layout": "layouts/game-run",
+      "beat": "hook",
+      "lengthS": [
+        2.2,
+        5
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "world": {
+          "enter": "entrances/pixel-run",
+          "enterParams": {
+            "moment": "title"
+          },
+          "at": "start",
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/slam",
+          "at": "start",
+          "cue": "sting",
+          "maxChars": 32,
+          "required": true
+        },
+        "start": {
+          "enter": "entrances/fade",
+          "at": "after",
+          "gapS": 0.5,
+          "maxChars": 24
+        }
+      },
+      "say": "The title of the game, and a line to press start."
+    },
+    "level": {
+      "layout": "layouts/game-run",
+      "beat": "stake",
+      "lengthS": [
+        2.6,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "world": {
+          "enter": "entrances/pixel-run",
+          "enterParams": {
+            "moment": "level"
+          },
+          "at": "start",
+          "required": true
+        },
+        "step": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "gapS": 0.9,
+          "cue": "pop-in",
+          "maxChars": 40,
+          "maxLines": 2,
+          "required": true
+        }
+      },
+      "say": "One step, said after the level's name."
+    },
+    "trouble": {
+      "layout": "layouts/game-run",
+      "beat": "turn",
+      "lengthS": [
+        2.6,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "world": {
+          "enter": "entrances/pixel-run",
+          "enterParams": {
+            "moment": "trouble"
+          },
+          "at": "start",
+          "required": true
+        },
+        "problem": {
+          "enter": "entrances/pixel-run",
+          "enterParams": {
+            "moment": "crate"
+          },
+          "at": "word",
+          "gapS": 0.5,
+          "cue": "hit",
+          "maxChars": 36,
+          "maxLines": 2,
+          "required": true
+        }
+      },
+      "say": "The problem that drops in and costs a heart."
+    },
+    "goal": {
+      "layout": "layouts/game-run",
+      "beat": "proof",
+      "lengthS": [
+        2.6,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "world": {
+          "enter": "entrances/pixel-run",
+          "enterParams": {
+            "moment": "goal"
+          },
+          "at": "start",
+          "required": true
+        },
+        "goal": {
+          "enter": "entrances/pixel-run",
+          "enterParams": {
+            "moment": "flag"
+          },
+          "at": "word",
+          "gapS": 1.4,
+          "cue": "success",
+          "maxChars": 32,
+          "maxLines": 2,
+          "required": true
+        }
+      },
+      "say": "The goal, on the flag the hero reaches."
+    },
+    "clear": {
+      "layout": "layouts/game-run",
+      "beat": "action",
+      "lengthS": [
+        3,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "world": {
+          "enter": "entrances/pixel-run",
+          "enterParams": {
+            "moment": "clear"
+          },
+          "at": "start",
+          "cue": "tap",
+          "required": true
+        },
+        "kicker": {
+          "enter": "entrances/pop",
+          "at": "start",
+          "maxChars": 24,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "after",
+          "gapS": 0.3,
+          "maxChars": 48,
+          "required": true
+        }
+      },
+      "say": "Level clear, and the one thing to take away."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "free",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 4
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 2
+  },
+  "ending": {
+    "part": "clear",
+    "loop": false
+  }
+}

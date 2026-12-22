@@ -1,0 +1,142 @@
+/* talking-depth: the speaker in their own room, with words and things between them and the wall. From
+   back to front: the recording, a huge word and the far half of a ring of cards (layer 1), the speaker
+   again, cut out of the recording (layer 2), the near half of the ring (layer 3), then a line at the top,
+   a word on the chest and the caption (layer 4). The ring is tilted round the
+   head: the far half passes behind it at the height of the forehead, the near half in front of the neck,
+   under the chin, never over the face. Where each
+   seat stands is written by moves/ring; with no such move the seats fan out in front of the chest. With no
+   matte there is no cut-out: the word and the cards are then simply in front. */
+.talking-depth {
+  --mm-td-cx: var(--mm-face-cx, 50%);
+  --mm-td-cy: calc(var(--mm-face-y, 30%) + var(--mm-face-h, 24%) * 0.7);
+  --mm-td-rx: calc(var(--mm-frame-w) * 0.335);
+  --mm-td-ry: calc(var(--mm-face-h, 24%) * 0.42);
+  --mm-td-card: calc(var(--mm-frame-w) * 0.27);
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-body);
+  color: var(--mm-color-ink);
+}
+.talking-depth__footage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+.talking-depth__footage--front { z-index: 2; }
+.talking-depth__footage:not([src]) { visibility: hidden; }
+/* a frame wider than the recording shows it whole, its own room out of focus on both sides */
+.talking-depth__fill { display: none; z-index: -1; filter: blur(calc(var(--mm-space-5) * 0.8)); scale: 1.12; }
+:is([data-format="16x9"], [data-format="1x1"], [data-format="4x5"]) .talking-depth__footage:not(.talking-depth__fill) { object-fit: contain; }
+:is([data-format="16x9"], [data-format="1x1"], [data-format="4x5"]) .talking-depth__fill { display: block; }
+/* the huge word: its last line crosses the top of the head, its lower third behind it */
+.talking-depth__behind {
+  --mm-td-lines: attr(data-p-lines type(<number>), 1);
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--mm-safe) * 0.6);
+  right: calc(var(--mm-safe) * 0.6);
+  bottom: calc(var(--mm-frame-h) - var(--mm-face-y, 30%) - var(--mm-face-h, 24%) * 0.1 - 0.34em);
+  margin: 0;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: clamp(var(--mm-size-h1), calc((var(--mm-face-y, 30%) - var(--mm-safe)) / (0.88 * var(--mm-td-lines) - 0.3)), calc(var(--mm-size-display) * 4));
+  line-height: 0.88;
+  text-align: center;
+  color: var(--mm-color-canvas);
+  --mm-fit: word;
+}
+.talking-depth__behind[data-p-tone="accent"] { color: var(--mm-color-accent); }
+.talking-depth__behind[data-p-tone="ink"] { color: var(--mm-color-ink); }
+.talking-depth__behind[data-p-see="through"] { opacity: 0.86; }
+.talking-depth__seat {
+  --mm-ring-near: 1;
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--mm-td-cx) + var(--mm-td-rx) * var(--mm-ring-x, 0));
+  top: calc(var(--mm-td-cy) + var(--mm-td-ry) * var(--mm-ring-y, 1));
+  width: var(--mm-td-card);
+  translate: -50% -50%;
+  scale: calc(0.62 + 0.42 * var(--mm-ring-near));
+  filter: brightness(calc(0.62 + 0.38 * var(--mm-ring-near))) blur(calc(var(--mm-space-1) * 0.35 * (1 - var(--mm-ring-near))));
+}
+.talking-depth__seat:has([data-empty]) { display: none; }
+.talking-depth__item {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--mm-td-card) * 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--mm-space-2) var(--mm-space-3);
+  border-radius: var(--mm-radius-2);
+  background: var(--mm-color-surface);
+  color: var(--mm-color-surfaceInk);
+  font-size: min(calc(var(--mm-size-body) * 1.22), calc(var(--mm-td-card) * 0.18));
+  box-shadow: 0 var(--mm-space-2) var(--mm-space-5) color-mix(in srgb, var(--mm-color-ink) 34%, transparent);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.talking-depth__item img { display: block; max-width: 100%; max-height: calc(var(--mm-td-card) * 0.9); }
+/* what is read in front of the speaker stands in one column from the foot up: the line, the word on the chest, the caption */
+.talking-depth__foot {
+  position: absolute;
+  z-index: 4;
+  inset: var(--mm-safe) var(--mm-safe) calc(var(--mm-safe) * 1.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--mm-space-4);
+  text-align: center;
+}
+.talking-depth__line,
+.talking-depth__caption {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--mm-space-2) var(--mm-space-4);
+  border-radius: var(--mm-radius-2);
+  background: var(--mm-color-canvas);
+  color: var(--mm-color-ink);
+  line-height: 1.25;
+  text-wrap: balance;
+  will-change: opacity;
+}
+/* with no word behind the head the line has the top of the frame */
+.talking-depth__line { margin-bottom: auto; font-size: calc(var(--mm-size-h2) * 0.9); }
+.talking-depth:has(> .talking-depth__behind:not([data-empty])) .talking-depth__line { margin-bottom: 0; }
+.talking-depth__caption { font-size: calc(var(--mm-size-body) * 1.2); }
+.talking-depth__front {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--mm-space-2) var(--mm-space-4);
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.25);
+  line-height: 0.98;
+  text-wrap: balance;
+  color: var(--mm-color-accentInk);
+  background: var(--mm-color-accent);
+}
+.talking-depth__behind[data-empty],
+.talking-depth__front[data-empty],
+.talking-depth__line[data-empty],
+.talking-depth__caption[data-empty] { display: none; }
+[data-platform] .talking-depth__foot { top: max(var(--mm-safe), calc(var(--mm-zone-top) + var(--mm-space-3))); bottom: max(calc(var(--mm-safe) * 1.5), var(--mm-zone-bottom)); }
+[data-format="1x1"] .talking-depth,
+[data-format="4x5"] .talking-depth { --mm-td-card: calc(var(--mm-frame-w) * 0.24); }
+[data-format="16x9"] .talking-depth { --mm-td-cy: calc(var(--mm-face-y, 30%) + var(--mm-face-h, 24%) * 0.6); --mm-td-ry: calc(var(--mm-face-h, 24%) * 0.36); --mm-td-rx: calc(var(--mm-frame-w) * 0.2); --mm-td-card: calc(var(--mm-frame-w) * 0.13); }

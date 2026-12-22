@@ -32,7 +32,8 @@ Brand knob: surface (`style.patterns["ui/handoff"] = { surface: "glass" }`).
 - the style's `enter` and `move` easings
 
 ## Legibility and rest notes
-At p = 1 the new row's pill and the new total are showing, the chip is gone and nothing moves, so the rest works as the poster and under reduced motion. The new row is laid out from the first frame at opacity 0, so nothing else shifts when it opens. The flying chip is the pill's twin at the same size, swapped for it at landing with no visible change; its lift peaks near 1.12 at 30 % of the flight and is gone by 85 %. In 16x9 the source and the list sit side by side, in the other formats they stack.
+At p = 1 the new row's pill and the new total are showing, the chip is gone and nothing moves, so the rest works as the poster and under reduced motion. The new row is laid out from the first frame and opens (its filler bar fades in) as the chip buds, so its slot is there before the chip lands and nothing else shifts. The chip rises out of the button's top edge and flies in a clear arc (a bow of a third of the distance), never resting on the button's edge. The flying chip is the pill's twin at the same size, swapped for it at landing with no visible change; its lift peaks near 1.12 at 30 % of the flight and is gone by 85 %. In 16x9 the source and the list sit side by side, in the other formats they stack.
+- A `cue` on the beat sounds at the press, not when the panel arrives; the chip has a `slide` on its way and a soft `pop-in` as it lands.
 
 ## Provenance
 Stageshow, MIT: the story shape only (a press, a chip carried to a list, the total following), restated as a pure function of time. No code or art taken.

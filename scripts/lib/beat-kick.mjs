@@ -8,6 +8,9 @@
 //   kickCheck(pcm, beats, sr)      { kicks, beats, onKick, share, usable, medianOffsetMs }: kicks are the rises of the 31-125 Hz
 //                                  band; a beat lands on a kick when one sits within 40 ms; a grid is `usable` when at least
 //                                  half its beats do.
+//   pulseOf(kicks, seconds)       { share, beatS, phaseS, beats }: does a track have a beat at all. The steady period of 0.3 to
+//                                  1.25 s its kicks fit best; `share` is the lower of the beats that carry a kick and the kicks
+//                                  that sit on a beat.
 //
 // Restated from Earshot's arrange step (MIT): the flux search folded at the beat period, and the search window.
 import { fft } from './audio-measure.mjs';
@@ -108,4 +111,30 @@ export function kickCheck(pcm, beats, sr) {
     windowMs: KICK_WINDOW_S * 1000, medianOffsetMs: offs.length ? Math.round(offs[offs.length >> 1]) : null,
     usable: kicks.length > 0 && share >= KICK_MIN_SHARE,
   };
+}
+
+/** A track has a beat from this share up (measured on 33 tracks: with a beat 0.44 to 1, pads and voices 0.09 to 0.33). */
+export const PULSE_MIN_SHARE = 0.4;
+
+export function pulseOf(kicks, seconds) {
+  let best = { share: 0, beatS: null, phaseS: 0 };
+  if (kicks.length >= 6) for (let ms = 300; ms <= 1250; ms++) {
+    const T = ms / 1000, n = Math.max(1, Math.floor(seconds / T));
+    for (const ph of new Set(kicks.map((k) => Math.round((k % T) * 100) / 100))) {
+      const hit = new Set();
+      let on = 0;
+      for (const k of kicks) { const m = Math.round((k - ph) / T); if (Math.abs(k - ph - m * T) <= KICK_WINDOW_S) { on++; hit.add(m); } }
+      const share = Math.min(1, hit.size / n, on / kicks.length);
+      if (share > best.share) best = { share, beatS: T, phaseS: ph };
+    }
+  }
+  const has = best.share >= PULSE_MIN_SHARE, beats = [];
+  if (has) {   // the search finds the period to a millisecond; a line through the kicks that sit on it is exact over the whole track
+    const on = kicks.map((k) => [Math.round((k - best.phaseS) / best.beatS), k]).filter(([m, k]) => Math.abs(k - best.phaseS - m * best.beatS) <= KICK_WINDOW_S);
+    const mm = on.reduce((a, [m]) => a + m, 0) / on.length, mk = on.reduce((a, [, k]) => a + k, 0) / on.length;
+    const T = on.reduce((a, [m, k]) => a + (m - mm) * (k - mk), 0) / on.reduce((a, [m]) => a + (m - mm) ** 2, 0);
+    best = { ...best, beatS: T, phaseS: (((mk - mm * T) % T) + T) % T };
+  }
+  if (has) for (let t = best.phaseS; t <= seconds; t += best.beatS) beats.push(t);
+  return { ...best, share: Math.round(best.share * 100) / 100, has, beats };
 }

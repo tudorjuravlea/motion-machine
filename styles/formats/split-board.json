@@ -3,8 +3,8 @@
   "version": 1,
   "essence": {
     "traits": [
-      "a person talks in the lower half while a board above them fills with what they say, word for word",
-      "the board drops in after the hook, is wiped between thoughts, and the captions sit on the seam"
+      "a person talks with their whole head in view while what they say is written above it, word for word",
+      "the picture fades into plain ground from behind the shoulders up, the words float on that ground and are wiped between thoughts"
     ],
     "notLike": [
       "a sales script with a price",
@@ -15,11 +15,11 @@
     "level": "nearly-all",
     "fixed": [
       {
-        "what": "a board in the upper half, the speaker under it and the captions on the seam between them",
+        "what": "the words and what is written stand higher than the top of the head, on a fade that starts behind the shoulders; nothing covers the forehead",
         "pattern": "layouts/talking-board"
       },
       {
-        "what": "lines are written on the board as they are said",
+        "what": "lines are written as they are said",
         "pattern": "entrances/pen"
       }
     ]
@@ -101,12 +101,6 @@
       ],
       "cut": "transitions/hard-cut",
       "slots": {
-        "board": {
-          "enter": "entrances/drop",
-          "at": "start",
-          "cue": "tap",
-          "required": true
-        },
         "headline": {
           "enter": "entrances/pen",
           "at": "word",
@@ -127,7 +121,7 @@
           }
         }
       },
-      "say": "The board drops in over the speaker and the first lines are written."
+      "say": "The speaker slides down, the ground comes up behind them and the first lines are written above their head."
     },
     "write": {
       "layout": "layouts/talking-board",
@@ -158,7 +152,7 @@
           }
         }
       },
-      "say": "A wiped board: a heading and up to four short lines."
+      "say": "Wiped: a heading and up to four short lines."
     },
     "count": {
       "layout": "layouts/talking-board",
@@ -214,7 +208,7 @@
           }
         }
       },
-      "say": "A picture pinned on the board."
+      "say": "A picture above the head."
     },
     "ask": {
       "layout": "layouts/talking-full",
@@ -233,7 +227,7 @@
           "required": true
         }
       },
-      "say": "The board is gone: the speaker asks for one thing."
+      "say": "The ground is gone: the speaker asks for one thing."
     }
   },
   "captions": {

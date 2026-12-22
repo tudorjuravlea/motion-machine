@@ -283,8 +283,44 @@ export function analyse(pcm, { bpm = null, sampleRate = SAMPLE_RATE } = {}) {
   };
 }
 
+/**
+ * How loud the music is in three bands, 30 values a second: bass (under BASS_HZ, the kick), mid (280 Hz to
+ * 4 kHz, voices and chords) and high (over 4 kHz, hats). Each is 00 to 99 against that band's own loud
+ * moments, written as two digits a value so the file stays small. And `sections`: where the music's level
+ * changes and stays changed for 4 s or more, each { t, level } with level 0 to 1.
+ */
+export function bandLevels(pcm, { sampleRate = SAMPLE_RATE, fps = 30 } = {}) {
+  const step = sampleRate / fps, frames = Math.max(0, Math.floor((pcm.length - N) / step) + 1);
+  const low = lowPass(pcm, sampleRate), out = { bass: new Float64Array(frames), mid: new Float64Array(frames), high: new Float64Array(frames) };
+  const re = new Float64Array(N), im = new Float64Array(N), hz = sampleRate / N, all = new Float64Array(frames);
+  for (let f = 0; f < frames; f++) {
+    const a = Math.round(f * step), b = Math.min(pcm.length, Math.round(a + step));
+    let e = 0, s = 0;
+    for (let i = a; i < b; i++) { e += low[i] * low[i]; s += pcm[i] * pcm[i]; }
+    out.bass[f] = Math.sqrt(e / (b - a)); all[f] = Math.sqrt(s / (b - a));
+    for (let i = 0; i < N; i++) { re[i] = pcm[a + i] * HANN[i]; im[i] = 0; }
+    fft(re, im);
+    for (let k = 1; k < N / 2; k++) { const p = re[k] * re[k] + im[k] * im[k], h = k * hz; if (h >= 280 && h < 4000) out.mid[f] += p; else if (h >= 4000 && h < 16000) out.high[f] += p; }
+    out.mid[f] = Math.sqrt(out.mid[f]); out.high[f] = Math.sqrt(out.high[f]);
+  }
+  const text = (v) => { const ref = p98(v); return Array.from(v, (x) => String(Math.min(99, Math.round(norm(x, ref) * 99))).padStart(2, '0')).join(''); };
+  // sections: the level against the loudest 2 s, read every half second; a new section starts where the next 4 s differ from the section so far by a quarter of the range
+  const half = Math.round(fps / 2), raw = (i, n) => { let s = 0, c = 0; for (let k = Math.max(0, i); k < Math.min(frames, i + n); k++) { s += all[k]; c++; } return c ? s / c : 0; };
+  let top = 0;
+  for (let i = 0; i < frames; i += half) top = Math.max(top, raw(i, fps * 2));
+  const mean = (i, n) => norm(raw(i, n), top);
+  const sections = frames ? [{ t: 0, level: 0 }] : [];
+  for (let i = half; i + fps * 4 <= frames; i += half) {
+    const cur = sections.at(-1), from = Math.round(cur.t * fps);
+    if (i - from >= fps * 4 && Math.abs(mean(i, fps * 4) - mean(from, i - from)) >= 0.25 && Math.abs(mean(i, fps) - mean(i - fps, fps)) >= 0.12) sections.push({ t: round3(i / fps), level: 0 });
+  }
+  sections.forEach((s, k) => { const a = Math.round(s.t * fps), b = k + 1 < sections.length ? Math.round(sections[k + 1].t * fps) : frames; s.level = Math.round(mean(a, b - a) * 100) / 100; });
+  return { levels: { fps, bass: text(out.bass), mid: text(out.mid), high: text(out.high) }, sections };
+}
+
 export async function detectBeats(file, opts = {}) {
-  return analyse(await decodePcm(file), opts);
+  const pcm = await decodePcm(file);
+  return { ...analyse(pcm, opts), ...bandLevels(pcm) };
 }
 
 function parseArgs(argv) {

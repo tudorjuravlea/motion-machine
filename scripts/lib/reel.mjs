@@ -131,6 +131,7 @@ export function planScenes({ plan, words = [], duration, clips = [], fps = 30, f
     if ((b - a) / fps < MIN_INSERT - 1e-9) fail(`${label} lasts ${sec((b - a) / fps)}; an insert lasts at least ${MIN_INSERT} s`);
     if ((b - a) / fps > cap + 1e-9) fail(`${label} lasts ${sec((b - a) / fps)}; a scene lasts at most ${cap} s`);
     for (const beat of ins.beats ?? []) if (beat.at >= (b - a) / fps - 1e-9) fail(`${label}: its beat for "${beat.slot}" arrives at ${sec(beat.at)} but the insert lasts ${sec((b - a) / fps)}`);
+    if (ins.show === 'panel') notes.push(`${label} makes the speaker smaller; in an upright film a full or film insert reads better: the graphic takes the whole screen while the voice goes on`);
     if (start < EARLY) notes.push(`${label} starts in the first ${EARLY} s, before the speaker is established; the film opens better on the speaker`);
     return { ins, k, a, b };
   }).sort((p, q) => p.a - q.a || p.k - q.k);

@@ -52,3 +52,4 @@ UI SDK, Apache-2.0 (vercel-labs/ui): the presence protocol (state attributes, a 
 - Numbers and lengths are interpolated, colours mixed in Oklab; a value that cannot be interpolated switches halfway, as CSS does.
 - A change that interrupts a running motion starts from where it is, with its full length (the browser shortens a reversed transition; this does not).
 - No swipe yet: a toast leaves by sliding back the way it came, or fading where it is if it was behind.
+- A `cue` on the beat sounds at each press of the pointer (`open`, `press`, `select`); a toast or a sheet that comes, goes or is dragged has its own `slide`, and so has the line that moves under the tabs.

@@ -1,0 +1,28 @@
+{
+  "id": "demo-layouts-terminal",
+  "kind": "film",
+  "formats": ["16x9", "1x1", "9x16"],
+  "title": "Demo: layouts/terminal",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/terminal",
+      "duration": 9,
+      "scheme": "light",
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "title", "fx": "entrances/fade", "text": "build", "params": { "instant": true } },
+        { "at": 0.4, "slot": "line-1", "fx": "text/typed-line", "text": "mm build", "params": { "kind": "command", "dur": 1.2 } },
+        { "at": 1.9, "slot": "line-2", "fx": "entrances/fade", "text": "14 files compiled", "params": { "kind": "ok", "mark": "tick" } },
+        { "at": 3.1, "slot": "line-3", "fx": "text/typed-line", "text": "mm export --all", "params": { "kind": "command", "dur": 1.6 } },
+        { "at": 5, "slot": "line-4", "fx": "entrances/fade", "text": "3 films written", "params": { "kind": "ok", "mark": "tick" } }
+      ],
+      "say": "Two commands, each answered by a line that ends in a tick."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "example.com/motion-machine" }
+}

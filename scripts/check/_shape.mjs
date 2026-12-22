@@ -129,8 +129,8 @@ export function shapeVerdict({ cues: all, levels, duration, deck = false, firstE
   // 3. no machine-gun
   for (const r of runsOf(cues)) {
     if (r.voices > GUN_VOICES) continue;
-    if (r.name === 'key' && r.cv >= TYPING_CV) continue;
-    push('machine-gun', `${r.n} ${r.name} cues in a row at gaps of ${GUN_GAP_S} s or less from ${r.from.toFixed(2)} s${r.name === 'key' ? ' with even gaps' : ''}`, r.from);
+    if (/^key/.test(r.name) && r.cv >= TYPING_CV) continue;
+    push('machine-gun', `${r.n} ${r.name} cues in a row at gaps of ${GUN_GAP_S} s or less from ${r.from.toFixed(2)} s${/^key/.test(r.name) ? ' with even gaps' : ''}`, r.from);
   }
 
   evidence.listen = listenList({ cues, levels });

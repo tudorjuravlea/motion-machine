@@ -69,7 +69,7 @@ test('moments: every entrance, type-on, counter end, cut, press, exit and settle
   assert.ok(at('entrance', 0), 'the opening headline');
   const type = ms.find((m) => m.kind === 'type');
   assert.ok(type && near(type.t, 4) === false && near(type.t, 1), 'a type-on at 1 s');
-  assert.equal(type.cue, 'key');
+  assert.equal(type.cue, 'key-desktop');
   const count = ms.find((m) => m.kind === 'count');
   assert.equal(count.cue, 'counter');
   assert.ok(count.t > 3.2, `a counter is judged at its end (${count.t})`);
@@ -191,7 +191,7 @@ test('style.sound.suggest names the cue of each kind of moment, the share of cut
   st.sound = { ...st.sound, suggest: { cues: { entrance: 'tick', cut: 'swipe' }, hitShare: 0, repeatGapMs: 500 } };
   const cfg = settingsOf(st);
   assert.equal(cfg.cues.entrance, 'tick');
-  assert.equal(cfg.cues.type, 'key', 'the rest keep their defaults');
+  assert.equal(cfg.cues.type, 'key-desktop', 'the rest keep their defaults');
   assert.equal(cfg.repeatGapMs, 500);
   const f = await film(story(), st);
   const ms = momentsOf(f);

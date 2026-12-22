@@ -16,8 +16,8 @@ const ROOT = dirname(HERE);
 
 const VERBS = {
   doctor: 'doctor.mjs', new: 'new.mjs', serve: 'serve.mjs', stills: 'stills.mjs', export: 'export.mjs', review: 'review.mjs',
-  check: 'check.mjs', beats: 'beats.mjs', sound: 'sound.mjs', 'sound-listen': 'sound-listen.mjs', 'release-check': 'release-check.mjs',
-  studio: 'studio.mjs', timeline: 'timeline.mjs', gen: 'gen.mjs', 'verify-export': 'verify-export.mjs', credits: 'credits.mjs', share: 'share.mjs', post: 'post.mjs', showcase: 'showcase.mjs', reel: 'reel.mjs', score: 'score.mjs', 'say-lint': 'say-lint.mjs', distance: 'distance.mjs',
+  check: 'check.mjs', beats: 'beats.mjs', music: 'music.mjs', sound: 'sound.mjs', 'sound-listen': 'sound-listen.mjs', 'release-check': 'release-check.mjs',
+  studio: 'studio.mjs', pick: 'pick.mjs', storyboard: 'storyboard.mjs', timeline: 'timeline.mjs', gen: 'gen.mjs', 'verify-export': 'verify-export.mjs', credits: 'credits.mjs', share: 'share.mjs', post: 'post.mjs', showcase: 'showcase.mjs', reel: 'reel.mjs', score: 'score.mjs', 'say-lint': 'say-lint.mjs', distance: 'distance.mjs',
 };
 const SOUND_SUBS = { mine: 'sound-mine.mjs', clone: 'sound-clone.mjs', find: 'sound-find.mjs', fetch: 'sound-fetch.mjs', suggest: 'sound-suggest.mjs' };   // subcommands of `sound`, whose first word is otherwise a piece
 const BEATS_SUBS = { fit: 'beats-fit.mjs' };   // `mm beats fit`; the first word of plain `mm beats` is a track, so one named fit is reached by path (./fit)

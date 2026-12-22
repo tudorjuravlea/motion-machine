@@ -1,0 +1,35 @@
+{
+  "id": "demo-entrances-desk-sting",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: entrances/desk-sting",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "open",
+      "layout": "layouts/news-desk",
+      "duration": 1.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "mark", "fx": "entrances/desk-sting", "text": "Town Desk" }
+      ],
+      "say": "The title between two bars, then the corner."
+    },
+    {
+      "id": "close",
+      "layout": "layouts/news-desk",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "mark", "fx": "entrances/desk-sting", "text": "Town Desk", "params": { "dir": "close", "fill": 0.62 } },
+        { "at": 0.9, "slot": "closer", "fx": "entrances/mask-reveal", "text": "Open late. Read on." }
+      ],
+      "say": "The mark grows back and a sentence stands by it."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

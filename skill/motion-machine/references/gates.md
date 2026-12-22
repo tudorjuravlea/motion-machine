@@ -16,7 +16,10 @@ quoted in `direction-log.md`. What counts as proof at any gate: `references/evid
 
 ## Gate 1 · Brief
 
-Ask only what is missing, in one message:
+Start with the picker, so the director chooses by looking and learns no command: `mm pick --brand <name|path> --open`, left running in
+the background until they send it. It prints the request and writes `picks.json`: the format, the patterns each choice means (`use`), and
+`clashes`, what does not fit the format (a vertical style asked for wide, say), each of which you solve with them before the board. On another
+machine: `--page`, and send `pick.html`; they copy the request back to you. Then ask only what is missing, in one message:
 - **Purpose and channel.** Feed (muted autoplay: copy carries the meaning), talk, site, ad. The
   channel fixes the formats: Instagram Reels and Stories, TikTok, Shorts 9x16; Instagram and
   LinkedIn feed 4x5 or 1x1 (LinkedIn also plays 16x9); site and YouTube 16x9; talk deck 16x9. The
@@ -36,6 +39,12 @@ what was measured, not what you expect. If the director's words contradict the b
 director wins; log the change in this gate's row.
 
 ## Gate 2 · Treatment
+
+**For a film, the storyboard with options comes first.** Scaffold the piece with the picked style and format, write `<piece>/board.json`, and run
+`mm storyboard <piece> --open` in the background. A row a scene: `about` (what happens, in a few words), `say`, and three options, each a `title`, a
+`why` of one line and a `scene` (a story scene without its id). The three differ in idea: words alone, the product at work, a picture or a figure. Not
+one idea in three layouts. Put the one you would take first. Their picks become `story.json`; a wish written under a row means you redraw that row and run
+it again. Only then comes the gate, the sound and the rest. The arithmetic below holds for every option. In words instead, for a deck or when they ask:
 
 Two or three directions that differ in how the piece is built (structure, tempo, what carries the
 story) and in impact, never one idea worded several ways. Impact is the hook (a finished headline, a
@@ -62,6 +71,7 @@ advises: a direction may break a line on purpose, and the director decides.
 - every cue measured against the style's sound profile, and every sound file with its licence on record, and a sound found on Openverse still within the licences the piece offers and still the file that was fetched (W-PALETTE, W-SAMPLE-LICENSE), and no cue carrying a click, a DC offset, clipping, a cut tail, a comb ring, a ghost in the tail, stacked attacks or a rising glide (W-SOUND-ARTIFACT); every cue heard in the finished mix, over the music and the voice (W-AUDIBLE), and on its picture event (W-CUE reads the sync lock `mm sound` writes);
 - a film's voice-over (a scene's `say`) read for words a voice may get wrong that nothing marks (W-SAY): acronyms, camelCase names, file names, web addresses, numbers with units. `[display](spoken)` in the text, or the brand's `voice.lexicon`, says how a word is read; `<<slot>>` before a word puts the beat with that slot on it (W-ANCHOR checks it). `mm say-lint` reads a text or a piece, and `mm gen voice` shows the findings in its plan and stops a `--yes` until they are fixed or `--say-ok` says they are meant
 - a generated voice that does not say its script (W-VOICE-SCRIPT): a transcript of the voice's audio (`mm gen transcribe`) beside it is compared word by word with the text it was sent; warns above a word error rate of 0.1 or when a figure changed; SKIP, never PASS, with no transcript.
+- music with a beat over a picture that does not move on it (W-BEAT): each scene needs two moves on the beat, one entering or leaving; measured from the track when no grid is declared;
 - the shape of the sound: a hook in the first 0.6 s, a spread of levels, no machine-gun, and five places to listen first (W-SOUND-SHAPE);
 - every ease the piece spells read as written: it parses, a custom curve is a function of x, steps are whole, `linear()` stops run 0 to 1 (W-EASE);
 - every deck step reached by a press, and one beat to a slot in a scene (W-DECK-STEP);

@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { ROOT, mm, readJson } from './cli-helpers.mjs';
 import { validators } from '../../scripts/lib/validate.mjs';
 import { toolVersion } from '../../scripts/lib/ffmpeg.mjs';
+import { buildPiece } from '../../scripts/format-build.mjs';
 
 const work = join(ROOT, `.tmp-cli-format-run-${process.pid}`);
 const TIMEOUT = 600_000;
@@ -52,6 +53,26 @@ test('a piece it wrote needs --force to be written again, and one it did not wri
   assert.match(r.stderr, /was not written by mm format build/);
   assert.ok(existsSync(join(other, 'story.json')));
   assert.equal(build(['--preset', 'editorial', '--dir', rel(dir), '--force']).status, 0);
+});
+
+test('a picture a slot names is copied from beside the content file, with its licence; one that is not there is left to the gate, and nothing is read from outside assets/', async () => {
+  const src = join(work, 'with-pictures');
+  mkdirSync(join(src, 'assets'), { recursive: true });
+  writeFileSync(join(src, 'assets/mug.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  writeFileSync(join(src, 'assets/mug.licence.json'), '{"licence":"own"}');
+  writeFileSync(join(src, 'outside.svg'), 'no');
+  const content = readJson(join(ROOT, 'fixtures/format/content.json')), slots = content.scenes[0].slots, key = Object.keys(slots)[0];
+  const name = (asset) => { slots[key] = { ...(typeof slots[key] === 'string' ? { text: slots[key] } : slots[key]), asset }; writeFileSync(join(src, 'content.json'), JSON.stringify(content)); };
+  const go = (dir) => buildPiece({ format: 'fixtures/format/format.json', content: join(src, 'content.json'), style: 'editorial', dir: join(work, dir) });
+  name('assets/mug.svg');
+  await go('pic-1');
+  assert.ok(existsSync(join(work, 'pic-1/assets/mug.svg')) && existsSync(join(work, 'pic-1/assets/mug.licence.json')));
+  name('assets/gone.svg');
+  await go('pic-2');
+  assert.ok(!existsSync(join(work, 'pic-2/assets/gone.svg')));
+  name('assets/../outside.svg');
+  await go('pic-3');
+  assert.ok(!existsSync(join(work, 'pic-3/outside.svg')));
 });
 
 test('content the format cannot take stops before anything is written, naming the scene', { timeout: TIMEOUT }, () => {

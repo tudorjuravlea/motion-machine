@@ -20,6 +20,8 @@ export const postCheck = (format) => call('POST', '/api/check', { format });
 /** Export (gate, render, sound): 202 when started; progress arrives as `export` events (listen's onExport). */
 export const postExport = ({ formats, force, sound }) => call('POST', '/api/export', { formats, force: Boolean(force), sound: Boolean(sound) });
 export const getExport = () => call('GET', '/api/export');
+/** The sound made for the piece: { url, stale } (stale: the story changed after it), or null. */
+export const getSound = () => call('GET', '/api/sound');
 export const cancelExport = () => call('POST', '/api/export/cancel', {});
 /** The scored review of the piece for `format`, from the two reports on disk now. */
 export const getScore = (format) => call('GET', `/api/score?format=${encodeURIComponent(format)}`);

@@ -15,6 +15,7 @@ import { ROOT } from './lib/browser.mjs';
 import { compose, resolveHalf } from './compose.mjs';
 import { loadFormat } from './lib/format.mjs';
 import { UsageError, findMarkSrc, fontFiles, resolveFontSrc, resolveStyle, runMain } from './lib/cli.mjs';
+import { seedOf } from '../runtime/kit/synth.js';
 
 /** The skeleton's kit import, as written in runtime/skeletons/<kind>/piece.js. */
 const SKELETON_KIT_IMPORT = /(from\s*['"])\.\.\/\.\.\/runtime\/kit\/kit\.js(['"])/;
@@ -28,13 +29,16 @@ export function kitSpecifier(dir, root = ROOT) {
 
 /**
  * Reads a style and finds every file it names, writing nothing: { style, sources, markFrom }.
- * Throws when a font file is missing.
+ * Throws when a font file or the ground mark is missing.
  */
 export function planStyle(styleFile, root = ROOT) {
   const style = JSON.parse(readFileSync(styleFile, 'utf8'));
   const sources = fontFiles(style).map(({ family, file }) => ({ file, abs: resolveFontSrc(file.src, styleFile), family }));
   const mark = style.ground?.mark;
-  return { style, sources, markFrom: mark?.src ? findMarkSrc(mark.src, styleFile, root) : null };
+  const markFrom = mark?.src ? findMarkSrc(mark.src, styleFile, root) : null;
+  // a mark named but not found would leave the piece asking for a file it does not have (G-LOCAL, with no hint why)
+  if (mark?.src && !markFrom) throw new Error(`the ground mark ${mark.src} is not beside ${styleFile} and is not a repo path under styles/: put the file there or fix ground.mark.src`);
+  return { style, sources, markFrom };
 }
 
 /**
@@ -67,6 +71,17 @@ export function installStyle(dir, { style, sources, markFrom }) {
     style.ground.mark.src = rel;
   }
   writeFileSync(join(dir, 'style.json'), JSON.stringify(style, null, 2) + '\n');
+  pickMouse(dir);   // here, so a style installed again (`mm project make`) keeps the piece's mouse
+}
+
+/** The mice a new piece may click with: the versions of `sound/click` that press and let go. */
+export const MICE = ['press-release', 'full', 'crisp', 'clack', 'firm', 'soft'];
+/** A piece clicks with one mouse throughout: the brand's when it names one, else one picked by the piece's name, so two films seldom share it. */
+function pickMouse(dir) {
+  const file = join(dir, 'style.json'), style = JSON.parse(readFileSync(file, 'utf8'));
+  if (style.patterns?.['sound/click']?.variant) return;
+  style.patterns = { ...style.patterns, 'sound/click': { ...style.patterns?.['sound/click'], variant: MICE[seedOf(basename(dir)) % MICE.length] } };
+  writeFileSync(file, JSON.stringify(style, null, 2) + '\n');
 }
 
 /** Layouts the scaffold may open on: each takes a single headline beat, and reads as a hook. The first is the skeleton's own. */

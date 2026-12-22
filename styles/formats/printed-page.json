@@ -1,0 +1,234 @@
+{
+  "name": "printed-page",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "black type on a page of paper: each word is there in one frame, exactly when it is said, with no fade, no rise and no pop",
+      "pages of paper, one for each thought; at the turn of the story one page is grey, then paper again; now and then one word is set much heavier or in the accent"
+    ],
+    "notLike": [
+      "words that fade or slide in",
+      "a slide with a headline and a picture",
+      "captions"
+    ]
+  },
+  "brandable": {
+    "level": "half",
+    "fixed": [
+      {
+        "what": "a word stands in the one frame it is said in: no fade, no rise, no pop",
+        "pattern": "text/typeset"
+      },
+      {
+        "what": "the film is pages of paper, text set at the left of the page, a running line at the foot",
+        "pattern": "layouts/page"
+      },
+      {
+        "what": "at the turn of the story one page is grey (the muted tone over the paper), then paper again"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      45
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "none"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "page",
+      "count": [
+        1,
+        5
+      ]
+    },
+    {
+      "part": "turn",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "back",
+      "count": [
+        1,
+        4
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/page",
+      "beat": "hook",
+      "lengthS": [
+        1.8,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "text/typeset",
+          "at": "start",
+          "maxChars": 120,
+          "maxLines": 9,
+          "required": true,
+          "instant": true,
+          "enterParams": {
+            "opening": 2
+          }
+        },
+        "folio": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 40
+        }
+      },
+      "say": "The first page: one sentence, said plainly.",
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.1
+      }
+    },
+    "page": {
+      "layout": "layouts/page",
+      "beat": "stake",
+      "lengthS": [
+        3,
+        12
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "text/typeset",
+          "at": "start",
+          "maxChars": 200,
+          "maxLines": 9,
+          "required": true,
+          "instant": true
+        },
+        "folio": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 40
+        }
+      },
+      "say": "A page of the story: two or three sentences, said at an even pace.",
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.1
+      }
+    },
+    "turn": {
+      "layout": "layouts/page",
+      "beat": "turn",
+      "lengthS": [
+        2,
+        10
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "text/typeset",
+          "at": "start",
+          "maxChars": 140,
+          "maxLines": 9,
+          "required": true,
+          "enterParams": {
+            "tone": "grey"
+          },
+          "instant": true
+        },
+        "folio": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 40
+        }
+      },
+      "say": "The turn: the page goes grey for the sentence that changes the story.",
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.1
+      }
+    },
+    "back": {
+      "layout": "layouts/page",
+      "beat": "payoff",
+      "lengthS": [
+        2,
+        12
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "text/typeset",
+          "at": "start",
+          "maxChars": 200,
+          "maxLines": 9,
+          "required": true,
+          "instant": true
+        },
+        "folio": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 40
+        }
+      },
+      "say": "Back on paper: what follows from the turn.",
+      "move": "moves/push-in",
+      "moveParams": {
+        "to": 1.1
+      }
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 2
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "back",
+    "loop": false
+  }
+}

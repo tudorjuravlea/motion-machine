@@ -1,0 +1,76 @@
+/* talking-drawn: the real speaker, cut out with a pale edge like a sticker, in a room that is only drawn. From
+   back to front: the ground, the drawn room, the speaker, what is drawn in front of them (a table), one large
+   word above the head. The room's beat may turn the ground to the accent or to ink (`ground`). */
+.talking-drawn {
+  --mm-drawn-ground: var(--mm-color-canvas);
+  --mm-drawn-ink: var(--mm-color-ink);
+  --mm-drawn-tone: var(--mm-color-accent);
+  --head: max(var(--mm-face-y, 30%), calc(var(--mm-frame-h) * 0.25));   /* where the head begins: a head filmed higher is let down, and the table hides what leaves the frame */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--mm-drawn-ground);
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  color: var(--mm-drawn-ink);
+}
+.talking-drawn:has(> [data-slot="room"][data-p-ground="accent"]) { --mm-drawn-ground: var(--mm-color-accent); --mm-drawn-ink: var(--mm-color-accentInk); --mm-drawn-tone: var(--mm-color-ink); }
+.talking-drawn:has(> [data-slot="room"][data-p-ground="ink"]) { --mm-drawn-ground: var(--mm-color-ink); --mm-drawn-ink: var(--mm-color-canvas); --mm-drawn-tone: var(--mm-color-accent); }
+.talking-drawn__defs { position: absolute; width: 0; height: 0; }
+.talking-drawn__edge { flood-color: var(--mm-color-surface); }
+.talking-drawn__room { position: absolute; inset: 0; }
+.talking-drawn__speaker {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* a frame wider than the recording shows the speaker whole: the room is drawn, so nothing is missing at the sides */
+:is([data-format="16x9"], [data-format="1x1"], [data-format="4x5"]) .talking-drawn__speaker { object-fit: contain; }
+/* the edge is drawn round the speaker as the matte leaves them, so it belongs to what holds the picture */
+.talking-drawn__cut { position: absolute; inset: 0; translate: 0 calc(var(--head) - var(--mm-face-y, 30%)); filter: url(#mm-cut-edge); }
+.talking-drawn__speaker:not([src]) { visibility: hidden; }
+/* the word: above the head, on a halo of the ground so no line runs through it */
+.talking-drawn__word {
+  position: absolute;
+  left: calc(var(--mm-safe) * 1.6);
+  right: calc(var(--mm-safe) * 1.6);
+  bottom: calc(var(--mm-frame-h) - var(--head) + var(--mm-space-3));
+  margin: 0;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: min(calc(var(--mm-size-display) * 4), calc((var(--head) - var(--mm-safe) * 1.3) * 0.68));
+  line-height: 0.95;
+  text-align: center;
+  color: var(--mm-drawn-ink);
+  -webkit-text-stroke: 0.3em var(--mm-drawn-ground);
+  paint-order: stroke fill;
+}
+.talking-drawn__word[data-p-tone="accent"] { color: var(--mm-drawn-tone); }
+.talking-drawn__caption {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(var(--mm-safe) * 1.4);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--mm-safe));
+  margin: 0;
+  padding: var(--mm-space-2) var(--mm-space-4);
+  border-radius: var(--mm-radius-2);
+  background: var(--mm-color-surface);
+  color: var(--mm-color-surfaceInk);
+  font-size: calc(var(--mm-size-body) * 1.2);
+  line-height: 1.25;
+  text-align: center;
+}
+.talking-drawn__room[data-empty],
+.talking-drawn__word[data-empty],
+.talking-drawn__caption[data-empty] { display: none; }
+[data-platform] .talking-drawn__caption { bottom: max(calc(var(--mm-safe) * 1.4), var(--mm-zone-bottom)); }
+/* wide: the word stands beside the head, in the free third */
+[data-format="16x9"] .talking-drawn__cut { translate: none; }
+[data-format="16x9"] .talking-drawn__word { left: calc(var(--mm-safe) * 1.5); right: auto; width: 32%; bottom: auto; top: 30%; text-align: left; font-size: calc(var(--mm-size-display) * 1.3); }

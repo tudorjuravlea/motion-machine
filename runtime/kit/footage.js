@@ -155,8 +155,10 @@ export async function mountFootage(story, { stage, duration, kind }, warnings) {
   if (!els.length) warnings.push('footage: story.footage is set but no layout shows it (layouts/talking-full, layouts/talking-pitch)');
   const matted = els.filter((el) => el.hasAttribute('data-footage-matte'));
   const matte = meta.matte?.frames === meta.frames ? meta.matte : null;
-  if (matted.length && !matte) warnings.push(`footage: ${base}: a layout cuts the speaker out (data-footage-matte) but the folder holds no matte for every frame; run mm footage matte --name ${base.replace(/\/$/, '').split('/').pop()}. The whole picture shows`);
+  const cut = matted.filter((el) => el.getAttribute('data-footage-matte') !== 'only');   // `only`: a second picture of the person, over the first; with no matte it is not drawn and nothing is missing
+  if (cut.length && !matte) warnings.push(`footage: ${base}: a layout cuts the speaker out (data-footage-matte) but the folder holds no matte for every frame; run mm footage matte --name ${base.replace(/\/$/, '').split('/').pop()}. The whole picture shows`);
   for (const el of els) el.decoding = 'sync';
+  for (const el of matted) { if (matte) el.setAttribute('data-matted', ''); else if (!cut.includes(el)) el.style.display = 'none'; }
   let face = null;
   if (meta.matte?.face) {
     try { face = await getJson(new URL(`${base}${meta.matte.face}`, location.href)); if (!Array.isArray(face.boxes) || face.boxes.length !== meta.frames) throw new Error('it does not hold one box per frame'); }

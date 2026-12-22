@@ -1,0 +1,55 @@
+{
+  "id": "demo-layouts-machine",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/machine",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "press",
+      "layout": "layouts/machine",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "machine",
+          "fx": "entrances/iso-machine",
+          "params": {
+            "kind": "press",
+            "lit": "feed",
+            "from": "none"
+          }
+        },
+        {
+          "at": 0.3,
+          "slot": "headline",
+          "fx": "entrances/mask-reveal",
+          "text": "What comes in"
+        },
+        {
+          "at": 0.5,
+          "slot": "line",
+          "fx": "entrances/fade",
+          "text": "One blank every stroke."
+        }
+      ],
+      "say": "A demo of the pattern."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

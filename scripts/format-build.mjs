@@ -7,11 +7,12 @@
 // with the format beside the story (format.json), the story stamped `generator`, the story checked against the schema before it is written, then the
 // gate runs, the film is exported and the sound laid (`mm sound`). A recording goes through the same review, approved cuts, preparing and cut as `mm reel`
 // (scripts/lib/reel-run.mjs); a voice file is copied in with its words (`mm gen import --kind voice`); music is fitted to the film's length on bar lines
-// when its grid is usable (the cuts then land on the bar lines the format asks for). A piece written by another command is never overwritten; one
+// when its grid is usable (the cuts then land on the bar lines the format asks for); a picture a slot names (assets/x.svg) is copied from the same
+// path beside the content file, with its licence record. A piece written by another command is never overwritten; one
 // written by this needs --force. --check stops before the export. Nothing is bought here.
 // Exit 0 done, 1 the gate or a tool failed, 2 usage or setup.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, isAbsolute, join, normalize, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { ROOT } from './lib/browser.mjs';
 import { UsageError, runMain } from './lib/cli.mjs';
@@ -111,6 +112,12 @@ export async function buildPiece({ format: formatArg, content: contentFile, styl
   const check = validators().story;
   if (!check(story)) throw fail(`the story made from this format and content does not match contracts/story.schema.json: ${check.errors.slice(0, 3).map((e) => `${e.instancePath || '/'} ${e.message}`).join('; ')}`);
   writeFileSync(storyFile, `${JSON.stringify(story, null, 2)}\n`);
+  // the pictures the slots name: copied from the same path beside the content file; one that is not there is left for the gate to name (G-LOCAL)
+  const base = dirname(resolve(contentFile));
+  for (const name of new Set(story.scenes.flatMap((s) => s.beats.map((b) => b.asset)).filter(Boolean).map(normalize))) {
+    if (!name.startsWith('assets/') || existsSync(join(target, name))) continue;
+    for (const f of [name, name.replace(/(\.\w+|\/)$/, '.licence.json')]) if (existsSync(join(base, f))) cpSync(join(base, f), join(target, f), { recursive: true });
+  }
   return { target, story, notes, lines };
 }
 

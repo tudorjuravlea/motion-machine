@@ -73,8 +73,8 @@ test('the drift check is what it was: a cue 120 ms from the nearest beat warns',
 
 test('planCues snaps the picture event: an end-anchored cue is snapped by its landing, and `at` is the instant its anchor meets', async () => {
   const { planCues } = await import('../../scripts/sound.mjs');
-  const plan = planCues([{ t: 0.3, pictureS: 1.52, name: 'riser' }, { t: 2.4, name: 'tick' }], [0.5, 1.5, 2.5]);
+  const plan = planCues([{ t: 0.3, pictureS: 1.52, name: 'riser' }, { t: 2.44, name: 'tick' }], [0.5, 1.5, 2.5]);
   assert.deepEqual(plan.map((c) => c.at), [1.5, 2.5]);
-  assert.deepEqual(plan.map((c) => c.requestedAt), [1.52, 2.4]);
-  assert.deepEqual(plan.map((c) => c.driftMs), [-20, 100]);
+  assert.deepEqual(plan.map((c) => c.requestedAt), [1.52, 2.44]);
+  assert.deepEqual(plan.map((c) => c.driftMs), [-20, 60]);
 });

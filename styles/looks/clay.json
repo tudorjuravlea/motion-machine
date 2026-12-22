@@ -1,0 +1,12 @@
+{
+  "name": "clay",
+  "line": "Modelled clay, with the maker's finger marks, moving in small steps.",
+  "brandable": "least",
+  "open": "Stop-motion clay animation, everything in the picture modelled by hand in matte clay.",
+  "material": "Every surface shows finger marks, small dents and tool lines; glass, metal and water are clay imitations of themselves.",
+  "light": "One soft window light from the upper left, a short contact shadow under every object.",
+  "lens": "Camera at the height of the figures, close, about 35 degrees wide, shallow focus.",
+  "motion": "Movement on twelve frames a second in small hand-made steps, with no motion blur; the camera stays still.",
+  "close": "It must look made by hands on a small set, with the weight of real clay.",
+  "avoid": "smooth plastic, polished or glossy surfaces, computer-generated sheen, motion blur"
+}

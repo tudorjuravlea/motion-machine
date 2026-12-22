@@ -1,0 +1,12 @@
+{
+  "name": "isometric",
+  "line": "A small world seen from the corner, with no perspective.",
+  "brandable": "most",
+  "open": "Isometric illustration: a small exact model of a place or a machine seen from above one corner.",
+  "material": "Plain matte volumes in four tones of the palette, crisp edges, no texture.",
+  "light": "One light from the upper left: the top faces lightest, the right faces darkest.",
+  "lens": "True isometric projection with no perspective at all; the whole object in frame with air around it.",
+  "motion": "The parts that explain the thing move in their own direction along the axes; the camera stays still.",
+  "close": "Every part has a purpose a person could name; one part only wears the accent.",
+  "avoid": "perspective, floating empty slabs, random cubes, glow, purple and blue gradients"
+}

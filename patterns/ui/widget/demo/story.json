@@ -1,0 +1,220 @@
+{
+  "id": "demo-ui-widget",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
+  "title": "ui/widget demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "plan",
+      "layout": "layouts/stage",
+      "duration": 3.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/widget",
+          "params": {
+            "kind": "plan",
+            "title": "Choose a plan",
+            "options": "Monthly|Yearly",
+            "from": "29",
+            "to": "24",
+            "prefix": "€",
+            "suffix": "/month",
+            "badge": "Save 17%"
+          }
+        }
+      ],
+      "say": "The switch slides to yearly, the price rolls from 29 to 24 and the saving pops in."
+    },
+    {
+      "id": "confirm",
+      "layout": "layouts/stage",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/widget",
+          "params": {
+            "kind": "confirm",
+            "title": "Send to 1,204 people?",
+            "label": "Hold to send",
+            "done": "Sent"
+          }
+        }
+      ],
+      "say": "The button is held until it fills, then says sent."
+    },
+    {
+      "id": "submit",
+      "layout": "layouts/stage",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/widget",
+          "params": {
+            "kind": "submit",
+            "title": "Your seat is ready",
+            "label": "Book the seat",
+            "done": "Booked"
+          }
+        }
+      ],
+      "say": "The button narrows while it works and opens on booked."
+    },
+    {
+      "id": "copy",
+      "layout": "layouts/stage",
+      "duration": 3.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/widget",
+          "params": {
+            "kind": "copy",
+            "title": "Share the link",
+            "label": "tea.example/new",
+            "done": "Copied"
+          }
+        }
+      ],
+      "say": "The link is copied and the button says so."
+    },
+    {
+      "id": "like",
+      "layout": "layouts/stage",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/widget",
+          "params": {
+            "kind": "like",
+            "from": "1,299",
+            "to": "1,300"
+          }
+        }
+      ],
+      "say": "One press, a burst, and the count turns over to 1,300."
+    },
+    {
+      "id": "code",
+      "layout": "layouts/stage",
+      "duration": 3.8,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/widget",
+          "params": {
+            "kind": "code",
+            "title": "Enter the code",
+            "label": "482915",
+            "done": "You are in"
+          }
+        }
+      ],
+      "say": "Six digits land one by one and a wave says the code is right."
+    },
+    {
+      "id": "wallet",
+      "layout": "layouts/stage",
+      "duration": 3.8,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/widget",
+          "params": {
+            "kind": "wallet",
+            "title": "Wallet",
+            "rows": "Euro: €1,240|Dollar: $860|Pound: £315",
+            "pick": 2
+          }
+        }
+      ],
+      "say": "Three cards rise from the wallet and the dollar card comes up."
+    },
+    {
+      "id": "streak",
+      "layout": "layouts/stage",
+      "duration": 3.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/widget",
+          "params": {
+            "kind": "streak",
+            "title": "days in a row",
+            "rows": "M|T|W|T|F|S|S",
+            "pick": 5,
+            "from": "11",
+            "to": "12"
+          }
+        }
+      ],
+      "say": "Today is filled in and the streak turns to 12."
+    },
+    {
+      "id": "tag",
+      "layout": "layouts/stage",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/widget",
+          "params": {
+            "kind": "tag",
+            "title": "Team plan",
+            "prefix": "€",
+            "suffix": "/month",
+            "badge": "New price",
+            "from": "49",
+            "to": "39"
+          }
+        }
+      ],
+      "say": "The old price is cut from its thread and falls, and the new one hangs behind it."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

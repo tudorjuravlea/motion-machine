@@ -1,0 +1,12 @@
+{
+  "name": "engraving",
+  "line": "Old wood-engraving lines in one ink.",
+  "brandable": "half",
+  "open": "Nineteenth-century wood engraving, a single ink on plain paper.",
+  "material": "Tone made only of lines: fine parallel lines that follow the form, closer together in the dark, crossed in the deepest shadow.",
+  "light": "One light from the upper left.",
+  "lens": "The subject alone, whole, with wide empty margins.",
+  "motion": "The lines shimmer very slightly from frame to frame; the subject makes one small movement.",
+  "close": "No filled areas and no grey: every dark place is made of lines.",
+  "avoid": "gradients, grey fills, colour washes, pencil smudges, a modern outline drawing"
+}

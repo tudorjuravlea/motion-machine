@@ -1,0 +1,10 @@
+/* entrances/thread: a dashed line in the accent role; the dash and the gap are space steps, the weight a fraction of one. */
+.mm-thread { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.mm-thread path {
+  fill: none;
+  stroke: var(--mm-color-accent);
+  stroke-width: calc(var(--mm-space-1) * 0.75);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--mm-space-3) calc(var(--mm-space-2) * 1.2);
+}

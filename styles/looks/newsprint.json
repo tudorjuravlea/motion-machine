@@ -1,0 +1,12 @@
+{
+  "name": "newsprint",
+  "line": "Black-and-white newsprint with one colour on one object.",
+  "brandable": "least",
+  "open": "Archive photograph printed on newsprint, black, white and grey only.",
+  "material": "Coarse halftone dots, worn paper, slightly misaligned ink.",
+  "light": "Hard light from one side, deep blacks.",
+  "lens": "A long, calm documentary frame, about 25 degrees wide.",
+  "motion": "One very slow push toward the subject for the whole clip; nothing else moves fast.",
+  "close": "Exactly one object in the picture is in colour, and it is the accent.",
+  "avoid": "a second colour, sepia over everything, modern gloss, lens flare"
+}

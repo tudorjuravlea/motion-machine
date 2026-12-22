@@ -1,0 +1,99 @@
+{
+  "id": "demo-layouts-talking-drawn",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/talking-drawn",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "footage": {
+    "asset": "assets/shape/"
+  },
+  "scenes": [
+    {
+      "id": "study",
+      "layout": "layouts/talking-drawn",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "room",
+          "fx": "entrances/drawn-room",
+          "params": {
+            "kind": "study"
+          }
+        },
+        {
+          "at": 0.2,
+          "slot": "table",
+          "fx": "entrances/drawn-room",
+          "params": {
+            "kind": "study",
+            "place": "front"
+          }
+        },
+        {
+          "at": 0.4,
+          "slot": "word",
+          "fx": "text/boil",
+          "text": "A room"
+        },
+        {
+          "at": 0.5,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "The disc stands in for a speaker."
+        }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "street",
+      "layout": "layouts/talking-drawn",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "room",
+          "fx": "entrances/drawn-room",
+          "params": {
+            "kind": "street",
+            "ground": "accent"
+          }
+        },
+        {
+          "at": 0.2,
+          "slot": "table",
+          "fx": "entrances/drawn-room",
+          "params": {
+            "kind": "street",
+            "place": "front"
+          }
+        },
+        {
+          "at": 0.4,
+          "slot": "word",
+          "fx": "text/boil",
+          "text": "Outside"
+        }
+      ],
+      "say": "A demo of the pattern."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

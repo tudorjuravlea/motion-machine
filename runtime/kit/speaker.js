@@ -48,7 +48,7 @@ export const KNOBS = {
 /** What a layout sets differently from KNOBS before the brand does (a brand's `style.patterns["layouts/<name>"]` still wins). */
 export const LAYOUT_KNOBS = {
   'talking-pitch': { side: 'right', sideSize: 0.4, bottomSize: 0.62 },   // the column on the right of a wide film; a tall film's strip tall enough that the caption at its foot stands below the head
-  'talking-board': { frame: 'bottom', panelFrame: 'bottom', bottomSize: 0.54, drift: 0 },   // the board takes the upper half; a still seam between the two
+  'talking-board': { frame: 'bottom', panelFrame: 'bottom', bottomSize: 0.72, drift: 0 },   // the recording slides down whole, from its top edge, and what is written floats above the head
   'talking-freeze': { drift: 0 },   // a frozen picture does not breathe
 };
 
@@ -180,14 +180,14 @@ export function widest(b, drift, { W = Infinity, H = Infinity } = {}) {
  * The face box in frame px, padded. `box` = the speaker's drawn box; `rec` = { w, h } the recording's
  * size, with `face` = the head's box in shares of the recording [x0, y0, x1, y1] (from the matte), maps
  * through the cover fit the picture is drawn with (the contain fit with `contain`, for a band of a set height); with no matte (`face` null) `shares` = [x, y, w, h]
- * are shares of the box. Null when the speaker is not drawn (o under 0.5).
+ * are shares of the box. `top` = the picture is fitted from the top of its box (object-position 50% 0%), not from its middle. Null when the speaker is not drawn (o under 0.5).
  */
-export function faceRect(box, { rec = null, face = null, shares, contain = false }, pad = FACE_PAD) {
+export function faceRect(box, { rec = null, face = null, shares, contain = false, top = false }, pad = FACE_PAD) {
   if (!box || box.o < 0.5) return null;
   let x, y, w, h;
   if (face && rec?.w > 0 && rec?.h > 0) {
     const k = (contain ? Math.min : Math.max)(box.w / rec.w, box.h / rec.h);
-    const ox = box.x + (box.w - rec.w * k) / 2, oy = box.y + (box.h - rec.h * k) / 2;
+    const ox = box.x + (box.w - rec.w * k) / 2, oy = top ? box.y : box.y + (box.h - rec.h * k) / 2;
     x = ox + face[0] * rec.w * k; y = oy + face[1] * rec.h * k;
     w = (face[2] - face[0]) * rec.w * k; h = (face[3] - face[1]) * rec.h * k;
   } else {

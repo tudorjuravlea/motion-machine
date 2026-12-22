@@ -1,0 +1,24 @@
+{
+  "id": "demo-data-step-drawing",
+  "kind": "film",
+  "formats": ["9x16", "1x1", "16x9"],
+  "title": "Demo: data/step-drawing",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "freeze",
+      "layout": "layouts/held-question",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "title", "fx": "entrances/fade", "text": "Why does ice float?", "params": { "instant": true } },
+        { "at": 0.4, "slot": "drawing", "fx": "data/step-drawing", "params": { "subject": "freeze" } }
+      ],
+      "say": "Loose molecules move into an open grid."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

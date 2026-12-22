@@ -1,0 +1,314 @@
+{
+  "name": "marker-article",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a printed article fills the frame: a masthead line, a headline in the display face, columns of grey rules with a few real phrases among them",
+      "a muted marker stroke is drawn left to right behind each phrase as it is said, and the camera goes closer to the next one"
+    ],
+    "notLike": [
+      "a neon highlighter",
+      "a real publication or its words",
+      "text that animates in"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "the marker is drawn behind the words, left to right, as they are said, uneven at its edges",
+        "pattern": "text/marker-sweep"
+      },
+      {
+        "what": "the marker is the accent mixed pale, never a strong or neon colour",
+        "pattern": "text/marker-sweep",
+        "params": {
+          "strength": 0.34
+        }
+      },
+      {
+        "what": "the masthead is the user's own words and the label says it is their own article, never a real publication"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      15,
+      45
+    ],
+    "footage": "none",
+    "voice": "required",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "mark",
+      "count": [
+        2,
+        4
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        0,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/article",
+      "beat": "hook",
+      "lengthS": [
+        2.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "masthead": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 32
+        },
+        "label": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 40,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 60,
+          "maxLines": 4,
+          "required": true
+        },
+        "phrase-1": {
+          "enter": "text/marker-sweep",
+          "at": "start",
+          "instant": true,
+          "maxChars": 46,
+          "maxLines": 3,
+          "required": true
+        },
+        "phrase-2": {
+          "enter": "text/marker-sweep",
+          "at": "start",
+          "instant": true,
+          "maxChars": 46,
+          "maxLines": 3
+        },
+        "phrase-3": {
+          "enter": "text/marker-sweep",
+          "at": "start",
+          "instant": true,
+          "maxChars": 46,
+          "maxLines": 3
+        },
+        "phrase-4": {
+          "enter": "text/marker-sweep",
+          "at": "start",
+          "instant": true,
+          "maxChars": 46,
+          "maxLines": 3
+        }
+      },
+      "say": "The whole article, read from its headline.",
+      "move": "moves/lean-in",
+      "moveParams": {
+        "zoom": 1.5,
+        "height": 0.42,
+        "share": 0.55,
+        "focus": "auto",
+        "from": "auto"
+      }
+    },
+    "mark": {
+      "layout": "layouts/article",
+      "beat": "stake",
+      "lengthS": [
+        3,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "masthead": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 32
+        },
+        "label": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 40,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 60,
+          "maxLines": 4,
+          "required": true
+        },
+        "phrase-1": {
+          "enter": "text/marker-sweep",
+          "at": "start",
+          "instant": true,
+          "maxChars": 46,
+          "maxLines": 3,
+          "required": true
+        },
+        "phrase-2": {
+          "enter": "text/marker-sweep",
+          "at": "start",
+          "instant": true,
+          "maxChars": 46,
+          "maxLines": 3
+        },
+        "phrase-3": {
+          "enter": "text/marker-sweep",
+          "at": "start",
+          "instant": true,
+          "maxChars": 46,
+          "maxLines": 3
+        },
+        "phrase-4": {
+          "enter": "text/marker-sweep",
+          "at": "start",
+          "instant": true,
+          "maxChars": 46,
+          "maxLines": 3
+        }
+      },
+      "say": "One phrase of the article, said aloud while the marker is drawn behind it.",
+      "move": "moves/lean-in",
+      "moveParams": {
+        "zoom": 1.5,
+        "height": 0.42,
+        "share": 0.55,
+        "focus": "auto",
+        "from": "auto"
+      }
+    },
+    "close": {
+      "layout": "layouts/article",
+      "beat": "payoff",
+      "lengthS": [
+        3,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "masthead": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 32
+        },
+        "label": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 40,
+          "required": true
+        },
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "instant": true,
+          "maxChars": 60,
+          "maxLines": 4,
+          "required": true
+        },
+        "phrase-1": {
+          "enter": "text/marker-sweep",
+          "at": "start",
+          "instant": true,
+          "maxChars": 46,
+          "maxLines": 3,
+          "required": true
+        },
+        "phrase-2": {
+          "enter": "text/marker-sweep",
+          "at": "start",
+          "instant": true,
+          "maxChars": 46,
+          "maxLines": 3
+        },
+        "phrase-3": {
+          "enter": "text/marker-sweep",
+          "at": "start",
+          "instant": true,
+          "maxChars": 46,
+          "maxLines": 3
+        },
+        "phrase-4": {
+          "enter": "text/marker-sweep",
+          "at": "start",
+          "instant": true,
+          "maxChars": 46,
+          "maxLines": 3
+        }
+      },
+      "say": "The last phrase marked, then the page at rest.",
+      "move": "moves/lean-in",
+      "moveParams": {
+        "zoom": 1.5,
+        "height": 0.42,
+        "share": 0.55,
+        "focus": "auto",
+        "from": "auto"
+      }
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 2
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 4
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}
