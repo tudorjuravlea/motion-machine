@@ -56,10 +56,10 @@ function checked(story, what) {
   return story;
 }
 
-/** Every option as one story, each in on a straight cut, so a picture never shows the scene before it. */
+/** Every option as one story, each in on a straight cut, so a picture never shows the scene before it, and with no cues: a picture is silent. */
 export const previewStory = (story, rows) => checked({
   ...story, audio: { track: null, bpm: null, beats: null },
-  scenes: rows.flatMap((r) => r.options.map((o) => { const { position, cutParams, ...s } = sceneOf(r, o, `${r.id}-${o.id}`); return { ...s, cut: 'transitions/hard-cut' }; })),
+  scenes: rows.flatMap((r) => r.options.map((o) => { const { position, cutParams, ...s } = sceneOf(r, o, `${r.id}-${o.id}`); return { ...s, cut: 'transitions/hard-cut', beats: s.beats?.map(({ cue, ...b }) => b) }; })),
 }, 'an option');
 
 /** The story of the chosen options, or null when a row has no choice. */

@@ -13,7 +13,7 @@ const scene = (text, position) => ({ layout: 'layouts/statement', duration: 2, p
 const board = {
   scenes: [
     { id: 'hook', about: 'The opening', say: 'Hello.', options: [{ title: 'Calm', scene: scene('Hello', 'opening') }, { title: 'Loud', why: 'It is heard', scene: scene('HELLO', 'opening') }] },
-    { id: 'end', about: 'The ending', options: [{ title: 'Only one', scene: scene('Bye', 'outro') }] },
+    { id: 'end', about: 'The ending', options: [{ title: 'Only one', scene: { ...scene('Bye', 'outro'), beats: [{ ...scene('Bye').beats[0], cue: 'pop-in' }] } }] },
   ],
 };
 
@@ -41,6 +41,7 @@ test('the options are photographed in the piece\'s style, the piece is not touch
     newPiece({ kind: 'film', style: 'editorial', id: 'board-test', dir });
     const before = readFileSync(join(dir, 'story.json'), 'utf8'), story = JSON.parse(before), rows = readBoard(board);
     assert.deepEqual(previewStory(story, rows).scenes.map((s) => [s.id, s.cut, s.position]), [['hook-a', 'transitions/hard-cut', undefined], ['hook-b', 'transitions/hard-cut', undefined], ['end-a', 'transitions/hard-cut', undefined]]);
+    assert.equal(previewStory(story, rows).scenes[2].beats[0].cue, undefined, 'a picture is silent: a cue is not looked for');
     const { rows: shot } = await photographBoard(dir, story, rows, { format: '1x1' });
     const pictures = shot.flatMap((r) => r.options.map((o) => o.frames));
     assert.ok(pictures.every((f) => f.length === 3 && f.every((x) => x.startsWith('data:image/jpeg;base64,'))));
@@ -53,6 +54,7 @@ test('the options are photographed in the piece\'s style, the piece is not touch
     assert.doesNotMatch(html, /https?:\/\//);
     const made = chosenStory(story, rows, { hook: 'b', end: 'a' });
     assert.deepEqual(made.scenes.map((s) => [s.id, s.position, s.say, s.beats[0].text]), [['hook', 'opening', 'Hello.', 'HELLO'], ['end', 'outro', '', 'Bye']]);
+    assert.equal(made.scenes[1].beats[0].cue, 'pop-in', 'the chosen story keeps its sounds');
     assert.equal(chosenStory(story, rows, { hook: null, end: 'a' }), null);
   } finally { rmSync(at, { recursive: true, force: true }); }
 });
