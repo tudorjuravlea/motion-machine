@@ -45,11 +45,14 @@ export function patternRefs(story, style) {
   return [...refs].filter((r) => r && !String(r).startsWith('style:'));
 }
 
-/** The cue names a story names, over every format's scenes (a beat's `cue`). */
+/** The cue names a story names, over every format's scenes (a beat's `cue`, a scene's `cutCue`). */
 export function cueNames(story) {
   const out = new Set();
   const scenes = [...story.scenes, ...story.scenes.flatMap((sc) => Object.values(sc.variants ?? {}))];
-  for (const sc of scenes) for (const b of sc.beats ?? []) if (b.cue) out.add(b.cue);
+  for (const sc of scenes) {
+    if (sc.cutCue) out.add(sc.cutCue);
+    for (const b of sc.beats ?? []) if (b.cue) out.add(b.cue);
+  }
   return [...out];
 }
 

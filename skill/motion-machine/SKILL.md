@@ -82,7 +82,7 @@ piece may take gates 2 and 3, or 4 and 5, in a single message, but the log keeps
 **Gate 1 · Brief.** First let them choose by looking: `mm pick --brand <name|path> --open` in the background (or `--style`), one page of radio buttons
 in their colours, no commands to learn. It ends when they send it and prints the request with their choices (`out/pick/picks.json`: the `format` for `mm new`, the
 patterns in `use`). On another machine: `--page`, and send them `pick.html`. Skip it only when the request says all of it. Then ask only for the gaps: purpose and channel (this fixes the formats),
-the one thing to remember or do, three words for the feeling, the facts with sources, faces and consent; for a deck the audience, running time and language. Probe every reference first
+the one thing to remember or do, three words for the feeling, the facts with sources, faces and consent; for a film that sells, who it is for, the offer and what has run before; for a deck the audience, running time and language. Probe every reference first
 (`ffprobe -show_streams <file>`; for a film `mm motion capture --from <video> --out pieces/<id>/capture/motion.json` gives the shot list and `motion.capture-notes.md`). Screen content, only if a scene shows the product in use (ask for its entry, key action and result): record it (simulator or phone) and `mm media prep`, or `mm capture site`; a real device's frame: `mm media frame`. A talking-head recording, a still to take apart, a mascot: the cheatsheet's notes. A voice-over, sound effect, music or transcript: first a speech or sound connector in your session, handed over with `mm gen import --kind` (no network, no key in mm); with none, the built-in cues, and say so. A picture, clip, music, sound effect, narration or transcript MM does not draw, when the person asks for it paid: `mm gen` (it prints a plan and exits 3; show the plan, get the director's yes, then `--yes`; `references/generate.md`). Write the brief summary; the director confirms it.
 
 **Gate 2 · Storyboard with options.** The default for a film: write `<piece>/board.json`, one row a scene, three options a row that differ in idea (what is
@@ -212,7 +212,7 @@ audio not heard, names and dates needing a second read, any face, any ban lifted
 - [ ] **H-ONE** one idea per press; a figure alone in its press
 - [ ] **H-INFO** every movement carries information
 - [ ] **H-STILL** stillness after a big moment; with music, a bar at most: fill the wait on the rhythm or cut to the next action
-- [ ] **H-BEAT** music with a beat only when every scene enters, leaves and moves on it: at least two moves per scene (their impact, with the sound on it); else gentle music without a beat (`mm music`), or none
+- [ ] **H-BEAT** music with a beat only when every scene enters, leaves and moves on it: at least two moves per scene (their impact, with the sound on it); otherwise none, which is the default: the interface moves and is heard, and music (`mm music`, without a beat) comes in only when they ask
 - [ ] **H-UPRIGHT** upright: speaker and full-screen animation alternate, the speaker is never made smaller; no words twice on screen; no plate behind a caption over a person
 - [ ] **H-FILL** content between the header row and just above mid-frame
 - [ ] **H-FACTS** every number cites a story fact with a source

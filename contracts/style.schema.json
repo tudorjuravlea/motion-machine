@@ -23,6 +23,7 @@
     "radius": { "$ref": "urn:motion-machine:contracts:brand#/properties/radius" },
     "composition": { "$ref": "urn:motion-machine:contracts:brand#/properties/composition", "description": "compose always writes it. Optional here so that a style with no composition still mounts: the kit then reads left, 1, airy" },
     "devices": { "$ref": "urn:motion-machine:contracts:brand#/properties/devices" },
+    "uiColors": { "$ref": "urn:motion-machine:contracts:brand#/properties/uiColors" },
     "ground":  { "$ref": "urn:motion-machine:contracts:brand#/properties/ground" },
     "patterns": { "$ref": "urn:motion-machine:contracts:brand#/properties/patterns" },
     "imagery": { "$ref": "urn:motion-machine:contracts:brand#/properties/imagery" },

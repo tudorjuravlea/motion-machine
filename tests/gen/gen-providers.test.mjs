@@ -284,3 +284,8 @@ test('higgsfield voice goes through seed_audio when the brand\'s voice names hig
   assert.ok(!existsSync(join(piece, 'assets/gen/vo.words.json')), 'no word times from this provider');
   assert.match(r.out, /mm gen transcribe/);
 });
+
+test('kie: a task that outlasts the wait names itself and warns that a second run is a second charge', async () => {
+  const { poll } = await import('../../scripts/lib/gen/common.mjs');
+  await assert.rejects(poll(async () => undefined, { everyMs: 0, timeoutMs: -1, sleep: async () => {}, what: 'the kie task task_1', late: 'look it up first' }), /the kie task task_1 did not finish in .* minutes; look it up first/);
+});

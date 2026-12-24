@@ -93,7 +93,7 @@ export async function run(req, prep, ctx) {
     const d = (await json(await f(`${API}/api/v1/jobs/recordInfo?taskId=${encodeURIComponent(taskId)}`, { headers: auth }), 'reading the task')).data ?? {};
     if (d.state === 'fail') throw new ProviderError(`kie: the task failed: ${d.failMsg || d.failCode || 'no reason given'}`);
     return d.state === 'success' ? d : undefined;
-  }, { everyMs: ctx.pollMs ?? 4000, timeoutMs: ctx.timeoutMs ?? 20 * 60000, sleep: ctx.sleep ?? sleepMs, what: 'the kie task' });
+  }, { everyMs: ctx.pollMs ?? 4000, timeoutMs: ctx.timeoutMs ?? 20 * 60000, sleep: ctx.sleep ?? sleepMs, what: `the kie task ${taskId}`, late: 'it may still finish and be charged: look it up in your kie.ai logs before you run this again, because a second run is a second charge' });
   const url = pickUrl(info.resultJson ?? info.response ?? info, MEDIA[req.kind]);
   if (!url) throw new ProviderError(`kie: the task succeeded but its result holds no URL (keys: ${Object.keys(info).join(', ')})`);
   return { outputs: [{ url }], job: taskId, cost: info.creditsConsumed != null ? { credits: info.creditsConsumed } : null };

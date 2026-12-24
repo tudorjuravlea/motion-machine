@@ -20,6 +20,7 @@ function kitRefs(story) {
   const refs = new Set();
   for (const sc of story.scenes) {
     refs.add(sc.cut); if (sc.move) refs.add(sc.move);
+    if (sc.cutCue) refs.add(`sound/${sc.cutCue}`);
     for (const b of sc.beats) {
       refs.add(b.fx); if (b.exit) refs.add(b.exit); if (b.emphasis) refs.add(b.emphasis);
       if (b.cue) refs.add(`sound/${b.cue}`);

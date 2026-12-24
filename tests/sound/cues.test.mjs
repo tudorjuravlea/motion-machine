@@ -138,6 +138,9 @@ test('W-MIX: a cue whose instant has no arrive, cut, depart or move event warns'
   assert.deepEqual(bad.evidence.kinds, ['no-visible-event']);
   assert.equal(bad.evidence.instant, 2.2);
   assert.equal(bad.evidence.selector, '#ghost');
+  const cutting = (t) => ({ ...sched([[1, 'tick']]), events: [...sched([[1, 'tick']]).events, { t: 2, kind: 'cut', selector: '#b', scene: 'b', d: 0.6 }, { t, kind: 'cue', selector: '#b', scene: 'b', cue: 'hit' }] });
+  assert.equal((await wMix({ ...ctx, schedule: cutting(2.3) })).status, 'PASS', 'a cut is on screen for as long as it lasts');
+  assert.deepEqual((await wMix({ ...ctx, schedule: cutting(2.9) })).evidence.kinds, ['no-visible-event']);
   const none = await wMix({ ...ctx, schedule: sched([[1, 'tick']], { arrivals: false }) });
   assert.equal(none.status, 'WARN');
 });

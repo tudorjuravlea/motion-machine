@@ -51,8 +51,9 @@ export default async function (ctx) {
 
   // 3. a cue marks a visible event
   const visible = (ctx.schedule?.events ?? []).filter((e) => VISIBLE.has(e.kind) && typeof e.t === 'number');
+  const near = (e, t) => t >= e.t - VISIBLE_WINDOW_S - 1e-9 && t <= e.t + (e.kind === 'cut' ? e.d ?? 0 : 0) + VISIBLE_WINDOW_S + 1e-9;   // a cut is seen for as long as it lasts
   for (const c of all) {
-    if (!visible.some((e) => Math.abs(e.t - c.t) <= VISIBLE_WINDOW_S + 1e-9)) push('no-visible-event', `${c.name} at ${c.t.toFixed(3)} s has no arrive, cut, depart, move or contact event within ${VISIBLE_WINDOW_S * 1000} ms`, c);
+    if (!visible.some((e) => near(e, c.t))) push('no-visible-event', `${c.name} at ${c.t.toFixed(3)} s has no arrive, cut, depart, move or contact event within ${VISIBLE_WINDOW_S * 1000} ms`, c);
   }
 
   // 4. cues per 10 s inside the style's band (the bed is not a cue; a bounce's later contacts are its first cue going on)

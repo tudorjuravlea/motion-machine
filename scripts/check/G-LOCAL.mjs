@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { layerFiles } from '../lib/layers.mjs';
 import { rule } from '../lib/report.mjs';
-import { ROOT, auditInstants, isWithin, refsOf, resolvesPattern, round, sources, texts } from './_lib.mjs';
+import { ROOT, auditInstants, cueRefsOf, isWithin, refsOf, resolvesPattern, round, sources, texts } from './_lib.mjs';
 
 export const scope = 'format';
 
@@ -104,7 +104,7 @@ export default async function (ctx) {
   const unresolved = refsOf(ctx.story).filter((r) => !resolvesPattern(ctx.patternsBase, r.ref)).map((r) => join(ctx.patternsBase, r.ref));
   // A cue's sound module is optional for the page (the kit starts the cue on its beat's arrival and
   // the mixer reads the library's sound patterns), so its failed import is not a travel failure.
-  for (const sc of ctx.story.scenes) for (const b of sc.beats) if (b.cue && !existsSync(join(ctx.patternsBase, 'sound', b.cue, 'pattern.js'))) unresolved.push(join(ctx.patternsBase, 'sound', b.cue));
+  for (const { cue } of cueRefsOf(ctx.story)) if (!existsSync(join(ctx.patternsBase, 'sound', cue, 'pattern.js'))) unresolved.push(join(ctx.patternsBase, 'sound', cue));
   const origin = new URL(ctx.server.url).origin;
   for (const r of ctx.requests) {
     if (/^(data|blob|about):/.test(r.url)) continue;

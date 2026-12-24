@@ -125,7 +125,8 @@ A voice-over, an effect or a track made outside mm (a connector in the agent's s
 
 ## What "no music composition" means for a brief
 
-- **Music without a beat.** `mm music --to <seconds> --out assets/gen/gentle.wav` writes a soft felt piano as long as the film: warm chords that keep moving and come home, no pulse. A track the story gives no `bpm` and no `beats` is a background: the loudest cue peaks 4 dB over it, so windows and pop-ups are heard. Take it, not a held drone or pad, which turns eerie within seconds; give each film its own `--seed`
+- **No music is the default.** A film is carried by its interface: every arrival, tap, slide, count and scene change (`cutCue`) moves and is heard. Add music only when the director asks for it or gives a track.
+- **Music without a beat**, when they ask. `mm music --to <seconds> --out assets/gen/gentle.wav` writes a soft felt piano as long as the film: warm chords that keep moving and come home, no pulse. A track the story gives no `bpm` and no `beats` is a background: the loudest cue peaks 4 dB over it, so windows and pop-ups are heard. Take it, not a held drone or pad, which turns eerie within seconds; give each film its own `--seed`
 - Beyond that, Motion Machine does not compose a score. A brief may supply a track (used unchanged, with an optional bpm), or choose cues plus a bed, or choose silence [SPEC §9]
 - A brief that asks for original music is answered by naming the gap and offering those three options
 - When a track exists, scenes are sized to whole beats and edits join on downbeats with a 12 ms crossfade

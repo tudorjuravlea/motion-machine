@@ -25,8 +25,12 @@ machine: `--page`, and send `pick.html`; they copy the request back to you. Then
   LinkedIn feed 4x5 or 1x1 (LinkedIn also plays 16x9); site and YouTube 16x9; talk deck 16x9. The
   director can add or remove formats later in the studio (gate 5 on).
 - **The one thing** to remember or do, and **three words** for the feeling.
+- **For a film that sells** (an ad, a launch, a promo), four more: **who** it is for and what just happened that made them look;
+  how much they already know (the problem, the kind of product, this product); the **offer** and its terms, exactly as the brand
+  gives them; and what has run before, or what everyone in the field says, so the film does not say it again.
 - **Facts with sources.** Every number that will be on screen needs one (H-FACTS). A number without
-  a source is a question, never a guess.
+  a source is a question, never a guess. A promise needs one too: "best", "free", a price, a deadline, a rating, a quote (W-CLAIM).
+  Never make up an offer, a trial or a deadline. Praise you paraphrase is attributed ("reviewers say"); a quote is exact.
 - **Faces and consent** (H-FACES), **names and dates** (they go on the unverified list).
 - Deck only: audience, running time, language, who presses.
 
@@ -43,7 +47,8 @@ director wins; log the change in this gate's row.
 **For a film, the storyboard with options comes first.** Scaffold the piece with the picked style and format, write `<piece>/board.json`, and run
 `mm storyboard <piece> --open` in the background. A row a scene: `about` (what happens, in a few words), `say`, and three options, each a `title`, a
 `why` of one line and a `scene` (a story scene without its id). The three differ in idea: words alone, the product at work, a picture or a figure. Not
-one idea in three layouts. Put the one you would take first. Their picks become `story.json`; a wish written under a row means you redraw that row and run
+one idea in three layouts. In a film that sells they differ in argument: the pain, the result, the proof, the mechanism (how it works), a comparison, the
+desire, the moment of use. Offer only the arguments the facts can carry: two honest ones beat eight padded ones. Put the one you would take first. Their picks become `story.json`; a wish written under a row means you redraw that row and run
 it again. Only then comes the gate, the sound and the rest. The arithmetic below holds for every option. In words instead, for a deck or when they ask:
 
 Two or three directions that differ in how the piece is built (structure, tempo, what carries the

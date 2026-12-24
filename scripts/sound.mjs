@@ -354,7 +354,7 @@ const mp4sIn = (out, formats) => (existsSync(out) ? readdirSync(out) : [])
 
 /** Whether `mm sound` mixes anything for this story and style: a film with a track, or with cues and a palette. */
 export const mixable = (story, style) => story?.kind !== 'deck'
-  && (Boolean(story?.audio?.track) || ((style?.sound?.palette ?? 'none') !== 'none' && (story?.scenes ?? []).some((sc) => (sc.beats ?? []).some((b) => b.cue))));
+  && (Boolean(story?.audio?.track) || ((style?.sound?.palette ?? 'none') !== 'none' && (story?.scenes ?? []).some((sc) => sc.cutCue || (sc.beats ?? []).some((b) => b.cue))));
 
 /**
  * @returns {Promise<{code:number, mix?:string, cues?:object[], loudness?:object, muxed?:string[], notes:string[]}>}
@@ -386,7 +386,7 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
     if (!track || !voice) throw Object.assign(new Error(`audio.music is music under a voice, and ${trackRel ? `${trackRel} is not a voice (no ${basename(trackRel).replace(/\.[^.]+$/, '')}.words.json beside it, and the story has no footage)` : 'the story has no audio.track'}: give the voice's words, or put the music in audio.track`), { setup: true });
     if (!existsSync(resolve(dir, musicCfg.track))) throw Object.assign(new Error(`audio.music.track ${musicCfg.track} does not exist`), { setup: true });
   }
-  const storyHasCues = story.scenes.some((sc) => sc.beats.some((b) => b.cue));
+  const storyHasCues = story.scenes.some((sc) => sc.cutCue || sc.beats.some((b) => b.cue));
   const wantCues = storyHasCues && palette !== 'none';
   if (storyHasCues && palette === 'none') notes.push('style.sound.palette is "none": the story names cues but they are not rendered');
   if (!mixable(story, style)) return { code: 0, notes: [...notes, 'nothing to mix: no track and no cues (silent piece)'] };

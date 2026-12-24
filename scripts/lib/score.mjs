@@ -14,7 +14,7 @@
 export const AREAS = [
   { id: 'opening', title: 'The opening', ids: ['W-HOOK', 'W-ARC', 'W-OPEN-LINE', 'QA-OPEN', 'QA-LEAD', 'QA-FIRST-WORD'] },
   { id: 'pacing', title: 'Pacing', ids: ['W-DEAD', 'W-PACE', 'W-RHYTHM', 'W-HOLD', 'W-LENGTH', 'W-RATE', 'QA-STILL', 'QA-SLIDESHOW', 'QA-FROZEN', 'QA-SILENCE', 'QA-TAIL'] },
-  { id: 'words', title: 'Words on screen', ids: ['G-EDGE', 'W-ZONE', 'G-LEGIBLE', 'G-OVERLAP', 'W-READ', 'W-READS', 'W-CAPTION', 'W-FACE', 'W-CONTRAST'] },
+  { id: 'words', title: 'Words on screen', ids: ['G-EDGE', 'W-ZONE', 'G-LEGIBLE', 'G-OVERLAP', 'W-READ', 'W-READS', 'W-CAPTION', 'W-FACE', 'W-CONTRAST', 'W-CLAIM'] },
   { id: 'sync', title: 'Sync', ids: ['W-ANCHOR', 'W-CUE', 'W-BEAT', 'W-VOICE-END', 'W-SEAM', 'QA-SYNC', 'QA-SEAM'] },
   { id: 'sound', title: 'Sound and file', ids: ['W-LOUDNESS', 'G-PEAK', 'W-MIX', 'W-AUDIBLE', 'W-QUIET', 'QA-LEVEL', 'QA-MONO', 'QA-PHONE', 'QA-QUIET', 'QA-END', 'QA-AUDIO', 'QA-STREAM', 'QA-SIZE', 'QA-FPS', 'QA-COLOUR', 'QA-DURATION', 'QA-FRAMES', 'QA-BITRATE', 'QA-KEYFRAMES', 'QA-BLACK', 'QA-FLASH', 'QA-DECODE'] },
   { id: 'brand', title: 'Brand and craft', ids: ['W-FORMAT'] },

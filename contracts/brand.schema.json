@@ -71,6 +71,10 @@
         "finish": { "enum": ["graphite", "silver", "ink", "canvas"], "description": "every finish is a palette role: ink, canvas (the surface), graphite (the darkest role), silver (the lightest)" }
       }
     },
+    "uiColors": {
+      "type": "object", "maxProperties": 24, "propertyNames": { "pattern": "^[a-z][a-z0-9-]{0,30}$" }, "additionalProperties": { "$ref": "#/$defs/hex" },
+      "description": "the further colours the brand's own product screens and components use (a link blue, a success tint, a tag), by name. Optional. Each is the brand's own for G-BRAND, alone and blended with one other colour, and the kit exposes it as --mm-ui-<name>; the seven roles still carry everything that is not a product component"
+    },
     "ground": {
       "type": "object",
       "additionalProperties": false,

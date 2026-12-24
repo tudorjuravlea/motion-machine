@@ -28,6 +28,27 @@ when a film is done compare it with the last ones (`mm distance <piece> --agains
 | 6 | when · `layouts/title-stack` | 23–28 | the date | `text/date-flip` (`from`: the old date, if it moved) |
 | 7 | end · `layouts/endcard` | 28–32 | the call to action and the link | `style:headline`, `style:body` |
 
+## Paid ad (15 s): one argument, one product, one ask
+
+Watched by someone who did not ask for it, usually with the sound off. One argument from gate 2 runs through all of it.
+
+| # | Scene · layout | s | On screen | Arrives as |
+|---|---|---|---|---|
+| 1 | hook · the layout that carries it | 0–2 | the moment or the problem the viewer knows, six to ten words at most | `style:headline` 0, instant |
+| 2 | turn · `layouts/stage` | 2–5 | the product, whole, doing the thing | the brand's own component or a `ui/*` pattern, with its `cue` |
+| 3 | detail · another layout | 5–8 | one detail, close | `style:headline` or `screen/callout` |
+| 4 | proof · `layouts/stat-hero` | 8–11 | one sourced number, or one exact quote | `style:figure` with `fact` |
+| 5 | ask · `layouts/endcard` | 11–15 | the offer as the brand gives it, one action, the mark | `style:headline`, `style:body` |
+
+- **The product is on screen by second 3** and in most scenes after it.
+- **Vary the shots.** No two neighbouring scenes share a camera move, a size of picture or a cut that is felt; one scene in the middle is
+  the one people would describe to a friend.
+- **Swap test.** If two scenes can change places and nobody would notice, it is a list, not an argument: rewrite it.
+- **A set of ads** keeps the product, the offer and the ask, and changes only the argument, so the result says which argument won.
+- **Another format is composed again, not cropped** (`variants`): the product keeps its visual weight, the ground extends, nothing is
+  invented to fill the space. Words that no longer fit are cut, never shrunk. Keep the ask off the lower edge: the platform's own button sits there.
+- **No line that names the viewer's own trait** ("Are you in debt?", "Over 50?"): ad platforms refuse it. Name the situation instead.
+
 ## Explainer (40 to 60 s): how something works
 
 | # | Scene · layout | s | On screen | Arrives as |

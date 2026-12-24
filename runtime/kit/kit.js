@@ -128,6 +128,7 @@ async function mountInner({ story, style, root, patternsBase }) {
   for (const sc of story.scenes) {
     refs.add(sc.layout); refs.add(sc.cut);
     if (sc.move) refs.add(sc.move);
+    if (sc.cutCue) refs.add(`sound/${sc.cutCue}`);
     for (const b of sc.beats) {
       refs.add(b.fx); if (b.exit) refs.add(b.exit); if (b.emphasis) refs.add(b.emphasis);
       if (b.cue) refs.add(`sound/${b.cue}`);   // read for its anchor and durationS
@@ -645,6 +646,7 @@ function setVariables(style, spec) {
   set('--mm-device-lens', `color-mix(in oklab, var(--mm-color-${lightest}) 11%, var(--mm-color-${darkest}))`);
   set('--mm-device-lens-ring', `color-mix(in oklab, var(--mm-color-${lightest}) 23%, var(--mm-color-${darkest}))`);
   for (const [role, v] of Object.entries(style.color)) set(`--mm-color-${role}`, v);
+  for (const [name, v] of Object.entries(style.uiColors ?? {})) set(`--mm-ui-${name}`, v);   // the brand's own product colours, for its components
   // the brand's text rules. Text on a surface takes surfaceInk (ink when the brand gives
   // none, muted text likewise); a brand with accentText false never tints text with the accent.
   if (!style.color.surfaceInk) set('--mm-color-surfaceInk', 'var(--mm-color-ink)');

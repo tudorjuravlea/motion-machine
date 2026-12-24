@@ -76,6 +76,7 @@ export const FIXES = {
   'W-ARC': 'Reorder the scenes, or name another beat, so the film follows the story map for its length (mm story map): the hook first, the payoff before 85 % of the film, the call to action on the action',
   'W-OPEN-LINE': 'Open on a short first sentence (at most 10 words) and start the voice in the first second',
   'W-RATE': 'Bring the voice to 2 to 4 words a second: trim the script or the pauses when it is slow, cut words or slow the voice when it is fast',
+  'W-CLAIM': 'Add the fact with its source and cite it on the beat, or say something the facts can back',
   'W-VOICE-END': 'Lengthen the last scene to the voice file\'s end, rounded up to a frame',
   'W-LOOP-SEAM': 'Make the loop\'s last frames move as its first frames do, so the seam does not jump',
 };

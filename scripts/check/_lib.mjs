@@ -62,10 +62,13 @@ export function refsOf(story) {
   return out;
 }
 
-/** The cues a story's beats name: [{ cue, where }]. A cue is the folder patterns/sound/<cue>/, resolved apart from refsOf (a sound pattern is not a visual one). */
+/** The cues a story's beats and scene changes name: [{ cue, where }]. A cue is the folder patterns/sound/<cue>/, resolved apart from refsOf (a sound pattern is not a visual one). */
 export function cueRefsOf(story) {
   const out = [];
-  for (const sc of story.scenes) for (const b of sc.beats) if (b.cue) out.push({ cue: b.cue, where: `${sc.id}.${b.slot}.cue` });
+  for (const sc of story.scenes) {
+    if (sc.cutCue) out.push({ cue: sc.cutCue, where: `${sc.id}.cutCue` });
+    for (const b of sc.beats) if (b.cue) out.push({ cue: b.cue, where: `${sc.id}.${b.slot}.cue` });
+  }
   return out;
 }
 
@@ -336,6 +339,7 @@ export const rgbKey = (c) => `${c[0]},${c[1]},${c[2]}`;
 export function palette(style) {
   const keys = new Map();
   for (const [role, hex] of Object.entries(style.color)) keys.set(rgbKey(hexToRgb(hex)), role);
+  for (const [name, hex] of Object.entries(style.uiColors ?? {})) { const k = rgbKey(hexToRgb(hex)); if (!keys.has(k)) keys.set(k, `ui-${name}`); }
   (style.ground?.blobs ?? []).forEach((b, i) => { const k = rgbKey(hexToRgb(b.color)); if (!keys.has(k)) keys.set(k, `ground-${i}`); });
   return keys;
 }

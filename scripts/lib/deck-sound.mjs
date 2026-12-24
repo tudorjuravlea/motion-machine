@@ -100,7 +100,7 @@ export async function buildDeckSprite(pieceDir, { codec = 'wav', patterns = null
   const style = JSON.parse(readFileSync(join(dir, 'style.json'), 'utf8'));
   if (story.kind !== 'deck') throw new UsageError('a sprite is for a deck');
   const palette = style.sound?.palette ?? 'none';
-  if (palette === 'none' || !story.scenes.some((sc) => sc.beats.some((b) => b.cue))) return null;
+  if (palette === 'none' || !story.scenes.some((sc) => sc.cutCue || sc.beats.some((b) => b.cue))) return null;
   const notes = [];
   const own = !piece;
   piece ??= await openPiece(dir, { format: story.formats[0] });

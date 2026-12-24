@@ -8,7 +8,13 @@
   ],
   "title": "Demo: emphasis/confetti",
   "language": "en",
-  "facts": [],
+  "facts": [
+    {
+      "id": "f1",
+      "text": "1 million users",
+      "source": "demo figure, not a claim"
+    }
+  ],
   "audio": {
     "track": null,
     "bpm": null,
@@ -27,6 +33,7 @@
           "slot": "headline",
           "fx": "entrances/slam",
           "text": "1 million users",
+          "fact": "f1",
           "emphasis": "emphasis/confetti",
           "cue": "success"
         },

@@ -254,6 +254,11 @@
             "$ref": "#/$defs/paramBag",
             "description": "params for the cut's transition pattern, over its defaults"
           },
+          "cutCue": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,30}$",
+            "description": "the sound of the change into this scene, by the folder of patterns/sound/<cue>/ (whoosh, slide): it plays in the middle of the cut; the first scene has no cut, so it plays nothing"
+          },
           "frame": {
             "$ref": "#/$defs/speakerFrame"
           },

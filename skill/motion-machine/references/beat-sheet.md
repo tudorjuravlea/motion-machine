@@ -45,7 +45,7 @@ after the last arrival settles. Mark any scene that does not fit; never squeeze 
 }
 ```
 
-A scene may also give `cut` (a pattern id; it wins over `position`), `cutParams` and `moveParams`.
+A scene may also give `cut` (a pattern id; it wins over `position`), `cutParams` and `moveParams`, and `cutCue`, the sound of the change into it (`whoosh`, `slide`).
 The schema requires `move` (a pattern id or `null`) and `say` on every scene.
 
 - **Slots** are the layout's (`patterns-cheatsheet.md`, layouts table). An unknown slot is

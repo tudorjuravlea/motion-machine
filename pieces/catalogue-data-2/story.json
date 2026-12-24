@@ -298,6 +298,7 @@
           "slot": "sub",
           "fx": "style:body",
           "text": "stat-tile: delta: -4%. The chip shows a drop.",
+          "fact": "f1",
           "params": {
             "instant": true
           }

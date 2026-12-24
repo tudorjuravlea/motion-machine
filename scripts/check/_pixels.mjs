@@ -165,7 +165,7 @@ function blendColours(rgbs) {
  * names the colours multiply and screen blends are made of, so a style's ground colours need not
  * multiply the set. Results are cached per colour.
  */
-export function paletteDistance(colors, { blend = 3, blendOf = colors } = {}) {
+export function paletteDistance(colors, { blend = 3, blendOf = colors, trianglesOf = colors } = {}) {
   const rgbs = [...new Set(colors.map((c) => c.slice(0, 3).join(',')))].map((k) => k.split(',').map(Number));
   const points = rgbs.map((c) => rgbToLab(...c));
   const lines = [];
@@ -180,7 +180,8 @@ export function paletteDistance(colors, { blend = 3, blendOf = colors } = {}) {
     lines.push(pts, ok);
   }
   const triangles = [];
-  if (blend >= 3) for (let i = 0; i < rgbs.length; i++) for (let j = i + 1; j < rgbs.length; j++) for (let k = j + 1; k < rgbs.length; k++) triangles.push([rgbs[i], rgbs[j], rgbs[k]]);
+  const three = trianglesOf === colors ? rgbs : trianglesOf.map((c) => c.slice(0, 3));
+  if (blend >= 3) for (let i = 0; i < three.length; i++) for (let j = i + 1; j < three.length; j++) for (let k = j + 1; k < three.length; k++) triangles.push([three[i], three[j], three[k]]);
   const { segments: blends, points: blendPoints } = blend >= 3 ? blendColours([...new Set(blendOf.map((c) => c.slice(0, 3).join(',')))].map((k) => k.split(',').map(Number))) : { segments: [], points: [] };
   const cache = new Map();
   const fn = (r, g, b) => {

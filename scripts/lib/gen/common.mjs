@@ -22,13 +22,13 @@ export async function describeFile(path) {
 
 export const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Waits for `step()` to return a value other than undefined, every `everyMs`, for at most `timeoutMs`. */
-export async function poll(step, { everyMs, timeoutMs, sleep = sleepMs, what = 'the job' }) {
+/** Waits for `step()` to return a value other than undefined, every `everyMs`, for at most `timeoutMs`; `late` ends the message of a job that outlasts it. */
+export async function poll(step, { everyMs, timeoutMs, sleep = sleepMs, what = 'the job', late = '' }) {
   const start = Date.now();
   for (;;) {
     const v = await step();
     if (v !== undefined) return v;
-    if (Date.now() - start > timeoutMs) throw new ProviderError(`${what} did not finish in ${Math.round(timeoutMs / 60000)} minutes`);
+    if (Date.now() - start > timeoutMs) throw new ProviderError(`${what} did not finish in ${Math.round(timeoutMs / 60000)} minutes${late ? `; ${late}` : ''}`);
     await sleep(everyMs);
   }
 }

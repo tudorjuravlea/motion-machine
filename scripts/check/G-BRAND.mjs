@@ -1,5 +1,5 @@
 // G-BRAND (SPEC §3, §7, AXIOM 2): the piece stays the brand. At every rest every computed text colour,
-// background and border colour is one of the style's seven roles (an alpha of a role is a blend, judged
+// background and border colour is one of the style's roles or its interface colours (`uiColors`; an alpha of a role is a blend, judged
 // by pixels); every visible text element's computed font-family starts with a style family; and the
 // rendered pixels at each rest are the palette. A colour or a face the brand does not own fails;
 // literal syntax that renders one the brand owns is W-LITERAL's, a warning.
@@ -68,7 +68,10 @@ export default async function (ctx) {
 
   // The pixel half: filters, blend modes, shadows, gradients, SVG paint and canvas all end here.
   const rgbOf = (keys) => keys.map((k) => k.split(',').map(Number));
-  const dist = paletteDistance(rgbOf([...roles.keys()]), { blendOf: rgbOf([...roles].filter(([, name]) => !name.startsWith('ground-')).map(([k]) => k)) });   // roles and ground colours; multiply and screen blends are of the roles
+  const dist = paletteDistance(rgbOf([...roles.keys()]), {
+    blendOf: rgbOf([...roles].filter(([, name]) => !/^(ground|ui)-/.test(name)).map(([k]) => k)),   // multiply and screen blends are of the roles alone
+    trianglesOf: rgbOf([...roles].filter(([, name]) => !name.startsWith('ui-')).map(([k]) => k)),   // an interface colour blends with one other: a third would let most hues pass
+  });
   const ungrade = ungradeLuts(ctx.style.finish, ctx.style.color);   // the style's `finish.look` is part of the brand: a frame is read through the look undone (the identity with none)
   let worst = null, region = null;
   for (const t of rests) {

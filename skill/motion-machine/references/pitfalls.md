@@ -138,9 +138,9 @@ Run one export at a time with nothing else rendering: a screenshot that waits mo
 aborts the export and leaves a truncated MP4 that `mm sound` will still mux. Re-export before the
 final check.
 
-## 16. A line that asserts what the project never said (no rule reads copy)
+## 16. A line that asserts what the project never said (W-CLAIM reads only a word list)
 
-The gate measures copy, it does not read it. Keep apart what a line *claims* and the way it is
+W-CLAIM warns on a superlative, "free" and a figure that promises, with no fact; the rest of the copy the gate measures but does not read. Keep apart what a line *claims* and the way it is
 *worded*. Names, numbers, capabilities, quotes and anything shown as the product's own words must
 be in the brief's facts or the product's own copy (re-cased, trimmed or split is fine; invented is
 not). Hooks, jokes, framing and connecting lines are free. When a wanted line is not grounded,

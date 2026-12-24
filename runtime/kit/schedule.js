@@ -250,6 +250,7 @@ function filmSchedule(story, style, meta, eachOpts) {
   scenes.forEach((sc, i) => {
     const start = starts[i], end = sceneList[i].end;
     events.push({ t: start, kind: 'cut', selector: sceneSelector(sc.id), scene: sc.id, pattern: sc.cut, d: cutD[i] });
+    if (sc.cutCue && i > 0) events.push({ t: ms(start + cutD[i] / 2), kind: 'cue', selector: sceneSelector(sc.id), scene: sc.id, cue: sc.cutCue, d: 0, anchor: null });
     if (sc.move) events.push({ t: start, kind: 'move', selector: `${sceneSelector(sc.id)} .mm-camera`, scene: sc.id, pattern: sc.move, d: ms(sc.duration) });
     let settled = start + cutD[i];
     for (const beat of sc.beats) {
@@ -406,6 +407,7 @@ function deckSchedule(story, style, meta, eachOpts) {
     const press = i === 0 ? 0 : firstPress[i] + 1;
     events.push({ press, kind: 'cut', selector: sceneSelector(sc.id), scene: sc.id, pattern: sc.cut, d: cutD[i], at: 0,
       from: i === 0 ? 0 : press - 1, to: i === 0 ? 0 : pos(press, cutD[i]) });
+    if (sc.cutCue && i > 0) { const at = ms(cutD[i] / 2); events.push({ press, kind: 'cue', selector: sceneSelector(sc.id), scene: sc.id, cue: sc.cutCue, d: 0, anchor: null, at, from: pos(press, at), to: pos(press, at) }); }
   });
   scenes.forEach((sc, i) => {
     if (!sc.move) return;
