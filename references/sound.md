@@ -34,7 +34,7 @@ A cue can be a `recipe.json` (SPEC §9, `contracts/sound-recipe.schema.json`) in
 - Three arrangements per cue, set by a beat as `params: { cue: { emphasis: "subtle" | "normal" | "strong" } }`: subtle drops the ornament, strong adds a layer
 - Input cues vary a little each time (pitch and force together); outcome cues are identical every time
 - Every swoosh (`slide`, `whoosh`, `swipe`) is a new take: another pitch, length and shape, never the same twice in a film
-- Every window, panel and pop-up that comes in is heard (`slide` as `window`, or `pop-in` as `clear` for a small one in place: its other versions are too low for a phone's or a laptop's speaker); the interface patterns do it by themselves, and any other card or device that enters needs its `cue`
+- Every window, panel and pop-up that comes in is heard (`slide` as `window`, or `pop-in` as `deep`, turned well down (`pops` in the kit: 13 dB), for a small one in place: a low, discreet thump, never a high or rising pop); the interface patterns do it by themselves, and any other card or device that enters needs its `cue`
 - One mouse per film: every `click` is the same sound; the style's `patterns["sound/click"].variant` picks which of six
 - Never per word, per token, per call or on a hover; the gate counts cues per 10 s
 

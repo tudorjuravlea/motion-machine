@@ -97,6 +97,8 @@ export function keysAt(start, end, n, keyboard) {
 
 /** A window, a panel or a pop-up coming in is heard: a soft, low swoosh with a small landing, a new take each time. For a pattern's `contactsOf`; `t` is when it sets off. */
 export const enters = (t = 0, levelDb = -2) => ({ t, cue: 'slide', variant: 'window', levelDb });
+/** A small part appearing at `t` (a chip, a tile, a message): a deep, low thump that stays under the clicks. */
+export const pops = (t, levelDb = -13) => ({ t, cue: 'pop-in', variant: 'deep', levelDb });
 
 /** What a beat's `cue` sounds on, in time order: `{ t, cue?, levelDb? }` each, a press without a cue of its own taking the beat's. */
 export const heard = (...parts) => parts.flat(2).sort((a, b) => a.t - b.t).map((c, n) => ({ ...c, t: Math.round(c.t * 1000) / 1000, n }));

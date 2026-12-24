@@ -22,7 +22,7 @@ A recipe cue: `recipe.json` holds the cue as layers (contracts/sound-recipe.sche
 | gain | number | 1 | a multiplier on the cue; 1 is its matched level |
 | seed | number | 490369356 | seed for the noise, the spread and the variation; the same seed renders the same samples |
 | emphasis | string | normal | `subtle`, `normal` or `strong`: which layers play |
-| variant | string | round | `round` (one soft thump), `clear` (a small rising pop at 430 to 660 Hz, heard on a phone's or a laptop's speaker; what the interface patterns play), `double` (a second, smaller thump 65 ms later) or `deep` (lower and heavier); a brand sets it once |
+| variant | string | round | `round` (one soft thump), `double` (a second, smaller thump 65 ms later) or `deep` (lower and heavier; what the interface patterns play, quieter than their clicks); a brand sets it once |
 | durS | number | 0 | seconds the cue is aimed to last (`runtime/kit/aim.js`: every time of the recipe is scaled, then the cue ends on that second); 0 plays it as written |
 
 A beat sets them in `params.cue`: `{ "cue": "pop-in", "params": { "cue": { "variant": "double" } } }`.
@@ -39,7 +39,7 @@ Meaning: an element appears on screen: an icon, a card, a chip, a label. A cue w
 Leonxlnx/earshot, MIT. Ported in idea from its pop-in: a thump body at 80 to 150 Hz that falls a little in pitch, a held and sagging shape, a short noise tick at 1 to 10 kHz 30 to 40 dB under the body, a quick double in one family. The code is our own. The numbers are our own, set by rendering and measuring in `mm sound-listen`; no code is run from it and no sound file is taken.
 
 ## Known limits
-- `round`, `double` and `deep` live under 150 Hz: a phone or a laptop hardly plays them, so use `clear` for a film watched there.
+- Every version lives under 150 Hz: a phone or a laptop hardly plays it, so what appears must also read without its sound.
 - The body is a sine: the quality of a real finger on glass is not modelled.
 - It varies a little each time (pitch and force together), so a stagger is not one sample repeated; `mm sound` rotates four seeds.
 - It was set by measurement, not by ear; `mm sound-listen` writes a page of players beside the numbers.

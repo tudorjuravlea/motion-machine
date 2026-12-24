@@ -1,7 +1,7 @@
 // ui/handoff: a button is pressed, a chip buds off it and flies to a list, landing as a new row's
 // pill, and the total rolls to its new value. The row is laid out from the first frame at opacity 0,
 // so nothing else ever moves; the flying chip is the pill's twin and is swapped for it unseen.
-import { arrive, bar, drawCursor, cursorAt, elapsed, enters, heard, pointIn, part, panel, pressAt, scaleOf, timeline } from '../../../runtime/kit/ui.js';
+import { arrive, bar, drawCursor, cursorAt, elapsed, enters, heard, pointIn, part, panel, pressAt, scaleOf, timeline, pops } from '../../../runtime/kit/ui.js';
 import { count } from '../../../runtime/kit/count.js';
 import { glass } from '../../../runtime/kit/surface.js';
 
@@ -28,7 +28,7 @@ export default {
   group: 'ui',
   dur: DUR,
   steps: ['press', 'bud', 'fly', 'total'].map(TL.start),
-  contactsOf: () => heard(enters(), { t: TL.start('press') }, { t: TL.start('fly') + 0.15, cue: 'slide' }, { t: TL.end('fly'), cue: 'pop-in', variant: 'clear' }),   // what is heard: the press, the chip on its way, and the chip landing
+  contactsOf: () => heard(enters(), { t: TL.start('press') }, { t: TL.start('fly') + 0.15, cue: 'slide' }, pops(TL.end('fly'))),   // what is heard: the press, the chip on its way, and the chip landing
   params: {
     action: { type: 'string', default: 'Add to order', meaning: 'the button that is pressed' },
     item: { type: 'string', default: 'Desk lamp', meaning: 'the chip that flies and the label of the new row' },

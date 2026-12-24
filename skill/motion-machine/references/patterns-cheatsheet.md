@@ -309,7 +309,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `sound/key-phone` | One key of the keyboard on a phone's screen: a bright tick of a few milliseconds; `variant` letter, space or delete (a recipe). | `gain=1` `emphasis=normal` +1 | start |
 | `sound/loading` | Work under way: a soft swell that rises over 0.35 s and fades in about a second (a recipe). | `gain=1` `emphasis=normal` +1 | start |
 | `sound/open` | Something opens: an air sweep up and a latch knock (a recipe). | `gain=1` `emphasis=normal` +1 | start |
-| `sound/pop-in` | An element appears: a soft low thump with a thin tick, round, double or deep, or `clear`, heard on a phone (a recipe). | `gain=1` `emphasis=normal` +2 | start |
+| `sound/pop-in` | An element appears: a soft low thump with a thin tick, round, double or deep (a recipe). | `gain=1` `emphasis=normal` +2 | start |
 | `sound/press` | Marks a deck press or a button press, synthesised in three feels with no samples. | `gain=0.35` `seed=23` | start |
 | `sound/ready` | Presence: something is there and ready. A glass-bar ring with a slow shimmer, level in contour (a recipe). | `gain=1` `emphasis=normal` +1 | start |
 | `sound/riser` | Marks the second before a climax, synthesised in three feels with no samples. | `gain=0.35` `seed=61` | end |

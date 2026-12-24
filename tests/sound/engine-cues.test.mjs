@@ -134,15 +134,9 @@ test('downlifter: it falls, in pitch and in the centre of its sound, and it lets
   assert.ok(m.apexS < 0.2, 'the push comes first');
 });
 
-test('pop-in: a thump at 80 to 150 Hz with a tick 30 to 40 dB under it, 0.14 to 0.27 s; clear, for a small speaker, is over 400 Hz', () => {
+test('pop-in: a thump at 80 to 150 Hz with a tick 30 to 40 dB under it, 0.14 to 0.27 s, in every version', () => {
   for (const o of versions('pop-in')) {
     const m = measureCue(R['pop-in'], o);
-    if (o.variant === 'clear') {
-      assert.ok(m.durS >= 0.1 && m.durS <= 0.27 && m.pitchHz >= 400 && m.pitchHz <= 700, `clear: ${m.durS.toFixed(3)} s at ${m.pitchHz.toFixed(0)} Hz`);
-      const { channels } = render('pop-in', o);
-      assert.ok(powerUnder(channels, SR, 300) < 0.3, 'most of it is where a phone plays');
-      continue;
-    }
     assert.ok(m.durS >= 0.14 && m.durS <= 0.27, `${JSON.stringify(o)}: ${m.durS.toFixed(3)} s`);
     assert.ok(m.pitchHz >= 80 && m.pitchHz <= 150, `${JSON.stringify(o)}: thump at ${m.pitchHz.toFixed(0)} Hz`);
   }

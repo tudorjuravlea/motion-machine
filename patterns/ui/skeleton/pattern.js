@@ -1,6 +1,6 @@
 // ui/skeleton: a list loads. The chrome is real from the first frame; each row's bar sits exactly on
 // the word it stands in for, and the rows resolve top to bottom without anything moving.
-import { arrive, bar, elapsed, enters, heard, listOf, panel, part, shownOf, timeline } from '../../../runtime/kit/ui.js';
+import { arrive, bar, elapsed, enters, heard, listOf, panel, part, shownOf, timeline, pops } from '../../../runtime/kit/ui.js';
 import { glass } from '../../../runtime/kit/surface.js';
 
 const DUR = 3.4;
@@ -12,7 +12,7 @@ export default {
   group: 'ui',
   dur: DUR,
   steps: [TL.start('resolve')],
-  contactsOf: (prm) => heard(enters(), listOf(prm.rows).slice(0, 5).map((_, i, all) => ({ t: TL.start('resolve') + 0.15 + i * ((TL.end('resolve') - TL.start('resolve') - 0.5) / Math.max(1, all.length - 1)), cue: 'pop-in', variant: 'clear', levelDb: -2 }))),   // nothing is pressed: each row is heard as it fills in
+  contactsOf: (prm) => heard(enters(), listOf(prm.rows).slice(0, 5).map((_, i, all) => pops(TL.start('resolve') + 0.15 + i * ((TL.end('resolve') - TL.start('resolve') - 0.5) / Math.max(1, all.length - 1)), -14))),   // nothing is pressed: each row is heard as it fills in
   params: {
     title: { type: 'string', default: '', meaning: 'the list\'s name, real from the first frame' },
     rows: { type: 'string', default: '', meaning: 'the rows, separated by |, five at most; empty uses the slot text' },

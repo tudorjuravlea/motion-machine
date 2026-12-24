@@ -2,7 +2,7 @@
 // one with its badge, the right node confirms, the answer draws back on a parallel route, and a
 // third line of moving dots starts under them. Each line draws by being cut, so its dashes never
 // stretch, and the dots move only while the stream flows: their phase comes from the clock alone.
-import { arrive, bar, drawLine, elapsed, enters, heard, panel, part, pointIn, timeline } from '../../../runtime/kit/ui.js';
+import { arrive, bar, drawLine, elapsed, enters, heard, panel, part, pointIn, timeline, pops } from '../../../runtime/kit/ui.js';
 import { glass } from '../../../runtime/kit/surface.js';
 
 const TL = timeline([
@@ -24,7 +24,7 @@ export default {
   group: 'ui',
   dur: TL.total,
   steps: ['send', 'confirm', 'reply', 'stream'].map(TL.start),
-  contactsOf: () => heard(enters(), ...['send', 'confirm', 'reply', 'stream'].map((k) => ({ t: TL.start(k), cue: 'pop-in', variant: 'clear', levelDb: k === 'confirm' ? 0 : -2 }))),   // nothing is pressed: each message leaving and its answer are heard
+  contactsOf: () => heard(enters(), ...['send', 'confirm', 'reply', 'stream'].map((k) => pops(TL.start(k), k === 'confirm' ? -13 : -14))),   // nothing is pressed: each message leaving and its answer are heard
   params: {
     from: { type: 'string', default: '', meaning: 'the left node\'s label, which sends the request' },
     to: { type: 'string', default: '', meaning: 'the right node\'s label, which confirms and answers' },

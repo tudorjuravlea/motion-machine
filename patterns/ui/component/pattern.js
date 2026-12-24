@@ -6,7 +6,7 @@
 // tabs (the pointer presses a tab, its underline slides there, and the panels slide toward the side they lie on)
 // and the sheet (it rises from the foot of the screen to a detent on the iOS sheet spring, is dragged and flicked
 // to the next, the screen behind it scaling back and dimming as it rises).
-import { arrive, bar, cursorAt, drawCursor, elapsed, enters, heard, listOf, panel, part, pointIn, pressAt, scaleOf } from '../../../runtime/kit/ui.js';
+import { arrive, bar, cursorAt, drawCursor, elapsed, enters, heard, listOf, panel, part, pointIn, pressAt, scaleOf, pops } from '../../../runtime/kit/ui.js';
 import { playParts } from '../../../runtime/kit/component.js';
 import { spring } from '../../../runtime/kit/springs.js';
 import { inertia, SNAP } from '../../../runtime/kit/inertia.js';
@@ -318,7 +318,7 @@ export default {
   durationOf,
   stepsOf: (prm) => stepsOf(prm).map((s) => s.at),
   // what is heard: a pointer's press takes the beat's cue; a part that comes or goes by itself has a sound of its own; a highlight is silent
-  contactsOf: (prm) => heard(enters(), stepsOf(prm).filter((s) => s.verb !== 'highlight').map((s) => ({ t: s.at, ...(SOUNDS[prm?.kind ?? 'toast'][s.verb] ?? {}) })), prm?.kind === 'tabs' ? stepsOf(prm).map((s) => ({ t: s.at + 0.09, cue: 'slide', levelDb: -5 })) : prm?.kind === 'menu' ? stepsOf(prm).filter((s) => s.verb === 'open').map((s) => ({ t: s.at + 0.06, cue: 'pop-in', variant: 'clear', levelDb: -2 })) : []),   // a menu pops out of its button
+  contactsOf: (prm) => heard(enters(), stepsOf(prm).filter((s) => s.verb !== 'highlight').map((s) => ({ t: s.at, ...(SOUNDS[prm?.kind ?? 'toast'][s.verb] ?? {}) })), prm?.kind === 'tabs' ? stepsOf(prm).map((s) => ({ t: s.at + 0.09, cue: 'slide', levelDb: -5 })) : prm?.kind === 'menu' ? stepsOf(prm).filter((s) => s.verb === 'open').map((s) => pops(s.at + 0.06, -14)) : []),   // a menu pops out of its button
   params: {
     kind: { type: 'enum(toast|menu|tabs|sheet)', default: 'toast', meaning: 'the component: toast, a stack of notifications; menu, a trigger and the menu it opens; tabs, a tab list and its panels; sheet, a bottom sheet over the screen' },
     steps: { type: 'string', default: '', meaning: 'the script, one step a line, "<seconds> <verb> <argument>" with the seconds into the beat: toast takes "add <title> | <text>" (a notification arrives at the front), "dismiss" or "dismiss <n>" (the front one, or the nth added, leaves), "expand" (the stack fans out) and "close" (it closes); menu takes "open", "highlight <n>" and "press <n>" (the nth item lights; a press also closes the menu) and "close"; tabs take "select <n>" (the nth tab); sheet takes "open" or "open <n>" (to the nth detent), "drag up" or "drag down" (flicked to the next detent that way; down from the lowest closes it) and "close"' },

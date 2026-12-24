@@ -2,7 +2,7 @@
 // note in turn its target row lights, a thin leader draws from the note to the row's value, and
 // only then the note fades in. A leader runs through empty ground, never across a word, and stops
 // short of its target. Every box is laid out at its final place first, so nothing reflows.
-import { arrive, bar, drawLine, elapsed, enters, heard, leaderRoute, listOf, panel, part, pointIn, timeline } from '../../../runtime/kit/ui.js';
+import { arrive, bar, drawLine, elapsed, enters, heard, leaderRoute, listOf, panel, part, pointIn, timeline, pops } from '../../../runtime/kit/ui.js';
 import { glass } from '../../../runtime/kit/surface.js';
 
 const MAX = 3;
@@ -24,7 +24,7 @@ export default {
   group: 'ui',
   dur: TL.total,
   steps: Array.from({ length: MAX }, (_, i) => `light${i + 1}`).map(TL.start),
-  contactsOf: (prm) => heard(enters(), listOf(prm.notes).slice(0, MAX).map((_, i) => ({ t: TL.start(`note${i + 1}`) + 0.05, cue: 'pop-in', variant: 'clear', levelDb: 0 }))),   // nothing is pressed: each note is heard as it appears
+  contactsOf: (prm) => heard(enters(), listOf(prm.notes).slice(0, MAX).map((_, i) => pops(TL.start(`note${i + 1}`) + 0.05))),   // nothing is pressed: each note is heard as it appears
   params: {
     title: { type: 'string', default: '', meaning: 'the card\'s name' },
     rows: { type: 'string', default: '', meaning: 'the three rows of the card, as Label:value separated by |' },

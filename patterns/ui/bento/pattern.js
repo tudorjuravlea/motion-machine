@@ -2,7 +2,7 @@
 // reading order, the first leads in the accent fill and spans two columns, and no two neighbours
 // share a kind. Then each tile does one small thing of its own: a number counts, bars grow, rows
 // appear one by one, a chip pops, filler lines draw. Every box is laid out at its final size first.
-import { arrive, bar, elapsed, heard, listOf, panel, part, shownOf, timeline } from '../../../runtime/kit/ui.js';
+import { arrive, bar, elapsed, heard, listOf, panel, part, shownOf, timeline, pops } from '../../../runtime/kit/ui.js';
 import { count } from '../../../runtime/kit/count.js';
 import { glass } from '../../../runtime/kit/surface.js';
 
@@ -60,7 +60,7 @@ export default {
   group: 'ui',
   dur: TL.total,
   steps: ['a0', 'd0'].map(TL.start),
-  contactsOf: (prm) => heard(parse(prm.tiles).map((_, i) => ({ t: TL.start(`a${i}`) + 0.05, cue: 'pop-in', variant: 'clear', levelDb: i ? -2 : 0 }))),   // nothing is pressed: each tile is heard as it lands
+  contactsOf: (prm) => heard(parse(prm.tiles).map((_, i) => pops(TL.start(`a${i}`) + 0.05, i ? -14 : -13))),   // nothing is pressed: each tile is heard as it lands
   params: {
     tiles: { type: 'string', default: '', meaning: 'the tiles, separated by |, six at most, each kind:label:value; kinds figure, bars, list, chip, filler; a bars value is numbers and a list value is words, separated by commas; the first tile leads' },
     prefix: { type: 'string', default: '', meaning: 'written before a figure' },
