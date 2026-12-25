@@ -24,7 +24,7 @@ export default {
   group: 'ui',
   dur: TL.total,
   steps: ['send', 'confirm', 'reply', 'stream'].map(TL.start),
-  contactsOf: () => heard(enters(), ...['send', 'confirm', 'reply', 'stream'].map((k) => pops(TL.start(k), k === 'confirm' ? -13 : -14))),   // nothing is pressed: each message leaving and its answer are heard
+  contactsOf: () => heard(enters(), ...['send', 'confirm', 'reply', 'stream'].map((k) => pops(TL.start(k), k === 'confirm' ? -5 : -6))),   // nothing is pressed: each message leaving and its answer are heard
   params: {
     from: { type: 'string', default: '', meaning: 'the left node\'s label, which sends the request' },
     to: { type: 'string', default: '', meaning: 'the right node\'s label, which confirms and answers' },

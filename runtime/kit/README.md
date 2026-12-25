@@ -773,7 +773,7 @@ A whole short interaction drawn from one beat's time, for the `ui/` patterns; th
 | `pressAt` | `(t, at, depth = 0.9)` | scale | a press down in 80 ms, held, and back |
 | `keysAt` | `keysAt(start, end, n, keyboard)` | `[{ t, cue, levelDb }]` | the keys heard while `n` characters (a number, or the text, whose spaces are then a phone's space bar) are typed, a little uneven, no two closer than 85 ms, for a pattern's `contactsOf`; `keyboard` is `desktop` (the default), `phone` or the name of a cue |
 | `enters` | `enters(t, levelDb)` | `{ t, cue, variant, levelDb }` | a window or a pop-up coming in, for `contactsOf` |
-| `pops` | `pops(t, levelDb)` | `{ t, cue, variant, levelDb }` | a small part appearing (a chip, a tile, a message): the deep thump of `pop-in`, 13 dB down unless told, for `contactsOf` |
+| `pops` | `pops(t, levelDb)` | `{ t, cue, variant, levelDb }` | a small part appearing (a chip, a tile, a message): the deep thump of `pop-in`, 5 dB down unless told, which is about 8 dB under a click, for `contactsOf` |
 | `keysOn` | `keysOn(times, keyboard)` | `[{ t, cue, levelDb }]` | the same for keys whose times are known |
 | `heard` | `heard(...parts)` | `[{ t, n, cue?, levelDb? }]` | what a beat's `cue` sounds on, in time order; a press with no cue of its own takes the beat's |
 | `shownOf` | `(t, i, n, { start, span, fade })` | 0 to 1 | item i of n in turn across a window, the last whole as it ends |

@@ -12,7 +12,7 @@ export default {
   group: 'ui',
   dur: DUR,
   steps: [TL.start('resolve')],
-  contactsOf: (prm) => heard(enters(), listOf(prm.rows).slice(0, 5).map((_, i, all) => pops(TL.start('resolve') + 0.15 + i * ((TL.end('resolve') - TL.start('resolve') - 0.5) / Math.max(1, all.length - 1)), -14))),   // nothing is pressed: each row is heard as it fills in
+  contactsOf: (prm) => heard(enters(), listOf(prm.rows).slice(0, 5).map((_, i, all) => pops(TL.start('resolve') + 0.15 + i * ((TL.end('resolve') - TL.start('resolve') - 0.5) / Math.max(1, all.length - 1)), -6))),   // nothing is pressed: each row is heard as it fills in
   params: {
     title: { type: 'string', default: '', meaning: 'the list\'s name, real from the first frame' },
     rows: { type: 'string', default: '', meaning: 'the rows, separated by |, five at most; empty uses the slot text' },

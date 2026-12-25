@@ -12,7 +12,7 @@ export default {
   group: 'ui',
   dur: DUR,
   steps: ['send', 'think', 'stream', 'sources'].map(TL.start),
-  contactsOf: (prm) => heard(enters(), keysAt(TL.start('type'), TL.end('type'), String(prm.ask ?? ''), prm.keyboard), { t: TL.start('send') }, pops(TL.start('rise') + 0.05, -15), listOf(prm.sources).length ? pops(TL.start('sources') + 0.1, -14) : []),   // what is heard: the question typed, the send button, the answer's card, the sources landing
+  contactsOf: (prm) => heard(enters(), keysAt(TL.start('type'), TL.end('type'), String(prm.ask ?? ''), prm.keyboard), { t: TL.start('send') }, pops(TL.start('rise') + 0.05, -7), listOf(prm.sources).length ? pops(TL.start('sources') + 0.1, -6) : []),   // what is heard: the question typed, the send button, the answer's card, the sources landing
   params: {
     ask: { type: 'string', default: '', meaning: 'the question, a short line' },
     answer: { type: 'string', default: '', meaning: 'the answer, two lines at most; empty uses the slot text' },

@@ -13,7 +13,8 @@
 // The loudnorm ceiling is -1.5 dBTP, leaving room for the AAC encode under the gate's -1 dBTP; a
 // sparse, peaky cue mix that linear loudnorm cannot bring to the target goes through a second stage
 // (limiter, then linear gain; see mixdown), checked on a trial AAC encode, and the stage is recorded
-// in out/cues.json.
+// in out/cues.json. A film whose only sounds are its cues (no track, no bed) is raised no further than CUES_LIMIT_DB of
+// limiting on its loudest peak, so a soft cue stays soft beside a loud one; it ships under the target, at `loudness.aim`.
 // A cue is a code pattern (pattern.js) or data (recipe.json, runtime/kit/synth.js): the style's `sound.profile`
 // voices a recipe, a beat's `params.cue` (gain, seed, emphasis) picks its arrangement, and the cue and mix stems
 // are stereo; the lean of the final mix (left minus right, K-weighted) is recorded in out/cues.json for W-MIX.
@@ -70,6 +71,7 @@ const TRUE_PEAK_MAX = -1;
 const STAGE2_UNDER_LU = 0.5;      // stage 2 runs when stage 1 lands more than this under the target
 const STAGE2_TRIES = 4;
 const STAGE2_MAX_GAIN_DB = 40;
+export const CUES_LIMIT_DB = 3;   // a mix of cues alone: the limiter may take this much off the loudest peak, no more
 const TAIL_S = 0.5;
 export const MUSIC_UNDER_VOICE_DB = -14;   // a story's audio.music sits this far under the voice's loudness unless it says its own gain
 export const MUSIC_FADE_IN_S = 0.3, MUSIC_FADE_OUT_S = 1;
@@ -299,8 +301,11 @@ const within = (m, s, target) => m.lufs >= target - STAGE2_UNDER_LU && Math.abs(
  * limiter (alimiter, 4× oversampled) at the ceiling, then a measured linear gain down to the target;
  * if the trial encode still peaks over -1 dBTP the ceiling is lowered by the overshoot and stage 2
  * runs again. Every attempt is measured and returned.
+ * `cuesOnly`: the mix is cues over silence. Driven to the target they would all be flattened to one
+ * level, so the pre-gain stops where the loudest peak passes the ceiling by CUES_LIMIT_DB, and the
+ * loudness reached (at most the target) is returned as `aim`.
  */
-async function mixdown({ inputs, D, target, out }) {
+async function mixdown({ inputs, D, target, out, cuesOnly = false }) {
   const args = inputs.flatMap((f) => inputOf(f));
   const prep = inputs.map((_, i) => `[${i}:a]aformat=sample_fmts=fltp:sample_rates=${SR}:channel_layouts=stereo[a${i}]`);
   const mixer = inputs.length > 1
@@ -312,30 +317,32 @@ async function mixdown({ inputs, D, target, out }) {
   const record = (stage, extra, m, s) => ({ stage, ...extra, lufs: round(m.lufs), truePeak: round(m.truePeak), shippedLufs: round(s.lufs), shippedTruePeak: round(s.truePeak) });
   let m = await measureLoudness(out), s = await measureShipped(out);
   const attempts = [record('loudnorm', { linear: s1.linear, ceiling: LOUDNORM_TP, inputLufs: round(s1.inputLufs), inputTruePeak: round(s1.inputTruePeak) }, m, s)];
-  if (within(m, s, target)) return { stage: 'loudnorm', linear: s1.linear, attempts };
+  if (within(m, s, target) && (s1.linear || !cuesOnly)) return { stage: 'loudnorm', linear: s1.linear, attempts };
 
   const pre = join(dirname(out), `.${basename(out)}.limited.wav`);
-  let ceiling = LOUDNORM_TP;
+  let ceiling = LOUDNORM_TP, aim = target;
   try {
     for (let k = 0; k < STAGE2_TRIES; k++) {
       // Pre-gain until the limited mix sits at least 0.2 LU over the target, so the final gain is a cut (it can only lower peaks).
-      let gain = target - s1.inputLufs + 1, lim = null;
+      const maxGain = cuesOnly ? Math.min(STAGE2_MAX_GAIN_DB, ceiling + CUES_LIMIT_DB - s1.inputTruePeak) : STAGE2_MAX_GAIN_DB;
+      let gain = cuesOnly ? Math.min(maxGain, target - s1.inputLufs + 1) : target - s1.inputLufs + 1, lim = null;
       for (let g = 0; g < 6; g++) {
         await ffmpeg([...args, '-filter_complex', `${base},volume=${gain.toFixed(2)}dB,aresample=${SR * 4},alimiter=limit=${fromDb(ceiling).toFixed(5)}:attack=5:release=80:level=false,aresample=${SR},atrim=start_sample=${LIMITER_LATENCY},${fit(D)}[o]`,
           '-map', '[o]', '-ar', String(SR), '-c:a', 'pcm_f32le', pre]);
         lim = await measureLoudness(pre);
-        if (lim.lufs >= target + 0.2 || gain >= STAGE2_MAX_GAIN_DB) break;
-        gain = Math.min(STAGE2_MAX_GAIN_DB, gain + 2 * (target + 0.5 - lim.lufs));
+        if (lim.lufs >= target + 0.2 || gain >= maxGain) break;
+        gain = Math.min(maxGain, gain + 2 * (target + 0.5 - lim.lufs));
       }
+      if (cuesOnly) aim = Math.min(target, lim.lufs);
       const cut = Math.min(0, target - lim.lufs);
       await ffmpeg([...inputOf(pre), '-af', `volume=${cut.toFixed(3)}dB,${fit(D)}`, '-ar', String(SR), '-c:a', 'pcm_s24le', out]);
       m = await measureLoudness(out); s = await measureShipped(out);
       attempts.push(record('limiter', { ceiling: round(ceiling), preGainDb: round(gain), finalGainDb: round(cut, 3) }, m, s));
-      if (within(m, s, target)) break;
+      if (within(m, s, aim)) break;
       if (s.truePeak > TRUE_PEAK_MAX) ceiling -= s.truePeak - TRUE_PEAK_MAX + 0.2;
     }
   } finally { rmSync(pre, { force: true }); }
-  return { stage: 'limiter', linear: true, attempts };
+  return { stage: 'limiter', linear: true, attempts, ...(aim < target ? { aim } : {}) };
 }
 
 async function mux(video, wav, D) {
@@ -621,17 +628,18 @@ export async function buildSound(pieceDir, { formats = null, patterns = null, tr
 
   mkdirSync(out, { recursive: true });
   const mixPath = join(out, 'mix.wav');
-  const mixInfo = await mixdown({ inputs, D, target, out: mixPath });
+  const mixInfo = await mixdown({ inputs, D, target, out: mixPath, cuesOnly: !track && !musicStem && !beds.length });
+  const aim = mixInfo.aim ?? target;
   const loudness = await measureLoudness(mixPath);
   const last = mixInfo.attempts.at(-1);
   if (mixInfo.stage === 'silent') notes.push(`the mix is silent: ${round(loudness.lufs, 1)} LUFS (W-LOUDNESS will warn)`);
-  else if (Math.abs(last.shippedLufs - target) > TOLERANCE_LU || last.shippedTruePeak > TRUE_PEAK_MAX) {
-    notes.push(`mix encodes to ${round(last.shippedLufs, 1)} LUFS / ${round(last.shippedTruePeak, 1)} dBTP against ${target} LUFS / ${TRUE_PEAK_MAX} dBTP after ${mixInfo.attempts.length} attempt(s), last stage ${mixInfo.stage} (W-LOUDNESS will warn)`);
+  else if (Math.abs(last.shippedLufs - aim) > TOLERANCE_LU || last.shippedTruePeak > TRUE_PEAK_MAX) {
+    notes.push(`mix encodes to ${round(last.shippedLufs, 1)} LUFS / ${round(last.shippedTruePeak, 1)} dBTP against ${round(aim, 1)} LUFS / ${TRUE_PEAK_MAX} dBTP after ${mixInfo.attempts.length} attempt(s), last stage ${mixInfo.stage} (W-LOUDNESS will warn)`);
   }
   // How far the stereo mix leans: left minus right, K-weighted energy, dB (W-MIX warns beyond 0.5).
   const [mixL, mixR] = await decodeStereo(mixPath);
   const balance = mixInfo.stage === 'silent' ? 0 : balanceDb([mixL, mixR], SR);
-  const loudnessRecord = { target, stage: mixInfo.stage, lufs: round(loudness.lufs), truePeak: round(loudness.truePeak), balanceDb: round(balance, 2), attempts: mixInfo.attempts };
+  const loudnessRecord = { target, ...(aim < target ? { aim: round(aim) } : {}), stage: mixInfo.stage, lufs: round(loudness.lufs), truePeak: round(loudness.truePeak), balanceDb: round(balance, 2), attempts: mixInfo.attempts };
 
   // W-AUDIBLE's measures, in the finished mix: each cue against the music (the bed, and the track unless it is the voice) and the voice, as it ships.
   const gMaster = mixInfo.stage === 'silent' || !Number.isFinite(mixInfo.attempts[0]?.inputLufs) ? 0 : loudness.lufs - mixInfo.attempts[0].inputLufs;

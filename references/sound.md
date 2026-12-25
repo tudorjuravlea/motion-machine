@@ -34,7 +34,7 @@ A cue can be a `recipe.json` (SPEC §9, `contracts/sound-recipe.schema.json`) in
 - Three arrangements per cue, set by a beat as `params: { cue: { emphasis: "subtle" | "normal" | "strong" } }`: subtle drops the ornament, strong adds a layer
 - Input cues vary a little each time (pitch and force together); outcome cues are identical every time
 - Every swoosh (`slide`, `whoosh`, `swipe`) is a new take: another pitch, length and shape, never the same twice in a film
-- Every window, panel and pop-up that comes in is heard (`slide` as `window`, or `pop-in` as `deep`, turned well down (`pops` in the kit: 13 dB), for a small one in place: a low, discreet thump, never a high or rising pop); the interface patterns do it by themselves, and any other card or device that enters needs its `cue`
+- Every window, panel and pop-up that comes in is heard (`slide` as `window`, or `pop-in` as `deep` turned down 5 dB (`pops` in the kit), about 8 dB under a click, for a small one in place: a low, discreet thump, never a high or rising pop); the interface patterns do it by themselves, and any other card or device that enters needs its `cue`
 - One mouse per film: every `click` is the same sound; the style's `patterns["sound/click"].variant` picks which of six
 - Never per word, per token, per call or on a hover; the gate counts cues per 10 s
 
@@ -66,6 +66,7 @@ A **sound profile** (`styles/sound/glass.json`, `soft-ui.json`; a style names on
 - W-AUDIBLE reads the margin of each cue over the music and the voice in the finished mix (clear, ok, barely, masked), silence under -70 dBFS, a cue over speech with ducking off, and 2-6 kHz harshness against the music; `mm sound --trace` writes `out/sound-trace.json` so each warning can be traced to the rule that placed the cue
 - Resample everything to 48 kHz, pad or trim to the exact picture length, and compare stream durations afterwards
 - Loudness uses two passes: measure, then normalise in linear mode to the style's integrated target (default -14 LUFS) with true peak at -1 dBTP; W-LOUDNESS warns outside one LUFS either side and G-PEAK fails a true peak above -1 dBTP [SPEC §9]
+- A film of cues alone (no track, no bed) is not driven to -14: the limiter may take 3 dB off its loudest peak and no more, so soft cues stay soft beside loud ones. It plays a few LUFS lower, `out/cues.json` records where (`loudness.aim`), and the rules accept it
 - A fade-in of about 0.3 s and a fade-out of about 1.5 s on the full mix are usual
 
 ## Levels and timing seen in short-form (provisional)

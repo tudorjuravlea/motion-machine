@@ -38,7 +38,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { measureLoudness, mixable } from '../sound.mjs';
-import { TARGET_LUFS, TOLERANCE_LU, TRUE_PEAK_MAX } from '../check/_loudness.mjs';
+import { TARGET_LUFS, TRUE_PEAK_MAX, bandText, loudEnough, loudnessFloor } from '../check/_loudness.mjs';
 import { patternsBaseOf } from './patterns-base.mjs';
 import { VIEWPORTS } from './browser.mjs';
 import { bin, probe } from './ffmpeg.mjs';
@@ -488,12 +488,12 @@ export async function verifyFile(file, o = {}) {
       const sil = await ffmpeg(['-i', file, '-vn', '-af', `silencedetect=n=${SILENCE_DB}dB:d=${SILENCE_MAX_S}`, '-f', 'null', '-']);
       const spans = silentSpans(sil.stderr, Number(real.duration ?? info.format?.duration)).map((s) => ({ start: r3(s.start), end: r3(s.end) }));
       add('QA-SILENCE', spans.length ? 'FAIL' : 'PASS', { threshold: `no silence over ${SILENCE_MAX_S} s under ${SILENCE_DB} dB`, spans, ...(spans.length ? { reason: `silent from ${spans[0].start} to ${spans[0].end} s (${r3(spans[0].end - spans[0].start)} s)${spans.length > 1 ? ` and ${spans.length - 1} more` : ''}` } : {}) });
-      const target = style?.sound?.loudnessLufs ?? TARGET_LUFS;
+      const target = style?.sound?.loudnessLufs ?? TARGET_LUFS, floor = loudnessFloor(dir, story, target);
       const m = await measureLoudness(file);
       const lufs = m ? r3(m.lufs) : null, peak = m ? r3(m.truePeak) : null;
-      const bad = m && (!(m.truePeak <= TRUE_PEAK_MAX) || !(Math.abs(m.lufs - target) <= TOLERANCE_LU));
+      const bad = m && (!(m.truePeak <= TRUE_PEAK_MAX) || !loudEnough(m.lufs, target, floor));
       if (!m) unread('QA-LEVEL', 'the loudness could not be measured');
-      else add('QA-LEVEL', bad ? 'FAIL' : 'PASS', { lufs, truePeak: peak, lra: m.lra ?? null, threshold: `${target} LUFS ±${TOLERANCE_LU}, true peak ≤ ${TRUE_PEAK_MAX} dBTP`, ...(bad ? { reason: `${lufs} LUFS and ${peak} dBTP against ${target} LUFS ±${TOLERANCE_LU} and ${TRUE_PEAK_MAX} dBTP` } : {}) });
+      else add('QA-LEVEL', bad ? 'FAIL' : 'PASS', { lufs, truePeak: peak, lra: m.lra ?? null, threshold: `${bandText(target, floor)}, true peak ≤ ${TRUE_PEAK_MAX} dBTP`, ...(bad ? { reason: `${lufs} LUFS and ${peak} dBTP against ${bandText(target, floor)} and ${TRUE_PEAK_MAX} dBTP` } : {}) });
       // the sound against the mix it was made from, then the readings of the sound alone
       let got = null;
       try { got = decodePcm(file); } catch (e) { for (const id of ['QA-SYNC', 'QA-MONO', 'QA-END', 'QA-QUIET', 'QA-LEAD', 'QA-TAIL']) unread(id, e.message.split('\n')[0]); }

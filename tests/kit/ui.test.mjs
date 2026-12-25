@@ -170,11 +170,11 @@ test('typing is heard key by key, and every press; where nothing is pressed no p
   assert.equal(keysAt(1, 2, 4, 'phone')[0].cue, 'key-phone');
   assert.deepEqual(keysAt(0, 2, 'a b', 'phone').map((x) => x.variant), [undefined, 'space', undefined], 'the space bar sounds like one');
   assert.ok(keysAt(0, 2, 'a b').every((x) => !x.variant), 'a desk keyboard has one sound');
-  for (const c of (await load('bento')).contactsOf({ tiles: said.bento?.tiles ?? 'a|b' })) assert.ok(c.variant === 'deep' && c.levelDb <= -13, 'bento: a tile lands as a deep thump');
+  for (const c of (await load('bento')).contactsOf({ tiles: said.bento?.tiles ?? 'a|b' })) assert.ok(c.variant === 'deep' && c.levelDb <= -5 && c.levelDb >= -8, 'bento: a tile lands as a deep thump');
   for (const n of ['annotate', 'answer', 'cascade', 'component', 'exchange', 'form-fix', 'handoff', 'presence', 'skeleton', 'status', 'table-edit', 'widget']) {
     const first = (await load(n)).contactsOf({})[0];
     assert.deepEqual([first.t, first.cue, first.variant], [0, 'slide', 'window'], `${n}: its window is heard coming in`);
-    for (const prm of [{}, { notes: '0:x', sources: 'a', rows: 'a|b', kind: 'menu', steps: '0.8 open' }]) for (const c of (await load(n)).contactsOf(prm)) assert.ok(c.cue !== 'pop-in' || (c.variant === 'deep' && c.levelDb <= -13), `${n}: a pop-up is a deep thump, quieter than a click`);
+    for (const prm of [{}, { notes: '0:x', sources: 'a', rows: 'a|b', kind: 'menu', steps: '0.8 open' }]) for (const c of (await load(n)).contactsOf(prm)) assert.ok(c.cue !== 'pop-in' || (c.variant === 'deep' && c.levelDb <= -5 && c.levelDb >= -8), `${n}: a pop-up is a deep thump, under a click but heard`);
   }
   const gaps = keysAt(0, 3, 24).map((x) => x.t).map((t, i, a) => t - a[i - 1]).slice(1);
   assert.ok(Math.max(...gaps) - Math.min(...gaps) > 0.02 && Math.min(...gaps) >= 0.085, 'a hand is not a clock, and no two keys run together');
