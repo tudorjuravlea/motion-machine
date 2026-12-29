@@ -164,7 +164,7 @@ brand half (colour, type, composition) worn with a motion half (tempo, curves, c
   <project-folder>`, checks, exports and fills the project's `out/`. Real brands live there, never in `styles/`.
 - **Embed.** `mm skill new --brand <name|path-to-brand.json> [--motion <name|path>] --out <dir> [--license <spdx>] [--force]`
   scaffolds a thin per-brand skill, named `<brand>-motion` whatever the motion (default `calm`): `SKILL.md` (loads this engine's
-  skill first), `style/` (`brand.json`, `motion.json`, composed `style.json`), `fonts/` with licences, `facts.md` (empty; the only
+  skill first), `style/` (`brand.json`, `motion.json`, composed `style.json`), `fonts/` with licences, the sound style, pictures and logo the brand has, `facts.md` (empty; the only
   source of that brand's numbers) and the bans it lifts. Use it: `mm new --kind film --style <dir>/style/style.json --id <id>`. The
   studio pins its own soft thresholds in the `gate` block of `style/motion.json` (`references/gates.md`).
 

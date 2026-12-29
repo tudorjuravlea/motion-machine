@@ -23,7 +23,7 @@ const energy = (x, a = 0, b = x.length) => { let e = 0; for (let i = a; i < b; i
 // a shipped recipe keyed `name|profile|emphasis|seed`, rendered; `tweak` changes the recipe first. The fingerprints were
 // written from renders whose bits matched the engine before it grew (tests/sound/fingerprint.mjs says what they hold).
 const stored = JSON.parse(readFileSync(join(ROOT, 'tests/sound/data/recipe-fingerprints.json'), 'utf8'));
-const PROFILES = { none: null, glass: loadProfile('glass'), 'soft-ui': loadProfile('soft-ui') };
+const PROFILES = { none: null, 'soft-ui': loadProfile('soft-ui') };
 const renderKey = (key, tweak = (r) => r) => {
   const [name, pn, emphasis, seed] = key.split('|');
   const r = tweak(JSON.parse(readFileSync(join(ROOT, 'patterns/sound', name, 'recipe.json'), 'utf8')));
@@ -37,10 +37,10 @@ function withLastBitNoise(fn) {
   try { return fn(); } finally { names.forEach((f, j) => { Math[f] = orig[j]; }); }
 }
 
-test('every shipped recipe made before the engine grew renders as it did, window by window to a millionth: bare, in each profile, at each emphasis, for two seeds', () => {
+test('every shipped recipe made before the engine grew renders as it did, window by window to a millionth: bare, in the profile, at each emphasis, for two seeds', () => {
   let n = 0;
   for (const key of Object.keys(stored)) { const d = fingerprintDiff(fingerprint(renderKey(key)), stored[key]); assert.equal(d, null, `${key}: ${d}`); n++; }
-  assert.equal(n, 198);
+  assert.equal(n, 132);
 });
 
 test('a last-bit difference in the runtime\'s maths is not a change to a recipe, and a 0.01 % change of its gain is', () => {

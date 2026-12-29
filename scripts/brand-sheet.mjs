@@ -5,12 +5,14 @@
 // The data is sources/onboard.json when the folder has one; otherwise the roles are read from brand.json and put
 // through the same role rules, so a plain `mm brand init` folder gets a sheet too.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { ROOT, framePng, launchBrowser, openPiece, serveRoot } from './lib/browser.mjs';
 import { ROLES, pairsOf, reviewRoles } from './lib/brand-roles.mjs';
+import { darkInput, darkState } from './lib/brand-onboard.mjs';
 import { CHROME_FACES, reviewPage } from './lib/brand-sheet-page.mjs';
+import { logoOf, readSounds, styleStatus } from './lib/brand-sound.mjs';
 import { UsageError, findFontSrc, runMain } from './lib/cli.mjs';
 import { workDir } from './lib/project.mjs';
 import { composeToFile, resolveHalf } from './compose.mjs';
@@ -33,11 +35,14 @@ function licenceOf(fontFile) {
 }
 
 /**
- * Everything the page shows that is not a picture: { name, sources, roles, accentText, pairs, warnings, ask, fonts }
+ * Everything the page shows that is not a picture: { name, sources, roles, accentText, pairs, warnings, ask, fonts, sound, sounds, dark, guesses }
  * plus the brand's font files to copy ({ role, family, abs, weight, style, unicodeRange }).
  */
 export function sheetData(dir, brand, onboard) {
   const files = [];
+  const input = darkInput(onboard, brand), dark = input && darkState(dir, input);
+  const guesses = brand.ask ?? [];
+  const sound = styleStatus(dir, brand), sounds = readSounds(dir);
   const fonts = ['display', 'text', 'mono'].map((role) => {
     const face = brand.type?.[role];
     if (!face) return null;
@@ -57,18 +62,19 @@ export function sheetData(dir, brand, onboard) {
     const hexes = Object.fromEntries(Object.entries(onboard.roles).map(([r, v]) => [r, v.hex]));
     return {
       name: onboard.brand ?? brand.name, sources: onboard.sources ?? [], roles: onboard.roles, accentText: onboard.accentText !== false,
-      pairs: onboard.pairs ?? pairsOf(hexes), warnings: onboard.warnings ?? [], ask: onboard.ask ?? [], fonts, files,
+      pairs: onboard.pairs ?? pairsOf(hexes), warnings: onboard.warnings ?? [], ask: [...(onboard.ask ?? []), ...(dark?.ask ?? [])], fonts, files, sound, sounds, dark, guesses,
     };
   }
-  const input = Object.fromEntries(ROLES.map((r) => [r, { hex: brand.color[r], confidence: 'measured', source: 'brand.json', evidence: `color.${r} in brand.json`, fixed: null }]));
-  const { roles, accentText, warnings, ask } = reviewRoles(input);
+  const read = Object.fromEntries(ROLES.map((r) => [r, { hex: brand.color[r], confidence: 'measured', source: 'brand.json', evidence: `color.${r} in brand.json`, fixed: null }]));
+  const { roles, accentText, warnings, ask } = reviewRoles(read);
   const hexes = Object.fromEntries(Object.entries(roles).map(([r, v]) => [r, v.hex]));
-  return { name: brand.name, sources: [], roles, accentText, pairs: pairsOf(hexes), warnings, ask, fonts, files };
+  return { name: brand.name, sources: [], roles, accentText, pairs: pairsOf(hexes), warnings, ask: [...ask, ...(dark?.ask ?? [])], fonts, files, sound, sounds, dark, guesses };
 }
 
-/** A page that shows `svg` (as an image, so its own script never runs) on a ground, screenshot at 960 x 540. */
-async function logoFrame(browser, svg, { ground, silhouette = null }) {
-  const uri = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+const MIME = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
+/** A page that shows the logo `file` (as an image, so an SVG's own script never runs) on a ground, screenshot at 960 x 540. */
+async function logoFrame(browser, file, { ground, silhouette = null }) {
+  const uri = `data:${MIME[extname(file)] ?? MIME['.svg']};base64,${readFileSync(file).toString('base64')}`;
   const mark = silhouette
     ? `<div style="width:672px;height:270px;background:${silhouette};-webkit-mask:url(${uri}) center/contain no-repeat;mask:url(${uri}) center/contain no-repeat"></div>`
     : `<img src="${uri}" style="height:270px;max-width:672px;object-fit:contain">`;
@@ -90,9 +96,9 @@ export async function sheetBrand(folderArg, { motion = 'calm', cwd = process.cwd
   const data = sheetData(dir, brand, onboard);
   const motionHalf = readJson(resolveHalf('motion', motion));
 
-  const logoRel = onboard ? onboard.logo?.file : (existsSync(join(dir, 'logo', 'logo.svg')) ? 'logo/logo.svg' : null);
-  const logoSvg = logoRel && existsSync(join(dir, logoRel)) ? readFileSync(join(dir, logoRel), 'utf8') : null;
-  const monoSvg = onboard?.logo?.mono && existsSync(join(dir, onboard.logo.mono)) ? readFileSync(join(dir, onboard.logo.mono), 'utf8') : null;
+  const kept = onboard ? onboard.logo ?? {} : logoOf(dir);
+  const there = (rel) => (rel && existsSync(join(dir, rel)) ? join(dir, rel) : null);
+  const logoFile = there(kept.file), monoFile = there(kept.mono);
 
   const sheets = join(dir, 'sheets'), frames = join(sheets, 'frames');
   rmSync(sheets, { recursive: true, force: true });
@@ -134,12 +140,12 @@ export async function sheetBrand(folderArg, { motion = 'calm', cwd = process.cwd
     }
 
     let logo = null;
-    if (logoSvg) {
+    if (logoFile) {
       const c = data.roles;
-      writeFileSync(join(frames, 'logo-canvas.png'), await logoFrame(browser, logoSvg, { ground: c.canvas.hex }));
-      writeFileSync(join(frames, 'logo-accent.png'), await logoFrame(browser, logoSvg, { ground: c.accent.hex }));
-      writeFileSync(join(frames, 'logo-ink.png'), await logoFrame(browser, monoSvg ?? logoSvg, { ground: c.ink.hex, silhouette: c.canvas.hex }));
-      logo = { canvas: 'frames/logo-canvas.png', accent: 'frames/logo-accent.png', ink: 'frames/logo-ink.png' };
+      writeFileSync(join(frames, 'logo-canvas.png'), await logoFrame(browser, logoFile, { ground: c.canvas.hex }));
+      writeFileSync(join(frames, 'logo-accent.png'), await logoFrame(browser, logoFile, { ground: c.accent.hex }));
+      writeFileSync(join(frames, 'logo-ink.png'), await logoFrame(browser, monoFile ?? logoFile, { ground: c.ink.hex, silhouette: extname(logoFile) === '.svg' ? c.canvas.hex : null }));
+      logo = { canvas: 'frames/logo-canvas.png', accent: 'frames/logo-accent.png', ink: 'frames/logo-ink.png', mono: extname(logoFile) === '.svg' };
     }
 
     // every face the page uses sits beside it, so the sheet opens from a folder with nothing else

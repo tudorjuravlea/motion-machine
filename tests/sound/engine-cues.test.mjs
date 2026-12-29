@@ -22,20 +22,19 @@ const SR = 48000;
 const NEW = ['whoosh', 'downlifter', 'pop-in', 'key', 'counter', 'ding', 'click', 'sub-drop', 'cut-hit', 'sting', 'key-desktop', 'key-phone', 'slide', 'check'];
 const recipe = (n) => JSON.parse(readFileSync(join(ROOT, 'patterns/sound', n, 'recipe.json'), 'utf8'));
 const R = Object.fromEntries(NEW.map((n) => [n, recipe(n)]));
-const profiles = { glass: loadProfile('glass'), 'soft-ui': loadProfile('soft-ui') };
+const soft = loadProfile('soft-ui');
 const hash = (r) => { const h = createHash('sha1'); for (const c of r.channels) h.update(Buffer.from(c.buffer, c.byteOffset, c.byteLength)); return h.digest('hex'); };
 const versions = (n) => variantsOf(R[n]).map((v) => (v ? { variant: v } : {}));
 const render = (n, o = {}) => renderRecipe(R[n], { sampleRate: SR, ...o });
 
-// What a profile may say about a cue and why. A cue not here passes both profiles at every emphasis and version.
+// What soft-ui may say about a cue and why. A cue not here passes at every emphasis and version.
 const MAY_MISS = {
-  key: { glass: ['register', 'level', 'peak'], 'soft-ui': ['register', 'level'] },        // high-passed noise at 3-12 kHz is the cue; a profile that keeps every centre under 5 kHz (2.5 kHz) cannot hold it, and a 5 ms burst at the matched loudness peaks over -13 dBFS
-  'key-desktop': { glass: ['peak'], 'soft-ui': ['register'] },                              // a real key is a 6 ms click over a small thud: it peaks high for its loudness, and dulled to 2.5 kHz it would not be a keyboard
-  'key-phone': { glass: ['peak'] },                                                       // a 4 ms tick at the matched loudness
-  'click:crisp': { glass: ['register'], 'soft-ui': ['register', 'level'] },                    // a small mouse clicks at 12 kHz and nothing under it
-  'click:firm': { glass: ['register'], 'soft-ui': ['register', 'level'] },                     // half of it is air over 9 kHz
-  'click:clack': { glass: ['peak'], 'soft-ui': ['register'] },                               // a 4 ms burst at the matched loudness
-  'sub-drop': { 'soft-ui': ['level'] },                                                   // soft-ui lifts the sub an octave (its floor is 70 Hz) and K-weighting hears it 2 dB louder
+  key: ['register', 'level'],                      // high-passed noise at 3-12 kHz is the cue; a profile that keeps every centre under 2.5 kHz cannot hold it
+  'key-desktop': ['register'],                     // a real key is a 6 ms click over a small thud: dulled to 2.5 kHz it would not be a keyboard
+  'click:crisp': ['register', 'level'],            // a small mouse clicks at 12 kHz and nothing under it
+  'click:firm': ['register', 'level'],             // half of it is air over 9 kHz
+  'click:clack': ['register'],                     // a 4 ms burst
+  'sub-drop': ['level'],                           // soft-ui lifts the sub an octave (its floor is 70 Hz) and K-weighting hears it 2 dB louder
 };
 
 let renderer;
@@ -92,16 +91,16 @@ test('a clip has one mouse: click never varies by itself, and its versions are d
   assert.equal(new Set(hashes).size, 7);
 });
 
-test('every cue sits on the profile\'s level band and passes W-PALETTE\'s measure under both shipped profiles, or the table says why not', () => {
-  for (const n of NEW) for (const o of versions(n)) for (const [pn, profile] of Object.entries(profiles)) for (const emphasis of ['subtle', 'normal', 'strong']) {
-    const { channels } = render(n, { emphasis, profile, ...o });
-    const j = judgeCue(channels, SR, profile, { durationS: cueDurationS(R[n], profile, o), emphasis });
-    const allowed = (MAY_MISS[`${n}:${o.variant}`] ?? MAY_MISS[n])?.[pn] ?? [];
+test('every cue sits on the profile\'s level band and passes W-PALETTE\'s measure under soft-ui, or the table says why not', () => {
+  for (const n of NEW) for (const o of versions(n)) for (const emphasis of ['subtle', 'normal', 'strong']) {
+    const { channels } = render(n, { emphasis, profile: soft, ...o });
+    const j = judgeCue(channels, SR, soft, { durationS: cueDurationS(R[n], soft, o), emphasis });
+    const allowed = MAY_MISS[`${n}:${o.variant}`] ?? MAY_MISS[n] ?? [];
     const bad = misses(j).filter((c) => !allowed.includes(c.check));
-    assert.deepEqual(bad.map((c) => `${c.check}: ${c.message}`), [], `${n} ${JSON.stringify(o)} (${emphasis}) under ${pn}`);
+    assert.deepEqual(bad.map((c) => `${c.check}: ${c.message}`), [], `${n} ${JSON.stringify(o)} (${emphasis})`);
   }
-  const key = render('key', { profile: profiles.glass });
-  assert.ok(misses(judgeCue(key.channels, SR, profiles.glass, { durationS: 0.075 })).some((c) => c.check === 'register'), 'the table for key is honest: it does miss the register');
+  const key = render('key', { profile: soft });
+  assert.ok(misses(judgeCue(key.channels, SR, soft, { durationS: 0.075 })).some((c) => c.check === 'register'), 'the table for key is honest: it does miss the register');
 });
 
 test('each cue has its arrangements: subtle drops an ornament, strong adds a layer (the whoosh is one gesture and has one)', () => {
@@ -255,8 +254,8 @@ test('sting: a build, a stop, a hit, and a tonal bloom of 2 to 4 s whose key is 
 test('the browser plays the samples Node renders for a cue with a variant, a step, a key and an aimed length', async () => {
   const cases = [['whoosh', { variant: 'short', durS: 0.3 }], ['ding', { step: 3 }], ['sting', { key: 'F#', emphasis: 'strong' }], ['click', { variant: 'press' }]];
   for (const [n, opts] of cases) {
-    const web = await renderer.renderChannels([{ cue: n, recipe: R[n], profile: profiles.glass, at: 0.05, feel: 'soft-ui', opts }], { seconds: 4.2 });
-    const node = renderRecipe(R[n], { sampleRate: web.sampleRate, profile: profiles.glass, ...opts });
+    const web = await renderer.renderChannels([{ cue: n, recipe: R[n], profile: soft, at: 0.05, feel: 'soft-ui', opts }], { seconds: 4.2 });
+    const node = renderRecipe(R[n], { sampleRate: web.sampleRate, profile: soft, ...opts });
     const at = Math.round(0.05 * web.sampleRate);
     let worst = 0;
     for (let c = 0; c < 2; c++) for (let i = 0; i < Math.min(node.length, web.channels[c].length - at); i++) worst = Math.max(worst, Math.abs(web.channels[c][at + i] - node.channels[c][i]));
@@ -264,7 +263,7 @@ test('the browser plays the samples Node renders for a cue with a variant, a ste
   }
 });
 
-test('mm sound-listen lists every new cue, each version of a cue that has them, under both profiles', async () => {
+test('mm sound-listen lists every new cue, each version of a cue that has them', async () => {
   const names = readdirSync(join(ROOT, 'patterns/sound')).filter((n) => existsSync(join(ROOT, 'patterns/sound', n, 'recipe.json')));
   for (const n of NEW) assert.ok(names.includes(n), n);
   assert.deepEqual(variantsOf(R.whoosh).sort(), ['long', 'medium', 'short']);
@@ -274,7 +273,7 @@ test('mm sound-listen lists every new cue, each version of a cue that has them, 
 test('mm sound reads a beat\'s knobs: the whoosh of one beat is short and the next long, a ding climbs, a sting is in another key', async () => {
   const dir = await pieceVariant('engine-knobs', {
     cues: ['whoosh', 'whoosh', 'ding', 'sting'],
-    style: { sound: { profile: 'glass', cuesPer10s: [0, 12] } },
+    style: { sound: { profile: 'soft-ui', cuesPer10s: [0, 12] } },
     edit: (s) => {
       const beats = s.scenes.flatMap((sc) => sc.beats).filter((b) => b.cue);
       const bag = (i, cue) => { beats[i].params = { ...(beats[i].params ?? {}), cue }; };
@@ -288,5 +287,5 @@ test('mm sound reads a beat\'s knobs: the whoosh of one beat is short and the ne
   assert.equal(whoosh.length, 2);
   assert.notEqual(whoosh[0].peakDb, whoosh[1].peakDb, 'the short and the long whoosh are two renders');
   assert.deepEqual(new Set(json.cues.map((c) => c.name)), new Set(['whoosh', 'ding', 'sting']));
-  assert.ok(json.cues.every((c) => c.profile === 'glass'));
+  assert.ok(json.cues.every((c) => c.profile === 'soft-ui'));
 });

@@ -11,14 +11,19 @@
 //              --style <skill>/style/style.json` resolves them)
 //   fonts/     only the font files the brand uses, with their licence files (SKILL.md lists each family's licence)
 //   engine.json  the engine version and commit the skill was made with
+//   sounds/    the skill's own copy of the sound style the brand names (style.json) or the motion half names
+//              (motion-style.json), each with a record of where it came from
+//   imagery/   the pictures the brand gives generators, when it has some
+//   logo/      the brand's logo and its one-colour copy, when they sit beside the brand half
 //   ground/    the brand's ground mark, when it has one (`../ground/<file>` from the style file)
 // `--brand` is a shipped name (paper) or the path to a brand half, such as one `mm brand capture` wrote.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { ROOT, compose, resolveHalf } from './compose.mjs';
+import { LOGO_FILES, pictureFiles, readStyle, styleFiles } from './lib/brand-sound.mjs';
 import { findFontSrc, isArgsError, usageText } from './lib/cli.mjs';
 
 const TEMPLATE = join(ROOT, 'skill', 'templates', 'brand-skill');
@@ -55,18 +60,18 @@ export function skillNew({ brand, motion = 'calm', out, license = 'Apache-2.0', 
   const m = JSON.parse(readFileSync(motionPath, 'utf8'));
   if (!/^[a-z][a-z0-9-]{1,40}$/.test(b.name ?? '')) throw fail(`brand name is not a valid skill name part: ${b.name}`, 1);
 
-  // fonts: copy what the brand uses (and each family's licence), then point the half at the copies
+  // everything the halves name is found first, so a missing file stops the command before the folder is written
+  const copies = [];   // [path in the skill, source file or bytes]
   const missing = [];
   const licences = new Map();   // family -> licence read from the LICENSE.txt copied beside its files
   for (const face of Object.values(b.type ?? {})) {
     for (const f of face.files ?? []) {
       const from = findFontSrc(f.src, brandPath);   // beside the half first (a captured half), then the repo
       if (!from) { missing.push(f.src); continue; }
-      const to = join(dest, inSkill(f.src));
-      mkdirSync(dirname(to), { recursive: true });
-      copyFileSync(from, to);
+      const to = inSkill(f.src);
+      copies.push([to, from]);
       const lic = join(dirname(from), 'LICENSE.txt');
-      if (existsSync(lic)) copyFileSync(lic, join(dirname(to), 'LICENSE.txt'));
+      if (existsSync(lic)) copies.push([`${dirname(to)}/LICENSE.txt`, lic]);
       const got = licenceOf(lic);
       if (!licences.has(face.family) || got === UNKNOWN_LICENCE) licences.set(face.family, got);
       f.src = fromStyleFolder(f.src);
@@ -79,11 +84,29 @@ export function skillNew({ brand, motion = 'calm', out, license = 'Apache-2.0', 
   if (mark?.src) {
     const from = findFontSrc(mark.src, brandPath);
     if (!from) throw fail(`the ground mark listed in the brand half is missing (G-LOCAL): ${mark.src}`, 1);
-    mkdirSync(join(dest, 'ground'), { recursive: true });
-    copyFileSync(from, join(dest, 'ground', basename(from)));
+    copies.push([`ground/${basename(from)}`, from]);
     mark.src = `../ground/${basename(from)}`;
   }
 
+  // the sound style of each half, a shipped one too: the skill holds its own copy and does not depend on what ships
+  for (const [half, file, name] of [[b, brandPath, 'style'], [m, motionPath, 'motion-style']]) {
+    if (!half.sound?.profile) continue;
+    copies.push(...styleFiles(readStyle(half.sound.profile, dirname(file)), `sounds/${name}.json`));
+    half.sound.profile = `../sounds/${name}.json`;
+  }
+  // the pictures the brand gives generators, and its logo (kept beside the half by `mm brand logo`)
+  if (b.imagery?.references) {
+    const pictures = pictureFiles(b.imagery.references, dirname(brandPath));
+    copies.push(...pictures);
+    b.imagery.references = pictures.map(([rel]) => `../${rel}`);
+  }
+  const logos = LOGO_FILES.filter((f) => existsSync(join(dirname(brandPath), f)));
+  copies.push(...logos.map((f) => [f, join(dirname(brandPath), f)]));
+
+  for (const [rel, from] of copies) {
+    mkdirSync(join(dest, dirname(rel)), { recursive: true });
+    if (typeof from === 'string' && isAbsolute(from)) copyFileSync(from, join(dest, rel)); else writeFileSync(join(dest, rel), from);
+  }
   mkdirSync(join(dest, 'style'), { recursive: true });
   writeFileSync(join(dest, 'style', 'brand.json'), `${JSON.stringify(b, null, 2)}\n`);
   writeFileSync(join(dest, 'style', 'motion.json'), `${JSON.stringify(m, null, 2)}\n`);
@@ -100,6 +123,7 @@ export function skillNew({ brand, motion = 'calm', out, license = 'Apache-2.0', 
     compatibility: 'Needs the Motion Machine engine skill, Node 22 or newer, Playwright Chromium and ffmpeg.',
     fonts_licences: [...licences].map(([family, lic]) => `- ${family}: ${lic}`).join('\n'),
     engine_made_with: `This skill was made with Motion Machine ${engine.version}${engine.commit ? ` (${engine.commit.slice(0, 7)})` : ''}; an engine without the patterns the skill uses fails \`mm check\` with G-PATTERN-REF. \`engine.json\` records it.`,
+    logo_section: logos.length ? `The logo is in ${logos.map((f) => `\`${f}\``).join(' and ')}. Copy it into a piece's \`assets/\` to use it; never redraw it.` : 'The brand has given no logo. Ask for one before showing it; never draw one.',
     license, version: '0.1.0', brand: b.name, motion: m.name, engine_skill: ENGINE_SKILL,
     style_path: 'style/style.json', brand_path: 'style/brand.json', motion_path: 'style/motion.json',
     bans_section: [

@@ -144,6 +144,90 @@ ${curves.map(curveFigure).join('\n')}
 </div>
 ` : '');
 
+/** The swatches of a set of roles. */
+function paletteHtml(roles) {
+  const swatch = (role, small = false, label = role) => {
+    const r = roles[role];
+    const [kind, text] = CONFIDENCE[r.confidence] ?? ['neutral', r.confidence];
+    return `<div class="sw${small ? ' small' : ''}">
+<div class="chip" style="background:${hexOf(r.hex)}"></div>
+<div class="role">${esc(label)}</div>
+<div class="hex">${esc(r.hex)}</div>
+${badge(kind, text)}
+<p class="ev" title="${attr(r.evidence)}">${esc(r.evidence)}</p>${r.fixed ? `
+<p class="fixedfrom" title="${attr(r.fixed.why)}">fixed from <i class="mini" style="background:${hexOf(r.fixed.from)}" title="${attr(r.fixed.why)}"></i><span class="mono">${esc(r.fixed.from)}</span></p>` : ''}
+</div>`;
+  };
+  return `<div class="swatches">
+${ROLE_ORDER.map((r) => swatch(r)).join('\n')}
+${roles.surfaceInk ? swatch('surfaceInk', true, 'surfaceInk (derived)') : ''}
+</div>`;
+}
+
+/** The contrast table of a set of roles; `faceStyle(role)` gives the CSS of a brand face. */
+function contrastHtml({ roles, pairs }, faceStyle) {
+  const sample = (p) => {
+    const bg = hexOf(roles[p.bg]?.hex), fg = hexOf(roles[p.fg]?.hex);
+    if (p.fg === 'line' && p.bg === 'canvas') return `<div class="sample" style="background:${bg}"><div class="rule" style="background:${fg}"></div></div>`;
+    const display = p.fg === 'accent' && p.bg === 'canvas';
+    return `<div class="sample" style="background:${bg};color:${fg};${faceStyle(display ? 'display' : 'text')}font-size:${display ? 32 : 18}px">Aa Brand text</div>`;
+  };
+  return `<table>
+<thead><tr><th>Sample</th><th>Pair</th><th>Ratio</th><th>Need</th><th>Verdict</th></tr></thead>
+<tbody>
+${pairs.map((p) => `<tr class="pair">
+<td>${sample(p)}</td>
+<td><code>${esc(p.fg)} on ${esc(p.bg)}</code><div class="use">${esc(p.use)}</div></td>
+<td class="ratio">${ratioText(p.ratio, p.need)}</td>
+<td class="mono">needs ${p.need} : 1${p.aim ? `<br>aim ${p.aim} : 1` : ''}</td>
+<td>${badge(p.pass ? 'pass' : 'fail', p.pass ? 'pass' : 'fail')}</td>
+</tr>`).join('\n')}
+</tbody>
+</table>`;
+}
+
+/** The Dark colours section: the second set's palette, warnings and contrast; empty for a brand without one. */
+export function darkHtml(dark, faceStyle) {
+  if (!dark) return '';
+  return `<section class="card">
+<h2>Dark colours</h2>
+<p class="use">Kept with the brand and checked by the same rules. Films and decks are drawn in the light set.</p>
+${paletteHtml(dark.roles)}
+${dark.warnings.length ? `<ul class="alerts">${dark.warnings.map((w) => `<li>${badge('warning', 'warning')}<span>${esc(w.text)}</span></li>`).join('')}</ul>` : ''}
+<h3>Contrast</h3>
+${contrastHtml(dark, faceStyle)}
+</section>`;
+}
+
+/** The Sound section: the style the brand's cues are voiced in, and what to do when the engine has a newer one; empty for a brand that names none. */
+export function soundHtml(d) {
+  if (!d.sound) return '';
+  const s = d.sound, command = `mm brand sound-style "${d.folder}"`;
+  const from = s.from === 'file' ? 'from a file' : s.engine ? `from Motion Machine ${s.engine}` : 'from the engine';
+  const say = s.gone ? `<p class="banner">The style is not there any more. Give the brand another one: <code>${esc(command)} &lt;name&gt;</code>.</p>`
+    : s.newer ? `<p class="banner">The engine has a newer version of this style. The brand keeps its own until you take it: <code>${esc(command)}</code>.</p>`
+      : s.own ? '' : '<p class="use">The brand only names this style; it gets its own copy the next time a command changes the brand.</p>';
+  return `<section class="card">
+<h2>Sound</h2>
+<p><strong>${esc(s.style)}</strong> <span class="use">${esc(from)}</span></p>
+${say}
+</section>`;
+}
+
+/** The Finished sounds section: a row for each sound the brand keeps (a list, not a player); empty for none. */
+export function soundsHtml(sounds) {
+  if (!sounds.length) return '';
+  return `<section class="card">
+<h2>Finished sounds</h2>
+<table>
+<thead><tr><th>Title</th><th>Use</th><th>File</th><th>Licence</th></tr></thead>
+<tbody>
+${sounds.map((s) => `<tr><td>${esc(s.title)}</td><td>${esc(s.use)}</td><td class="mono">${esc(s.file)}</td><td>${badge(s.licence === 'private-use' ? 'warning' : 'neutral', s.licence)}</td></tr>`).join('\n')}
+</tbody>
+</table>
+</section>`;
+}
+
 /**
  * @param {object} d
  *   name, folder (absolute), sources [{kind, from}], roles {role: {hex, confidence, evidence, fixed}}, accentText,
@@ -184,47 +268,16 @@ ${d.ask.map((q) => `<li>${badge('question', 'question')}<span>${esc(q.question)}
 </section>`);
   }
 
-  const swatch = (role, small = false, label = role) => {
-    const r = d.roles[role];
-    const [kind, text] = CONFIDENCE[r.confidence] ?? ['neutral', r.confidence];
-    return `<div class="sw${small ? ' small' : ''}">
-<div class="chip" style="background:${hexOf(r.hex)}"></div>
-<div class="role">${esc(label)}</div>
-<div class="hex">${esc(r.hex)}</div>
-${badge(kind, text)}
-<p class="ev" title="${attr(r.evidence)}">${esc(r.evidence)}</p>${r.fixed ? `
-<p class="fixedfrom" title="${attr(r.fixed.why)}">fixed from <i class="mini" style="background:${hexOf(r.fixed.from)}" title="${attr(r.fixed.why)}"></i><span class="mono">${esc(r.fixed.from)}</span></p>` : ''}
-</div>`;
-  };
   out.push(`<section class="card">
 <h2>Palette</h2>
-<div class="swatches">
-${ROLE_ORDER.map((r) => swatch(r)).join('\n')}
-${d.roles.surfaceInk ? swatch('surfaceInk', true, 'surfaceInk (derived)') : ''}
-</div>
+${paletteHtml(d.roles)}
 </section>`);
 
-  const sample = (p) => {
-    const bg = hexOf(d.roles[p.bg]?.hex), fg = hexOf(d.roles[p.fg]?.hex);
-    if (p.fg === 'line' && p.bg === 'canvas') return `<div class="sample" style="background:${bg}"><div class="rule" style="background:${fg}"></div></div>`;
-    const display = p.fg === 'accent' && p.bg === 'canvas';
-    return `<div class="sample" style="background:${bg};color:${fg};${faceStyle(display ? 'display' : 'text')}font-size:${display ? 32 : 18}px">Aa Brand text</div>`;
-  };
   out.push(`<section class="card">
 <h2>Contrast</h2>
-<table>
-<thead><tr><th>Sample</th><th>Pair</th><th>Ratio</th><th>Need</th><th>Verdict</th></tr></thead>
-<tbody>
-${d.pairs.map((p) => `<tr class="pair">
-<td>${sample(p)}</td>
-<td><code>${esc(p.fg)} on ${esc(p.bg)}</code><div class="use">${esc(p.use)}</div></td>
-<td class="ratio">${ratioText(p.ratio, p.need)}</td>
-<td class="mono">needs ${p.need} : 1${p.aim ? `<br>aim ${p.aim} : 1` : ''}</td>
-<td>${badge(p.pass ? 'pass' : 'fail', p.pass ? 'pass' : 'fail')}</td>
-</tr>`).join('\n')}
-</tbody>
-</table>
+${contrastHtml(d, faceStyle)}
 </section>`);
+  if (d.dark) out.push(darkHtml(d.dark, faceStyle));
 
   const strip = {
     display: () => `<div class="aa">Aa</div><div class="pangram">The quick brown fox jumps over the lazy dog</div>`,
@@ -255,7 +308,7 @@ ${['display', 'text', 'mono'].map((role) => {
 ${d.frames.look.map((f) => `<figure><img src="${attr(f.file)}" alt="${attr(f.caption)}"><figcaption>${esc(f.caption)}</figcaption></figure>`).join('\n')}
 </div>${d.logo ? `
 <div class="shots logos">
-${[['canvas', 'on canvas'], ['accent', 'on accent'], ['ink', 'mono on ink']].map(([k, c]) => `<figure><img src="${attr(d.logo[k])}" alt="${attr(`logo ${c}`)}"><figcaption>${esc(c)}</figcaption></figure>`).join('\n')}
+${[['canvas', 'on canvas'], ['accent', 'on accent'], ['ink', d.logo.mono ? 'mono on ink' : 'on ink']].map(([k, c]) => `<figure><img src="${attr(d.logo[k])}" alt="${attr(`logo ${c}`)}"><figcaption>${esc(c)}</figcaption></figure>`).join('\n')}
 </div>` : ''}
 </section>`);
 
@@ -273,6 +326,15 @@ ${d.frames.tempo.map((f) => `<figure style="margin:0"><img src="${attr(f.file)}"
 </div>
 </section>`);
 
+  if (d.sound) out.push(soundHtml(d));
+  if (d.sounds?.length) out.push(soundsHtml(d.sounds));
+
+  if (d.guesses?.length) {
+    out.push(`<section class="card">
+<h2>Guessed, to confirm</h2>
+<p>Nothing gave these for sure: ${esc(d.guesses.join(', '))}. Look at the value in <code>brand.json</code>, correct it, and take its name out of the <code>ask</code> list there.</p>
+</section>`);
+  }
   if (d.ask.length) {
     out.push(`<section class="card">
 <h2>Questions</h2>

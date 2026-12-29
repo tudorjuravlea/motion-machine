@@ -64,10 +64,10 @@ test('matchSample puts the loudest 100 ms on the target level', () => {
   }
 });
 
-test('a sample is placed at the profile\'s level: -30 under glass, the profile\'s own under another', async () => {
+test('a sample is placed at the profile\'s level: its own under soft-ui, -30 with none', async () => {
   const dir = await piece('sample-level');
   const entry = sampleMap({}, { sound: { samples: { tick: 'assets/sounds/tone.wav' } } }, dir).tick;
-  for (const name of ['glass', 'soft-ui']) {
+  for (const name of ['soft-ui']) {
     const profile = loadProfile(name);
     const s = await loadSample(entry, profile);
     assert.ok(Math.abs(M.loudest100ms(s.channels, s.sampleRate) - profile.loudness.cueLufs100ms) < 0.05, name);
@@ -118,14 +118,14 @@ test('W-SAMPLE-LICENSE: skips with nothing mapped, passes with a record, warns f
 });
 
 test('mm sound mixes the sample in the cue\'s place, at the cue\'s instant, and records it in cues.json', async () => {
-  const dir = await piece('sample-mix', { style: { sound: { profile: 'glass' } } });
+  const dir = await piece('sample-mix', { style: { sound: { profile: 'soft-ui' } } });
   const res = await buildSound(dir);
   assert.equal(res.code, 0);
   const cues = JSON.parse(readFileSync(join(dir, 'out', 'cues.json'), 'utf8')).cues;
   assert.equal(cues.length, 1);
   assert.equal(cues[0].name, 'tick');
   assert.equal(cues[0].sample, 'assets/sounds/tone.wav');
-  assert.equal(cues[0].profile, 'glass');
+  assert.equal(cues[0].profile, 'soft-ui');
   assert.ok(!res.notes.some((n) => /W-SAMPLE-LICENSE/.test(n)), res.notes.join(' | '));
   // what plays is the sample: its 1234 Hz is the strongest peak of the mix, and it starts where the cue is (0.25 s on the 120 BPM grid)
   const mix = await decodeStereo(join(dir, 'out', 'mix.wav'), SR);
@@ -153,11 +153,11 @@ test('through the composer: both rules are found by name, W-SAMPLE-LICENSE reads
   for (const id of ['W-SAMPLE-LICENSE', 'W-PALETTE']) symlinkSync(join(ROOT, 'scripts/check', `${id}.mjs`), join(rulesDir, `${id}.mjs`));
   const only = ['W-SAMPLE-LICENSE', 'W-PALETTE'];
   const rows = (r) => Object.fromEntries(r.rules.map((x) => [x.id, x]));
-  const good = rows(await runCheck(await piece('sample-composer', { style: { sound: { profile: 'glass' } } }), { rulesDir, only }));
+  const good = rows(await runCheck(await piece('sample-composer', { style: { sound: { profile: 'soft-ui' } } }), { rulesDir, only }));
   assert.equal(good['W-SAMPLE-LICENSE'].status, 'PASS');
-  assert.equal(good['W-PALETTE'].evidence.profile, 'glass');
+  assert.equal(good['W-PALETTE'].evidence.profile, 'soft-ui');
   assert.equal(good['W-PALETTE'].evidence.readings[0].kind, 'sample');
-  const bare = rows(await runCheck(await piece('sample-composer-bare', { record: null, style: { sound: { profile: 'glass' } } }), { rulesDir, only }));
+  const bare = rows(await runCheck(await piece('sample-composer-bare', { record: null, style: { sound: { profile: 'soft-ui' } } }), { rulesDir, only }));
   assert.equal(bare['W-SAMPLE-LICENSE'].status, 'WARN');
   for (const x of [...Object.values(good), ...Object.values(bare)]) assert.ok(!x.evidence.crash, JSON.stringify(x.evidence));
 });

@@ -22,7 +22,7 @@ before(async () => { await ensurePiece(); r = await openRenderer(); });
 after(async () => { await r?.close(); });
 
 test('an OfflineAudioContext plays the samples renderRecipe computes in Node, whatever the profile and emphasis', async () => {
-  for (const [name, profileName, emphasis] of [['ready', null, 'normal'], ['tap', 'glass', 'strong'], ['open', 'soft-ui', 'subtle'], ['success', 'glass', 'normal']]) {
+  for (const [name, profileName, emphasis] of [['ready', null, 'normal'], ['tap', 'soft-ui', 'strong'], ['open', 'soft-ui', 'subtle'], ['success', 'soft-ui', 'normal']]) {
     const profile = profileName ? loadProfile(profileName) : null;
     const web = await r.renderChannels([{ cue: name, recipe: recipe(name), profile, at: 0.05, feel: 'soft-ui', opts: { emphasis } }], { seconds: 2 });
     const node = renderRecipe(recipe(name), { sampleRate: web.sampleRate, emphasis, profile });
@@ -35,7 +35,7 @@ test('an OfflineAudioContext plays the samples renderRecipe computes in Node, wh
 });
 
 test('the browser renders a recipe the same way twice, to the last bit', async () => {
-  const job = { cue: 'ready', recipe: recipe('ready'), profile: loadProfile('glass'), at: 0.05, feel: 'soft-ui', opts: { seed: 3 } };
+  const job = { cue: 'ready', recipe: recipe('ready'), profile: loadProfile('soft-ui'), at: 0.05, feel: 'soft-ui', opts: { seed: 3 } };
   const a = await r.renderChannels([job], { seconds: 1 }), b = await r.renderChannels([job], { seconds: 1 });
   for (let c = 0; c < 2; c++) assert.equal(Buffer.compare(Buffer.from(a.channels[c].buffer), Buffer.from(b.channels[c].buffer)), 0);
 });
@@ -55,11 +55,11 @@ test('the loaders: pattern.js is a code cue, recipe.json a data cue, a folder wi
   assert.equal(data.recipe.name, 'tap');
   assert.equal(data.group, 'sound');
   assert.equal(await loadCueModule(PATTERNS, 'no-such-cue'), null);
-  const bare = await loadCueModule(PATTERNS, 'success'), voiced = await loadCueModule(PATTERNS, 'success', loadProfile('glass'));
+  const bare = await loadCueModule(PATTERNS, 'success'), voiced = await loadCueModule(PATTERNS, 'success', loadProfile('soft-ui'));
   assert.equal(bare.recipe, undefined, 'no profile: the code cue');
   assert.equal(voiced.recipe.name, 'success', 'a profile: the recipe');
   assert.equal(bare.durationS, 0.5);
-  assert.ok(voiced.durationS > 0.5 && voiced.durationS <= 0.6);
+  assert.ok(voiced.durationS < 0.5, 'soft-ui shortens it');
   const mods = await loadCueModules(['ready', 'hit', 'nope'], PATTERNS, null);
   assert.ok(mods.ready.recipe && mods.hit && mods.nope === null);
 });
@@ -67,13 +67,13 @@ test('the loaders: pattern.js is a code cue, recipe.json a data cue, a folder wi
 test('mm sound plays recipe cues in the style\'s profile with the beat\'s emphasis, in stereo, and records the lean', async () => {
   const dir = await variant('recipes', {
     cues: ['ready', 'ready', 'tap', 'open'],
-    style: { sound: { profile: 'glass', cuesPer10s: [0, 12] } },
+    style: { sound: { profile: 'soft-ui', cuesPer10s: [0, 12] } },
     edit: (s) => { s.scenes[0].beats[0].params = { ...(s.scenes[0].beats[0].params ?? {}), cue: { emphasis: 'subtle' } }; s.scenes[0].beats[1].params = { ...(s.scenes[0].beats[1].params ?? {}), cue: { emphasis: 'strong' } }; },
   });
   await withPicture(dir, PICTURE);
   const res = await buildSound(dir, { patterns: PATTERNS });
   const json = JSON.parse(readFileSync(join(dir, 'out', 'cues.json'), 'utf8'));
-  assert.deepEqual(new Set(json.cues.filter((c) => c.name !== 'bed').map((c) => c.profile)), new Set(['glass']));
+  assert.deepEqual(new Set(json.cues.filter((c) => c.name !== 'bed').map((c) => c.profile)), new Set(['soft-ui']));
   assert.equal(typeof json.loudness.balanceDb, 'number');
   assert.ok(Math.abs(json.loudness.balanceDb) <= 0.5, `the mix leans ${json.loudness.balanceDb} dB`);
   assert.ok(res.cues.length === json.cues.length);
@@ -92,7 +92,7 @@ test('mm sound plays recipe cues in the style\'s profile with the beat\'s emphas
 });
 
 test('W-MIX warns when the stereo mix leans more than 0.5 dB, naming the side; a mix at the limit passes', async () => {
-  const dir = await variant('recipes-lean', { cues: ['ready', 'tap', 'tap', 'open'], style: { sound: { profile: 'glass', cuesPer10s: [0, 12] } } });
+  const dir = await variant('recipes-lean', { cues: ['ready', 'tap', 'tap', 'open'], style: { sound: { profile: 'soft-ui', cuesPer10s: [0, 12] } } });
   mkdirSync(join(dir, 'out'), { recursive: true });
   const ctx = await ctxFor(dir, { patternsBase: PATTERNS });
   const put = (balanceDb) => writeFileSync(join(dir, 'out', 'cues.json'), JSON.stringify({ loudness: { balanceDb }, cues: [{ name: 'bed', at: 0, peakDb: -20 }] }));

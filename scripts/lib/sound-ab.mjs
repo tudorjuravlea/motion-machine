@@ -23,7 +23,7 @@ import { basename, extname, join, resolve } from 'node:path';
 import { ROOT } from './browser.mjs';
 import { kWeighted } from './audio-measure.mjs';
 import { decodeStereo } from './audio-decode.mjs';
-import { loadProfile, loadRecipe } from './sound-profile.mjs';
+import { loadProfile, loadRecipe, soundStyles } from './sound-profile.mjs';
 import { renderRecipe } from '../../runtime/kit/synth.js';
 
 export const SR = 48000;
@@ -235,7 +235,7 @@ export function preparePair(sa, sb) {
 const AUDIO_EXT = new Set(['.wav', '.mp3', '.m4a', '.flac', '.ogg', '.aac', '.mp4', '.mov']);
 
 /** A sound by spec: an audio file, or the name of a cue under patterns/sound/ (a recipe, or a code cue drawn in the page). */
-export async function loadSound(spec, { profile = 'soft-ui', patterns = join(ROOT, 'patterns'), renderer = null } = {}) {   // renderer: () => Promise<openRenderer()>, opened only for a code cue
+export async function loadSound(spec, { profile = soundStyles()[0], patterns = join(ROOT, 'patterns'), renderer = null } = {}) {   // renderer: () => Promise<openRenderer()>, opened only for a code cue
   const asFile = resolve(spec);
   if (existsSync(asFile) && !/^[a-z][a-z0-9-]*$/.test(spec)) return { label: basename(spec, extname(spec)), channels: await decodeStereo(asFile, SR) };
   if (AUDIO_EXT.has(extname(spec).toLowerCase()) || spec.includes('/') || spec.includes('\\')) throw Object.assign(new Error(`no such sound file: ${spec}`), { exitCode: 2 });
@@ -269,7 +269,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
  * Builds the pair into `out`: s1.wav, s2.wav, ab.html and ab-facts.json. Throws AbRefused (and writes nothing) for a pair
  * that cannot be compared fairly. Returns { ok: true, out, page, labels, window, gains, facts, trials, id }.
  */
-export async function buildAb({ a, b, out, trials = 20, seed = 1, profile = 'soft-ui', renderer = null }) {
+export async function buildAb({ a, b, out, trials = 20, seed = 1, profile = soundStyles()[0], renderer = null }) {
   const sides = abArrangement(trials, seed);
   const [sa, sb] = [await loadSound(a, { profile, renderer }), await loadSound(b, { profile, renderer })];
   const pair = preparePair(sa, sb);

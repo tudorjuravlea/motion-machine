@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// `mm sound-listen [--out dir] [--cues a,b] [--profiles glass,soft-ui] [--calibrate]` (SPEC §9), or
-// `mm sound-listen --ab <a.wav|cue> <b.wav|cue> [--trials 20] [--seed 1] [--profile soft-ui] [--out dir]`: a blind A/B page
+// `mm sound-listen [--out dir] [--cues a,b] [--profiles a,b] [--calibrate]` (SPEC §9), or
+// `mm sound-listen --ab <a.wav|cue> <b.wav|cue> [--trials 20] [--seed 1] [--profile <name>] [--out dir]`: a blind A/B page
 // (scripts/lib/sound-ab.mjs) in <out>/ab.html (default out/sound-ab): both sounds loudness-matched and trimmed alike, the
 // sides randomised with A holding the first sound on half of the trials, each verdict kept in the page's local storage and
 // exported as verdicts.json; a pair that cannot be compared fairly is refused with the reason (exit 1).
@@ -23,7 +23,7 @@ import { parseArgs } from 'node:util';
 import { ROOT } from './lib/browser.mjs';
 import { measure } from './lib/audio-measure.mjs';
 import { openRenderer } from './lib/cue-render.mjs';
-import { loadProfile, loadRecipe } from './lib/sound-profile.mjs';
+import { loadProfile, loadRecipe, soundStyles } from './lib/sound-profile.mjs';
 import { AbRefused, buildAb } from './lib/sound-ab.mjs';
 import { NATIVE_LUFS, familyOf, recipeOpts, renderRecipe, resolveRecipe } from '../runtime/kit/synth.js';
 
@@ -110,7 +110,7 @@ strongest peaks (Hz) ${partials}</div>`;
  * listen.html under `out`. Returns the records. `code` lists the code cues (rendered in the soft-ui feel,
  * for comparison).
  */
-export async function buildListen({ out, cues = null, profiles = ['glass', 'soft-ui'], patterns = join(ROOT, 'patterns'), code = true, log = () => {} } = {}) {
+export async function buildListen({ out, cues = null, profiles = soundStyles(), patterns = join(ROOT, 'patterns'), code = true, log = () => {} } = {}) {
   out = resolve(out);
   const wavDir = join(out, 'wav');
   mkdirSync(wavDir, { recursive: true });
@@ -197,7 +197,7 @@ export function calibrateAll({ patterns = join(ROOT, 'patterns'), cues = null, l
   return done;
 }
 
-const USAGE_LINE = 'usage: mm sound-listen [--out dir] [--cues a,b] [--profiles glass,soft-ui] [--calibrate]  |  mm sound-listen --ab <a.wav|cue> <b.wav|cue> [--trials 20] [--seed 1] [--profile soft-ui] [--out dir]';
+const USAGE_LINE = 'usage: mm sound-listen [--out dir] [--cues a,b] [--profiles a,b] [--calibrate]  |  mm sound-listen --ab <a.wav|cue> <b.wav|cue> [--trials 20] [--seed 1] [--profile <name>] [--out dir]';
 
 async function mainAb(a, second) {
   if (!second) { console.error(`sound-listen: --ab needs two sounds, an audio file or the name of a cue each\n${USAGE_LINE}`); return 2; }
@@ -220,8 +220,8 @@ async function mainAb(a, second) {
 export async function main(argv) {
   let a, pos;
   try {
-    ({ values: a, positionals: pos } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string', default: 'out/sound-listen' }, cues: { type: 'string' }, profiles: { type: 'string', default: 'glass,soft-ui' }, calibrate: { type: 'boolean', default: false },
-      ab: { type: 'string' }, trials: { type: 'string', default: '20' }, seed: { type: 'string', default: '1' }, profile: { type: 'string', default: 'soft-ui' } }, strict: true }));
+    ({ values: a, positionals: pos } = parseArgs({ args: argv, allowPositionals: true, options: { out: { type: 'string', default: 'out/sound-listen' }, cues: { type: 'string' }, profiles: { type: 'string', default: soundStyles().join(',') }, calibrate: { type: 'boolean', default: false },
+      ab: { type: 'string' }, trials: { type: 'string', default: '20' }, seed: { type: 'string', default: '1' }, profile: { type: 'string', default: soundStyles()[0] } }, strict: true }));
   } catch (e) { console.error(`sound-listen: ${e.message}\n${USAGE_LINE}`); return 2; }
   if (a.ab != null) {
     if (pos.length > 1) { console.error(`sound-listen: --ab takes two sounds\n${USAGE_LINE}`); return 2; }

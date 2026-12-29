@@ -117,15 +117,15 @@ test('the chosen recipe plays the same in an OfflineAudioContext as renderRecipe
 
 test('a shipped profile works too, and mm sound clone runs from the router', () => {
   const out = join(tmp, 'cli');
-  const ok = mm(['sound', 'clone', '--profile', 'glass', '--cue', 'cli-x', '--meaning', 'a draft was saved', '--out', out]);
+  const ok = mm(['sound', 'clone', '--profile', 'soft-ui', '--cue', 'cli-x', '--meaning', 'a draft was saved', '--out', out]);
   assert.equal(ok.status, 0, ok.out);
   assert.match(ok.stdout, /inside the profile/);
   assert.match(ok.stdout, /audio context agrees/);
   assert.ok(existsSync(join(out, 'sound', 'cli-x', 'recipe.json')));
-  const again = mm(['sound', 'clone', '--profile', 'glass', '--cue', 'cli-x', '--meaning', 'a draft was saved', '--out', out]);
+  const again = mm(['sound', 'clone', '--profile', 'soft-ui', '--cue', 'cli-x', '--meaning', 'a draft was saved', '--out', out]);
   assert.equal(again.status, 2);
   assert.match(again.stderr, /already holds a cue/);
-  assert.equal(mm(['sound', 'clone', '--profile', 'glass']).status, 2, 'a cue and a meaning are required');
+  assert.equal(mm(['sound', 'clone', '--profile', 'soft-ui']).status, 2, 'a cue and a meaning are required');
   assert.equal(mm(['sound', 'clone', '--help']).status, 0);
 });
 

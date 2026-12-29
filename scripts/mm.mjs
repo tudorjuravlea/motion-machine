@@ -23,7 +23,7 @@ const SOUND_SUBS = { mine: 'sound-mine.mjs', clone: 'sound-clone.mjs', find: 'so
 const BEATS_SUBS = { fit: 'beats-fit.mjs' };   // `mm beats fit`; the first word of plain `mm beats` is a track, so one named fit is reached by path (./fit)
 const GROUPS = {
   pattern: { lint: 'pattern-lint.mjs', stills: 'pattern-stills.mjs' },   // `list` is built in
-  brand: { init: 'brand-init.mjs', onboard: 'brand-onboard.mjs', sheet: 'brand-sheet.mjs', set: 'brand-onboard.mjs', font: 'brand-onboard.mjs', logo: 'brand-onboard.mjs', capture: 'capture-brand.mjs', mascot: 'mascot-import.mjs' },   // onboard, set, font and logo are one script
+  brand: { init: 'brand-init.mjs', onboard: 'brand-onboard.mjs', sheet: 'brand-sheet.mjs', set: 'brand-onboard.mjs', font: 'brand-onboard.mjs', logo: 'brand-onboard.mjs', sound: 'brand-onboard.mjs', 'sound-style': 'brand-onboard.mjs', undo: 'brand-onboard.mjs', export: 'brand-zip.mjs', import: 'brand-zip.mjs', capture: 'capture-brand.mjs', mascot: 'mascot-import.mjs' },   // onboard, set, font and logo are one script
   motion: { capture: 'capture-motion.mjs', compare: 'compare-motion.mjs' },
   style: { compose: 'compose.mjs', 'export-designmd': 'export-designmd.mjs', 'export-motion': 'export-motion.mjs' },
   skill: { new: 'skill-new.mjs' },
@@ -98,7 +98,7 @@ export function plan(argv) {
     let out = args;
     if (verb === 'pattern') out = qualify(args[0], args);
     if (verb === 'motion' && sub === 'capture') out = withDefaultName(args);
-    if (verb === 'project' || verb === 'version' || (verb === 'format' && sub !== 'build') || (verb === 'brand' && ['onboard', 'set', 'font', 'logo'].includes(sub))) out = [sub, ...args];
+    if (verb === 'project' || verb === 'version' || (verb === 'format' && sub !== 'build') || (verb === 'brand' && ['onboard', 'set', 'font', 'logo', 'sound', 'sound-style', 'undo', 'export', 'import'].includes(sub))) out = [sub, ...args];
     return { script, args: out, label: `${verb} ${sub}` };
   }
   if (verb === 'sound' && SOUND_SUBS[rest[0]]) {       // `mm sound mine|clone|find|fetch …`; a piece named mine, clone, find or fetch is reached by path (./mine)

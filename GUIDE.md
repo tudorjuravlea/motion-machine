@@ -303,7 +303,9 @@ MyBrand/
   brand.json    the brand half: colour roles, type, scale, ground, bans
   fonts/        every font brand.json names, a folder per family with its LICENSE.txt
   ground/       the ground mark, when the brand has one
-  logo/         an SVG logo goes here
+  sounds/       the brand's own copy of its sound style, when it names one, and its finished sounds
+  imagery/      the pictures the brand gives generators, when it has some
+  logo/         the logo: an SVG, or a PNG, JPG or WebP picture
   sources/      what the brand was read from: site URLs, DESIGN.md, a Figma export, stills
   notes.md      what the folder is and the commands that use it
   facts.md      every number and claim a piece may show, with its source
@@ -368,6 +370,17 @@ node scripts/mm.mjs brand set ~/Brands/MyBrand accent=#E9573F     # answer a que
 new canvas shows at once what it breaks. A value that is not a hex colour, or a role that does not
 exist, exits 2 and changes nothing.
 
+A brand may also have dark colours: the same roles for a dark ground. Give the ground and the text, and the rest is
+worked out and asked about, or give all seven:
+
+```
+node scripts/mm.mjs brand set ~/Brands/MyBrand dark.canvas=#14120F dark.ink=#F4EFE6 dark.accent=#E8703F
+```
+
+They sit in `brand.json` as `colorDark`, go through the same contrast rules and show on the review sheet. Films and
+decks are still drawn in the light colours. A Motion Machine from before this refuses a brand that has dark colours;
+update it, or send a brand without them.
+
 Without a brand font, the nearest bundled family stands in, and `onboard.json` says so. To use the
 brand's own, add the file with its licence; the licence decides what may be done with the font later:
 
@@ -380,7 +393,84 @@ A font is `.woff2`, `.woff`, `.ttf` or `.otf` and is checked by its first bytes.
 licences are recognised; a font with any other licence, or none, is recorded as `private-use`. `brand
 logo` keeps a cleaned copy of an SVG (no script, no foreign content, no event handlers, nothing
 that reaches outside the file, a `viewBox` in place of a fixed size) as `logo/logo.svg`, a one-colour
-copy as `logo/logo-mono.svg`, and records which palette role each of its colours is closest to.
+copy as `logo/logo-mono.svg`, and records which palette role each of its colours is closest to. A PNG, JPG or
+WebP logo is kept as it is; it has no one-colour copy, so give the SVG when there is one.
+
+### The brand's sound style
+
+A sound style decides how the clicks, swooshes and thumps of a film sound: how high, how long, how loud, in what room.
+Give the brand one that ships with the engine (the files in `styles/sound/`), or a file of your own:
+
+```
+node scripts/mm.mjs brand sound-style ~/Brands/MyBrand <name>
+```
+
+The brand keeps its own copy, in `sounds/style.json`, with a note of where it came from. So it still sounds the same
+after you move the folder, send it to someone, or use an engine that no longer ships that style. When the engine has
+a newer version, the review sheet says so and nothing changes by itself; run the command with no name to take it.
+
+The copy holds the style, not the sounds themselves. Those are drawn by the engine each time, so a film can sound a
+little different after the engine improves one of them, and a sound added later plays in the brand's style too.
+
+A brand folder made earlier may only name its style. It keeps working while the engine has that style, and gets its
+own copy the next time a command changes the brand.
+
+### The brand's finished sounds
+
+A jingle, a loop for people waiting, a closing sound: keep them with the brand, each with its licence.
+
+```
+node scripts/mm.mjs brand sound ~/Brands/MyBrand jingle.wav --title "Opening jingle" --use opening --license licence.txt
+```
+
+The review sheet lists them with their use and licence. Nothing plays them by itself: to use one in a film, copy it
+into the piece like any other sound.
+
+### Send a brand to someone
+
+```
+node scripts/mm.mjs brand export ~/Brands/MyBrand                      # one file: mybrand-brand.zip
+node scripts/mm.mjs brand import mybrand-brand.zip ~/Brands/MyBrand    # on the other computer, into a new folder
+```
+
+The zip holds everything the brand needs: colours, fonts with their licences, logo, sounds, pictures. Your projects
+and review sheets stay with you, and so do your notes, facts and sources unless you add `--with-notes`. The command
+says what it left out, and which fonts and sounds have no licence that lets others use them: read that line before
+you send it.
+
+A zip from someone else is checked before anything is written: every file has to be the one its list names, nothing
+may point outside the folder, and drawings are cleaned of scripts. When something is wrong, the command says what and
+leaves nothing behind.
+
+### Bring a brand from another app
+
+Some apps write a brand as a folder or a zip with a `design-lock.json` at its top. The zip `brand export` makes has one too, so
+the same file opens in both. To read one:
+
+```
+node scripts/mm.mjs brand import TheirBrand.zip ~/Brands/TheirBrand --slides ./their-deck
+node scripts/mm.mjs brand onboard ~/Brands/MyBrand --from TheirBrand.zip      # into a brand you already have
+```
+
+Colours, fonts, logo and motion come from the file. It has no place for text sizes, spacing, layout and the mono
+font, so those are measured on slides: the HTML deck or folder you name with `--slides`, or slides that lie in the
+zip. Without any, a new brand takes the paper brand's values, and a brand you had keeps its own. Everything
+that is only a guess is listed under `ask` in `brand.json` and on the review sheet: look at the value, correct it, and
+take its name out of the list.
+
+Three things do not travel this way: the rule that no text wears the accent colour, the ground behind the scenes, and
+the mascot. A zip from `brand export` keeps them all, because it also holds the brand folder itself.
+
+### Go back one step
+
+Every command that changes the brand keeps the version before in `.before/`, inside the brand's folder:
+
+```
+node scripts/mm.mjs brand undo ~/Brands/MyBrand
+```
+
+One step is kept. Run it again to bring the change back. `notes.md` keeps everything ever written in it; the undo
+adds a line. A command that stops with an error changes nothing, so there is nothing to undo.
 
 Real brands live in folders like this one, outside the engine. The brands shipped in
 `styles/brands/` stay fictional.

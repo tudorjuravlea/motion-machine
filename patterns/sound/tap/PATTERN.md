@@ -39,5 +39,5 @@ danielwh2/cuelume, MIT. Ideas only, restated: the material marks the family, con
 ## Known limits
 - The variation is seeded: the same seed gives the same tap, and `mm sound` rotates four seeds across a run.
 - Synthesis is deliberately plain; a brand that wants a signature sound writes its own recipe (`mm sound-listen --calibrate` sets its level) or points a cue at a licensed sample shipped in the piece.
-- Sines, filtered noise and a short room only: nothing is centred above 5 kHz (glass) and nothing sounds below 40 Hz.
+- Sines, filtered noise and a short room only: nothing is centred above 5 kHz and nothing sounds below 40 Hz.
 - It was set by measurement, not by ear; `mm sound-listen` writes a page of players beside the numbers.

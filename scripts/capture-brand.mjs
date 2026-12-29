@@ -24,6 +24,7 @@ import { parseArgs } from 'node:util';
 import { validators } from './lib/validate.mjs';
 import { ROLES, parseDesignMd } from './export-designmd.mjs';
 import { ROOT } from './lib/browser.mjs';
+import { openExchange, readExchange } from './lib/brand-exchange.mjs';
 import { PRIVATE_DIR, isArgsError, usageText } from './lib/cli.mjs';
 import { fenceLine } from './lib/fence.mjs';
 import { bin } from './lib/ffmpeg.mjs';
@@ -53,7 +54,7 @@ const CLASS = { Fraunces: 'serif', Archivo: 'sans', Manrope: 'sans', 'IBM Plex M
 const PREFER = { display: ['Fraunces', 'Archivo', 'Manrope'], text: ['Manrope', 'Fraunces', 'Archivo'], mono: ['IBM Plex Mono'] };
 const GENERIC = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-serif', 'ui-sans-serif', 'ui-monospace', 'ui-rounded', 'emoji', 'math', 'fangsong', '-apple-system', 'blinkmacsystemfont']);
 const SERIF_NAME = /serif(?!.*sans)|georgia|times|garamond|playfair|baskerville|bodoni|didot|merriweather|lora|fraunces|cormorant|cinzel|prata|caslon|palatino|crimson|spectral|literata/i;
-const MONO_NAME = /mono|code|courier|consolas|menlo|monaco|typewriter/i;
+export const MONO_NAME = /mono|code|courier|consolas|menlo|monaco|typewriter/i;
 
 /** Bundled families as the shipped brand halves use them: { family -> { cls, files } }, files that exist on disk only. */
 export function bundledFamilies() {
@@ -252,6 +253,8 @@ async function readSite(target) {
 
 const tally = (rows, keyOf, weightOf) => { const m = new Map(); for (const r of rows) { const k = keyOf(r); const e = m.get(k) ?? { key: k, n: 0, sel: r[3] ?? r.sel }; e.n += weightOf(r); m.set(k, e); } return [...m.values()].sort((a, b) => b.n - a.n); };
 const famOf = (stack) => { const parts = stack.split(',').map((s) => s.trim().replace(/^["']|["']$/g, '')); return { family: familyLabel(parts.find((p) => !GENERIC.has(p.toLowerCase())) ?? parts[0]), generic: parts.find((p) => GENERIC.has(p.toLowerCase()))?.toLowerCase() ?? null }; };
+/** The first family a CSS font stack names that is not a generic one. */
+export const familyOf = (stack) => famOf(stack).family;
 const pct = (n, total) => `${Math.round((1000 * n) / total) / 10}%`;
 
 /** Maps raw page tallies to the seven roles and three faces, each with its evidence line. */
@@ -589,12 +592,26 @@ const slug = (s) => s.toLowerCase().replace(/^www\./, '').replace(/\.[a-z]{2,}$/
 /**
  * What a source is and what it says, without writing anything: { kind, target, mapped, via, extra, tokens }.
  * kind is site (a URL, an .html file or a folder with an index.html), figma (an export .json), designmd or
- * stills (a folder of pictures); mapped is { roles, faces, seen }; extra is what the half takes beyond the colours
+ * stills (a folder of pictures), or lock (a design-lock.json, or a folder or zip with one: `given` is what it says and
+ * `files` its files, brand-exchange.mjs); mapped is { roles, faces, seen }; extra is what the half takes beyond the colours
  * (ask, space, radius); tokens is the colours and text styles a token file named, when it was one.
  */
 export async function mapSource(from) {
   if (!from) throw fail(usageText('brand capture'));
   const isUrl = /^https?:\/\//i.test(from);
+  const exchange = isUrl ? null : openExchange(from);
+  if (exchange) {
+    const given = readExchange(exchange), where = 'design-lock.json';
+    const mapped = mapTokens({ colors: ROLES.filter((r) => given.light[r]).map((r) => ({ name: r, hex: given.light[r] })), fonts: [] }, where);
+    for (const [role, f] of Object.entries(given.faces)) { mapped.faces[role] = { family: f.family, generic: null, weight: f.weight, track: 0, evidence: `named in ${where}` }; mapped.seen.push(f.family); }
+    if (exchange.files.has('DESIGN.md')) {   // it may name the mono font, which the token file has no place for
+      let t = null;
+      try { t = parseDesignMd(exchange.files.get('DESIGN.md').toString('utf8')).tokens; } catch { /* a text without tokens */ }
+      const mono = t && mapTokens({ colors: [{ name: 'canvas', hex: '#FFFFFF' }], fonts: extractTokens({ typography: t.typography ?? {} }).fonts }, 'the DESIGN.md beside it').faces.mono;
+      if (mono) mapped.faces.mono = mono;
+    }
+    return { kind: 'lock', target: from, mapped, via: `${where}, by its own names`, extra: {}, given, ...exchange };
+  }
   let target = from; let kind;
   if (isUrl) kind = 'site';
   else {

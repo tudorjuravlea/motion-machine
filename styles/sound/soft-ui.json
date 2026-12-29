@@ -1,6 +1,6 @@
 {
   "name": "soft-ui",
-  "description": "Fitted to the soft-ui palette of the code cues (rounded sine taps, gentle air): pure sines, short notes, a small dark room, quieter than glass. Recipes written for glass lose their inharmonic partials here.",
+  "description": "Fitted to the soft-ui palette of the code cues (rounded sine taps, gentle air): pure sines, short notes, a small dark room, 2 dB under the level the recipes are written at. A recipe written on bars or mallets loses its inharmonic partials here.",
   "register": { "maxCentreHz": 2500, "minHz": 70, "tones": "sine" },
   "key": ["C", "D", "E", "G", "A"],
   "envelope": {

@@ -78,9 +78,9 @@ function checkSummary(stdout) {
   return [...lines.filter((l) => /^(FAIL|WARN)\b/.test(l)), ...(verdict < 0 ? [] : lines.slice(verdict).filter(Boolean))].join('\n');
 }
 
-/** Mirrors the project's assets/ into the work piece, keeping the engine's own assets/fonts and assets/ground. */
+/** Mirrors the project's assets/ into the work piece, keeping the folders the engine fills itself (installStyle). */
 function mirrorAssets(projectAssets, workAssets, log) {
-  const owned = new Set(['fonts', 'ground']);
+  const owned = new Set(['fonts', 'ground', 'sound-style', 'brand-pictures']);
   mkdirSync(workAssets, { recursive: true });
   for (const name of readdirSync(workAssets)) if (!owned.has(name)) rmSync(join(workAssets, name), { recursive: true, force: true });
   if (!existsSync(projectAssets)) return;

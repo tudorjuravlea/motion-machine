@@ -110,7 +110,7 @@ test('a tonal --like sound sets the clone\'s partials: the modes the modal fit f
 
 // ---- variants ----------------------------------------------------------------------------------------------------------
 test('the variant band is measured on the shipped palette: takes of one cue below, other cues of its family above', () => {
-  const b = variantBand({ profile: loadProfile('glass') });
+  const b = variantBand({ profile: loadProfile('soft-ui') });
   assert.ok(b.within.length > 10 && b.across.length > 10);
   assert.ok(b.lo > 0 && b.lo < b.hi, JSON.stringify({ lo: b.lo, hi: b.hi }));
   assert.ok(b.lo >= Math.max(...b.within.map((d) => d.total)) - 1e-9, 'a variant is farther than any two takes of one shipped cue');
@@ -149,12 +149,12 @@ test('mm sound clone --variants writes each variant as a cue of its own, with a 
 
 test('mm sound clone --variants through the CLI prints the distances; a cue name too long for the suffix is a usage error', () => {
   const out = join(tmp, 'cli-variants');
-  const ok = mm(['sound', 'clone', '--profile', 'glass', '--cue', 'cli-var', '--meaning', 'a draft was saved', '--variants', '2', '--out', out]);
+  const ok = mm(['sound', 'clone', '--profile', 'soft-ui', '--cue', 'cli-var', '--meaning', 'a draft was saved', '--variants', '2', '--out', out]);
   assert.equal(ok.status, 0, ok.out);
   assert.match(ok.stdout, /variants/);
   assert.match(ok.stdout, /tone .* dB/);
   assert.ok(existsSync(join(out, 'sound', 'cli-var-2', 'recipe.json')));
-  const long = mm(['sound', 'clone', '--profile', 'glass', '--cue', 'a-very-long-cue-name-indeed-xy', '--meaning', 'a draft was saved', '--variants', '2', '--out', out]);
+  const long = mm(['sound', 'clone', '--profile', 'soft-ui', '--cue', 'a-very-long-cue-name-indeed-xy', '--meaning', 'a draft was saved', '--variants', '2', '--out', out]);
   assert.equal(long.status, 2);
-  assert.equal(mm(['sound', 'clone', '--profile', 'glass', '--cue', 'v-zero', '--meaning', 'a draft', '--variants', '0', '--out', out]).status, 2);
+  assert.equal(mm(['sound', 'clone', '--profile', 'soft-ui', '--cue', 'v-zero', '--meaning', 'a draft', '--variants', '0', '--out', out]).status, 2);
 });

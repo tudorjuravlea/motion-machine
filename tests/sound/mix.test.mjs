@@ -84,7 +84,7 @@ test('ducking: a voice track with words makes the bed and the cues sit 9 dB down
 });
 
 test('tonal fit: a tonal cue moves onto the music\'s note, up to 2 semitones; a noise bed has no tonal centre and the cue stays', async () => {
-  const profile = { profile: 'glass' }, cues = [null, 'ready', null, null];
+  const profile = { profile: 'soft-ui' }, cues = [null, 'ready', null, null];
   const plain = await build('tonal-base', { cues, track: null, beats: null, style: { sound: profile } });
   const cueAt = async (dir) => { const [l, r] = await stem(dir, 'cues'); return pitchOfCue([l.subarray(Math.round(1.2 * SR), Math.round(2.6 * SR)), r.subarray(Math.round(1.2 * SR), Math.round(2.6 * SR))], SR); };
   const base = await cueAt(plain);

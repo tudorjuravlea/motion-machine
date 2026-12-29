@@ -13,6 +13,8 @@ import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import { ROOT } from './lib/browser.mjs';
 import { compose, resolveHalf } from './compose.mjs';
+import { pictureFiles, readStyle } from './lib/brand-sound.mjs';
+import { isStyleName } from './lib/sound-profile.mjs';
 import { loadFormat } from './lib/format.mjs';
 import { UsageError, findMarkSrc, fontFiles, resolveFontSrc, resolveStyle, runMain } from './lib/cli.mjs';
 import { seedOf } from '../runtime/kit/synth.js';
@@ -38,7 +40,12 @@ export function planStyle(styleFile, root = ROOT) {
   const markFrom = mark?.src ? findMarkSrc(mark.src, styleFile, root) : null;
   // a mark named but not found would leave the piece asking for a file it does not have (G-LOCAL, with no hint why)
   if (mark?.src && !markFrom) throw new Error(`the ground mark ${mark.src} is not beside ${styleFile} and is not a repo path under styles/: put the file there or fix ground.mark.src`);
-  return { style, sources, markFrom };
+  // the sound style, when it is a file, and the pictures for generators travel with the piece as the fonts do
+  const base = resolve(styleFile, '..');
+  const profile = style.sound?.profile;
+  const sound = profile ? readStyle(profile, base) : null;   // a shipped style is checked to be there and stays a name
+  const pictures = (style.imagery?.references ?? []).map((src) => (existsSync(resolve(base, src)) ? pictureFiles([src], base)[0][1] : null));
+  return { style, sources, markFrom, sound: profile && !isStyleName(profile) ? sound : null, pictures };
 }
 
 /**
@@ -46,7 +53,7 @@ export function planStyle(styleFile, root = ROOT) {
  * to a relative path, each family's licence beside its files, a ground mark into assets/ground/ the same way, and
  * style.json. The piece's own assets/fonts and assets/ground are replaced, so running it again refreshes them.
  */
-export function installStyle(dir, { style, sources, markFrom }) {
+export function installStyle(dir, { style, sources, markFrom, sound = null, pictures = [] }) {
   rmSync(join(dir, 'assets/fonts'), { recursive: true, force: true });
   rmSync(join(dir, 'assets/ground'), { recursive: true, force: true });
   for (const entry of sources) {
@@ -69,6 +76,19 @@ export function installStyle(dir, { style, sources, markFrom }) {
     mkdirSync(join(dir, 'assets/ground'), { recursive: true });
     copyFileSync(markFrom, join(dir, rel));
     style.ground.mark.src = rel;
+  }
+  for (const own of ['sound-style', 'brand-pictures']) rmSync(join(dir, 'assets', own), { recursive: true, force: true });
+  if (sound) {
+    mkdirSync(join(dir, 'assets/sound-style'), { recursive: true });
+    writeFileSync(join(dir, 'assets/sound-style/style.json'), sound.bytes);
+    style.sound.profile = 'assets/sound-style/style.json';
+  }
+  const found = pictures.filter(Boolean);
+  if (found.length) {
+    const placed = pictureFiles(found, '/', 'assets/brand-pictures');
+    mkdirSync(join(dir, 'assets/brand-pictures'), { recursive: true });
+    for (const [rel, abs] of placed) copyFileSync(abs, join(dir, rel));
+    style.imagery.references = style.imagery.references.map((src, i) => (pictures[i] ? placed[found.indexOf(pictures[i])][0] : src));
   }
   writeFileSync(join(dir, 'style.json'), JSON.stringify(style, null, 2) + '\n');
   pickMouse(dir);   // here, so a style installed again (`mm project make`) keeps the piece's mouse

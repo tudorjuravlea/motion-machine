@@ -49,6 +49,10 @@ the piece carries its own faces. The licence of each family, read from its licen
 
 {{fonts_licences}}
 
+## Logo
+
+{{logo_section}}
+
 ## Facts
 
 `facts.md` is the only source of numbers, names, dates and claims for this brand. Copy rows into the

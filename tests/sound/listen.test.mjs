@@ -40,22 +40,22 @@ test('the listen page: a player and numbers for every cue, profile and emphasis,
     const html = readFileSync(join(out, 'listen.html'), 'utf8');
     // a cue with versions has a row and a set of files for each (the first named is the base and keeps the cue's plain name)
     const rows = recipeCues().flatMap((c) => variantsOf(c.recipe).map((v) => ({ name: c.name, label: v ? `${c.name} (${v})` : c.name, stem: v === null || v === (c.recipe.variant ?? Object.keys(c.recipe.variants)[0]) ? c.name : `${c.name}-${v}` })));
-    assert.equal(res.records.filter((r) => !r.code).length, rows.length * 2 * 3);
+    assert.equal(res.records.filter((r) => !r.code).length, rows.length * 3);
     for (const { label, stem } of rows) {
       assert.match(html, new RegExp(`<b>${label.replace(/[()]/g, '\\$&')}</b>`), `${label} has a row`);
-      for (const p of ['glass', 'soft-ui']) for (const e of ['', '-subtle', '-strong']) assert.ok(existsSync(join(out, 'wav', `${stem}-${p}${e}.wav`)), `${stem}-${p}${e}.wav`);
+      for (const p of ['soft-ui']) for (const e of ['', '-subtle', '-strong']) assert.ok(existsSync(join(out, 'wav', `${stem}-${p}${e}.wav`)), `${stem}-${p}${e}.wav`);
     }
-    assert.ok((html.match(/<audio /g) ?? []).length >= rows.length * 6, 'a player each');
-    assert.match(html, /loudest 100 ms <span class="ok"><b>-30(\.\d)?<\/b> LUFS/);
+    assert.ok((html.match(/<audio /g) ?? []).length >= rows.length * 3, 'a player each');
+    assert.match(html, /loudest 100 ms <span class="ok"><b>-32(\.\d)?<\/b> LUFS/);
     assert.match(html, /left−right/);
     assert.match(html, /The code cues, for comparison/);
     assert.doesNotMatch(html, /https?:\/\//, 'nothing is loaded from the network');
     assert.doesNotMatch(html, /<script/, 'and no script');
     const nums = JSON.parse(readFileSync(join(out, 'numbers.json'), 'utf8'));
     assert.ok(nums.every((r) => Number.isFinite(r.lufs100ms) && Number.isFinite(r.peakDbfs) && Array.isArray(r.peaks)));
-    // every shipped cue meets every band of both profiles, but the ones the cards say cannot (tests/sound/engine-cues.test.mjs): a key's noise sits at 9 kHz, a keyboard's key is a few ms and peaks high for its loudness, a sub-drop is 2 dB hot in soft-ui
-    assert.ok(nums.filter((r) => !r.code && !/^(key|sub-drop|click-(crisp|clack|firm))/.test(r.cue)).every((r) => Object.values(r.verdict).every(Boolean)), 'every shipped cue meets every band of both profiles');
-    const w = readFileSync(join(out, 'wav', 'ready-glass.wav'));
+    // every shipped cue meets every band of the profile, but the ones the cards say cannot (tests/sound/engine-cues.test.mjs): a key's noise sits at 9 kHz, a keyboard's key is a few ms and peaks high for its loudness, a sub-drop is 2 dB hot in soft-ui
+    assert.ok(nums.filter((r) => !r.code && !/^(key|sub-drop|click-(crisp|clack|firm))/.test(r.cue)).every((r) => Object.values(r.verdict).every(Boolean)), 'every shipped cue meets every band of the profile');
+    const w = readFileSync(join(out, 'wav', 'ready-soft-ui.wav'));
     assert.equal(w.toString('ascii', 0, 4), 'RIFF');
     assert.equal(w.readUInt16LE(22), 2, 'stereo');
     assert.equal(w.readUInt32LE(24), 48000);
@@ -68,7 +68,7 @@ test('a cue picked by name, a profile by name; an unknown profile says so', asyn
   try {
     const res = await buildListen({ out, cues: ['tap'], profiles: ['soft-ui'], code: false });
     assert.equal(res.records.length, 3);
-    assert.ok(!existsSync(join(out, 'wav', 'ready-glass.wav')));
+    assert.ok(!existsSync(join(out, 'wav', 'ready-soft-ui.wav')));
     await assert.rejects(() => buildListen({ out, cues: ['tap'], profiles: ['no-such-profile'], code: false }), /sound profile no-such-profile not found/);
   } finally { rmSync(out, { recursive: true, force: true }); }
 });

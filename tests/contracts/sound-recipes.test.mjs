@@ -5,7 +5,7 @@
 // JSON; tests/sound/recipes.test.mjs renders the same data and measures it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { validators, ROOT } from '../../scripts/lib/validate.mjs';
@@ -27,7 +27,7 @@ const semis = (a, b) => 12 * Math.log2(a / b);
 test('the first data palette is all there, and every recipe and profile validates', () => {
   assert.deepEqual(recipes.map((x) => x.n), [...PALETTE].sort());
   for (const { n, r } of every) { assert.ok(soundRecipe(r), `${n}: ${explain(soundRecipe)}`); assert.equal(r.name, n, `${n}: the name is the folder`); }
-  assert.deepEqual(profiles.map((p) => p.name), ['glass', 'soft-ui']);
+  assert.deepEqual(profiles.map((p) => p.name), ['soft-ui']);
   for (const p of profiles) assert.ok(soundProfile(p), `${p.name}: ${explain(soundProfile)}`);
 });
 
@@ -135,28 +135,24 @@ test('every cue has three arrangements: subtle drops an ornament, strong adds a 
 });
 
 test('the register contract: sines only, no fundamental centred above 5 kHz or below 40 Hz, every pitch in the key', () => {
-  const glass = profiles.find((p) => p.name === 'glass');
+  const asWritten = { key: ['C', 'D', 'E', 'F', 'G', 'A'], register: { maxCentreHz: 5000, minHz: 40 } };   // what a recipe holds to before a profile voices it
   const PC = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, B: 11 };
-  const inKey = (f) => { const m = 69 + 12 * Math.log2(f / 440); return glass.key.some((k) => { const d = (((m - PC[k]) % 12) + 12) % 12; return Math.min(d, 12 - d) <= 0.2; }); };
+  const inKey = (f) => { const m = 69 + 12 * Math.log2(f / 440); return asWritten.key.some((k) => { const d = (((m - PC[k]) % 12) + 12) % 12; return Math.min(d, 12 - d) <= 0.2; }); };
   for (const { n, r } of recipes) for (const l of r.layers) {
     if (l.kind === 'tone') {
       for (const f of [l.f, l.glideTo].filter(Boolean)) {
-        assert.ok(f <= glass.register.maxCentreHz && f >= glass.register.minHz, `${n}: ${f} Hz is outside the register`);
+        assert.ok(f <= asWritten.register.maxCentreHz && f >= asWritten.register.minHz, `${n}: ${f} Hz is outside the register`);
         assert.ok(inKey(f), `${n}: ${f} Hz is not in the key`);
       }
-    } else assert.ok(Math.max(l.filter?.f ?? 0, l.glideTo ?? 0) <= glass.register.maxCentreHz, `${n}: a band centred above the register`);
+    } else assert.ok(Math.max(l.filter?.f ?? 0, l.glideTo ?? 0) <= asWritten.register.maxCentreHz, `${n}: a band centred above the register`);
   }
 });
 
-test('the profiles agree with the ladder: glass is the reference, soft-ui is softer, shorter and pure', () => {
-  const [glass, soft] = [profiles.find((p) => p.name === 'glass'), profiles.find((p) => p.name === 'soft-ui')];
-  assert.equal(glass.modes, 'bar');
+test('the profile agrees with the ladder: soft-ui is pure sines, 2 dB under the -30 LUFS the recipes are written at', () => {
+  const [soft] = profiles;
   assert.equal(soft.modes, 'none');
-  assert.ok(soft.loudness.cueLufs100ms < glass.loudness.cueLufs100ms, 'soft-ui sits under glass');
-  assert.ok(soft.room.sizeS < glass.room.sizeS && soft.stereo.sideMidDb < glass.stereo.sideMidDb);
-  assert.ok(soft.register.maxCentreHz < glass.register.maxCentreHz);
+  assert.equal(soft.loudness.cueLufs100ms, -32);
   for (const p of profiles) for (const fam of ['input', 'surface', 'outcome']) assert.ok(p.envelope.t60[fam][0] < p.envelope.t60[fam][1]);
-  assert.equal(glass.loudness.cueLufs100ms, -30);
 });
 
 test('the story\'s cue is a name now, not a closed list: a recipe cue validates, a malformed name does not; params.cue is a bag', () => {
@@ -172,19 +168,20 @@ test('the story\'s cue is a name now, not a closed list: a recipe cue validates,
 
 test('the motion half and the brand half may name a sound profile, and the brand\'s wins when they are composed', () => {
   const m = read('styles/motion/calm.json'), b = read('styles/brands/paper.json');
-  assert.ok(motion({ ...m, sound: { ...m.sound, profile: 'glass' } }), explain(motion));
+  assert.ok(motion({ ...m, sound: { ...m.sound, profile: 'soft-ui' } }), explain(motion));
   assert.ok(brand({ ...b, sound: { profile: 'soft-ui' } }), explain(brand));
   assert.equal(brand({ ...b, sound: { profile: 'soft-ui', extra: 1 } }), false);
   // composed: the brand's profile wins over the motion half's; neither set leaves the style without one
   const tmp = mkdtempSync(join(tmpdir(), 'mm-sound-compose-'));
   try {
     const half = (name, json) => { const f = join(tmp, name); writeFileSync(f, JSON.stringify(json)); return f; };
-    const mf = half('motion.json', { ...m, sound: { ...m.sound, profile: 'glass' } });
+    const mf = half('motion.json', { ...m, sound: { ...m.sound, profile: 'sounds/own.profile.json' } });
+    mkdirSync(join(tmp, 'sounds')); half('sounds/own.profile.json', read('styles/sound/soft-ui.json'));
     const bf = half('brand.json', { ...b, sound: { profile: 'soft-ui' } });
     const plain = half('plain-brand.json', b);
     const out = join(tmp, 'style.json');
     assert.equal(compose({ brand: bf, motion: mf, out }).sound.profile, 'soft-ui', 'the brand wins');
-    assert.equal(compose({ brand: plain, motion: mf, out }).sound.profile, 'glass', 'no brand profile: the motion half\'s');
+    assert.equal(compose({ brand: plain, motion: mf, out }).sound.profile, 'sounds/own.profile.json', 'no brand profile: the motion half\'s');
     assert.equal(compose({ brand: plain, motion: half('plain-motion.json', m), out }).sound.profile, undefined);
     assert.ok(validators().style(compose({ brand: bf, motion: mf, out })), 'and the composed style validates');
   } finally { rmSync(tmp, { recursive: true, force: true }); }

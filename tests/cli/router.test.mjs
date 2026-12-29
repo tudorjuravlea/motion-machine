@@ -30,7 +30,7 @@ test('the verb scripts pass their exit codes through', () => {
 test('mm sound routes mine and clone to their scripts and leaves `mm sound <piece>` alone', async () => {
   const { plan } = await import('../../scripts/mm.mjs');
   assert.deepEqual(plan(['sound', 'mine', 'in', '--out', 'o', '--own']), { script: 'sound-mine.mjs', args: ['in', '--out', 'o', '--own'], label: 'sound mine' });
-  assert.deepEqual(plan(['sound', 'clone', '--profile', 'glass']), { script: 'sound-clone.mjs', args: ['--profile', 'glass'], label: 'sound clone' });
+  assert.deepEqual(plan(['sound', 'clone', '--profile', 'soft-ui']), { script: 'sound-clone.mjs', args: ['--profile', 'soft-ui'], label: 'sound clone' });
   assert.deepEqual(plan(['sound', 'find', 'door', 'slam', '--license', 'cc0']), { script: 'sound-find.mjs', args: ['door', 'slam', '--license', 'cc0'], label: 'sound find' });
   assert.deepEqual(plan(['sound', 'fetch', 'abc', '--piece', 'p', '--name', 'n']), { script: 'sound-fetch.mjs', args: ['abc', '--piece', 'p', '--name', 'n'], label: 'sound fetch' });
   assert.match(plan(['sound', 'find', '--help']).help, /--length/);

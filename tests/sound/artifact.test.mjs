@@ -168,9 +168,9 @@ test('silence has nothing to find', () => {
 // ---- the shipped cues pass ----------------------------------------------------------------------------------------------
 const recipes = readdirSync(join(LIB, 'sound')).filter((n) => existsSync(join(LIB, 'sound', n, 'recipe.json'))).sort().map((n) => [n, JSON.parse(readFileSync(join(LIB, 'sound', n, 'recipe.json'), 'utf8'))]);
 
-test('every shipped recipe passes, under each profile and at every emphasis', () => {
+test('every shipped recipe passes, as written and under the profile, at every emphasis', () => {
   assert.ok(recipes.length >= 11);
-  for (const [name, recipe] of recipes) for (const profile of [null, loadProfile('glass'), loadProfile('soft-ui')]) for (const emphasis of ['subtle', 'normal', 'strong']) {
+  for (const [name, recipe] of recipes) for (const profile of [null, loadProfile('soft-ui')]) for (const emphasis of ['subtle', 'normal', 'strong']) {
     const { channels } = renderRecipe(recipe, { sampleRate: SR, emphasis, profile });
     assert.deepEqual(findArtifacts(channels, SR, { cue: name }).map((f) => `${f.kind}: ${f.message}`), [], `${name} (${profile?.name ?? 'no profile'}, ${emphasis})`);
   }
@@ -209,14 +209,14 @@ test('W-SOUND-ARTIFACT skips with no cues, a deck, or palette none; passes the s
   const off = await variant('artifact-off', { cues: ['tap'], track: null, beats: null, style: { sound: { palette: 'none' } } });
   assert.match((await wArtifact(await ctxFor(off))).evidence.reason, /palette is "none"/);
 
-  const clean = await variant('artifact-clean', { cues: ['tap', 'ready', 'success'], track: null, beats: null, style: { sound: { profile: 'glass' } } });
+  const clean = await variant('artifact-clean', { cues: ['tap', 'ready', 'success'], track: null, beats: null, style: { sound: { profile: 'soft-ui' } } });
   const pass = await wArtifact(await ctxFor(clean));
   assert.equal(pass.status, 'PASS', JSON.stringify(pass.evidence));
   assert.equal(pass.evidence.measured, 3);
 
   const x = bell();
   x[Math.round(0.15 * SR)] += 0.4;
-  const bad = await sampled('artifact-click', x, { style: { profile: 'glass' } });
+  const bad = await sampled('artifact-click', x, { style: { profile: 'soft-ui' } });
   const warn = await wArtifact(await ctxFor(bad));
   assert.equal(warn.status, 'WARN', JSON.stringify(warn.evidence));
   assert.ok(warn.evidence.selector, 'the beat that plays the cue is named');

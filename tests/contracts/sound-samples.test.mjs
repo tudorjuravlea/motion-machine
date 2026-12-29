@@ -38,7 +38,7 @@ test('a story maps cues to files in audio.samples', () => {
 });
 
 test('a profile carries its sources, each with a source and a licence', () => {
-  const p = read('styles/sound/glass.json');
+  const p = read('styles/sound/soft-ui.json');
   assert.ok(soundProfile({ ...p, sources: [{ source: 'a pack', licence: 'CC0-1.0' }, { source: 'a recording', licence: 'own recording', author: 'me' }] }), explain(soundProfile));
   assert.equal(soundProfile({ ...p, sources: [{ source: 'a pack' }] }), false, 'a source with no licence');
 });

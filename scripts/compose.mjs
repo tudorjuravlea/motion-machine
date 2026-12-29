@@ -9,6 +9,7 @@ import { parseArgs } from 'node:util';
 import { validators } from './lib/validate.mjs';
 import { ROOT } from './lib/browser.mjs';
 import { isArgsError, usageText } from './lib/cli.mjs';
+import { isStyleName, profileFile, soundStyles } from './lib/sound-profile.mjs';
 import { unsafeStyleValues } from './lib/style-values.mjs';
 
 export { ROOT };
@@ -53,6 +54,13 @@ function rebaseSrcs(b, halfFile, out) {
   if (b.imagery?.references) b.imagery.references = b.imagery.references.map((src) => { const h = { src }; rebase(h); return h.src; });
 }
 
+/** The sound style a half names, checked to be there: a shipped name as written, a path rebased to the composed file (`out`) when there is one. */
+function soundStyle(ref, halfFile, out) {
+  const abs = profileFile(ref, dirname(halfFile));
+  if (!existsSync(abs)) throw fail(`the sound style ${ref} named by ${halfFile} is not there (looked for ${abs}); the styles in styles/sound/ are: ${soundStyles().join(', ') || 'none'}`, 2);
+  return isStyleName(ref) || !out ? ref : slashed(relative(dirname(resolve(out)), abs));
+}
+
 /**
  * Composes two halves. `from` overrides the recorded paths (skill-new records paths inside the
  * skill folder); by default they are the repo-relative paths of the files read. `out` is where
@@ -71,6 +79,8 @@ export function compose({ brand, motion, name, from, out }) {
   if (!v.motion(m)) throw fail(`motion half ${motion} is invalid: ${explain(v.motion)}`, 1);
   const recorded = from ?? { brand: recordedPath(brandFile, 'brand', out), motion: recordedPath(motionFile, 'motion', out) };
   if (out) rebaseSrcs(b, brandFile, out);
+  if (b.sound?.profile) b.sound.profile = soundStyle(b.sound.profile, brandFile, out);
+  else if (m.sound?.profile) m.sound.profile = soundStyle(m.sound.profile, motionFile, out);
   const style = {
     name: name ?? `${b.name}-${m.name}`,
     version: b.version,

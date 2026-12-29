@@ -16,7 +16,7 @@ const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 // the first data palette; the cues the newer layers make are measured in tests/sound/engine-cues.test.mjs
 const PALETTE = ['ready', 'attention', 'success', 'warning', 'error', 'loading', 'tap', 'toggle-on', 'toggle-off', 'open', 'close'];
 const recipes = Object.fromEntries(readdirSync(join(ROOT, 'patterns/sound')).filter((n) => PALETTE.includes(n) && existsSync(join(ROOT, 'patterns/sound', n, 'recipe.json'))).map((n) => [n, read(`patterns/sound/${n}/recipe.json`)]));
-const profiles = { glass: read('styles/sound/glass.json'), 'soft-ui': read('styles/sound/soft-ui.json') };
+const soft = read('styles/sound/soft-ui.json');
 
 const render = (recipe, opts = {}) => renderRecipe(recipe, opts);
 const same = (a, b) => a.length === b.length && a.channels.every((c, i) => Buffer.compare(Buffer.from(c.buffer), Buffer.from(b.channels[i].buffer)) === 0);
@@ -25,7 +25,7 @@ const slice = (x, from, to) => ({ channels: x.channels.map((c) => c.slice(Math.r
 
 test('the same recipe, seed, emphasis and profile render the same samples, bit for bit', () => {
   for (const name of Object.keys(recipes)) {
-    for (const profile of [null, profiles.glass, profiles['soft-ui']]) for (const emphasis of ['subtle', 'normal', 'strong']) {
+    for (const profile of [null, soft]) for (const emphasis of ['subtle', 'normal', 'strong']) {
       const a = render(recipes[name], { seed: 7, emphasis, profile }), b = render(recipes[name], { seed: 7, emphasis, profile });
       assert.ok(same(a, b), `${name} in ${profile?.name ?? 'no profile'} at ${emphasis} differs between two renders`);
     }
@@ -87,7 +87,7 @@ test('the room rings after the dry cue ends, and without a room nothing does', (
 });
 
 test('stereo: a cue is nearly centred with a little width, and left and right carry the same power', () => {
-  const x = render(recipes.ready, { profile: profiles.glass });
+  const x = render(recipes.ready);
   let diff = 0;
   for (let i = 0; i < x.length; i++) diff = Math.max(diff, Math.abs(x.channels[0][i] - x.channels[1][i]));
   assert.ok(diff > 0, 'left and right are not the same signal');
@@ -96,13 +96,13 @@ test('stereo: a cue is nearly centred with a little width, and left and right ca
   const bare = render({ ...recipes.ready, room: undefined });
   assert.ok(Math.abs(M.sideMidDb(bare.channels) - -22) < 0.5, `without the room the side is the recipe's -22 dB: ${M.sideMidDb(bare.channels).toFixed(2)}`);
   assert.ok(Math.abs(M.balanceDb(bare.channels, bare.sampleRate)) < 0.05, 'and the two sides are equal in power');
-  const wide = render({ ...recipes.ready, room: undefined }, { profile: { ...profiles.glass, stereo: { sideMidDb: -10 } } });
+  const wide = render({ ...recipes.ready, room: undefined }, { profile: { ...soft, stereo: { sideMidDb: -10 } } });
   assert.ok(M.sideMidDb(wide.channels) > M.sideMidDb(bare.channels) + 8, 'the profile sets the width');
 });
 
-test('every cue of the palette leans less than 0.5 dB, in both profiles and at every emphasis', () => {
+test('every cue of the palette leans less than 0.5 dB, in the profile and at every emphasis', () => {
   const worst = [];
-  for (const [name, recipe] of Object.entries(recipes)) for (const profile of Object.values(profiles)) for (const emphasis of ['subtle', 'normal', 'strong']) {
+  for (const [name, recipe] of Object.entries(recipes)) for (const profile of [soft]) for (const emphasis of ['subtle', 'normal', 'strong']) {
     const x = render(recipe, { profile, emphasis });
     worst.push([Math.abs(M.balanceDb(x.channels, x.sampleRate)), `${name}/${profile.name}/${emphasis}`]);
   }
@@ -110,11 +110,11 @@ test('every cue of the palette leans less than 0.5 dB, in both profiles and at e
   assert.ok(worst[0][0] <= 0.5, `${worst[0][1]} leans ${worst[0][0].toFixed(2)} dB`);
 });
 
-test('levels are matched on the loudest 100 ms: -30 LUFS as written and under glass, inside the tolerance under soft-ui; peaks under the profile\'s ceiling', () => {
+test('levels are matched on the loudest 100 ms: -30 LUFS as written, inside the tolerance under soft-ui; peaks under the profile\'s ceiling', () => {
   for (const [name, recipe] of Object.entries(recipes)) {
     const native = M.measure(render(recipe).channels, 48000);
     assert.ok(Math.abs(native.lufs100ms - -30) <= 0.3, `${name} as written: ${native.lufs100ms.toFixed(2)} LUFS`);
-    for (const p of Object.values(profiles)) {
+    for (const p of [soft]) {
       const x = render(recipe, { profile: p });
       const m = M.measure(x.channels, x.sampleRate);
       assert.ok(Math.abs(m.lufs100ms - p.loudness.cueLufs100ms) <= p.loudness.tolDb, `${name} in ${p.name}: ${m.lufs100ms.toFixed(2)} LUFS against ${p.loudness.cueLufs100ms} +- ${p.loudness.tolDb}`);
@@ -125,8 +125,8 @@ test('levels are matched on the loudest 100 ms: -30 LUFS as written and under gl
   }
 });
 
-test('levels across the palette stay within 1.5 dB of each other in each profile, at every emphasis the palette ships', () => {
-  for (const p of Object.values(profiles)) {
+test('levels across the palette stay within 1.5 dB of each other in the profile, at every emphasis the palette ships', () => {
+  for (const p of [soft]) {
     const levels = Object.values(recipes).map((r) => M.measure(render(r, { profile: p }).channels, 48000).lufs100ms);
     assert.ok(Math.max(...levels) - Math.min(...levels) <= 2 * p.loudness.tolDb, `${p.name}: ${Math.min(...levels).toFixed(2)} to ${Math.max(...levels).toFixed(2)}`);
     assert.ok(Math.max(...levels) - Math.min(...levels) <= 3, `${p.name}: spread ${(Math.max(...levels) - Math.min(...levels)).toFixed(2)} dB`);
@@ -136,7 +136,7 @@ test('levels across the palette stay within 1.5 dB of each other in each profile
 test('emphasis: subtle is quieter than normal, strong is not quieter, and the three renders differ', () => {
   for (const name of Object.keys(recipes)) {
     const e = {};
-    for (const emphasis of ['subtle', 'normal', 'strong']) e[emphasis] = render(recipes[name], { profile: profiles.glass, emphasis });
+    for (const emphasis of ['subtle', 'normal', 'strong']) e[emphasis] = render(recipes[name], { emphasis });
     const lu = (x) => M.ungatedLufs(x.channels, x.sampleRate);
     // a layer that adds only a short knock may add nothing audible to the whole-cue level: strong must not be quieter than normal by more than 0.2 dB
     assert.ok(lu(e.subtle) < lu(e.normal) && lu(e.strong) >= lu(e.normal) - 0.2, `${name}: ${lu(e.subtle).toFixed(2)} < ${lu(e.normal).toFixed(2)} <= ${lu(e.strong).toFixed(2)}`);
@@ -153,16 +153,16 @@ test('the strongest peaks of each material are where the recipe puts them: bars 
   assert.ok(has(peaksOf('warning'), 440 * 3.99), 'warning: a mallet');
 });
 
-test('a profile changes the sound: glass keeps the bar\'s inharmonic partial, soft-ui is pure sine and shorter', () => {
+test('a profile changes the sound: as written the bar keeps its inharmonic partial, soft-ui is pure sine and shorter', () => {
   const peak = (x, f) => M.peaksOf(M.spectrum(x.channels, x.sampleRate), { floorDb: -45 }).find((p) => Math.abs(p.f - f) / f < 0.01);
-  const g = render(recipes.ready, { profile: profiles.glass }), s = render(recipes.ready, { profile: profiles['soft-ui'] });
-  assert.ok(peak(g, 880 * 2.76), 'glass: the 2.76 partial of the bar');
+  const g = render(recipes.ready), s = render(recipes.ready, { profile: soft });
+  assert.ok(peak(g, 880 * 2.76), 'as written: the 2.76 partial of the bar');
   assert.ok(!peak(s, 880 * 2.76), 'soft-ui: pure sines');
   assert.ok(M.measure(s.channels, s.sampleRate).audibleS < M.measure(g.channels, g.sampleRate).audibleS);
 });
 
 test('rendering a palette cue is fast enough to search with: under a second each', () => {
   const t = Date.now();
-  for (const r of Object.values(recipes)) render(r, { profile: profiles.glass });
+  for (const r of Object.values(recipes)) render(r, { profile: soft });
   assert.ok((Date.now() - t) / Object.keys(recipes).length < 1000);
 });
