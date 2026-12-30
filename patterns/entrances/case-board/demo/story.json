@@ -1,0 +1,49 @@
+{
+  "id": "demo-entrances-case-board",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/case-board",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "case",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "entrances/case-board",
+          "params": {
+            "cards": "person The client: wants it sooner | house The studio: two weeks free | block The plan: no slack | tower The launch: moved up",
+            "threads": "1-3, 2-3, 3-4",
+            "pick": 4
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Who moved the date?"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

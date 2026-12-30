@@ -1,0 +1,16 @@
+/* text/letter-tiles: paper squares, each a role with its own ink. */
+.letter-tile {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 0.92em;
+  margin: 0 0.02em;
+  padding: 0.1em 0;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  box-shadow: 0 0.04em 0.08em color-mix(in srgb, var(--mm-color-ink) 38%, transparent);
+}
+.letter-tile--gap { width: 0.4em; box-shadow: none; }
+.letter-tile--accent { background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.letter-tile--ink { background: var(--mm-color-ink); color: var(--mm-color-canvas); }
+.letter-tile--surface { background: var(--mm-color-surface); color: var(--mm-color-surfaceInk); }

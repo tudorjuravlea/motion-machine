@@ -1,0 +1,48 @@
+{
+  "id": "demo-data-outgrow",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/outgrow",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 5.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "grow",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/outgrow",
+          "params": {
+            "rows": "2018: 12 | 2019: 18 | 2020: 30 | 2021: 90 | 2022: 410 | 2023: 1900 | 2024: 5200",
+            "unit": "orders"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Then it took off"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

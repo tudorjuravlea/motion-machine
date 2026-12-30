@@ -1,0 +1,76 @@
+{
+  "id": "demo-data-vessel",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/vessel",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 3.8,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "glass",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/vessel",
+          "params": {
+            "value": 62,
+            "label": "of the goal is in",
+            "mark": "80: enough"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Almost there"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 3.8,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "jar",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/vessel",
+          "params": {
+            "value": 340,
+            "max": 500,
+            "unit": "€",
+            "form": "jar"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Saved so far"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

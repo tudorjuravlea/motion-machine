@@ -1,0 +1,98 @@
+{
+  "id": "demo-entrances-stick-cast",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/stick-cast",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 2.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "meet",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "entrances/stick-cast",
+          "params": {
+            "cast": "wave Ana | stand > shrug Ben",
+            "say": "I have an idea"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Meet Ana"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 2.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "run",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "entrances/stick-cast",
+          "params": {
+            "cast": "stand > run Ana",
+            "prop": "door"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "She tries it"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 2.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "win",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "entrances/stick-cast",
+          "params": {
+            "cast": "stand > cheer Ana | stand > point Ben | think Cam",
+            "prop": "chart"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "It works"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

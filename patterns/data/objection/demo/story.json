@@ -1,0 +1,65 @@
+{
+  "id": "demo-data-objection",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/objection",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "argue",
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "picture",
+          "fx": "data/objection",
+          "params": {
+            "claim": "Show it unfinished",
+            "but": "People will judge it",
+            "answer": "Ask them early",
+            "dur": 4.2
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "plain",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/objection",
+          "params": {
+            "claim": "Show it unfinished",
+            "but": "People will judge it",
+            "answer": "Ask them early",
+            "dur": 4.2
+          }
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

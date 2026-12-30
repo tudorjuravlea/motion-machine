@@ -1,0 +1,58 @@
+/* one-shape: the shape is one element; every state in it is laid out at its own size in em and scaled as a whole. */
+@import url('../../../runtime/kit/ui.css');
+.mm-one { position: absolute; inset: 0; font-family: var(--mm-font-text); font-weight: var(--mm-weight-text); letter-spacing: var(--mm-tracking-text); font-size: var(--mm-size-body); line-height: 1.25; font-variant-numeric: tabular-nums; color: var(--mm-color-surfaceInk); }
+.mm-one__shape { position: absolute; left: 50%; top: 50%; translate: -50% -50%; overflow: hidden; background: var(--mm-color-surface); box-shadow: 0 var(--mm-space-3) var(--mm-space-6) color-mix(in srgb, var(--mm-device-shade) 18%, transparent), 0 0 0 1px var(--mm-color-line); }
+.mm-one__shape.is-accent { background: var(--mm-color-accent); }
+.mm-one__tint { position: absolute; inset: 0; background: var(--mm-color-accent); }
+.mm-one__state { position: absolute; left: 50%; top: 50%; width: max-content; white-space: nowrap; border-radius: 1.2em; }
+.mm-one__shape svg { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+.mm-one__state--button, .mm-one__state--done, .mm-one__state--loader, .mm-one__state--switch, .mm-one__state--tabs, .mm-one__state--word { border-radius: 10em; }
+.mm-one__state--button, .mm-one__state--done, .mm-one__state--loader, .mm-one__state--word { color: var(--mm-color-accentInk); }
+.mm-one__button { display: flex; align-items: center; gap: 0.5em; padding: 0.75em 1.7em; font-weight: var(--mm-weight-display); }
+.mm-one__tick { width: 1.2em; height: 1.2em; }
+.mm-one__tick path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.mm-one__ring { width: 3.4em; height: 3.4em; }
+.mm-one__ring circle { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: butt; }
+.mm-one__track { opacity: 0.28; }
+.mm-one__player { display: flex; align-items: center; gap: 0.8em; padding: 0.9em 1.1em 0.9em 0.9em; }
+.mm-one__art { display: flex; align-items: center; justify-content: center; gap: 0.2em; width: 3.4em; height: 3.4em; border-radius: 0.7em; background: var(--mm-color-accent); }
+.mm-one__level { width: 0.26em; border-radius: 1em; background: var(--mm-color-accentInk); }
+.mm-one__text { min-width: 8.5em; }
+.mm-one__title { font-weight: var(--mm-weight-display); }
+.mm-one__sub { color: var(--mm-surface-muted); }
+.mm-one__bar { margin-top: 0.5em; height: 0.24em; border-radius: 1em; overflow: hidden; background: var(--mm-color-line); }
+.mm-one__fill { height: 100%; border-radius: 1em; background: var(--mm-color-accent); }
+.mm-one__round { box-sizing: border-box; width: 2.4em; height: 2.4em; padding: 0.6em; border-radius: 50%; background: var(--mm-color-surfaceInk); color: var(--mm-color-surface); }
+.mm-one__icon { width: 1.3em; height: 1.3em; }
+.mm-one__slider { width: 15em; padding: 1.1em 1.4em 1.5em; }
+.mm-one__row { display: flex; align-items: center; justify-content: space-between; gap: 1.6em; }
+.mm-one__row--card { padding: 0.85em 0.95em 0.85em 1.5em; }
+.mm-one__figure { font-weight: var(--mm-weight-display); }
+.mm-one__rail { position: relative; margin-top: 0.9em; height: 0.5em; border-radius: 1em; background: var(--mm-color-line); }
+.mm-one__knob { position: absolute; top: -0.4em; width: 1.3em; height: 1.3em; margin-left: -0.65em; box-sizing: border-box; border: 0.24em solid var(--mm-color-accent); border-radius: 50%; background: var(--mm-color-surface); }
+.mm-one__switch { position: relative; width: 3.9em; height: 2.2em; border-radius: 2em; overflow: hidden; background: var(--mm-surface-muted); }
+.mm-one__on { position: absolute; inset: 0; background: var(--mm-color-accent); }
+.mm-one__thumb { position: absolute; top: 0.2em; bottom: 0.2em; border-radius: 2em; background: var(--mm-color-surface); }
+.mm-one__tabs { position: relative; display: flex; padding: 0.35em; }
+.mm-one__tab { position: relative; padding: 0.55em 1.2em; color: var(--mm-surface-muted); }
+.mm-one__tab.is-on { color: var(--mm-color-accentInk); }
+.mm-one__ind { position: absolute; top: 0.35em; bottom: 0.35em; border-radius: 2em; background: var(--mm-color-accent); }
+.mm-one__chart { width: 13em; padding: 1em 1.3em 1.2em; }
+.mm-one__plot { display: flex; align-items: flex-end; gap: 0.5em; height: 6.4em; margin-top: 0.4em; padding-top: 1.6em; box-sizing: border-box; border-bottom: 0.08em solid var(--mm-color-line); }
+.mm-one__col { position: relative; flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.mm-one__pillar { width: 100%; border-radius: 0.3em 0.3em 0 0; background: var(--mm-surface-muted); }
+.mm-one__pillar.is-hit { background: var(--mm-color-accent); }
+.mm-one__tag { position: absolute; top: -1.4em; font-weight: var(--mm-weight-display); }
+.mm-one__search { width: 16em; padding: 0.8em; }
+.mm-one__field { display: flex; align-items: center; gap: 0.5em; height: 1.9em; padding: 0 0.4em 0.5em; border-bottom: 0.06em solid var(--mm-color-line); font-weight: var(--mm-weight-display); }
+.mm-one .mm-one__lens { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: var(--mm-surface-muted); stroke-width: 2.2; stroke-linecap: round; }
+.mm-one__caret { width: 0.1em; height: 1.2em; margin-left: -0.35em; background: var(--mm-color-accent); }
+.mm-one__typed { white-space: pre; }
+.mm-one__hit { margin-top: 0.4em; padding: 0.45em 0.6em; border-radius: 0.5em; }
+.mm-one__hit.is-on { background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.mm-one__note { display: flex; align-items: center; gap: 0.8em; padding: 0.9em 1.4em 0.9em 0.9em; }
+.mm-one__badge { box-sizing: border-box; width: 2.6em; height: 2.6em; padding: 0.55em; border-radius: 0.7em; background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.mm-one__number { padding: 1em 1.8em; text-align: center; }
+.mm-one__big { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: calc(var(--mm-size-body) * 2.6); line-height: 1.1; }
+.mm-one__name { padding: 0.5em 1.1em; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: calc(var(--mm-size-body) * 1.6); }
+.mm-one__hand { position: absolute; inset: 0; font-size: calc(var(--mm-size-body) * 1.9); }   /* the cursor's own size: it is followed, so it is larger than a real one */

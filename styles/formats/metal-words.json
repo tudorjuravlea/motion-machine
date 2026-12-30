@@ -1,0 +1,418 @@
+{
+  "name": "metal-words",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "the speaker stays in their own room; a fine instrument is drawn round the head in thin lit lines",
+      "big words behind the head look like brushed metal, with one light passing over them",
+      "scenes change through blur"
+    ],
+    "notLike": [
+      "bright flat colour",
+      "thick or playful lettering"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "the speaker's own room stays, a little darker at the top",
+        "pattern": "layouts/talking-set"
+      },
+      {
+        "what": "one thin instrument round the head: a gauge, a ring, a globe of dots, a wave",
+        "pattern": "entrances/speaker-set"
+      },
+      {
+        "what": "the words are metal",
+        "pattern": "text/material-word"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "gauge",
+        "ring",
+        "globe",
+        "wave",
+        "aside"
+      ],
+      "count": [
+        2,
+        16
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "dial",
+            "variant": 1,
+            "room": "keep"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "metal"
+          },
+          "at": "start",
+          "cue": null,
+          "maxChars": 12,
+          "maxLines": 1,
+          "instant": true,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "A gauge over the head, the first word already there.",
+      "scheme": "dark",
+      "beat": "hook"
+    },
+    "gauge": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "dial",
+            "variant": 1,
+            "room": "keep"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "metal"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "How much, how far.",
+      "scheme": "dark"
+    },
+    "ring": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "dial",
+            "variant": 2,
+            "room": "keep"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "metal"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "A ring that closes round the head.",
+      "scheme": "dark"
+    },
+    "globe": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "dial",
+            "variant": 3,
+            "room": "keep"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "metal"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Everywhere, everyone.",
+      "scheme": "dark"
+    },
+    "wave": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "dial",
+            "variant": 4,
+            "room": "keep"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "metal"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Something that trembles or speaks.",
+      "scheme": "dark"
+    },
+    "aside": {
+      "layout": "layouts/statement",
+      "scheme": "dark",
+      "lengthS": [
+        1.2,
+        5
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "headline": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "metal"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 40,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 60
+        }
+      },
+      "say": "The speaker leaves; one line alone while the voice goes on."
+    },
+    "ask": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "dial",
+            "variant": 2,
+            "room": "keep"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "metal"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22,
+          "required": true
+        }
+      },
+      "say": "One thing to do, on the chest.",
+      "scheme": "dark",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/blur-crossfade",
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 6
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

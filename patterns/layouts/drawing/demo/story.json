@@ -1,0 +1,81 @@
+{
+  "id": "demo-layouts-drawing",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/drawing",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "plan",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "entrances/blueprint",
+          "params": {
+            "shape": "arch",
+            "across": "40 m",
+            "forces": "Load: 50,14 > 50,32"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "What holds it up"
+        },
+        {
+          "at": 0.3,
+          "slot": "line",
+          "fx": "entrances/fade",
+          "text": "The arch pushes sideways."
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 4.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "full",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/atlas",
+          "params": {
+            "full": true,
+            "places": "Lisbon: -9.1, 38.7 | Dakar: -17.4, 14.7",
+            "route": "arc"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "One flight away"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "demo-data-stake-ring",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/stake-ring",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "down",
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "picture",
+          "fx": "data/stake-ring",
+          "params": {
+            "from": 72,
+            "to": 41,
+            "label": "Trust",
+            "why": "No reply for a week",
+            "unit": "%"
+          }
+        },
+        {
+          "at": 0,
+          "slot": "source",
+          "fx": "entrances/fade",
+          "text": "Sample figures."
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "up",
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "picture",
+          "fx": "data/stake-ring",
+          "params": {
+            "from": 41,
+            "to": 64,
+            "label": "Trust",
+            "why": "They called back",
+            "unit": "%"
+          }
+        },
+        {
+          "at": 0,
+          "slot": "source",
+          "fx": "entrances/fade",
+          "text": "Sample figures."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

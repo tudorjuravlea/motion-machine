@@ -1,0 +1,76 @@
+{
+  "id": "demo-data-guess",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/guess",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "ask",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "How many people do you ask?"
+        },
+        {
+          "at": 0.2,
+          "slot": "picture",
+          "fx": "data/guess",
+          "params": {
+            "choices": "One | Five | Fifty",
+            "answer": 2,
+            "why": "after that they repeat",
+            "dur": 5.2
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "plain",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/guess",
+          "params": {
+            "choices": "One | Five | Fifty",
+            "answer": 2,
+            "dur": 5.2
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "How many people do you ask?"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

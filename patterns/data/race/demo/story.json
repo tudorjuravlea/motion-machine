@@ -1,0 +1,55 @@
+{
+  "id": "demo-data-race",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/race",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 6.8,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "race",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/race",
+          "params": {
+            "years": "2020, 2021, 2022, 2023, 2024",
+            "rows": "Tea: 40, 42, 41, 38, 36 | Coffee: 22, 30, 39, 48, 60 | Water: 30, 31, 33, 35, 41 | Juice: 18, 14, 12, 9, 8 | Milk: 12, 16, 15, 17, 14",
+            "show": 5
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Cups a day"
+        },
+        {
+          "at": 0.3,
+          "slot": "line",
+          "fx": "entrances/fade",
+          "text": "Sample figures."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

@@ -1,0 +1,21 @@
+/* text/material-word: `--word` is the letters' role, `--back` the ground they are shaded with; a
+   layout that stands the word on another ground names both (--mm-word-tone, --mm-word-ground). */
+.material-word { --word: var(--mm-word-tone, var(--mm-color-ink)); --back: var(--mm-word-ground, var(--mm-color-canvas)); display: inline-block; color: var(--word); }
+.material-word--accent { --word: var(--mm-color-accent); }
+.material-word--metal {
+  -webkit-text-fill-color: transparent;
+  background-image:
+    linear-gradient(105deg, transparent 42%, var(--mm-color-ink) 50%, transparent 58%),
+    linear-gradient(var(--word) 18%, color-mix(in srgb, var(--word) 62%, transparent) 47%, var(--word) 53%, color-mix(in srgb, var(--word) 52%, transparent) 92%),
+    linear-gradient(var(--back) 0 0);
+  background-size: 300% 100%, 100% 100%, 100% 100%;
+  background-position: var(--light, 0%) 0, 0 0, 0 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.material-word--print {
+  --mm-print-shade: var(--mm-color-accent);
+  text-shadow: 0.022em 0.022em 0 var(--back), 0.055em 0.055em 0 var(--mm-print-shade);
+}
+.material-word--print.material-word--accent { --mm-print-shade: var(--mm-color-ink); }
+.material-word--lit { text-shadow: 0 0 0.26em color-mix(in srgb, var(--word) 85%, transparent); }

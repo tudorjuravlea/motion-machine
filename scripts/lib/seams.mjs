@@ -30,6 +30,7 @@ export const BLACK_LUMA = 0.02;        // mean luma (0..1) at or under which a f
 export const DUP_DIFF = 0.0001;        // mean absolute difference (0..1) under which two frames are the same picture
 export const LIVELY_STEP = 10;         // inside a transition, a step under DUP_DIFF between two steps of this many times DUP_DIFF is a repeated frame
 export const OFFSET_RATIO = 0.5;       // a hard cut's own step under this share of a livelier step before it is an offset
+export const JUMP_RATIO = 3;          // in a film with a running take, a step this many times every other one is a cut; a smaller one is the take moving
 
 /** Runs ffmpeg and resolves with { code, stderr }. */
 function ff(args) {
@@ -100,10 +101,10 @@ const r4 = (x) => Math.round(x * 1e4) / 1e4;
 /**
  * Reads one film seam from its frames.
  * @param {{n: number, luma: number, px: Float32Array}[]} frames  consecutive frames, in order
- * @param {{first: number, hard: boolean, blackOk?: boolean, calmBefore?: boolean}} o  `first`: index of the cut's first frame; `hard`: the cut plays no transition; `blackOk`: the brand's own canvas is black; `calmBefore`: the schedule moves nothing in the frames before the cut (else a hard cut is not read for a duplicate or an offset); `transitionFrames`: how long the cut's transition plays, in frames
+ * @param {{first: number, hard: boolean, blackOk?: boolean, calmBefore?: boolean}} o  `first`: index of the cut's first frame; `hard`: the cut plays no transition; `blackOk`: the brand's own canvas is black; `calmBefore`: the schedule moves nothing in the frames before the cut (else a hard cut is not read for a duplicate or an offset); `transitionFrames`: how long the cut's transition plays; `take`: a filmed take runs under the film, in frames
  * @returns {{issues: {kind: 'black'|'duplicate'|'offset'|'repeat', frame: number, reason: string}[], steps: {from: number, to: number, diff: number}[]}}
  */
-export function judgeFilmSeam(frames, { first, hard, blackOk = false, calmBefore = true, transitionFrames = 0, held = false }) {
+export function judgeFilmSeam(frames, { first, hard, blackOk = false, calmBefore = true, transitionFrames = 0, held = false, take = false }) {
   const issues = [];
   const steps = frames.slice(1).map((f, i) => ({ from: frames[i].n, to: f.n, diff: r4(diffOf(frames[i].px, f.px)) }));
   if (!blackOk) for (const f of frames) if (f.luma <= BLACK_LUMA) issues.push({ kind: 'black', frame: f.n, reason: `frame ${f.n} is black (mean luma ${r4(f.luma)})` });
@@ -113,11 +114,15 @@ export function judgeFilmSeam(frames, { first, hard, blackOk = false, calmBefore
     // and a change that comes before the cut means the frames are early by that many. Both are read only while the
     // schedule is still before the cut: an exit that empties the stage lets the next scene start on the same picture.
     const early = steps.filter((s) => s.to < first).reduce((m, s) => (s.diff > m.diff ? s : m), { diff: 0 });
-    const earlier = early.diff >= DUP_DIFF && at.diff < early.diff * OFFSET_RATIO;
+    // a filmed take may play on through the cut and moves in every frame: there, only a step that stands out from the rest is a
+    // cut in the wrong place, and a take that was moving may hold one frame of its own
+    const jump = (s) => !take || steps.every((x) => x === s || x === at || s.diff >= x.diff * JUMP_RATIO);
+    const earlier = early.diff >= DUP_DIFF && at.diff < early.diff * OFFSET_RATIO && jump(early);
+    const plays = take && early.diff >= LIVELY_STEP * DUP_DIFF && !steps.some((s) => s.to > first && jump(s));
     if (earlier) {
       const by = first - early.to;
       issues.push({ kind: 'offset', frame: early.to, reason: `the picture changes at frame ${early.to}, ${by} frame${by === 1 ? '' : 's'} before the cut at frame ${first}` });
-    } else if (at.diff < DUP_DIFF) issues.push({ kind: 'duplicate', frame: first, reason: `frame ${first} repeats frame ${first - 1}: the cut changes nothing at its own frame` });
+    } else if (at.diff < DUP_DIFF && !plays) issues.push({ kind: 'duplicate', frame: first, reason: `frame ${first} repeats frame ${first - 1}: the cut changes nothing at its own frame` });
   } else if (!hard && !held) {
     // a transition plays for `transitionFrames` frames from the cut; a step inside it that stands still between two lively ones is a repeat
     for (let k = 1; k < steps.length - 1; k++) {
@@ -136,7 +141,7 @@ export function judgeFilmSeam(frames, { first, hard, blackOk = false, calmBefore
  * @param {{fps: number, frames: number, blackOk?: boolean, browser?: object, sheetBase?: string}} o  `sheetBase`: path of the sheet without extension (a suffix is added for a second file)
  * @returns {Promise<{seams: object[], sheets: string[], issues: object[]}>}
  */
-export async function filmSeams(video, seams, { fps, frames, blackOk = false, held = false, browser, sheetBase, events = [] }) {
+export async function filmSeams(video, seams, { fps, frames, blackOk = false, held = false, take = false, browser, sheetBase, events = [] }) {
   const windows = seams.map((s) => {
     const first = Math.min(frames - 1, Math.round(s.t * fps));
     const after = Math.max(SEAM_AFTER, s.d > 0 ? Math.ceil(s.d * fps) + 2 : 0);
@@ -150,7 +155,7 @@ export async function filmSeams(video, seams, { fps, frames, blackOk = false, he
     // nothing planned moves in the frames before the cut: no arrival, exit, move or earlier cut overlaps them
     const lo = (w.first - SEAM_BEFORE) / fps, hi = w.first / fps;
     const calmBefore = !events.some((e) => ['arrive', 'depart', 'move', 'cut'].includes(e.kind) && e.d > 0 && e.t < hi - 1e-9 && e.t + e.d > lo + 1e-9);
-    const verdict = got.length > 1 ? judgeFilmSeam(got, { first: w.first, hard: !(w.d > 0), blackOk, calmBefore, held, transitionFrames: w.d > 0 ? Math.ceil(w.d * fps) : 0 }) : { issues: [{ kind: 'offset', frame: w.first, reason: `no frames could be read around frame ${w.first}` }], steps: [] };
+    const verdict = got.length > 1 ? judgeFilmSeam(got, { first: w.first, hard: !(w.d > 0), blackOk, calmBefore, held, take, transitionFrames: w.d > 0 ? Math.ceil(w.d * fps) : 0 }) : { issues: [{ kind: 'offset', frame: w.first, reason: `no frames could be read around frame ${w.first}` }], steps: [] };
     rows.push({ scene: w.scene, t: w.t, frame: w.first, hard: !(w.d > 0), frames: got.map((g) => g.n), steps: verdict.steps, issues: verdict.issues, shown: got });
     for (const i of verdict.issues) issues.push({ scene: w.scene, t: w.t, ...i });
   }

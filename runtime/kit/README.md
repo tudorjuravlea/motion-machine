@@ -9,7 +9,7 @@ receives, where a story's params end up, and every function the kit modules expo
 - [What each pattern kind receives](#what-each-pattern-kind-receives) · [Units of travel](#units-of-travel) · [Param routing](#param-routing) · [Cascades](#cascades-data-each--paramseach)
 - [Fragments](#fragments-patternhtml-for-text-data-and-devices) · [Assets](#assets) · [Overlays](#overlays) · [Sound cues](#sound-cues) · [Schedule output](#schedule-output) · [Warnings](#warnings)
 - [Screen actions](#screen-actions) · [3D devices](#3d-devices) · [Footage](#footage)
-- [Module reference](#module-reference): `kit.js` · `params.js` · `schedule.js` · `springs.js` · `ease.js` · `curve.js` · `stagger.js` · `inertia.js` · `component.js` · `maths.js` · `random.js` · `seeded.js` · `fit.js` · `count.js` · `room.js` · `glyphs.js` · `rough.js` · `points.js` · `emit.js` · `bounce.js` · `trail.js` · `screen.js` · `cursor.js` · `camera.js` · `demoframe.js` · `footage.js` · `scheme.js` · `captions.js` · `press.js` · `speaker.js` · `speaker-layer.js` · `device3d.js` · `look3d.js` · `dof3d.js` · `floor3d.js` · `hairline.js` · `drawn.js` · `synth.js` · `modes.js` · `aim.js` · `rig.js` · `clay.js` · `diagram.js` · `pathkit.js` · `morph.js` · `dash.js` · `projection.js` · `ground.js` · `surface.js` · `finish.js` · `lens.js` · `split.js` · `scramble.js` · `code.js`
+- [Module reference](#module-reference): `kit.js` · `params.js` · `schedule.js` · `springs.js` · `ease.js` · `curve.js` · `stagger.js` · `inertia.js` · `component.js` · `maths.js` · `random.js` · `seeded.js` · `fit.js` · `count.js` · `room.js` · `glyphs.js` · `rough.js` · `points.js` · `emit.js` · `bounce.js` · `trail.js` · `screen.js` · `cursor.js` · `camera.js` · `demoframe.js` · `footage.js` · `scheme.js` · `captions.js` · `press.js` · `speaker.js` · `speaker-layer.js` · `device3d.js` · `look3d.js` · `dof3d.js` · `floor3d.js` · `hairline.js` · `drawn.js` · `synth.js` · `modes.js` · `aim.js` · `rig.js` · `clay.js` · `figure.js` · `cuts.js` · `land.js` · `diagram.js` · `pathkit.js` · `morph.js` · `dash.js` · `projection.js` · `ground.js` · `surface.js` · `finish.js` · `lens.js` · `split.js` · `scramble.js` · `code.js`
 
 ## Mount and seek
 
@@ -479,7 +479,8 @@ A scene may give `frame` (hero, side, inset, bottom, hidden, SPEC §4): the foot
 `speaker.js` (a pure pose from the scene list and `t`) and `speaker-layer.js` (the DOM half), the scene's
 section gets `--mm-speaker-*`, `--mm-panel-*` and `--mm-face-*` (px of the frame), `window.mm.faceBox()` returns the face
 box now (`{ x, y, w, h, source }`, `source` `matte` or `default`; a layout that moves the whole picture itself marks what
-holds it `data-speaker-shift`, and the box follows its `translate`), and an element a layout marks `data-face-safe` is
+holds it `data-speaker-shift`, and the box follows its `translate`; one that wants room over the head marks a holder of the
+picture `data-head-room="0.26"`, and a speaker filmed close steps back until the head starts at that share of the frame's height), and an element a layout marks `data-face-safe` is
 moved clear of the face by its own `left` and `top`. The matte's `face.json` (one head box per source frame, from
 `mm footage matte`) is read with the matte; `faceOfClip` takes the median over a shot.
 
@@ -943,6 +944,7 @@ scene's start is computed, never remembered), the drift, the face box and the mo
 | `poseAt` | `poseAt(keys, t, { W, H, safe, hero, ease, dur, lead })` | `{ x, y, w, h, o }` | the pose at `t` over `keys = [{ at, frame }]`; a move still running when the next starts hands its pose over |
 | `drifted`, `widest` | `drifted(box, t, drift, { W, H })`, `widest(box, drift, { W, H })` | box | the box breathed at `t`; the box at the widest of the breath (what the face zone is measured on) |
 | `faceRect` | `faceRect(box, { rec, face, shares }, pad)` | `{ x, y, w, h } \| null` | the padded face box in frame px: the matte's head through the cover fit, else shares of the box; null when the speaker is away |
+| `headRoom` | `headRoom(box, topOf, top)` | box | the box made shorter from its top, its foot kept, until `topOf(box)` is at `top` px or lower; never under half its height |
 | `clearFace` | `clearFace(rect, obstacles, bounds)` | `{ dx, dy }` | the smallest move that takes `rect` clear of the obstacles inside `bounds`; none when it cannot |
 | `median` | `median(xs)` | number \| null | |
 
@@ -1046,6 +1048,45 @@ device's own camera, so the drawing sits on the device in every pose.
 | Function | Signature | Returns | Meaning |
 |---|---|---|---|
 | `clayFilter` | `clayFilter(id, { unit = 12, dents = 1, seed = 0, region = null, lift = null })` | string | the SVG `<filter>` markup that makes a flat shape look modelled by hand: a soft rounded edge, a light from the upper left, small dents. `unit` is one step of relief in px, `dents` 0 (smooth) to 2 (pinched), `seed` the handling of one held frame (pass `ctx.boil(n)` so it moves in steps), `region` [x, y, width, height] the filter box in the shape's own units, wide enough for the limbs, `lift` a CSS colour mixed in where the light falls instead of darkening the shape, so words stay within the palette |
+
+### `figure.js`: what the drawn pictures share
+
+`data/race`, `lineup`, `receipt`, `atlas`, the figures of `layouts/talking-info` and `entrances/exploded`, `blueprint`, `stick-cast`,
+`dominoes`, `play-board` and `case-board` build on them. A pattern works out plain lists of shapes and
+texts in its slot's own pixels, and `paint` draws them: shapes as SVG, words as type of the page, so
+the checks read them. The look is `figure.css` (a pattern's own css imports it): every tone is a palette
+role by name (`ink`, `canvas`, `accent`, `accentInk`, `surface`, `surfaceInk`, `muted`, and the thin
+coats `soft`, `hush`, `shade`, `light`), so a name with no class there draws black.
+
+| Name | Signature | Returns | Note |
+|---|---|---|---|
+| `paint` | `paint(el, { shapes, texts }, { name, clip, come })` | nothing | rebuilds the slot; `come` 0..1 brings the whole drawing in: a shape is `{ d, fill, stroke, w, op, draw }` (`draw` 0..1 draws a line along its length), a text `{ text, x, y, ax, ay, size, face, role or plate, max, rot, op }` |
+| `sizeOf` | `sizeOf(el)` | `{ W, H, u, em }` | the slot's size in px, a hundredth of its shorter side, and its font px, the floor for small words |
+| `line`, `poly`, `box`, `circle`, `arrow` | `line(x1, y1, x2, y2)` · `poly(points, closed)` … | path data | `arrow` gives the shapes of a shaft and its head |
+| `slotOf`, `turn` | `slotOf(i, n, a, b, over)` · `turn(q, i, n, a, b, over)` | `{ from, each }` · 0..1 | when item i of n sets off in the span a..b, and how far it has arrived at q |
+| `cameIn` | `cameIn(q, ctx)` | 0..1 | how far a drawing that arrives as one thing has come, over its first 0.28 seconds; for `come` |
+| `shapeNode` | `shapeNode(doc, shape, clips)` | an SVG node | one shape as `paint` draws it, for a drawing outside a slot |
+| `sounds` | `sounds(d, …[share, cue, levelDb])` | contacts | the moments a drawing is heard, for `contactsOf`; `pop` is the deep, low thump |
+| `list`, `numbers`, `out3`, `inOut`, `mixN` | | | a list split on `\|`; the numbers in a text; the easings; a value between two |
+
+### `cuts.js`: what the drawn cuts share
+
+`transitions/dive`, `page-curl`, `fold-away`, `strips`, `liquid`, `tiles`, `panels` and `blink` build on it: a clock of their
+own, boxes in frame pixels, and shapes drawn over both scenes for the length of the cut. Their css imports `cuts.css`.
+
+| Name | Signature | Returns | Note |
+|---|---|---|---|
+| `cutClock` | `cutClock(p, ctx)` | 0..1 | how far the cut is in even time, so it can run phases of its own; 1 when it is over |
+| `clamp01`, `heavy`, `inOut` | `heavy(x)` | 0..1 | the bounds; slow, fast, slow for a thing with weight; the same, softer |
+| `clean`, `hide` | `clean(...sections)` · `hide(section)` | nothing | takes back what a cut wrote on the scenes; puts one out of sight |
+| `boxOf` | `boxOf(section, name)` | `{ x, y, w, h }` or null | the box of a slot of that scene, or of the speaker's head (`head`) |
+| `over` | `over(section, shapes, name)` | nothing | draws shapes (as in `figure.js`) over both scenes; the kit takes them away on the next frame |
+| `cutTo` | `cutTo(section, d)` | nothing | cuts a scene to a path in frame pixels; with no path nothing of it shows |
+
+### `land.js`: the world's land
+
+`LAND` is path data for the world's land in tenths of a degree (`PER_DEGREE` is 10), without Antarctica;
+inland water is cut out by the even-odd rule. `data/atlas` draws it. The outlines are Natural Earth's (public domain).
 
 ### `diagram.js`: what the structure diagrams share
 

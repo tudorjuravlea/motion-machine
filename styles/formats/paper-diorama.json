@@ -1,0 +1,451 @@
+{
+  "name": "paper-diorama",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "the speaker, cut out with a paper edge, stands in a small paper landscape: hills behind, one in front, something in the sky",
+      "the big word is letters on paper squares that drop in one by one",
+      "each scene tears open to the next"
+    ],
+    "notLike": [
+      "a drawn or photographed place",
+      "a flat colour ground"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "the speaker is a paper cut-out between a far hill and a near one",
+        "pattern": "layouts/talking-set"
+      },
+      {
+        "what": "the world is layered paper with small shadows",
+        "pattern": "entrances/speaker-set"
+      },
+      {
+        "what": "the word is letters on paper squares",
+        "pattern": "text/letter-tiles"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "sun",
+        "shop",
+        "rain",
+        "heart"
+      ],
+      "count": [
+        2,
+        16
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/tear",
+      "cutParams": {
+        "shape": "band"
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "hills",
+            "variant": 1,
+            "speaker": "paper"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "hills",
+            "variant": 1,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "text/letter-tiles",
+          "enterParams": {},
+          "at": "start",
+          "cue": null,
+          "maxChars": 12,
+          "maxLines": 1,
+          "instant": true,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Hills and a sun, the first word already there.",
+      "beat": "hook"
+    },
+    "sun": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/tear",
+      "cutParams": {
+        "shape": "band"
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "hills",
+            "variant": 1,
+            "speaker": "paper"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "hills",
+            "variant": 1,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "behind": {
+          "enter": "text/letter-tiles",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "A plain good day."
+    },
+    "shop": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/tear",
+      "cutParams": {
+        "shape": "band"
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "hills",
+            "variant": 2,
+            "speaker": "paper"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "hills",
+            "variant": 2,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "behind": {
+          "enter": "text/letter-tiles",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Under a shop's awning."
+    },
+    "rain": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/tear",
+      "cutParams": {
+        "shape": "band"
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "hills",
+            "variant": 3,
+            "speaker": "paper"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "hills",
+            "variant": 3,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "behind": {
+          "enter": "text/letter-tiles",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Clouds over it: the trouble."
+    },
+    "heart": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/tear",
+      "cutParams": {
+        "shape": "band"
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "hills",
+            "variant": 4,
+            "speaker": "paper"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "hills",
+            "variant": 4,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "behind": {
+          "enter": "text/letter-tiles",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "A big heart behind the head: the warm part."
+    },
+    "ask": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/tear",
+      "cutParams": {
+        "shape": "band"
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "hills",
+            "variant": 4,
+            "speaker": "paper"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "hills",
+            "variant": 4,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "behind": {
+          "enter": "text/letter-tiles",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22,
+          "required": true
+        }
+      },
+      "say": "One thing to do, on the chest.",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/tear",
+      "transitions/tear-sheets"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 6
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

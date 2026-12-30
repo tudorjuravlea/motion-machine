@@ -1,0 +1,254 @@
+{
+  "name": "map-story",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "one map carries the whole story: the view flies from the world to the place, places light up as they are named",
+      "a route is drawn from place to place, or an area is shaded",
+      "the words stay short and beside the map"
+    ],
+    "notLike": [
+      "a map as a background",
+      "a map with invented places or borders"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the picture is a map in plain land and sea, seen straight from above",
+        "pattern": "data/atlas"
+      },
+      {
+        "what": "the view moves; the map never turns or tilts"
+      },
+      {
+        "what": "one place at a time is in the accent"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      8,
+      75
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "route",
+        "area",
+        "place"
+      ],
+      "count": [
+        0,
+        6
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/drawing",
+      "beat": "hook",
+      "lengthS": [
+        3,
+        9
+      ],
+      "cut": "transitions/crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true,
+          "instant": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "data/atlas",
+          "enterParams": {
+            "full": true
+          },
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "The view flies in from the world to the first place. Give places and from."
+    },
+    "route": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3,
+        9
+      ],
+      "cut": "transitions/crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "data/atlas",
+          "enterParams": {
+            "route": "arc"
+          },
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "A way from place to place, in the order it was travelled."
+    },
+    "area": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3,
+        9
+      ],
+      "cut": "transitions/crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "data/atlas",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "One area is shaded: say what is true inside it."
+    },
+    "place": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3,
+        9
+      ],
+      "cut": "transitions/crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "data/atlas",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "Close on one place."
+    },
+    "close": {
+      "layout": "layouts/statement",
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        6
+      ],
+      "cut": "transitions/crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/words",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 48,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 60
+        }
+      },
+      "say": "The one thing to remember, alone on the ground."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/crossfade"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 12
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 2
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

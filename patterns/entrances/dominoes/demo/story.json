@@ -1,0 +1,72 @@
+{
+  "id": "demo-entrances-dominoes",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/dominoes",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 4.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "fall",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "entrances/dominoes",
+          "params": {
+            "names": "Late reply | Lost day | Missed date | Lost client"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "One late reply"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 4.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "stop",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "entrances/dominoes",
+          "params": {
+            "names": "Late reply | Lost day | Missed date | Lost client",
+            "out": 3
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Unless you stop it"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

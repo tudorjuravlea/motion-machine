@@ -56,7 +56,9 @@ export default {
       if (from) from.style.filter = `url(#${FILTER_ID})`;
       to.style.filter = `url(#${FILTER_ID})`;
     }
-    if (from && q > 0) from.style.transform = `translate(${r3(vx * q * 100)}%, ${r3(vy * q * 100)}%)`;
-    to.style.transform = `translate(${r3(-vx * (1 - q) * 100)}%, ${r3(-vy * (1 - q) * 100)}%)`;
+    // whole pixels: the seam between the two scenes then paints the same on every machine and in every order
+    const W = to.offsetWidth, H = to.offsetHeight, x = Math.round(vx * q * W), y = Math.round(vy * q * H);
+    if (from && q > 0) from.style.transform = `translate(${x}px, ${y}px)`;
+    to.style.transform = `translate(${x - vx * W}px, ${y - vy * H}px)`;
   },
 };

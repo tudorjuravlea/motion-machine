@@ -1,0 +1,106 @@
+{
+  "id": "demo-layouts-talking-set",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/talking-set",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "footage": {
+    "asset": "assets/shape/"
+  },
+  "scenes": [
+    {
+      "layout": "layouts/talking-set",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "blocks",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "set",
+          "fx": "entrances/speaker-set",
+          "params": {
+            "kind": "blocks",
+            "variant": 1,
+            "speaker": "mono"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "behind",
+          "fx": "entrances/rise",
+          "text": "SHAPE"
+        },
+        {
+          "at": 0.3,
+          "slot": "figure",
+          "fx": "entrances/fade",
+          "text": "01"
+        },
+        {
+          "at": 0.3,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "A disc stands in for a speaker."
+        }
+      ]
+    },
+    {
+      "layout": "layouts/talking-set",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "hills",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "set",
+          "fx": "entrances/speaker-set",
+          "params": {
+            "kind": "hills",
+            "variant": 1,
+            "speaker": "paper"
+          }
+        },
+        {
+          "at": 0,
+          "slot": "near",
+          "fx": "entrances/speaker-set",
+          "params": {
+            "kind": "hills",
+            "variant": 1,
+            "place": "front"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "behind",
+          "fx": "text/letter-tiles",
+          "text": "Paper"
+        },
+        {
+          "at": 0.3,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "It stands in a paper place."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

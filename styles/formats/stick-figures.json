@@ -1,0 +1,256 @@
+{
+  "name": "stick-figures",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a small story acted by people drawn as sticks, one pose a scene",
+      "the hero wears the accent in every scene, so they are known at once",
+      "short lines, quick cuts, a light tone"
+    ],
+    "notLike": [
+      "a real person drawn as a joke",
+      "a grave subject"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "people are sticks with a round head and no face",
+        "pattern": "entrances/stick-cast"
+      },
+      {
+        "what": "one of them wears the accent all through the film"
+      },
+      {
+        "what": "they act: every scene moves from one pose to another"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      8,
+      75
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "act",
+        "turn",
+        "win"
+      ],
+      "count": [
+        0,
+        10
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/drawing",
+      "beat": "hook",
+      "lengthS": [
+        2,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/pop",
+          "at": "start",
+          "maxChars": 36,
+          "required": true,
+          "instant": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "entrances/stick-cast",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "Who it is about."
+    },
+    "act": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        2,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/pop",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "entrances/stick-cast",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "What they do next: give cast, and say for a bubble."
+    },
+    "turn": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        2,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/pop",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "entrances/stick-cast",
+          "enterParams": {
+            "cast": "stand > fall",
+            "prop": "none"
+          },
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "It goes wrong."
+    },
+    "win": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        2,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/pop",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "entrances/stick-cast",
+          "enterParams": {
+            "cast": "stand > cheer",
+            "prop": "chart"
+          },
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "It works."
+    },
+    "close": {
+      "layout": "layouts/statement",
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 48,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 60
+        }
+      },
+      "say": "The one thing to remember, alone on the ground."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 12
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 2
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

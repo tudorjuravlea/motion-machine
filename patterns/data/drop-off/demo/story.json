@@ -1,0 +1,77 @@
+{
+  "id": "demo-data-drop-off",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/drop-off",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "fall",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/drop-off",
+          "params": {
+            "before": 8200,
+            "after": 1900,
+            "unit": "people",
+            "names": "January | June"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Most of them left"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "rise",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/drop-off",
+          "params": {
+            "before": 12,
+            "after": 25,
+            "unit": "pages",
+            "names": "Before | Now"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Twice as fast"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

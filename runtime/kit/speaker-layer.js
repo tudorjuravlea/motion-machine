@@ -18,7 +18,7 @@ import { ease } from './ease.js';
 import { paramsOf } from './params.js';
 import { faceOfClip, clipAt } from './footage.js';
 import { captionClear } from './zones.js';
-import { KNOBS, LAYOUT_KNOBS, FACE_DEFAULT, LEAD_S, MOVE_S, resolveFrame, modeBox, panelBox, poseAt, drifted, widest, faceRect, clearFace, parseFace } from './speaker.js';
+import { KNOBS, LAYOUT_KNOBS, FACE_DEFAULT, LEAD_S, MOVE_S, resolveFrame, modeBox, panelBox, poseAt, drifted, widest, faceRect, clearFace, headRoom, parseFace } from './speaker.js';
 
 const px = (v) => `${Math.round(v * 100) / 100}px`;
 const LAYOUT_CARD = (ref) => ({ group: 'layouts', name: ref.split('/')[1], params: { ...KNOBS, ...LAYOUT_KNOBS[ref.split('/')[1]] } });
@@ -45,6 +45,7 @@ export function mountSpeaker(S, warnings) {
     own.push({ i, els, frame, hero, knobs, top, whole, sec: scenes[i].el, camera: scenes[i].camera, at: sched.scenes[i].start });
   });
   if (!own.length) return null;
+  for (const o of own) roomOverHead(S, o);
   // the story uses speaker frames when a scene names one, or a brand sets a default mode
   const moves = story.scenes.some((sc) => sc.frame != null) || own.some((o) => ['frame', 'panelFrame'].some((k) => style.patterns?.[`layouts/${story.scenes[o.i].layout.split('/')[1]}`]?.[k] != null));
   const dur = style.motion?.durations?.standard ? style.motion.durations.standard / 1000 : MOVE_S;
@@ -54,6 +55,18 @@ export function mountSpeaker(S, warnings) {
     ease: (p) => ease('move', p, style),
     shares: parseFace(own[0].knobs.face) ?? FACE_DEFAULT[S.format] ?? FACE_DEFAULT['9x16'],
   };
+}
+
+/** A layout that wants room over the head (`data-head-room`, a share of the frame's height) has a close speaker step back: every picture of the scene takes the box. Needs the matte's face. */
+function roomOverHead(S, o) {
+  const share = Number(o.els.find((el) => el.closest('[data-head-room]'))?.closest('[data-head-room]').dataset.headRoom);
+  const f = S.footage, sc = S.sched.scenes[o.i];
+  if (!(share > 0) || !f.face) return;
+  const faces = [];
+  for (let k = clipAt(f.edit, sc.start); k <= clipAt(f.edit, Math.max(sc.start, sc.end - 1 / f.edit.fps)); k++) { const face = faceOfClip(f, k); if (face) faces.push(face); }
+  if (!faces.length) return;
+  o.hero = headRoom(o.hero, (box) => Math.min(...faces.map((face) => faceRect({ ...box, o: 1 }, { rec: { w: f.meta.w, h: f.meta.h }, face, contain: o.whole, top: o.top }).y)), share * S.spec.h);
+  for (const el of o.els) for (const [k, v] of [['left', o.hero.x], ['top', o.hero.y], ['width', o.hero.w], ['height', o.hero.h]]) el.style[k] = px(v);
 }
 
 /** The highest head of the shots a scene shows, in the scene's own frame (px from the top of the frame). */

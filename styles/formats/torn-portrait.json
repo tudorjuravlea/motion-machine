@@ -1,0 +1,458 @@
+{
+  "name": "torn-portrait",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "the speaker, cut out of paper, is stuck on a torn coloured sheet taped to a plain page",
+      "one large word in the display face at the head, small typed labels for the rest",
+      "strips of torn paper cross the foot; each scene is laid over the last"
+    ],
+    "notLike": [
+      "black-and-white halftone cut-outs",
+      "a scene with no person in it"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "the speaker has a paper edge and stands on one torn sheet",
+        "pattern": "layouts/talking-set"
+      },
+      {
+        "what": "the sheet is taped, with torn strips at the foot",
+        "pattern": "entrances/speaker-set"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "tall",
+        "low",
+        "bold",
+        "quiet"
+      ],
+      "count": [
+        2,
+        16
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "bottom",
+        "dim": 0
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "sheet",
+            "variant": 1,
+            "speaker": "paper"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "sheet",
+            "variant": 1,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "entrances/rise",
+          "enterParams": {},
+          "at": "start",
+          "cue": null,
+          "maxChars": 12,
+          "maxLines": 1,
+          "instant": true,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "A tall sheet, the first word already there.",
+      "beat": "hook"
+    },
+    "tall": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "bottom",
+        "dim": 0
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "sheet",
+            "variant": 1,
+            "speaker": "paper"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "sheet",
+            "variant": 1,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/rise",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "A tall sheet and a paper dot."
+    },
+    "low": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "bottom",
+        "dim": 0
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "sheet",
+            "variant": 2,
+            "speaker": "paper"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "sheet",
+            "variant": 2,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "tone": "accent"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "A lower sheet: the head stands out over its edge."
+    },
+    "bold": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "bottom",
+        "dim": 0
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "sheet",
+            "variant": 3,
+            "speaker": "paper"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "sheet",
+            "variant": 3,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "tone": "accentInk"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "A tall sheet in the accent."
+    },
+    "quiet": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "bottom",
+        "dim": 0
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "sheet",
+            "variant": 4,
+            "speaker": "paper"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "sheet",
+            "variant": 4,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/rise",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "A low grey sheet."
+    },
+    "ask": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "bottom",
+        "dim": 0
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "sheet",
+            "variant": 3,
+            "speaker": "paper"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "sheet",
+            "variant": 3,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "tone": "accentInk"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22,
+          "required": true
+        }
+      },
+      "say": "One thing to do, on the chest.",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/cover"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 6
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

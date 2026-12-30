@@ -1,0 +1,424 @@
+{
+  "name": "light-ribbon",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "the speaker in the dark, in front of upright ribs of the accent's light",
+      "a glowing ribbon runs round them, behind the shoulders and in front again",
+      "words are small and calm on light plates; one large word at most"
+    ],
+    "notLike": [
+      "a bright scene",
+      "a speaker in their own room"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "the speaker falls away into the dark at the foot",
+        "pattern": "layouts/talking-set"
+      },
+      {
+        "what": "ribs of light and one glowing ribbon, in the accent",
+        "pattern": "entrances/speaker-set"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "round",
+        "swirl",
+        "rings",
+        "gate",
+        "aside"
+      ],
+      "count": [
+        2,
+        16
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "ribbon",
+            "variant": 1
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "ribbon",
+            "variant": 1,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "entrances/blur-fade",
+          "enterParams": {},
+          "at": "start",
+          "cue": null,
+          "maxChars": 12,
+          "maxLines": 1,
+          "instant": true,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "The ribbon round the shoulders, the first word already there.",
+      "scheme": "dark",
+      "beat": "hook"
+    },
+    "round": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "ribbon",
+            "variant": 1
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "ribbon",
+            "variant": 1,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/blur-fade",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "The ribbon round the shoulders.",
+      "scheme": "dark"
+    },
+    "swirl": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "ribbon",
+            "variant": 2
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/blur-fade",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "The ribbon crosses behind the head.",
+      "scheme": "dark"
+    },
+    "rings": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "ribbon",
+            "variant": 3
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/blur-fade",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Rings that spread from the head: something is sent or heard.",
+      "scheme": "dark"
+    },
+    "gate": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "ribbon",
+            "variant": 4
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/blur-fade",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Two ribbons open like a gate.",
+      "scheme": "dark"
+    },
+    "aside": {
+      "layout": "layouts/statement",
+      "scheme": "dark",
+      "lengthS": [
+        1.2,
+        5
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/words",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 40,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 60
+        }
+      },
+      "say": "The speaker leaves; one line alone while the voice goes on."
+    },
+    "ask": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "ribbon",
+            "variant": 1
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "near": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "ribbon",
+            "variant": 1,
+            "place": "front"
+          },
+          "at": "start",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/blur-fade",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22,
+          "required": true
+        }
+      },
+      "say": "One thing to do, on the chest.",
+      "scheme": "dark",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/blur-crossfade",
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 6
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

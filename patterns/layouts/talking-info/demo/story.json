@@ -1,0 +1,110 @@
+{
+  "id": "demo-layouts-talking-info",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/talking-info",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "footage": {
+    "asset": "assets/shape/"
+  },
+  "scenes": [
+    {
+      "layout": "layouts/talking-info",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "rail",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "rail",
+          "fx": "data/story-rail",
+          "params": {
+            "stops": "1998: First shop | 2004: Online | 2011: The app",
+            "from": 1,
+            "to": 2
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "then it went online"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/talking-info",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "stake",
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "aside",
+          "fx": "data/stake-ring",
+          "params": {
+            "from": 72,
+            "to": 41,
+            "label": "Trust",
+            "why": "No reply",
+            "unit": "%"
+          }
+        },
+        {
+          "at": 0,
+          "slot": "note",
+          "fx": "entrances/fade",
+          "text": "Sample figures."
+        }
+      ]
+    },
+    {
+      "layout": "layouts/talking-info",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "beside",
+      "frame": {
+        "mode": "side",
+        "side": "left"
+      },
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "aside",
+          "fx": "data/step-stack",
+          "params": {
+            "rows": "Ask five people | Draw one page | Show it",
+            "have": 1,
+            "upto": 2
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "draw one page"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

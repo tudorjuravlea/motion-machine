@@ -1,0 +1,220 @@
+{
+  "name": "case-board",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a question is worked out on a wall of paper cards tied by a thread",
+      "clues first, then the thread, and one card is the answer"
+    ],
+    "notLike": [
+      "a collage: every card is a clue",
+      "real people shown as suspects"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "paper cards pinned a little crooked, with a small silhouette each",
+        "pattern": "entrances/case-board"
+      },
+      {
+        "what": "one thread in the accent ties them"
+      },
+      {
+        "what": "the answer is the one card in the accent"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      8,
+      75
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "clue",
+        "answer"
+      ],
+      "count": [
+        0,
+        4
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/drawing",
+      "beat": "hook",
+      "lengthS": [
+        3.5,
+        11
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true,
+          "instant": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "entrances/case-board",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "The question, and the first clues."
+    },
+    "clue": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3.5,
+        11
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "entrances/case-board",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "More clues, or the same wall with another thread."
+    },
+    "answer": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3.5,
+        11
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "entrances/case-board",
+          "enterParams": {
+            "pick": 1
+          },
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "The wall with the answer lit: set pick."
+    },
+    "close": {
+      "layout": "layouts/statement",
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/words",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 48,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 60
+        }
+      },
+      "say": "The one thing to remember, alone on the ground."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 12
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 2
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

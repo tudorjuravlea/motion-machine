@@ -1,5 +1,5 @@
 // W-DEAD (SPEC §7, §12, provisional 4 s): a film has no window longer than 4 s
-// without an arrival, a departure, a cut, a step inside a beat or a move keyframe (a move's start and end), counting
+// without an arrival, a departure, a cut, a step inside a beat, a contact (a tile that lands, a thing that touches down) or a move keyframe (a move's start and end), counting
 // the stretch from the last keyframe to the end. Read from the schedule. A warning: a long held
 // hero shot can be the most expensive-looking moment of a film. A style's `gate.deadS` sets its own window.
 // With music (the story's `audio.track`, not a voice), the beat keeps going while the picture waits, so the window is
@@ -14,7 +14,7 @@ export const QUIET_S = 2;
 export function keyframes(schedule) {
   const ts = [0, schedule.duration];
   for (const e of schedule.events) {
-    if (e.kind === 'arrive' || e.kind === 'depart' || e.kind === 'cut' || e.kind === 'step') ts.push(e.t);
+    if (e.kind === 'arrive' || e.kind === 'depart' || e.kind === 'cut' || e.kind === 'step' || e.kind === 'contact') ts.push(e.t);
     if (e.kind === 'move') ts.push(e.t, e.t + (e.d ?? 0));
     if (e.kind === 'move' && e.music) for (let k = 1; k < (e.d ?? 0); k++) ts.push(e.t + k);   // it moves on every beat until its scene ends
   }

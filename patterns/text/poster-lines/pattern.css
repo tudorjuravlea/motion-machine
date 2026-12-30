@@ -1,0 +1,5 @@
+/* poster-lines: lines of one width stacked tight; the word that matters wears the accent. */
+.mm-poster { display: grid; justify-items: start; gap: 0.04em; width: 100%; }
+.mm-poster__line { display: block; white-space: nowrap; width: max-content; line-height: 0.98; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); }
+.mm-poster__w { display: inline-block; transform-origin: 0% 90%; }
+.mm-poster__w--hero { color: var(--mm-color-accent); }

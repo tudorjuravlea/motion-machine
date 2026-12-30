@@ -1,0 +1,197 @@
+{
+  "name": "stake-talk",
+  "version": 1,
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      90
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3
+    }
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 24
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  },
+  "essence": {
+    "traits": [
+      "a person talks and one figure is at stake the whole time: a ring that each new fact moves up or down",
+      "the ring keeps its place and carries on from where it stood",
+      "between the facts there is only the speaker"
+    ],
+    "notLike": [
+      "a dashboard with several figures",
+      "a made-up score shown as a measurement"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "one ring holds the one figure, and every change says by how much and why",
+        "pattern": "data/stake-ring"
+      },
+      {
+        "what": "the speaker stays large: the card stands beside or under the face",
+        "pattern": "layouts/talking-info"
+      }
+    ]
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "fact",
+        "talk",
+        "shout"
+      ],
+      "count": [
+        2,
+        14
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        2,
+        12
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true,
+          "instant": true
+        },
+        "note": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 32,
+          "instant": true
+        }
+      },
+      "say": "What is at stake, as a question. If the figure is an example, say so in note.",
+      "beat": "hook"
+    },
+    "fact": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        2,
+        12
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "aside": {
+          "enter": "data/stake-ring",
+          "enterParams": {},
+          "at": "start",
+          "cue": "pop-in",
+          "required": true
+        }
+      },
+      "say": "A fact that moves the figure: give from (where the last one ended), to and why."
+    },
+    "talk": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        1.5,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {},
+      "say": "Only the speaker and their words: let them talk."
+    },
+    "shout": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        1.5,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "shout": {
+          "enter": "text/shout",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 14,
+          "required": true
+        }
+      },
+      "say": "One word beside the head: what a friend would say. Set side to where there is room."
+    },
+    "ask": {
+      "layout": "layouts/talking-info",
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 36,
+          "required": true
+        }
+      },
+      "say": "One thing to do, said to the camera."
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  }
+}

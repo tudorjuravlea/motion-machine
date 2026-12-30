@@ -1,0 +1,200 @@
+{
+  "name": "chart-race",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a ranking runs through the years: bars grow and pass one another, the year stands large at the foot",
+      "one name is followed in the accent from the first frame",
+      "the source is on screen the whole time"
+    ],
+    "notLike": [
+      "a chart of one moment",
+      "figures without a source"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the bars start at zero and share one scale",
+        "pattern": "data/race"
+      },
+      {
+        "what": "the year is always in view"
+      },
+      {
+        "what": "one name is in the accent"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      8,
+      75
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "closer",
+      "count": [
+        0,
+        3
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/drawing",
+      "beat": "hook",
+      "lengthS": [
+        5,
+        16
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true,
+          "instant": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 60,
+          "required": true,
+          "instant": true
+        },
+        "picture": {
+          "enter": "data/race",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "The race: what is measured, and who is followed. The voice names each change of leader."
+    },
+    "closer": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        5,
+        16
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 60,
+          "required": true,
+          "instant": true
+        },
+        "picture": {
+          "enter": "data/race",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "A shorter stretch of years, or fewer names, where it was decided."
+    },
+    "close": {
+      "layout": "layouts/statement",
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/words",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 48,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 60
+        }
+      },
+      "say": "The one thing to remember, alone on the ground."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 12
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 2
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

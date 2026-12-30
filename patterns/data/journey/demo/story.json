@@ -1,0 +1,47 @@
+{
+  "id": "demo-data-journey",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/journey",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 5.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "mood",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/journey",
+          "params": {
+            "stages": "Find: 3 | Choose: 2 | Pay: -4 No receipt | Wait: -1 | Open: 4 It fits"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Where it hurts"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

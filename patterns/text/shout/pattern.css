@@ -1,0 +1,8 @@
+/* shout: the word in the accent's ink pair with a canvas outline, and a wider ink outline under it. */
+.mm-shout { position: relative; display: inline-block; transform-origin: 50% 60%; padding: 0.12em; }
+.mm-shout__word { position: relative; display: inline-block; color: var(--mm-color-ink); -webkit-text-stroke: 0.2em var(--mm-color-canvas); paint-order: stroke fill; }
+.mm-shout__rim { position: absolute; left: 0.12em; top: 0.12em; right: 0.12em; color: var(--mm-color-accent); -webkit-text-stroke: 0.36em var(--mm-color-accent); paint-order: stroke fill; }
+.mm-shout__group { display: inline-block; white-space: nowrap; }
+.mm-shout__c { display: inline-block; transform-origin: 50% 80%; }
+.mm-shout__burst { position: absolute; left: 0; top: 0; overflow: visible; }
+.mm-shout__burst path { fill: none; stroke: var(--mm-color-accent); stroke-linecap: round; }

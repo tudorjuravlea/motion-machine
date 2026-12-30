@@ -1,0 +1,101 @@
+{
+  "id": "demo-data-atlas",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/atlas",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 4.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "route",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/atlas",
+          "params": {
+            "places": "Lisbon: -9.1, 38.7 | Cape Town: 18.4, -33.9 | Mumbai: 72.8, 19.1",
+            "from": "10, 20, 300",
+            "route": "arc"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "The long way round"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 4.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "area",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/atlas",
+          "params": {
+            "view": "-5, 38, 26",
+            "area": "-9.5 37, -7.4 37.1, -5.6 36, -2 36.7, -0.6 38, -1.5 39.5, -6 39.6",
+            "places": "Seville: -6, 37.4"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "A dry coast"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 4.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "radar",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/atlas",
+          "params": {
+            "look": "radar",
+            "view": "15, 45, 60",
+            "places": "North: 10.7, 59.9 | East: 28, 45 | West: -3.7, 40.4"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Three found"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

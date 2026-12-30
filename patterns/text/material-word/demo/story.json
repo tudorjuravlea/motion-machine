@@ -1,0 +1,83 @@
+{
+  "id": "demo-text-material-word",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: text/material-word",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/statement",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "metal",
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "text/material-word",
+          "text": "Metal",
+          "params": {
+            "finish": "metal",
+            "tint": "ink"
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/statement",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "print",
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "text/material-word",
+          "text": "Print",
+          "params": {
+            "finish": "print",
+            "tint": "ink"
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/statement",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "lit",
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "text/material-word",
+          "text": "Lit",
+          "params": {
+            "finish": "lit",
+            "tint": "accent"
+          }
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

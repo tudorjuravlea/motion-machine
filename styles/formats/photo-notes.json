@@ -1,0 +1,362 @@
+{
+  "name": "photo-notes",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "the recording is a photograph with round corners, laid a little crooked on a long plain page",
+      "what is said is set beside it, word for word, in three voices: small, strong, and one phrase in the accent",
+      "the page moves up from thought to thought, as if the camera travelled down it"
+    ],
+    "notLike": [
+      "captions over the picture",
+      "a speaker who fills the frame"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the speaker is a photograph on the page, never full frame, and the words never cover it",
+        "pattern": "layouts/talking-page"
+      },
+      {
+        "what": "the page travels up between scenes",
+        "pattern": "transitions/push"
+      },
+      {
+        "what": "one phrase a scene wears the accent"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "beside",
+        "other",
+        "under",
+        "alone"
+      ],
+      "count": [
+        2,
+        16
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-page",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/push",
+      "cutParams": {
+        "direction": "up"
+      },
+      "slots": {
+        "line-1": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "strong",
+            "photo": "top"
+          },
+          "at": "start",
+          "maxChars": 22,
+          "cue": null,
+          "instant": true,
+          "required": true
+        },
+        "line-2": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "mark"
+          },
+          "at": "word",
+          "maxChars": 22,
+          "cue": "tick"
+        }
+      },
+      "say": "The photograph, and the first words under it.",
+      "beat": "hook"
+    },
+    "beside": {
+      "layout": "layouts/talking-page",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/push",
+      "cutParams": {
+        "direction": "up"
+      },
+      "slots": {
+        "line-1": {
+          "enter": "entrances/fade",
+          "enterParams": {
+            "voice": "small",
+            "photo": "right"
+          },
+          "at": "word",
+          "maxChars": 40
+        },
+        "line-2": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "strong"
+          },
+          "at": "word",
+          "maxChars": 22,
+          "cue": "tick",
+          "required": true
+        },
+        "line-3": {
+          "enter": "entrances/fade",
+          "enterParams": {
+            "voice": "small"
+          },
+          "at": "word",
+          "maxChars": 40
+        },
+        "line-4": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "mark"
+          },
+          "at": "word",
+          "maxChars": 22,
+          "cue": "tick"
+        }
+      },
+      "say": "The photograph on the right, the sentence beside it."
+    },
+    "other": {
+      "layout": "layouts/talking-page",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/push",
+      "cutParams": {
+        "direction": "up"
+      },
+      "slots": {
+        "line-1": {
+          "enter": "entrances/fade",
+          "enterParams": {
+            "voice": "small",
+            "photo": "left"
+          },
+          "at": "word",
+          "maxChars": 40
+        },
+        "line-2": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "strong"
+          },
+          "at": "word",
+          "maxChars": 22,
+          "cue": "tick",
+          "required": true
+        },
+        "line-3": {
+          "enter": "entrances/fade",
+          "enterParams": {
+            "voice": "small"
+          },
+          "at": "word",
+          "maxChars": 40
+        },
+        "line-4": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "mark"
+          },
+          "at": "word",
+          "maxChars": 22,
+          "cue": "tick"
+        }
+      },
+      "say": "The other way round."
+    },
+    "under": {
+      "layout": "layouts/talking-page",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/push",
+      "cutParams": {
+        "direction": "up"
+      },
+      "slots": {
+        "line-1": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "strong",
+            "photo": "foot"
+          },
+          "at": "word",
+          "maxChars": 22,
+          "cue": "tick",
+          "required": true
+        },
+        "line-2": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "strong"
+          },
+          "at": "word",
+          "maxChars": 22,
+          "cue": "tick"
+        },
+        "line-3": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "strong"
+          },
+          "at": "word",
+          "maxChars": 22,
+          "cue": "tick"
+        },
+        "line-4": {
+          "enter": "entrances/fade",
+          "enterParams": {
+            "voice": "small"
+          },
+          "at": "word",
+          "maxChars": 40
+        },
+        "line-5": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "mark"
+          },
+          "at": "word",
+          "maxChars": 22,
+          "cue": "tick"
+        }
+      },
+      "say": "A short list first, the photograph under it."
+    },
+    "alone": {
+      "layout": "layouts/talking-page",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/push",
+      "cutParams": {
+        "direction": "up"
+      },
+      "slots": {
+        "line-1": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "mark",
+            "photo": "none"
+          },
+          "at": "word",
+          "maxChars": 22,
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "One word alone on the page."
+    },
+    "ask": {
+      "layout": "layouts/talking-page",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/push",
+      "cutParams": {
+        "direction": "up"
+      },
+      "slots": {
+        "line-1": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "strong",
+            "photo": "top"
+          },
+          "at": "word",
+          "maxChars": 22,
+          "cue": "tick",
+          "required": true
+        },
+        "line-2": {
+          "enter": "entrances/rise",
+          "enterParams": {
+            "voice": "mark"
+          },
+          "at": "word",
+          "maxChars": 22,
+          "cue": "tick"
+        }
+      },
+      "say": "One thing to do, under the photograph.",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/push"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 6
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

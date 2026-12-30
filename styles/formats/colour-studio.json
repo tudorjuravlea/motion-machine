@@ -1,0 +1,393 @@
+{
+  "name": "colour-studio",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "the speaker's room is swapped for a studio wall lit in the accent, dark at the edges and the foot",
+      "a large word stands behind the head; one simple thing at most is on the wall",
+      "scenes change through blur"
+    ],
+    "notLike": [
+      "a speaker in their own room",
+      "a flat colour ground"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the wall is lit from above in the accent and the speaker falls into the dark at the foot",
+        "pattern": "layouts/talking-set"
+      },
+      {
+        "what": "one thing on the wall: nothing, a phone's outline, a falling line, rings",
+        "pattern": "entrances/speaker-set"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "wall",
+        "phone",
+        "fall",
+        "rings",
+        "aside"
+      ],
+      "count": [
+        2,
+        16
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "studio",
+            "variant": 1
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "entrances/blur-fade",
+          "enterParams": {},
+          "at": "start",
+          "cue": null,
+          "maxChars": 12,
+          "maxLines": 1,
+          "instant": true,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "The lit wall, the first word already there.",
+      "scheme": "dark",
+      "beat": "hook"
+    },
+    "wall": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "studio",
+            "variant": 1
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/blur-fade",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Only the light.",
+      "scheme": "dark"
+    },
+    "phone": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "studio",
+            "variant": 2
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/blur-fade",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "A phone's outline behind the head: something on a screen.",
+      "scheme": "dark"
+    },
+    "fall": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "studio",
+            "variant": 3
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/blur-fade",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "A line that falls: something gets worse.",
+      "scheme": "dark"
+    },
+    "rings": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "studio",
+            "variant": 4
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/blur-fade",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Rings round the head: the point.",
+      "scheme": "dark"
+    },
+    "aside": {
+      "layout": "layouts/statement",
+      "scheme": "dark",
+      "lengthS": [
+        1.2,
+        5
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "headline": {
+          "enter": "entrances/blur-fade",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 40,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 60
+        }
+      },
+      "say": "The speaker leaves; one line alone while the voice goes on."
+    },
+    "ask": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "studio",
+            "variant": 1
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/blur-fade",
+          "enterParams": {},
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22,
+          "required": true
+        }
+      },
+      "say": "One thing to do, on the chest.",
+      "scheme": "dark",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/blur-crossfade",
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 6
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

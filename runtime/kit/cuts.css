@@ -1,0 +1,4 @@
+/* cuts.css: the layer the drawn cuts paint on, over both scenes (runtime/kit/cuts.js). A cut's own css imports this. */
+@import url('./figure.css');
+.mm-cut { position: absolute; left: 0; top: 0; z-index: 40; display: block; overflow: hidden; pointer-events: none; }
+.mm-cut path { stroke-linecap: round; stroke-linejoin: round; }

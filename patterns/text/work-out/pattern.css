@@ -1,0 +1,10 @@
+/* work-out: rows of terms and signs; the answer stands in the accent, and before it is known in an empty dashed box. */
+.mm-workout { position: absolute; inset: 0; display: grid; align-content: center; gap: 0.9em; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: calc(var(--mm-size-h2) * 1.5); line-height: 1.15; color: var(--mm-color-ink); font-variant-numeric: tabular-nums; }
+.mm-workout__row { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3em 0.42em; }
+.mm-workout__term, .mm-workout__op, .mm-workout__answer { position: relative; display: inline-block; white-space: nowrap; }
+.mm-workout__tail { display: inline-flex; align-items: center; gap: 0.42em; }
+.mm-workout__v { display: inline-block; }
+.mm-workout__op { color: var(--mm-color-muted); }
+.mm-workout__answer { padding: 0.12em 0.4em; border-radius: var(--mm-radius-1); background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.mm-workout__answer.is-open { background: transparent; color: var(--mm-color-ink); outline: 0.06em dashed var(--mm-color-accent); outline-offset: -0.06em; }
+.mm-workout__answer.is-open::after { content: attr(data-ask); position: absolute; inset: 0; display: grid; place-items: center; color: var(--mm-color-accent); }

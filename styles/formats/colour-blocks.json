@@ -1,0 +1,435 @@
+{
+  "name": "colour-blocks",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "the speaker in black and white, cut out, in front of hard flat blocks of the brand's colours",
+      "one giant word behind the head, and under a rule a number with the words as they are said",
+      "every cut slides the next block over the last, with a hard edge"
+    ],
+    "notLike": [
+      "soft gradients or shadows",
+      "a speaker in their own room"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the speaker is black and white and stands on a plain band",
+        "pattern": "layouts/talking-set"
+      },
+      {
+        "what": "the ground is flat blocks: halves, a disc, a column, a frame",
+        "pattern": "entrances/speaker-set"
+      },
+      {
+        "what": "one giant word a scene, behind the head"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "halves",
+        "disc",
+        "column",
+        "frame",
+        "aside"
+      ],
+      "count": [
+        2,
+        16
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "right",
+        "dim": 0
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "blocks",
+            "variant": 1,
+            "speaker": "mono"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left"
+          },
+          "at": "start",
+          "cue": null,
+          "maxChars": 12,
+          "maxLines": 1,
+          "instant": true,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "figure": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "cue": null,
+          "maxChars": 3
+        }
+      },
+      "say": "Two halves, the first word already there.",
+      "beat": "hook"
+    },
+    "halves": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "right",
+        "dim": 0
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "blocks",
+            "variant": 1,
+            "speaker": "mono"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "figure": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "cue": null,
+          "maxChars": 3
+        }
+      },
+      "say": "Two halves of the frame."
+    },
+    "disc": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "right",
+        "dim": 0
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "blocks",
+            "variant": 2,
+            "speaker": "mono"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "figure": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "cue": null,
+          "maxChars": 3
+        }
+      },
+      "say": "A disc beside the head."
+    },
+    "column": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "right",
+        "dim": 0
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "blocks",
+            "variant": 3,
+            "speaker": "mono"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "figure": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "cue": null,
+          "maxChars": 3
+        }
+      },
+      "say": "A column on one side."
+    },
+    "frame": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "right",
+        "dim": 0
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "blocks",
+            "variant": 4,
+            "speaker": "mono"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "figure": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "cue": null,
+          "maxChars": 3
+        }
+      },
+      "say": "A thick frame round the speaker."
+    },
+    "aside": {
+      "layout": "layouts/statement",
+      "scheme": "inverse",
+      "lengthS": [
+        1.2,
+        5
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "right",
+        "dim": 0
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/words",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 40,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 60
+        }
+      },
+      "say": "The speaker leaves; one line alone while the voice goes on."
+    },
+    "ask": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/cover",
+      "cutParams": {
+        "side": "right",
+        "dim": 0
+      },
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "blocks",
+            "variant": 2,
+            "speaker": "mono"
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        },
+        "behind": {
+          "enter": "entrances/mask-reveal",
+          "enterParams": {
+            "side": "left"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22,
+          "required": true
+        }
+      },
+      "say": "One thing to do, on the chest.",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/cover"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 6
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

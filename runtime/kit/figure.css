@@ -1,0 +1,44 @@
+/* figure.css: what the drawn pictures share (runtime/kit/figure.js). Every tone is a palette role, or a role laid thin over
+   a coat of canvas; every type size is a style size times a unitless step. A pattern's own css imports this. */
+.fig { position: absolute; inset: 0; color: var(--mm-color-ink); font-family: var(--mm-font-text); font-weight: var(--mm-weight-text); letter-spacing: var(--mm-tracking-text); line-height: 1.12; text-transform: none; }
+.fig__svg { position: absolute; inset: 0; display: block; overflow: visible; }
+.fig--clip .fig__svg { overflow: hidden; }
+.fig__svg path { stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.fig-f-none { fill: none; }
+.fig-f-canvas { fill: var(--mm-color-canvas); }
+.fig-f-ink { fill: var(--mm-color-ink); }
+.fig-f-accent { fill: var(--mm-color-accent); }
+.fig-f-accentInk { fill: var(--mm-color-accentInk); }
+.fig-f-surface { fill: var(--mm-color-surface); }
+.fig-f-surfaceInk { fill: var(--mm-color-surfaceInk); }
+.fig-f-muted { fill: var(--mm-color-muted); }
+.fig-f-soft { fill: color-mix(in srgb, var(--mm-color-accent) 30%, transparent); }
+.fig-f-hush { fill: color-mix(in srgb, var(--mm-color-ink) 13%, transparent); }
+.fig-f-shade { fill: color-mix(in srgb, var(--mm-color-ink) 22%, transparent); }
+.fig-f-light { fill: color-mix(in srgb, var(--mm-color-canvas) 26%, transparent); }
+.fig-s-canvas { stroke: var(--mm-color-canvas); }
+.fig-s-ink { stroke: var(--mm-color-ink); }
+.fig-s-accent { stroke: var(--mm-color-accent); }
+.fig-s-accentInk { stroke: var(--mm-color-accentInk); }
+.fig-s-surface { stroke: var(--mm-color-surface); }
+.fig-s-surfaceInk { stroke: var(--mm-color-surfaceInk); }
+.fig-s-muted { stroke: var(--mm-color-muted); }
+.fig-s-hush { stroke: color-mix(in srgb, var(--mm-color-ink) 20%, transparent); }
+.fig-s-soft { stroke: color-mix(in srgb, var(--mm-color-accent) 45%, transparent); }
+.fig__cast { filter: drop-shadow(0 var(--mm-space-1) var(--mm-space-2) color-mix(in srgb, var(--mm-device-shade) 26%, transparent)); }
+.fig__text { position: absolute; display: block; width: max-content; font-size: var(--mm-size-body); font-variant-numeric: tabular-nums; text-wrap: balance; }
+.fig__text--l { font-size: calc(var(--mm-size-h2) * 0.9); }
+.fig__text--xl { font-size: calc(var(--mm-size-h1) * 1.1); }
+.fig__text--display { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); }
+.fig__text--mono { font-family: var(--mm-font-mono); font-weight: var(--mm-weight-mono); letter-spacing: var(--mm-tracking-mono); }
+.fig-t-ink { color: var(--mm-color-ink); }
+.fig-t-canvas { color: var(--mm-color-canvas); }
+.fig-t-muted { color: var(--mm-color-muted); }
+.fig-t-accent { color: var(--mm-color-accent); }
+.fig-t-accentInk { color: var(--mm-color-accentInk); background: var(--mm-color-accent); border-radius: 50%; }   /* it only ever stands on a solid accent shape */
+.fig-t-surfaceInk { color: var(--mm-color-surfaceInk); }
+.fig-p-accent, .fig-p-ink, .fig-p-canvas, .fig-p-surface { padding: var(--mm-space-1) var(--mm-space-2); border-radius: var(--mm-radius-1); }
+.fig-p-accent { background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.fig-p-ink { background: var(--mm-color-ink); color: var(--mm-color-canvas); }
+.fig-p-canvas { background: var(--mm-color-canvas); color: var(--mm-color-ink); }
+.fig-p-surface { background: var(--mm-color-surface); color: var(--mm-color-surfaceInk); }

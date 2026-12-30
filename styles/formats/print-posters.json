@@ -1,0 +1,411 @@
+{
+  "name": "print-posters",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "every thought is another old printed poster behind the cut-out speaker: rings, rays, stripes, dots",
+      "the big word is set like wood type, with a hard second colour behind it",
+      "the posters whip past from one to the next"
+    ],
+    "notLike": [
+      "the same ground twice in a row",
+      "soft light or glass"
+    ]
+  },
+  "brandable": {
+    "level": "most",
+    "fixed": [
+      {
+        "what": "the speaker is cut out in front of one printed pattern",
+        "pattern": "layouts/talking-set"
+      },
+      {
+        "what": "one pattern a scene, never the same twice in a row",
+        "pattern": "entrances/speaker-set"
+      },
+      {
+        "what": "the word has a hard second colour behind it",
+        "pattern": "text/material-word"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "target",
+        "rays",
+        "stripes",
+        "dots",
+        "aside"
+      ],
+      "count": [
+        2,
+        16
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/whip-pan",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "print",
+            "variant": 1
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "print"
+          },
+          "at": "start",
+          "cue": null,
+          "maxChars": 12,
+          "maxLines": 1,
+          "instant": true,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Rings round the head, the first word already there.",
+      "beat": "hook"
+    },
+    "target": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/whip-pan",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "print",
+            "variant": 1
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "print"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Rings: look here."
+    },
+    "rays": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/whip-pan",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "print",
+            "variant": 2
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "print"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Rays: it bursts."
+    },
+    "stripes": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/whip-pan",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "print",
+            "variant": 3
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "print"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Stripes: it moves."
+    },
+    "dots": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/whip-pan",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "print",
+            "variant": 4
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "print"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Dots: the calm one."
+    },
+    "aside": {
+      "layout": "layouts/statement",
+      "scheme": "inverse",
+      "lengthS": [
+        1.2,
+        5
+      ],
+      "cut": "transitions/whip-pan",
+      "slots": {
+        "headline": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "print"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 40,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 60
+        }
+      },
+      "say": "The speaker leaves; one line alone while the voice goes on."
+    },
+    "ask": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/whip-pan",
+      "slots": {
+        "set": {
+          "enter": "entrances/speaker-set",
+          "enterParams": {
+            "kind": "print",
+            "variant": 2
+          },
+          "at": "start",
+          "cue": "slide",
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "print"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22,
+          "required": true
+        }
+      },
+      "say": "One thing to do, on the chest.",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/whip-pan",
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 6
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

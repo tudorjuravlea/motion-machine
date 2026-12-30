@@ -1,0 +1,81 @@
+{
+  "id": "demo-transitions-page-curl",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: transitions/page-curl",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/title-stack",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "before",
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "One idea is held here"
+        },
+        {
+          "at": 0.6,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "The scene that leaves"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/statement",
+      "duration": 2.4,
+      "cut": "transitions/page-curl",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "after-1",
+      "scheme": "dark",
+      "beats": [
+        {
+          "at": 0.4,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "The next one is already there"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/statement",
+      "duration": 2.4,
+      "cut": "transitions/page-curl",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "after-2",
+      "cutParams": {
+        "from": "left"
+      },
+      "beats": [
+        {
+          "at": 0.4,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "And back again"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

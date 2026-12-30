@@ -1,0 +1,211 @@
+{
+  "name": "step-talk",
+  "version": 1,
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      90
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3
+    }
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 24
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  },
+  "essence": {
+    "traits": [
+      "a person explains and their steps pile up as numbered rows that never leave",
+      "the newest row is in the accent; at the end every number becomes a tick"
+    ],
+    "notLike": [
+      "all the steps shown at once",
+      "a list read out word for word"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "one stack of numbered rows that grows a row at a time and keeps its places",
+        "pattern": "data/step-stack"
+      },
+      {
+        "what": "the speaker stays large beside it",
+        "pattern": "layouts/talking-info"
+      }
+    ]
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "step",
+        "talk",
+        "shout",
+        "done"
+      ],
+      "count": [
+        2,
+        14
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        2,
+        12
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true,
+          "instant": true
+        }
+      },
+      "say": "What they will be able to do.",
+      "beat": "hook"
+    },
+    "step": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        2,
+        12
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "aside": {
+          "enter": "data/step-stack",
+          "enterParams": {},
+          "at": "start",
+          "cue": "pop-in",
+          "required": true
+        }
+      },
+      "say": "The next step. Give the same rows every time, have (how many are there) and upto (one more)."
+    },
+    "talk": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        1.5,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {},
+      "say": "Only the speaker and their words: let them talk."
+    },
+    "shout": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        1.5,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "shout": {
+          "enter": "text/shout",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 14,
+          "required": true
+        }
+      },
+      "say": "One word beside the head: what a friend would say. Set side to where there is room."
+    },
+    "done": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        2,
+        12
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "aside": {
+          "enter": "data/step-stack",
+          "enterParams": {
+            "done": true
+          },
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "All of it, ticked off: the same rows, have set to all of them."
+    },
+    "ask": {
+      "layout": "layouts/talking-info",
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 36,
+          "required": true
+        }
+      },
+      "say": "One thing to do, said to the camera."
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  }
+}

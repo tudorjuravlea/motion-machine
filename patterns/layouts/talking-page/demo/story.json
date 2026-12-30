@@ -1,0 +1,86 @@
+{
+  "id": "demo-layouts-talking-page",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/talking-page",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "footage": {
+    "asset": "assets/shape/"
+  },
+  "scenes": [
+    {
+      "layout": "layouts/talking-page",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "top",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "line-1",
+          "fx": "entrances/fade",
+          "text": "Start with",
+          "params": {
+            "voice": "strong",
+            "photo": "top",
+            "instant": true
+          }
+        },
+        {
+          "at": 0.3,
+          "slot": "line-2",
+          "fx": "entrances/rise",
+          "text": "one shape",
+          "params": {
+            "voice": "mark"
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/talking-page",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "right",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "line-1",
+          "fx": "entrances/fade",
+          "text": "then",
+          "params": {
+            "voice": "small",
+            "photo": "right",
+            "instant": true
+          }
+        },
+        {
+          "at": 0.3,
+          "slot": "line-2",
+          "fx": "entrances/rise",
+          "text": "Move it",
+          "params": {
+            "voice": "strong"
+          }
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

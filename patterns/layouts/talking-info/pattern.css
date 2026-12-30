@@ -1,0 +1,103 @@
+/* talking-info: a person talks and what they say builds up as a picture on a card beside them (wide) or under their face
+   (upright), so the speaker stays large. A thin rail at the top may keep its place across cuts. With a scene `frame` of side
+   or bottom the card takes the whole region the speaker leaves. */
+.talking-info {
+  --card: calc(var(--mm-space-3) * 1.3);
+  --edge: var(--mm-safe);
+  --foot: max(calc(var(--mm-safe) * 1.4), var(--mm-zone-bottom, 0px));
+  --head: max(var(--mm-safe), calc(var(--mm-zone-top, 0px) + var(--mm-space-2)));
+  --rail-h: calc(var(--mm-size-body) * 3.4);
+  position: absolute;
+  inset: 0;
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-body);
+  color: var(--mm-color-ink);
+}
+[data-format="9x16"] [data-frame="side"] .talking-info { --head-lines: 5; }
+.talking-info [data-empty] { display: none; }
+.talking-info__footage { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.talking-info__footage:not([src]) { visibility: hidden; }
+.talking-info__rail { position: absolute; z-index: 3; left: calc(var(--edge) + var(--card)); right: calc(var(--edge) + var(--card)); top: calc(var(--head) + var(--card) * 0.6); height: var(--rail-h); }
+.talking-info__aside { position: absolute; z-index: 2; left: calc(var(--edge) + var(--card)); right: calc(var(--edge) + var(--card)); bottom: calc(var(--foot) + var(--mm-size-body) * 3.6 + var(--card)); height: calc(var(--mm-frame-h) * 0.27); }
+/* the card is the picture's own ground, so it comes and goes with it */
+.talking-info__rail > .fig::before, .talking-info__aside > .fig::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--card) * -1);
+  border-radius: var(--mm-radius-2);
+  background: var(--mm-color-canvas);
+}
+.talking-info__rail > .fig::before { inset: calc(var(--card) * -0.6) calc(var(--card) * -1); }
+.talking-info__headline {
+  position: absolute;
+  z-index: 2;
+  left: var(--edge);
+  right: var(--edge);
+  top: var(--head);
+  margin: 0 auto;
+  width: fit-content;
+  max-width: calc(var(--mm-frame-w) - 2 * var(--edge));
+  box-sizing: border-box;
+  padding: var(--mm-space-2) var(--mm-space-4);
+  border-radius: var(--mm-radius-2);
+  background: var(--mm-color-canvas);
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h2) * var(--mm-headline-scale));
+  line-height: 1.12;
+  text-align: center;
+  text-wrap: balance;
+  will-change: opacity;
+}
+.talking-info__rail:not([data-empty]) + .talking-info__headline { top: calc(var(--head) + var(--rail-h) + var(--card) * 1.2 + var(--mm-space-3)); }
+/* a word called out beside the head; it leans toward the side with more room */
+.talking-info__shout { position: absolute; z-index: 4; margin: 0; left: calc(var(--edge) + var(--mm-space-3)); top: max(calc(var(--head) + var(--mm-space-2)), calc(var(--mm-face-y, calc(var(--mm-frame-h) * 0.3)) + var(--mm-face-h, 0px) * 0.05)); max-width: calc(var(--mm-frame-w) - 2 * var(--edge)); font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale)); line-height: 1.1; }
+.talking-info__shout[data-p-side="right"] { left: auto; right: calc(var(--edge) + var(--mm-space-3)); text-align: right; }
+.talking-info__shout[data-p-side="top"] { left: 0; right: 0; margin: 0 auto; width: fit-content; top: var(--head); text-align: center; }
+/* no plate over the person: the words carry their own rim of the ground */
+.talking-info__caption, .talking-info__note {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: fit-content;
+  box-sizing: border-box;
+  bottom: var(--foot);
+  max-width: calc(var(--mm-frame-w) - 2 * max(var(--edge), var(--mm-zone-side, 0px)));
+  -webkit-text-stroke: calc(var(--mm-size-body) * 0.26) var(--mm-color-canvas);
+  paint-order: stroke fill;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  will-change: opacity;
+}
+.talking-info__caption { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); font-size: calc(var(--mm-size-body) * 1.25); }
+.talking-info__note { left: calc(var(--edge) + var(--mm-space-1)); right: auto; margin: 0; bottom: calc(var(--mm-safe) + var(--mm-space-1)); max-width: 60%; }
+[data-platform] .talking-info__note { bottom: var(--mm-zone-bottom); }
+/* wide: the card stands beside the speaker */
+[data-format="16x9"] .talking-info__aside { left: auto; right: calc(var(--edge) + var(--card)); width: min(calc(var(--mm-frame-w) * 0.34), max(calc(var(--mm-frame-w) * 0.24), calc(var(--mm-frame-w) - var(--edge) - 2 * var(--card) - var(--mm-face-x, 0px) - var(--mm-face-w, 0px)))); top: calc(var(--mm-frame-h) * 0.2); bottom: auto; height: calc(var(--mm-frame-h) * 0.56); }
+[data-format="16x9"] .talking-info__caption { max-width: 56%; }
+/* wide, over the whole frame: the head fills the middle, so the headline stands over the card and the rail runs along the foot */
+[data-format="16x9"] [data-scene]:not([data-frame="side"]):not([data-frame="bottom"]) .talking-info { --column: min(calc(var(--mm-frame-w) * 0.34 + 2 * var(--card)), max(calc(var(--mm-frame-w) * 0.24 + 2 * var(--card)), calc(var(--mm-frame-w) - var(--edge) - var(--mm-face-x, 0px) - var(--mm-face-w, 0px)))); }
+[data-format="16x9"] [data-scene]:not([data-frame="side"]):not([data-frame="bottom"]) .talking-info__headline { left: auto; right: var(--edge); margin: 0; width: var(--column); top: var(--head); padding-inline: var(--card); text-align: left; }
+[data-format="16x9"] [data-scene]:not([data-frame="side"]):not([data-frame="bottom"]) .talking-info:has(> .talking-info__headline:not([data-empty])) .talking-info__aside { top: calc(var(--mm-frame-h) * 0.36); height: calc(var(--mm-frame-h) * 0.46); }
+[data-format="16x9"] [data-scene]:not([data-frame="side"]):not([data-frame="bottom"]) .talking-info__rail { top: auto; bottom: calc(var(--mm-safe) + var(--card) * 0.6); }
+[data-format="16x9"] [data-scene]:not([data-frame="side"]):not([data-frame="bottom"]) .talking-info__rail:not([data-empty]) + .talking-info__headline { top: var(--head); }
+[data-format="16x9"] [data-scene]:not([data-frame="side"]):not([data-frame="bottom"]) .talking-info:has(> .talking-info__rail:not([data-empty])) .talking-info__caption { bottom: calc(var(--mm-safe) + var(--rail-h) + var(--card) * 1.2 + var(--mm-space-3)); }
+/* the note keeps its own line under the caption */
+.talking-info:has(> .talking-info__note:not([data-empty])) .talking-info__caption { bottom: calc(var(--foot) + var(--mm-size-body) * 1.6); }
+[data-format="1x1"] .talking-info__aside { bottom: calc(var(--mm-safe) + var(--mm-size-body) * 2.4 + var(--card)); height: calc(var(--mm-frame-h) * 0.26); }
+[data-format="1x1"] .talking-info__caption { bottom: var(--mm-safe); }
+/* the speaker makes room: the card is the whole region they leave, and the rail and the words keep to it */
+:is([data-frame="side"], [data-frame="bottom"]) :is(.talking-info__rail, .talking-info__aside) > .fig::before { display: none; }
+:is([data-frame="side"], [data-frame="bottom"]) .talking-info__rail { left: calc(var(--mm-panel-x) + var(--card)); right: auto; width: calc(var(--mm-panel-w) - 2 * var(--card)); top: calc(var(--mm-panel-y) + var(--card) * 0.6); }
+:is([data-frame="side"], [data-frame="bottom"]) .talking-info__headline { left: var(--mm-panel-x); right: auto; margin: 0; max-width: var(--mm-panel-w); top: var(--mm-panel-y); padding-inline: var(--card); text-align: left; }
+[data-frame="side"] .talking-info__caption { left: var(--mm-panel-x); right: auto; margin: 0; max-width: var(--mm-panel-w); padding-inline: var(--card); text-align: left; }
+:is([data-frame="side"], [data-frame="bottom"]) .talking-info__aside { left: calc(var(--mm-panel-x) + var(--card)); right: auto; width: calc(var(--mm-panel-w) - 2 * var(--card)); top: calc(var(--mm-panel-y) + var(--card)); bottom: auto; height: calc(var(--mm-panel-h) - 2 * var(--card)); }
+:is([data-frame="side"], [data-frame="bottom"]) .talking-info:has(> .talking-info__rail:not([data-empty])) .talking-info__aside { top: calc(var(--mm-panel-y) + var(--card) * 2.4 + var(--rail-h)); height: calc(var(--mm-panel-h) - 3.4 * var(--card) - var(--rail-h)); }
+:is([data-frame="side"], [data-frame="bottom"]) .talking-info:has(> .talking-info__headline:not([data-empty])) .talking-info__aside { top: calc(var(--mm-panel-y) + var(--card) + var(--mm-size-h2) * var(--mm-headline-scale) * var(--head-lines, 2.6)); height: calc(var(--mm-panel-h) - 2 * var(--card) - var(--mm-size-h2) * var(--mm-headline-scale) * var(--head-lines, 2.6)); }
+[data-frame="side"] .talking-info:has(> .talking-info__caption:not([data-empty])) .talking-info__aside { margin-bottom: 0; height: calc(var(--mm-panel-h) - 4 * var(--card) - var(--rail-h) - var(--mm-size-body) * 3); }

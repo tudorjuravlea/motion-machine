@@ -1,0 +1,61 @@
+{
+  "id": "demo-text-poster-lines",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: text/poster-lines",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/statement",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "poster",
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "text/poster-lines",
+          "text": "Start with *one* thing you can finish this week",
+          "params": {
+            "dur": 2
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/statement",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "own-lines",
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "text/poster-lines",
+          "text": "Ask | *early* | ask often",
+          "params": {
+            "dur": 1.6
+          }
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

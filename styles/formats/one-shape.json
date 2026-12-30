@@ -1,0 +1,104 @@
+{
+  "name": "one-shape",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "one shape is never cut: a button becomes a loader, a player, a slider, a switch, a chart, and at the end the name",
+      "a cursor causes every change with a click, a drag or typing, and each one is heard",
+      "the shape stands large and alone on the plain ground whatever it is"
+    ],
+    "notLike": [
+      "a row of screens with cuts between them",
+      "shapes that change for no reason: each state is the answer to the last action"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "one element carries the whole film: it changes its size, corners and colour, never its place",
+        "pattern": "ui/one-shape"
+      },
+      {
+        "what": "what is in it swaps through a short blur, the old out before the new"
+      },
+      {
+        "what": "the width leads and the height trails, so it stretches on its way"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "16x9",
+      "9x16",
+      "1x1"
+    ],
+    "lengthS": [
+      6,
+      45
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "shape",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "shape": {
+      "layout": "layouts/stage",
+      "cut": "transitions/hard-cut",
+      "beat": "hook",
+      "lengthS": [
+        6,
+        45
+      ],
+      "slots": {
+        "stage": {
+          "enter": "ui/one-shape",
+          "at": "start",
+          "required": true,
+          "cue": "click"
+        }
+      },
+      "say": "The whole film in one script: 5 to 12 states, one a line, the name last. The scene lasts as long as its script (`durationOf`). Real figures only."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 24
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 2
+  },
+  "ending": {
+    "part": "shape",
+    "loop": false
+  }
+}

@@ -1,0 +1,6 @@
+/* loupe: the glass over the picture, on the brand's canvas, ringed in the accent. */
+@import url('../../../runtime/kit/figure.css');
+.mm-loupe__lines { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.mm-loupe__lines path { stroke-linecap: round; }
+.mm-loupe__glass { position: absolute; box-sizing: border-box; overflow: hidden; border-style: solid; border-color: var(--mm-color-accent); border-radius: 50%; background: var(--mm-color-canvas); box-shadow: 0 var(--mm-space-2) var(--mm-space-4) color-mix(in srgb, var(--mm-device-shade) 30%, transparent); }
+.mm-loupe__glass img { position: absolute; max-width: none; max-height: none; }

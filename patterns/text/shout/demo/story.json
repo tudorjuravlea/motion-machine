@@ -1,0 +1,68 @@
+{
+  "id": "demo-text-shout",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: text/shout",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "footage": {
+    "asset": "assets/shape/"
+  },
+  "scenes": [
+    {
+      "layout": "layouts/talking-info",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "left",
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "shout",
+          "fx": "text/shout",
+          "text": "Really?"
+        },
+        {
+          "at": 0.1,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "so I sent it anyway"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/talking-info",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "right",
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "shout",
+          "fx": "text/shout",
+          "text": "Nope!",
+          "params": {
+            "side": "right",
+            "tilt": 7
+          }
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

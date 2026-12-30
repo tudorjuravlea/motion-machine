@@ -1,0 +1,124 @@
+/* talking-set: the speaker, cut out, in a set drawn in the brand. From back to front: the recording's own room (only
+   when the set's beat asks for it), a shade over it, the set, a huge word, the speaker, what stands in front of them,
+   the words that are read. The set's beat says how the room and the speaker are treated: `room` none, keep, dim or
+   fade; `speaker` colour, mono or paper. */
+.talking-set {
+  --set-foot: 0%;   /* where the picture ends, from the foot of the frame */
+  --set-top: var(--mm-safe);   /* where the huge word may begin: under the small line when there is one */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--mm-color-canvas);
+  color: var(--mm-color-ink);
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-body);
+}
+.talking-set:has(> .talking-set__line:not([data-empty])) { --set-top: calc(var(--mm-safe) + var(--mm-size-body) * 2.9); }
+.talking-set__defs { position: absolute; width: 0; height: 0; }
+.talking-set__edge { flood-color: var(--mm-color-surface); }
+.talking-set:has(> [data-p-kind="blocks"]) { --set-foot: 28%; }
+.talking-set__footage { position: absolute; left: 0; top: 0; display: block; width: 100%; height: calc(100% - var(--set-foot)); object-fit: cover; object-position: 50% 0%; }
+.talking-set__footage:not([src]) { visibility: hidden; }
+:is([data-format="16x9"], [data-format="1x1"], [data-format="4x5"]) .talking-set__footage { object-fit: contain; }
+/* the room: away, whole, darkened, or fading into the ground over the head */
+.talking-set__room { visibility: hidden; }   /* kept in place: the kit reads the speaker's box from it */
+.talking-set:has(> [data-p-room="keep"], > [data-p-room="dim"], > [data-p-room="fade"]) > .talking-set__room[src] { visibility: inherit; }
+/* where the speaker has stepped back, or the frame is wider than the recording, the room melts into the ground at its edges */
+.talking-set__room { mask-image: linear-gradient(transparent, var(--mm-color-ink) min(var(--mm-speaker-y, 0px), 22%)); }
+:is([data-format="16x9"], [data-format="1x1"], [data-format="4x5"]) .talking-set__room { mask-image: radial-gradient(closest-side ellipse at 50% 62%, var(--mm-color-ink) 40%, transparent); }
+.talking-set__shade { position: absolute; inset: 0; display: none; }
+.talking-set:has(> [data-p-room="keep"]) > .talking-set__shade { display: block; background: linear-gradient(color-mix(in srgb, var(--mm-color-canvas) 46%, transparent), transparent 48%); }
+.talking-set:has(> [data-p-room="dim"]) > .talking-set__shade { display: block; background: color-mix(in srgb, var(--mm-color-canvas) 74%, transparent); }
+.talking-set:has(> [data-p-room="fade"]) > .talking-set__shade { display: block; background: linear-gradient(var(--mm-color-canvas) calc(var(--mm-face-y, 30%) * 0.8), transparent calc(var(--mm-face-y, 30%) + var(--mm-face-h, 24%))); }
+.talking-set__set { position: absolute; inset: 0; }
+/* the speaker: as filmed, in black and white, with a paper edge, the foot always falling away into the ground, where the spoken words stand */
+.talking-set__cut { position: absolute; inset: 0; }
+.talking-set:has(> [data-p-speaker="mono"]) .talking-set__cut { filter: grayscale(1) contrast(1.12); }
+.talking-set:has(> [data-p-speaker="paper"]) .talking-set__cut { filter: url(#mm-set-edge); }
+.talking-set__fall { position: absolute; inset: 62% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--mm-color-canvas) 86%, transparent) 46%, var(--mm-color-canvas) 84%); }
+.talking-set:has(> [data-p-kind="hills"], > [data-p-kind="sheet"], > [data-p-kind="blocks"]) > .talking-set__fall { display: none; }
+/* the huge word: across the top of the head, its lower part behind it */
+.talking-set__behind {
+  position: absolute;
+  left: var(--mm-safe);
+  right: var(--mm-safe);
+  bottom: min(calc(var(--mm-frame-h) - var(--mm-face-y, 30%) - var(--mm-face-h, 24%) * 0.08 - 0.3em), calc(var(--mm-frame-h) - var(--mm-safe) - 1.1em));
+  margin: 0;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: clamp(var(--mm-size-h2), calc((var(--mm-face-y, 30%) - var(--set-top)) / 0.62), calc(var(--mm-size-display) * 4));
+  line-height: 0.9;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--mm-color-ink);
+  --mm-fit: word;
+}
+.talking-set__behind[data-p-tone="accent"] { color: var(--mm-color-accent); }
+.talking-set__behind[data-p-tone="accentInk"] { color: var(--mm-color-accentInk); }
+/* on the accent and the ground set beside it, the word is the accent's own ink */
+.talking-set:has(> [data-p-kind="blocks"], > [data-p-kind="print"]) > .talking-set__behind { --mm-word-tone: var(--mm-color-accentInk); color: var(--mm-color-accentInk); }
+.talking-set:has(.speaker-set--on-ink) > .talking-set__behind { --mm-word-ground: var(--mm-color-ink); }
+/* paper tiles stand taller than their letters */
+.talking-set__behind[data-fx="text/letter-tiles"] { bottom: min(calc(var(--mm-frame-h) - var(--mm-face-y, 30%) - var(--mm-face-h, 24%) * 0.08 - 0.3em), calc(var(--mm-frame-h) - var(--mm-safe) - 1.4em)); }
+/* a running band is as tall as the room over the head and as wide as the frame */
+.talking-set__behind[data-fx="text/word-band"] { --mm-fit: none; left: 0; right: 0; text-align: left; font-size: calc((var(--mm-face-y, 30%) - var(--set-top)) / 1.35); }
+.talking-set__line {
+  position: absolute;
+  top: var(--mm-safe);
+  left: 50%;
+  translate: -50% 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--mm-safe));
+  margin: 0;
+  padding: var(--mm-space-2) var(--mm-space-4);
+  border-radius: calc(var(--mm-radius-2) * 4);
+  background: var(--mm-color-surface);
+  color: var(--mm-color-surfaceInk);
+  font-size: calc(var(--mm-size-body) * 1.35);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+/* paper sets: the small line is a label, stitched or typed on a slip */
+.talking-set:has(> [data-p-kind="hills"], > [data-p-kind="sheet"]) > .talking-set__line { border-radius: 0; rotate: -1.5deg; box-shadow: 0 var(--mm-space-1) var(--mm-space-2) color-mix(in srgb, var(--mm-color-ink) 26%, transparent); }
+.talking-set:has(> [data-p-kind="hills"]) > .talking-set__line { outline: calc(var(--mm-space-1) * 0.4) dashed var(--mm-color-surfaceInk); outline-offset: calc(var(--mm-space-1) * -1.2); }
+.talking-set:has(> [data-p-kind="blocks"], > [data-p-kind="print"]) > .talking-set__line { border-radius: 0; background: var(--mm-color-canvas); color: var(--mm-color-ink); }
+.talking-set__foot { position: absolute; inset: auto var(--mm-safe) calc(var(--mm-safe) * 1.5); display: flex; flex-direction: column; align-items: center; gap: var(--mm-space-4); text-align: center; }
+.talking-set__row { display: flex; align-items: center; justify-content: center; gap: var(--mm-space-4); max-width: 100%; }
+.talking-set__caption { position: relative; box-sizing: border-box; max-width: 100%; margin: 0; font-size: calc(var(--mm-size-body) * 1.3); line-height: 1.25; text-wrap: balance; will-change: opacity; }
+.talking-set:has(> [data-p-kind="hills"], > [data-p-kind="sheet"]) .talking-set__caption { color: var(--mm-color-surfaceInk); }
+.talking-set__figure { margin: 0; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: calc(var(--mm-size-h1) * 2.4); line-height: 0.9; }
+.talking-set__front {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--mm-space-2) var(--mm-space-4);
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.2);
+  line-height: 0.98;
+  text-wrap: balance;
+  color: var(--mm-color-accentInk);
+  background: var(--mm-color-accent);
+}
+/* flat blocks: the speaker stands on a band of plain ground that holds the number and the spoken words under a rule */
+.talking-set__band { position: absolute; inset: calc(100% - var(--set-foot)) 0 0; display: none; background: var(--mm-color-canvas); }
+.talking-set:has(> [data-p-kind="blocks"]) > .talking-set__band { display: block; }
+.talking-set__band::before { content: ""; position: absolute; left: var(--mm-safe); right: var(--mm-safe); top: var(--mm-space-3); height: calc(var(--mm-space-1) * 0.8); background: var(--mm-color-ink); }
+.talking-set:has(> [data-p-kind="blocks"]) > .talking-set__foot { inset: calc(72% + var(--mm-space-5)) var(--mm-safe) auto; align-items: flex-start; text-align: left; }
+.talking-set:has(> [data-p-kind="blocks"]) .talking-set__row { align-items: flex-start; }
+.talking-set:has(> [data-p-kind="blocks"]) .talking-set__caption { padding-top: var(--mm-space-2); }
+:is([data-format="16x9"], [data-format="1x1"]) .talking-set:has(> [data-p-kind="blocks"]) .talking-set__figure { font-size: calc(var(--mm-size-h1) * 1.7); }
+[data-format="1x1"] .talking-set:has(> [data-p-kind="blocks"]) .talking-set__front { font-size: calc(var(--mm-size-h2) * var(--mm-headline-scale)); }
+/* a wide or square frame's band is low: the word, the number and the spoken words stand on one line */
+:is([data-format="16x9"], [data-format="1x1"]) .talking-set:has(> [data-p-kind="blocks"]) > .talking-set__foot { flex-direction: row; align-items: center; inset: calc(100% - var(--set-foot) + var(--mm-space-5)) var(--mm-safe) auto; }
+:is([data-format="16x9"], [data-format="1x1"]) .talking-set > .talking-set__foot { bottom: calc(var(--mm-safe) * 1.1); gap: var(--mm-space-2); }
+.talking-set__set[data-empty], .talking-set__behind[data-empty], .talking-set__line[data-empty], .talking-set__figure[data-empty], .talking-set__front[data-empty], .talking-set__caption[data-empty] { display: none; }
+[data-platform] .talking-set__line { top: max(var(--mm-safe), calc(var(--mm-zone-top) + var(--mm-space-3))); }
+[data-platform] .talking-set:not(:has(> [data-p-kind="blocks"])) > .talking-set__foot { bottom: max(calc(var(--mm-safe) * 1.5), var(--mm-zone-bottom)); }

@@ -1,0 +1,26 @@
+/* entrances/speaker-set: every tone is a role, or a role laid thin over the canvas. */
+.speaker-set {
+  --set-soft: color-mix(in srgb, var(--mm-color-accent) 34%, transparent);
+  --set-hush: color-mix(in srgb, var(--mm-color-ink) 16%, transparent);
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+.speaker-set__head { translate: var(--mm-face-cx, 50%) var(--mm-face-cy, 32%); }
+.speaker-set__piece { stroke-linecap: round; stroke-linejoin: round; }
+.speaker-set__fill--none { fill: none; }
+.speaker-set__fill--canvas { fill: var(--mm-color-canvas); }
+.speaker-set__fill--ink { fill: var(--mm-color-ink); }
+.speaker-set__fill--accent { fill: var(--mm-color-accent); }
+.speaker-set__fill--surface { fill: var(--mm-color-surface); }
+.speaker-set__fill--soft { fill: var(--set-soft); }
+.speaker-set__fill--hush { fill: var(--set-hush); }
+.speaker-set__line--ink { stroke: var(--mm-color-ink); }
+.speaker-set__line--accent { stroke: var(--mm-color-accent); }
+.speaker-set__line--hush { stroke: var(--set-hush); }
+.speaker-set__paper { filter: drop-shadow(0 calc(var(--mm-space-1) * 0.7) var(--mm-space-1) color-mix(in srgb, var(--mm-device-shade) 34%, transparent)); }
+.speaker-set__lit { filter: blur(var(--mm-space-2)); }
+/* the lit wall: brightest behind the head, gone at the foot */
+.speaker-set__glow { fill: color-mix(in srgb, var(--mm-color-accent) 78%, transparent); mask-image: radial-gradient(ellipse 95% 62% at 50% 28%, var(--mm-color-ink), transparent); mask-mode: alpha; }
+.speaker-set--ribbon { mask-image: linear-gradient(var(--mm-color-ink) 45%, transparent 92%); }

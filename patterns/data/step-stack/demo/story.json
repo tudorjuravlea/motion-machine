@@ -1,0 +1,64 @@
+{
+  "id": "demo-data-step-stack",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/step-stack",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 2.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "grow",
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "picture",
+          "fx": "data/step-stack",
+          "params": {
+            "rows": "Ask five people | Draw one page | Show it on Friday",
+            "have": 1,
+            "upto": 2
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "done",
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "picture",
+          "fx": "data/step-stack",
+          "params": {
+            "rows": "Ask five people | Draw one page | Show it on Friday",
+            "have": 3,
+            "done": true,
+            "dur": 2
+          }
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

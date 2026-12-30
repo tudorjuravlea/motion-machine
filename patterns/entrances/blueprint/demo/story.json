@@ -1,0 +1,75 @@
+{
+  "id": "demo-entrances-blueprint",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/blueprint",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "beam",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "entrances/blueprint",
+          "params": {
+            "shape": "beam",
+            "across": "6 m",
+            "forces": "Load: 50,16 > 50,38 | Push: 20,86 > 20,66 | Push: 80,86 > 80,66"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "A beam bends"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "wheel",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "entrances/blueprint",
+          "params": {
+            "shape": "wheel",
+            "up": "70 cm",
+            "forces": "Pull: 84,20 > 58,20"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "A wheel turns"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

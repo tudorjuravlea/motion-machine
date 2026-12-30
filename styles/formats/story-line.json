@@ -1,0 +1,217 @@
+{
+  "name": "story-line",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a person tells a story that runs through dates or chapters, and a thin rail at the top shows where it is",
+      "the rail stands still across every cut; only its head moves, when the voice names the next date",
+      "the picture opens out of the speaker's head into a drawing and comes back"
+    ],
+    "notLike": [
+      "a progress bar that only counts seconds",
+      "a list of dates without a story"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "one rail at the top through the whole film, its stops always the same",
+        "pattern": "data/story-rail"
+      },
+      {
+        "what": "the camera goes into the speaker's head and out again",
+        "pattern": "transitions/dive"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      90
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "date",
+        "talk",
+        "thought"
+      ],
+      "count": [
+        2,
+        14
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        2,
+        12
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "rail": {
+          "enter": "data/story-rail",
+          "enterParams": {
+            "to": 1
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        }
+      },
+      "say": "The first date and the first words. Give stops.",
+      "beat": "hook"
+    },
+    "date": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        2,
+        12
+      ],
+      "cut": "transitions/dive",
+      "slots": {
+        "rail": {
+          "enter": "data/story-rail",
+          "enterParams": {},
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        }
+      },
+      "say": "The next date: the same stops, from (where it stood) and to.",
+      "cutParams": {
+        "way": "out",
+        "at": ""
+      }
+    },
+    "talk": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        2,
+        12
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "rail": {
+          "enter": "data/story-rail",
+          "enterParams": {},
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        }
+      },
+      "say": "More about the same date: the same stops and to, no from."
+    },
+    "thought": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        2.5,
+        9
+      ],
+      "cut": "transitions/dive",
+      "cutParams": {
+        "at": "head"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "picture": {
+          "enter": "entrances/shape-morph",
+          "enterParams": {},
+          "at": "start",
+          "cue": "pop-in",
+          "required": true
+        }
+      },
+      "say": "What it was about, as a sign that turns into the next: give signs. It opens from the speaker's head, so put it after a scene with the speaker."
+    },
+    "ask": {
+      "layout": "layouts/talking-info",
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 36,
+          "required": true
+        }
+      },
+      "say": "One thing to do, said to the camera."
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut",
+      "transitions/dive"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 14
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

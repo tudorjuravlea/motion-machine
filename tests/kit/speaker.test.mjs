@@ -3,7 +3,7 @@
 // the frame at a scene's start comes from the previous scene's mode.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LEAD_S, MOVE_S, BAND_MAX, MODES, KNOBS, resolveFrame, modeBox, panelBox, poseAt, drifted, widest, faceRect, clearFace, parseFace, median } from '../../runtime/kit/speaker.js';
+import { headRoom, LEAD_S, MOVE_S, BAND_MAX, MODES, KNOBS, resolveFrame, modeBox, panelBox, poseAt, drifted, widest, faceRect, clearFace, parseFace, median } from '../../runtime/kit/speaker.js';
 
 const W = 1080, H = 1920, safe = 72, hero = { x: 0, y: 0, w: W, h: H };
 const c = { W, H, safe, hero, ease: (p) => p };   // a linear ease makes the arithmetic plain
@@ -192,4 +192,14 @@ test('a band stands above what an app covers at the bottom of the frame, and is 
   assert.equal(free.y, (1920 - free.h) / 2);
   assert.equal(under.y, (1920 - 672 - under.h) / 2);
   assert.ok(under.y + under.h <= 1920 - 672);
+});
+
+test('headRoom steps a close speaker back, from the foot, until the head starts where the layout asks; one with room stays', () => {
+  const hero = { x: 0, y: 0, w: 1080, h: 1920 }, wide = { w: 1142, h: 948 }, tall = { w: 1080, h: 1920 };
+  const topOf = (rec, face) => (box) => faceRect({ ...box, o: 1 }, { rec, face, top: true }).y;
+  assert.deepEqual(headRoom(hero, topOf(tall, [0.3, 0.32, 0.7, 0.55]), 0.24 * 1920), hero);
+  const b = headRoom(hero, topOf(wide, [0.35, 0.05, 0.65, 0.7]), 0.24 * 1920);
+  assert.ok(b.h < 1920 && Math.abs(b.y + b.h - 1920) < 0.02 && b.w === 1080);
+  assert.ok(topOf(wide, [0.35, 0.05, 0.65, 0.7])(b) >= 0.24 * 1920);
+  assert.equal(headRoom(hero, () => -1, 400).h, 960);   // never under half its height
 });

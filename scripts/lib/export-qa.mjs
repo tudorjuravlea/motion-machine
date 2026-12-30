@@ -595,7 +595,7 @@ export async function verifyFile(file, o = {}) {
   else {
     try {
       const seams = sched.scenes.slice(1).map((s) => ({ t: s.start, scene: s.id, d: s.cut?.d ?? 0 }));
-      const r = await filmSeams(file, seams, { fps: fps ?? rate, frames, blackOk, held: style?.motion?.frameHold > 1, browser: o.browser, sheetBase: o.sheetBase, events: sched.events });
+      const r = await filmSeams(file, seams, { fps: fps ?? rate, frames, blackOk, held: style?.motion?.frameHold > 1, take: Boolean(story?.footage), browser: o.browser, sheetBase: o.sheetBase, events: sched.events });
       add('QA-SEAM', r.issues.length ? 'FAIL' : 'PASS', { seams: r.seams.length, sheets: r.sheets.map((f) => (dir ? relative(dir, f) : f)), issues: r.issues, rows: r.seams,
         ...(r.issues.length ? { reason: `${r.issues[0].scene}: ${r.issues[0].reason}${r.issues.length > 1 ? ` (and ${r.issues.length - 1} more)` : ''}` } : {}) });
     } catch (e) { unread('QA-SEAM', `the seams could not be read: ${e.message.split('\n')[0]}`); }

@@ -1,0 +1,6 @@
+/* emphasis/select-box: the frame stands over the slot's box and draws outside it. */
+.mm-select-box { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.mm-select-box rect { fill: none; }
+.mm-select-box circle { fill: var(--mm-color-canvas); }
+.mm-select-box--accent :is(rect, circle) { stroke: var(--mm-color-accent); }
+.mm-select-box--ink :is(rect, circle) { stroke: var(--mm-color-ink); }

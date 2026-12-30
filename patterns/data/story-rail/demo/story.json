@@ -1,0 +1,64 @@
+{
+  "id": "demo-data-story-rail",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/story-rail",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "track",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/story-rail",
+          "params": {
+            "stops": "1998: First shop | 2004: Online | 2011: The app | 2026: Back",
+            "from": 1,
+            "to": 3
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/drawing",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "chapters",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/story-rail",
+          "params": {
+            "stops": "1: Why it fails | 2: What to ask | 3: On Monday",
+            "from": 1,
+            "to": 2,
+            "look": "chapters"
+          }
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

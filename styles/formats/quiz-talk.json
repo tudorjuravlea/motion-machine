@@ -1,0 +1,221 @@
+{
+  "name": "quiz-talk",
+  "version": 1,
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      90
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3
+    }
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 24
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  },
+  "essence": {
+    "traits": [
+      "a person asks, the viewer gets a few seconds to choose, and the answer lights up while the person explains it",
+      "a doubt is met fairly: the claim, what people say against it, and the answer"
+    ],
+    "notLike": [
+      "a quiz whose answer is obvious",
+      "points and prizes"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "two to four lettered choices and a ring that counts the seconds to think",
+        "pattern": "data/guess"
+      },
+      {
+        "what": "the right answer is lit; the others stay readable"
+      }
+    ]
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "ask-them",
+        "doubt",
+        "talk",
+        "shout"
+      ],
+      "count": [
+        2,
+        14
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        5,
+        14
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true,
+          "instant": true
+        },
+        "aside": {
+          "enter": "data/guess",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "The question and its choices from the first second: give choices, answer and why.",
+      "beat": "hook"
+    },
+    "ask-them": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        5,
+        14
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "aside": {
+          "enter": "data/guess",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "Another question."
+    },
+    "doubt": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        4,
+        14
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "aside": {
+          "enter": "data/objection",
+          "enterParams": {},
+          "at": "start",
+          "cue": "slide",
+          "required": true
+        }
+      },
+      "say": "A claim, a fair doubt and the answer."
+    },
+    "talk": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        1.5,
+        9
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {},
+      "say": "Only the speaker and their words: let them talk."
+    },
+    "shout": {
+      "layout": "layouts/talking-info",
+      "lengthS": [
+        1.5,
+        6
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "shout": {
+          "enter": "text/shout",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 14,
+          "required": true
+        }
+      },
+      "say": "One word beside the head: what a friend would say. Set side to where there is room."
+    },
+    "ask": {
+      "layout": "layouts/talking-info",
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        7
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 36,
+          "required": true
+        }
+      },
+      "say": "One thing to do, said to the camera."
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  }
+}

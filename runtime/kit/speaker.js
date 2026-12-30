@@ -196,6 +196,18 @@ export function faceRect(box, { rec = null, face = null, shares, contain = false
   return { x: r2(x - w * pad), y: r2(y - h * pad), w: r2(w * (1 + 2 * pad)), h: r2(h * (1 + 2 * pad)) };
 }
 
+/**
+ * The box a close speaker steps back to: `box` made shorter from its top, its foot kept, until the head starts at `top` px or
+ * lower. `topOf(box)` says where the head starts in a box. A speaker with the room already keeps the box; none goes under half its height.
+ */
+export function headRoom(box, topOf, top) {
+  for (let k = 1; k > 0.5; k -= 0.02) {
+    const b = k === 1 ? box : { ...box, y: r2(box.y + box.h * (1 - k)), h: r2(box.h * k) };
+    if (topOf(b) >= top) return b;
+  }
+  return { ...box, y: r2(box.y + box.h / 2), h: r2(box.h / 2) };
+}
+
 const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 /**

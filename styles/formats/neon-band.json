@@ -1,0 +1,340 @@
+{
+  "name": "neon-band",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "one word runs behind the speaker's head as a lit band across the whole frame, like a sign round a building",
+      "the speaker's own room is there but almost dark, so the sign and the face are what is lit",
+      "a new word lights up with each thought; the words as they are said sit on a small plate"
+    ],
+    "notLike": [
+      "a word that stands still behind the head",
+      "a bright room"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "the band is one word, repeated, running behind the head without a stop",
+        "pattern": "text/word-band"
+      },
+      {
+        "what": "the room is dimmed to near dark, in every brand",
+        "pattern": "layouts/talking-set"
+      },
+      {
+        "what": "the band is the accent and it glows"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      10,
+      60
+    ],
+    "footage": "required",
+    "voice": "none",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "band",
+        "slow",
+        "chest",
+        "aside"
+      ],
+      "count": [
+        2,
+        16
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/fade",
+          "enterParams": {
+            "room": "dim"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true,
+          "instant": true
+        },
+        "behind": {
+          "enter": "text/word-band",
+          "enterParams": {
+            "tone": "accent"
+          },
+          "at": "start",
+          "cue": null,
+          "maxChars": 12,
+          "maxLines": 1,
+          "instant": true,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        }
+      },
+      "say": "The band is already running.",
+      "scheme": "dark",
+      "beat": "hook"
+    },
+    "band": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/fade",
+          "enterParams": {
+            "room": "dim"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true
+        },
+        "behind": {
+          "enter": "text/word-band",
+          "enterParams": {
+            "tone": "accent"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22
+        }
+      },
+      "say": "Another word lights up.",
+      "scheme": "dark"
+    },
+    "slow": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/fade",
+          "enterParams": {
+            "room": "dim"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true
+        },
+        "behind": {
+          "enter": "text/word-band",
+          "enterParams": {
+            "tone": "accent",
+            "speed": 0.05
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        }
+      },
+      "say": "The band slows down for the serious part.",
+      "scheme": "dark"
+    },
+    "chest": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/fade",
+          "enterParams": {
+            "room": "dim"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 34
+        }
+      },
+      "say": "The band goes out; one word on the chest.",
+      "scheme": "dark"
+    },
+    "aside": {
+      "layout": "layouts/statement",
+      "scheme": "dark",
+      "lengthS": [
+        1.2,
+        5
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "headline": {
+          "enter": "text/material-word",
+          "enterParams": {
+            "finish": "lit",
+            "tint": "accent"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 40,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 60
+        }
+      },
+      "say": "The speaker leaves; one lit line alone."
+    },
+    "ask": {
+      "layout": "layouts/talking-set",
+      "frame": "hero",
+      "lengthS": [
+        1.5,
+        8
+      ],
+      "cut": "transitions/blur-crossfade",
+      "slots": {
+        "set": {
+          "enter": "entrances/fade",
+          "enterParams": {
+            "room": "dim"
+          },
+          "at": "start",
+          "cue": null,
+          "required": true
+        },
+        "behind": {
+          "enter": "text/word-band",
+          "enterParams": {
+            "tone": "accent"
+          },
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 12,
+          "maxLines": 1,
+          "required": true
+        },
+        "front": {
+          "enter": "entrances/pop",
+          "at": "word",
+          "cue": "tick",
+          "maxChars": 22,
+          "required": true
+        }
+      },
+      "say": "One thing to do, on the chest.",
+      "scheme": "dark",
+      "beat": "action"
+    }
+  },
+  "captions": {
+    "show": "speaker",
+    "fx": "text/caption-karaoke",
+    "params": {
+      "mode": "words",
+      "group": 3,
+      "size": "subhead"
+    }
+  },
+  "cuts": {
+    "allow": [
+      "transitions/blur-crossfade",
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 6
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 3
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

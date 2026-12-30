@@ -1,0 +1,191 @@
+{
+  "name": "force-drawing",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a thing is drawn on a fine grid the way an engineer explains it: outline, sizes, then forces as named arrows",
+      "each scene adds or moves one force"
+    ],
+    "notLike": [
+      "a photograph with arrows on it",
+      "a drawing with every size on it"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "a fine grid, one line weight for the thing and arrows in the accent",
+        "pattern": "entrances/blueprint"
+      },
+      {
+        "what": "always outline first, then sizes, then forces"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      8,
+      75
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "force",
+      "count": [
+        0,
+        6
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/drawing",
+      "beat": "hook",
+      "lengthS": [
+        3.5,
+        10
+      ],
+      "cut": "transitions/push",
+      "cutParams": {
+        "direction": "left"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true,
+          "instant": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "entrances/blueprint",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "What it is and what holds it."
+    },
+    "force": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3.5,
+        10
+      ],
+      "cut": "transitions/push",
+      "cutParams": {
+        "direction": "left"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "picture": {
+          "enter": "entrances/blueprint",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "One force changes: what happens."
+    },
+    "close": {
+      "layout": "layouts/statement",
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        6
+      ],
+      "cut": "transitions/push",
+      "cutParams": {
+        "direction": "left"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/words",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 48,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 60
+        }
+      },
+      "say": "The one thing to remember, alone on the ground."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/push"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 12
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 2
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

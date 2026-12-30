@@ -1,0 +1,58 @@
+{
+  "id": "demo-text-letter-tiles",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: text/letter-tiles",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/statement",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "demo",
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "text/letter-tiles",
+          "text": "Paper"
+        }
+      ]
+    },
+    {
+      "layout": "layouts/statement",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "straight",
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "text/letter-tiles",
+          "text": "Straight",
+          "params": {
+            "crooked": 0
+          }
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

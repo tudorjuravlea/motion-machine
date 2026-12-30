@@ -1,0 +1,156 @@
+{
+  "id": "demo-entrances-speaker-set",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/speaker-set",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/stage",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "blocks",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/speaker-set",
+          "params": {
+            "kind": "blocks",
+            "variant": 1
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/stage",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "hills",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/speaker-set",
+          "params": {
+            "kind": "hills",
+            "variant": 2
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/stage",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "sheet",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/speaker-set",
+          "params": {
+            "kind": "sheet",
+            "variant": 1
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/stage",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "print",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/speaker-set",
+          "params": {
+            "kind": "print",
+            "variant": 2
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/stage",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "studio",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/speaker-set",
+          "params": {
+            "kind": "studio",
+            "variant": 1
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/stage",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "ribbon",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/speaker-set",
+          "params": {
+            "kind": "ribbon",
+            "variant": 2
+          }
+        }
+      ]
+    },
+    {
+      "layout": "layouts/stage",
+      "duration": 2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "dial",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "entrances/speaker-set",
+          "params": {
+            "kind": "dial",
+            "variant": 2
+          }
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

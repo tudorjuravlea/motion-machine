@@ -1,0 +1,48 @@
+{
+  "id": "demo-data-lineup",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: data/lineup",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "layout": "layouts/drawing",
+      "duration": 5.8,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "id": "sizes",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "data/lineup",
+          "params": {
+            "things": "You: 1.7 person | A house: 8 house | An oak: 21 tree | A tower: 60 tower",
+            "unit": "m"
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "How tall is that?"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

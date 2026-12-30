@@ -1,0 +1,205 @@
+{
+  "name": "size-lineup",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "things stand side by side at their true size: close on the smallest first, then the view pulls back",
+      "each new thing makes the last one small"
+    ],
+    "notLike": [
+      "icons all drawn at one size",
+      "a bar chart"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "one scale at every moment",
+        "pattern": "data/lineup"
+      },
+      {
+        "what": "the things are plain silhouettes on one ground line"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      8,
+      75
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "again",
+      "count": [
+        0,
+        4
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/drawing",
+      "beat": "hook",
+      "lengthS": [
+        4,
+        14
+      ],
+      "cut": "transitions/push",
+      "cutParams": {
+        "direction": "left"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true,
+          "instant": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 60,
+          "required": true,
+          "instant": true
+        },
+        "picture": {
+          "enter": "data/lineup",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "From something the viewer knows to the thing the film is about."
+    },
+    "again": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        4,
+        14
+      ],
+      "cut": "transitions/push",
+      "cutParams": {
+        "direction": "left"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "gapS": 0.3,
+          "maxChars": 80
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 60,
+          "required": true,
+          "instant": true
+        },
+        "picture": {
+          "enter": "data/lineup",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "Another row, from where the last one ended."
+    },
+    "close": {
+      "layout": "layouts/statement",
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        6
+      ],
+      "cut": "transitions/push",
+      "cutParams": {
+        "direction": "left"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/words",
+          "at": "word",
+          "cue": "pop-in",
+          "maxChars": 48,
+          "required": true
+        },
+        "sub": {
+          "enter": "entrances/fade",
+          "at": "word",
+          "maxChars": 60
+        }
+      },
+      "say": "The one thing to remember, alone on the ground."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/push"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 12
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 2
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

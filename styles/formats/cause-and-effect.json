@@ -1,0 +1,368 @@
+{
+  "name": "cause-and-effect",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a voice explains and one plain picture at a time answers it: a value that drives a line, a bar that falls, a line that outgrows its scale",
+      "the camera goes into each picture and the next one is already inside it, so the film feels like one move",
+      "the source is on screen the whole time"
+    ],
+    "notLike": [
+      "several charts on one screen",
+      "figures nobody can check"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "one picture a scene, drawn while it is explained",
+        "pattern": "data/what-if"
+      },
+      {
+        "what": "each scene opens out of the one before",
+        "pattern": "transitions/dive"
+      },
+      {
+        "what": "every scale starts at zero"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      90
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "open",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "any": [
+        "fall",
+        "growth",
+        "share",
+        "answers",
+        "feeling",
+        "sum"
+      ],
+      "count": [
+        1,
+        8
+      ]
+    },
+    {
+      "part": "close",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "open": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3.5,
+        12
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true,
+          "instant": true
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 60,
+          "required": true,
+          "instant": true
+        },
+        "picture": {
+          "enter": "data/what-if",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "One value moves and the rest follows: give points, go, x, y and unit.",
+      "beat": "hook"
+    },
+    "fall": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3.5,
+        12
+      ],
+      "cut": "transitions/dive",
+      "cutParams": {
+        "at": "picture"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 60,
+          "required": true,
+          "instant": true
+        },
+        "picture": {
+          "enter": "data/drop-off",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "What was and what is left: give before, after and unit."
+    },
+    "growth": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3.5,
+        12
+      ],
+      "cut": "transitions/dive",
+      "cutParams": {
+        "at": "picture"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 60,
+          "required": true,
+          "instant": true
+        },
+        "picture": {
+          "enter": "data/outgrow",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "How much bigger it got: give rows."
+    },
+    "share": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3.5,
+        12
+      ],
+      "cut": "transitions/dive",
+      "cutParams": {
+        "at": "picture"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 60,
+          "required": true,
+          "instant": true
+        },
+        "picture": {
+          "enter": "data/vessel",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "How full it is: give value, label and a mark."
+    },
+    "answers": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3.5,
+        12
+      ],
+      "cut": "transitions/dive",
+      "cutParams": {
+        "at": "picture"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 60,
+          "required": true,
+          "instant": true
+        },
+        "picture": {
+          "enter": "data/drop-bins",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "What people said, a dot each: give bins."
+    },
+    "feeling": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3.5,
+        12
+      ],
+      "cut": "transitions/dive",
+      "cutParams": {
+        "at": "picture"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 60,
+          "required": true,
+          "instant": true
+        },
+        "picture": {
+          "enter": "data/journey",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "How it felt, step by step: give stages."
+    },
+    "sum": {
+      "layout": "layouts/drawing",
+      "lengthS": [
+        3.5,
+        12
+      ],
+      "cut": "transitions/dive",
+      "cutParams": {
+        "at": "picture"
+      },
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 36,
+          "required": true
+        },
+        "source": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 60,
+          "required": true,
+          "instant": true
+        },
+        "picture": {
+          "enter": "text/work-out",
+          "enterParams": {},
+          "at": "start",
+          "cue": "tick",
+          "required": true
+        }
+      },
+      "say": "Where the figure comes from: give steps."
+    },
+    "close": {
+      "layout": "layouts/statement",
+      "beat": "action",
+      "lengthS": [
+        1.8,
+        6
+      ],
+      "cut": "transitions/dive",
+      "cutParams": {
+        "at": "picture"
+      },
+      "slots": {
+        "headline": {
+          "enter": "text/poster-lines",
+          "at": "start",
+          "maxChars": 60,
+          "cue": "pop-in",
+          "required": true
+        }
+      },
+      "say": "The one line to remember, set like a poster."
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut",
+      "transitions/dive"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 24
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 2
+  },
+  "ending": {
+    "part": "close",
+    "loop": false
+  }
+}

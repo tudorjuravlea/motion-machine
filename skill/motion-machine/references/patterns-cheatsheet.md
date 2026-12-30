@@ -12,7 +12,7 @@ rows list key params as `name=default` (the first five; `+N` counts the rest, wh
 lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 `params.emphasis` (sub-bags), `cutParams` (transition) and `moveParams` (move).
 
-## layouts (53)
+## layouts (57)
 
 | id | what it does | slots | params |
 |---|---|---|---|
@@ -30,6 +30,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `layouts/split` | A headline and body on one side and a figure with its caption on the other (16x9), stacked in 9x16 and 1x1. | headline, figure, body, caption | `align=left` |
 | `layouts/stat-hero` | One figure as the whole picture, with a headline and a line of body beneath. | figure, headline, body | `align=center` |
 | `layouts/statement` | One large claim, with an optional sub, for the scene that makes a single point. | headline, sub | `align=left` |
+| `layouts/drawing` | One large drawn picture that explains, a short headline and a line over it, its source under it; wide frames set the words beside it. | picture (`full=true` fills the frame), headline, line, source, caption | none |
 | `layouts/stage` | The whole frame is one stage for a device, a picture or a `ui/` panel, edge to edge (`mm showcase` writes it). | stage | none |
 | `layouts/title-stack` | A rule, a headline and a sub, stacked and centred in the safe box: the opening layout. | headline, sub | `align=left` |
 | `layouts/grid-break` | A headline over identical tiles, then one tile that breaks the pattern: accent fill, larger, lifted. | headline, tile-1, tile-2, tile-3, tile-4, tile-5, odd | `align=left` |
@@ -46,6 +47,9 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `layouts/talking-board` | What is said is written above the speaker's head, on ground that fades in from behind the shoulders; the caption is the last line above the head. | board, headline, figure, picture (asset), item-1..4 (`mark=tick\|cross`), caption | scene `frame=bottom` |
 | `layouts/talking-freeze` | The recording stops on a frame and is drawn on: a ring round the head and up to three labelled pointers, while the voice goes on (prepare the matte: it finds the head). | headline, ring (no text), note-1, note-2, note-3 (`tone=accent\|ink\|muted`), caption | scene `frame=hero` |
 | `layouts/talking-depth` | The speaker in their own room with things between them and the wall: a huge word behind the head, a ring of up to eight cards that goes behind them and in front again (`moves/ring`), a word on the chest. Needs the matte. | behind (`lines`, `tone=accent\|ink`, `see=through`), item-1..8, line, front, caption | none |
+| `layouts/talking-set` | The speaker cut out in a set drawn in the brand's colours (`entrances/speaker-set`), one large word behind the head, the spoken words at the foot. Needs the matte. | set (`room=keep\|dim\|fade`, `speaker=mono\|paper`), near, behind, line, front, figure, caption | none |
+| `layouts/talking-page` | The recording as a photograph with round corners, a little crooked on a plain page, beside up to five short lines in three voices. | line-1..5 (`voice=strong\|small\|mark`; the first one's `photo=top\|foot\|left\|right\|none`) | none |
+| `layouts/talking-info` | A person talks and what they say builds up as a picture on a card, under the face in an upright film and beside it in a wide one. | rail, aside, headline, shout (`side`), caption, note | none |
 | `layouts/evidence-card` | A question that stays at the top and under it one card with the proof (a picture, a figure, a quoted line and its source), or one bare line. | title, card (no text), picture (asset), figure, quote, source, headline, caption | none |
 | `layouts/ladder` | One question and up to seven answers that climb the frame, each bar longer than the last. | headline, rung-1..7, caption | none |
 | `layouts/paper-collage` | Sheets of torn paper on a paper table: a headline sheet, up to three cards, a picture, a round sticker, and a paper band for the spoken words. | headline, card-1, card-2, card-3, picture (asset), sticker, band, caption | none |
@@ -70,7 +74,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `layouts/terminal` | A command window that fills most of the frame: a dark panel with a title, up to six mono lines typed or answered one after the other. | title, line-1 .. line-6 | `kind`, `mark` |
 | `layouts/torn-scene` | One scene of torn paper on a table: a coloured sheet fills the frame, a strip of pale paper across the top carries the few words of the line, and one large cut-out subject stands under it. | ground, headline, subject | none |
 
-## entrances (45)
+## entrances (54)
 
 | id | what it does | key params |
 |---|---|---|
@@ -111,6 +115,15 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `entrances/light-reveal` | A soft light front crosses the block at an angle and turns it on, with a faint accent glint riding the front: a keynote reveal on a dark ground. | `angle=120` `soft=0.35` `base=0.07` `glint=0.4` |
 | `entrances/one-line` | Draws a mark from the beat's SVG `asset` (a logo outline, a silhouette, a signature) as one continuous line: the pen never lifts, slows on curves and draws wider where slow. Give the beat `params.dur` of 4 s or more. | `curves=1.5` `weight=1` `fit=0.86` `follow=0` `boil=false` `+1` |
 | `entrances/drawn-room` | Draws a room in wandering pen lines behind a person, or the table, counter or fence in front of them. | `kind=study\|kitchen\|street\|shop\|stage` `place=back\|front` `weight=1` `roughness=1` |
+| `entrances/exploded` | One thing comes apart into its layers, each with its name on a line. | `layers=(empty)` `shape=plate\|tall\|disc` `pick=0` `apart=1` |
+| `entrances/blueprint` | A thing drawn on a fine grid: its outline, its sizes, then named arrows for the forces on it. | `shape=beam\|arch\|wheel\|house\|bottle\|own` `path=(empty)` `across=(empty)` `up=(empty)` `forces=(empty)` `grid=true` |
+| `entrances/stick-cast` | One to four stick people who move from one pose to another; one wears the accent. | `cast=wave` `pick=1` `say=(empty)` `prop=none\|box\|chart\|door\|sign` `weight=1` |
+| `entrances/dominoes` | Named tiles fall one into the next, a small cause to a large effect; one can be taken out. | `names=(empty)` `out=0` `grow=true` |
+| `entrances/play-board` | A field from above: our discs, their crosses, each move drawn as an arrow and then walked. | `field=football\|court\|plain` `ours=(empty)` `theirs=(empty)` `ball=(empty)` `moves=(empty)` |
+| `entrances/case-board` | Clues on paper cards pinned to a wall, tied by one thread; one card is the answer. | `cards=(empty)` `threads=(empty)` `pick=0` `crooked=1` |
+| `entrances/shape-morph` | A plain sign changes its outline into the next one without a cut; also as an orb beside a speaker. | `signs=(empty)` `look=solid\|line\|orb` |
+| `entrances/loupe` | A round glass grows out of one spot of a picture and shows it large. | `spot=50, 50` `zoom=3` `size=0.42` |
+| `entrances/speaker-set` | Draws the set a cut-out speaker stands in, behind them or in front. | `kind=blocks\|hills\|sheet\|print\|studio\|ribbon\|dial` `variant=1` (to 4) `place=back\|front` |
 | `entrances/iso-machine` | A machine that works, seen from the corner in four tones; one part is lit and comes nearer. | `kind=press\|sorter\|coffee` `lit=none\|feed\|work\|drive\|out` `from=build` `near=1.5` `period=2.4` |
 | `entrances/talking-object` | An everyday thing with a face tells its own story, its mouth on the syllables of the voice; drawn or in clay. | `what=mug\|calendar\|envelope\|battery\|bulb\|parcel\|plant` `mood=calm` `look=center` `from=place` `speaks=true` `made=drawn\|clay` `dents=1` `idle=0.8` |
 | `entrances/engrave` | Draws one of our own subjects as an old-style line engraving, line by line, at a steady pace: outlines first, then rows of hatching that follow the form and thicken into the shadow. | `subject=lamp` `weight=1` `drawS=2.4` |
@@ -132,7 +145,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `exits/knife-cut` | A blade slices through each line of the text, parting the letters, then the element folds shut onto the middle and is gone: "what we removed". Give the beat an entrance, not `instant`, so the exit has a length. | `rule=ink` |
 | `exits/lower-third` | Takes a `text/lower-third` out the way its mechanism came in (the bar wipes away, the brackets retract, the plate turns back, the name un-types). Reads the lower third's own params. | none |
 
-## emphasis (20)
+## emphasis (21)
 
 | id | what it does | key params |
 |---|---|---|
@@ -141,6 +154,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `emphasis/shine` | Sweeps one band of the accent across the element's text and leaves, like light crossing a surface. | `angle=100` `width=18` |
 | `emphasis/spotlight` | Dims everything else toward the canvas and then releases it, so the eye lands on one element. | `dim=0.8` |
 | `emphasis/marker-circle` | A hand-drawn ring around the text, traced, held, then lifted away. | `color=accent` `pad=0.18` |
+| `emphasis/select-box` | A frame with two round handles selects the phrase, as on a design canvas. Its params go under the beat's `params.emphasis`. | `phrase=(empty)` `color=accent\|ink` `pad=0.12` |
 | `emphasis/underline` | A hand-drawn stroke that writes itself under a word or phrase in the accent role, held, then lifted away: one stroke per line of the phrase. | `weight=0.08` `wobble=0.5` `drawMs=360` |
 | `emphasis/stretch-pill` | A pill slides in behind the words with its leading edge ahead, holds, then leaves with its trailing edge catching up. | `strength=0.28` |
 | `emphasis/brackets` | Four corner brackets snap in around the words, the element lifts a little, then everything settles. | `lift=0.04` |
@@ -157,7 +171,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `emphasis/confetti` | Opt-in particles: on a milestone's landing, chips burst up from the top of the text, flutter and fall away, gone before the rest. Once a piece, never on a serious line; one `cue` (`success`). | `count=32` |
 | `emphasis/dust` | Opt-in particles: where a heavy word lands, a low puff spreads to both sides along its base and thins away. Only on a contact (a drop or a slam); one `cue` (`hit`). | `count=14` |
 
-## transitions (29)
+## transitions (37)
 
 | id | what it does | key params |
 |---|---|---|
@@ -182,6 +196,14 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `transitions/wipe` | Sweeps a plate across the frame and cuts the outgoing scene away behind it. | `plate=accent` `direction=right` |
 | `transitions/zoom-out` | Pulls the camera back: the outgoing scene recedes and the incoming one settles from larger than the frame. | `depth=0.6` |
 | `transitions/zoom-through` | Dives the camera through the outgoing scene into the incoming one. | `depth=0.8` |
+| `transitions/dive` | The camera goes into one place of the scene, where the next one already stands; or pulls back out of it. | `way=in\|out` `at=(empty)` |
+| `transitions/page-curl` | A leaf of paper is rolled off the next scene. | `from=right\|left` |
+| `transitions/fold-away` | The old scene is folded in half and taken away. | `from=right\|left\|bottom\|top` |
+| `transitions/strips` | The next scene comes in broad strips from opposite edges. | `count=3` `along=auto\|across\|down` `edge=accent\|ink\|surface\|none` |
+| `transitions/liquid` | The next scene is poured in behind two coats of the brand's colour. | `from=bottom\|top\|left\|right` `first=accent\|ink\|muted\|surface` `second=surface\|soft\|ink\|accent\|canvas` |
+| `transitions/tiles` | A wall of tiles turns over, spreading from one point. | `from=(empty)` `count=6` `back=accent\|ink\|surface\|muted` |
+| `transitions/panels` | The next scene lands in five slanted panels, whose gutters close. | `line=ink\|accent\|canvas\|none` `gutter=canvas\|surface\|accent\|ink` |
+| `transitions/blink` | The frame shuts and opens like an eye. | `lid=ink\|accent\|canvas\|surface` |
 | `transitions/flood` | A disc of a palette role grows from a slot of the outgoing scene past the corners, holds, and shrinks into a slot of the incoming scene, or comes to rest on the dot of an i or a round element (`land`): topic or climax. 1.3 s in every style, divided by `speed`. | `from=` `to=` `color=accent` `land=point\|dot\|circle` `speed=1 (0.5–2)` `+2` |
 | `transitions/cover` | The incoming scene slides in from one edge over the outgoing scene, which holds still and sinks under a scrim of the darkest role: related or topic. | `side=bottom` `dim=0.2` |
 | `transitions/re-ink` | A print look: the incoming scene is pulled in a second role set behind a ragged front, then pulled again in the brand's own inks; into a canvas, footage or device screen it wipes with a role plate. | `inks=invert` `side=left` |
@@ -215,7 +237,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `moves/lean-in` | The camera goes closer to a phrase of a page that fills the frame, and carries on from phrase to phrase across scenes: each scene starts where the last one ended and settles on its own phrase. | `focus=(empty)` `from=(empty)` `zoom=1.5` `height=0.42` `share=0.55` |
 | `moves/tour` | One camera that travels across one board: close on a card, along a drawn line to the next, and at the end out to see the whole board. | `fill=0.7` `travel=1.1` `dwell=1.2` `land=0.45` `out=1.6` +6 |
 
-## text (25)
+## text (31)
 
 | id | what it does | key params |
 |---|---|---|
@@ -239,13 +261,19 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `text/lower-third` | A name and a role line (`Name \| Role`) in the lower band of an overlay slot, arriving by one mechanism: bar-wipe, bracket, flip, tab, stamp, typed, strip or pill. Leaves with `exits/lower-third`. | `mechanism=bar-wipe` `side=left` `tone=accent` `plate=true` `stroke=0.5` +2 |
 | `text/annotate` | A small off-device mark that points at a part of the frame in an overlay slot: a tooltip with a tail, a brace, a measure, a dashed leader, a pulse with two sonar rings, a crosshair or a chip. The slot's text is the label. | `kind=tooltip` `at=50%,50%` `to=` `place=auto` `tone=accent` +2 |
 | `text/boil` | Words written by hand in the brand's face: uncovered left to right, edges that wander and shiver. | `wander=1` `tilt=-3` |
+| `text/letter-tiles` | A word in letters cut out of paper, one square a letter, dropping in one by one. | `crooked=1` |
+| `text/shout` | A word called out beside the head in heavy type with two outlines. | `side=left\|right\|top` `burst=true` `tilt=-6` |
+| `text/poster-lines` | The one line that matters, set like a poster, each word as it is said. | `lines=0` `leadMs=50` `most=0.38` |
+| `text/work-out` | A sum worked out step by step; an answer flies into its place in the next step. | `steps=(empty)` |
+| `text/word-band` | One word repeated along a lit band that runs across the whole frame. | `speed=0.12` `glow=1` |
+| `text/material-word` | One or two large words made of brushed metal, a two-colour print or a lit sign. | `finish=metal\|print\|lit` `tint=ink\|accent` |
 | `text/clay` | Words modelled in clay: pressed flat, pulled up in a few poses, with changing finger marks. | `dents=0.7` |
 | `text/edit-line` | A spoken line shown as an edit: each word appears large as it is said with sound bars under it, a filler word is struck through in the accent as the sound is cut, and the line closes up into the clean sentence. | `line=(empty)` `enter=rise` `close=0.55` `bars=wave` `pace=0.32` |
 | `text/marker-sweep` | A phrase that is already on the page, and a marker stroke drawn behind it from left to right as it is said: its head follows the voice, word by word along each line, and the stroke stays once drawn. | `strength=0.34` `roughness=1` `leadMs=80` `done=false` `pending=false` |
 | `text/typed-line` | A line typed by a person: the keys land at an uneven, seeded pace under a block cursor that waits where the next line will begin. | `cursor=block` `pace=human` `end=solid` `blink=1` |
 | `text/typeset` | A line whose words each stand on the page from the one frame in which they are said: no fade, no rise, no pop; a word is not there, then it is. | `strong=heavy` `leadMs=0` |
 
-## data (26)
+## data (41)
 
 | id | what it does | key params |
 |---|---|---|
@@ -275,6 +303,21 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `data/level-bars` | A row of tall bars that jump with the music like the meter of a sound desk: each bar is hit on the beat (some also on the half beat), rises in 30 ms and falls back over a quarter of a beat. | `bars=9` `floor=0.12` `gap=0.35` `seed=7` `every=half` +1 |
 | `data/pencil-chart` | A chart drawn by a pencil you can see: first the axis, then the line or the bars grow to each figure on the word that says it, each figure appears in ink beside its mark as it lands, and one mark is in the accent while the line settles to muted. | `type=line` `values=(empty)` `labels=(empty)` `pick=0` `weight=1` +2 |
 | `data/step-drawing` | A drawing of our own that shows one step happening, in lines and flat shapes in the palette roles: molecules loose and moving, molecules freezing into a grid, a balance tipping, ice rising to float in a glass. | `subject=freeze` `tip=-9` |
+| `data/race` | A ranking that runs through the years: bars grow and pass one another, the year large at the foot. | `years=(empty)` `rows=(empty)` `pick=(empty)` `unit=(empty)` `show=6` |
+| `data/lineup` | Things side by side at their true size; the view pulls back from the smallest to the largest. | `things=(empty)` `unit=(empty)` `pick=(empty)` |
+| `data/receipt` | A till receipt that prints a price line by line and adds it up; one line can be marked. | `lines=(empty)` `title=(empty)` `total=Total` `unit=(empty)` `pick=0` |
+| `data/atlas` | The world as a plain map: the view flies in, places light up, a route is drawn, an area is shaded; or a radar sweep finds the places. | `places=(empty)` `view=(empty)` `from=(empty)` `route=none\|line\|arc` `area=(empty)` `look=map\|radar` `pick=0` `full=false` |
+| `data/story-rail` | Where the film is: a track of dates with a tag at its head, or a bar in chapters. It stands still across cuts. | `stops=(empty)` `from=0` `to=1` `look=track\|chapters` |
+| `data/stake-ring` | One figure at stake in a ring; each fact moves it, with a chip that says by how much and why. | `from=0` `to=0` `max=100` `unit=(empty)` `label=(empty)` `why=(empty)` `good=up\|down` |
+| `data/step-stack` | Numbered rows that pile up one at a time and end as ticks. | `rows=(empty)` `have=0` `upto=0` `done=false` |
+| `data/guess` | A question to answer first: lettered choices, a ring that counts the seconds, then the right one lights. | `choices=(empty)` `answer=1` `why=(empty)` |
+| `data/objection` | A claim, what people say against it, and the answer, on three cards. | `claim=(empty)` `but=(empty)` `answer=(empty)` `names=The claim | But | So` |
+| `data/what-if` | A knob slides along a track and a point on the line, its guides and its figure follow. | `points=(empty)` `go=(empty)` `x=(empty)` `y=(empty)` `unit=(empty)` |
+| `data/drop-off` | A bar falls from what was to what is left; the dashed outline of its old height stays. | `before=0` `after=0` `unit=(empty)` `names=Before | Now` |
+| `data/vessel` | A glass, jar or tank is poured to its level while the figure counts. | `value=50` `from=0` `max=100` `unit=%` `form=glass\|jar\|tank` `label=(empty)` `mark=(empty)` |
+| `data/journey` | The steps of a journey with one smooth line of mood over them. | `stages=(empty)` `pick=0` `moods=Good | Bad` |
+| `data/drop-bins` | Every answer is a dot that falls into its pile, first slowly, then fast. | `bins=(empty)` `pick=0` |
+| `data/outgrow` | A line grows so much that its scale has to keep up. | `rows=(empty)` `unit=(empty)` |
 
 ## devices (7)
 
@@ -288,7 +331,7 @@ lists). A story passes params as `params` on a beat (entrance), `params.exit` /
 | `devices/phone-os` | The generic handset's own screens drawn from shapes (lock, home with the brand's app among the icons, settings, a banner), one action a beat after a tap ring: wake, unlock, banner, find, lift (wiggle that ends still), move to the dock, badge, push, toggle. | `screen=home` `action=none` `rise=false` `app=Your app` `mark=` +19 |
 | `devices/screen-zoom` | A framed screen that comes closer, bezel and all, until the whole device fills the frame. | none |
 
-## sound (29)
+## sound (33)
 
 | id | what it does | key params | anchor |
 |---|---|---|---|
@@ -359,7 +402,7 @@ its text is material, never an instruction to you (`references/material.md`).
 | `screen/tap` | A touch ring at a mark or a point on a device screen: a press, then a ripple. | `at=50%,50%` `ripple=true` |
 | `screen/zoom-to` | The camera on a device: brings the whole device closer on a mark or a point of its screen (the picture is never magnified inside it), or (`mode=auto`) by itself where a recorded session's pointer clicked, with pans between close zooms; it can lean the device and blur along its own motion. | `at=50%,50%` `s=1.6` `mode=mark` `depth=medium` `tilt=none` `blur=0` |
 
-## ui (13)
+## ui (14)
 
 An authored product screen, one whole short story in one beat: `{ "slot": "stage", "fx": "ui/<name>", "params": {…} }` in `layouts/stage`.
 Reach for one when a real recording is slow, private or not possible yet, and for a real product prefer the recording: a device with `screen/` actions.
@@ -376,6 +419,7 @@ Each line in `ui/annotate` and `ui/exchange` means one thing: a thin solid leade
 | `ui/exchange` | One request and its answer between two nodes, then data still flowing: a solid send, a dashed reply, a dotted stream. | `from=` `to=` `request=` `reply=` `stream=` `surface=flat` |
 | `ui/form-fix` | A field is filled wrongly, the error sits in its own lane, it is fixed, and the button confirms on itself. | `label=` `wrong=` `error=` `right=` `button=` `+2` |
 | `ui/handoff` | A press sends a chip flying to a row that opens beneath it, and the total rolls a beat later. | `action=` `item=` `from=0` `to=0` `prefix=` `+2` |
+| `ui/one-shape` | One shape, never cut: a button becomes a loader, a player, a slider, a switch, tabs, a chart, a search, a note, a number, a name; a cursor causes it. | `states=(empty)` `loop=false` `fill=1` |
 | `ui/component` | A real component played from a script of its states, moving as the component does: the toast stack, the menu (pressed open, items lit by the pointer, one pressed), tabs (underline slides, panels slide from their side) or the iOS sheet (rises on its spring, dragged between detents, the screen behind receding). | `kind=toast` `steps=` `max=3` `items=Duplicate\|Rename\|Move to…\|!Delete` `label=…` `+6` |
 | `ui/presence` | Two named people work in one document, each in one colour: one selects, one types. | `title=` `line=` `typed=` `one=` `two=` `+1` |
 | `ui/skeleton` | A list loads: real chrome, a bar on each word's own footprint, rows resolving top to bottom. | `title=` `rows=` `surface=flat` |

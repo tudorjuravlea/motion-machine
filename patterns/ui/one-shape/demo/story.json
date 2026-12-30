@@ -1,0 +1,62 @@
+{
+  "id": "demo-ui-one-shape",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
+  "title": "ui/one-shape demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "day",
+      "layout": "layouts/stage",
+      "duration": 12.85,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/one-shape",
+          "params": {
+            "states": "button Start a mix\nloader\nplayer Slow Morning | Demo song\nslider Volume | 25 > 70\nswitch Quiet hours\ndone All set",
+            "loop": true
+          },
+          "cue": "click"
+        }
+      ],
+      "say": "A button becomes a loader, a player, a volume slider and a switch, and is a button again."
+    },
+    {
+      "id": "work",
+      "layout": "layouts/stage",
+      "duration": 14.05,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/one-shape",
+          "params": {
+            "states": "tabs Day | Week | Month > 3\nchart Visits by day | 3, 5, 4, 8, 6\nsearch new plan | New plan from this | Plans last year\nnote Plan shared | Ana can see it now\nnumber Plans made | 120 > 480\nword Acme"
+          },
+          "cue": "click"
+        }
+      ],
+      "say": "Tabs become a chart, a search, a note and a number, and end as the name."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}
