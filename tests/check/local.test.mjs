@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gate, failsOnly } from './_harness.mjs';
-import { allowedRoots, preparedMissing } from '../../scripts/check/G-LOCAL.mjs';
+import { allowedRoots, preparedMissing, requestFault } from '../../scripts/check/G-LOCAL.mjs';
 import { ROOT } from '../../scripts/lib/browser.mjs';
 
 const run = gate();
@@ -32,6 +32,15 @@ test('allowed roots: the piece, runtime/kit, runtime/vendor, patterns/, styles/f
   const piece = join(ROOT, 'pieces', 'x');
   assert.deepEqual(allowedRoots(piece), [piece, join(ROOT, 'runtime/kit'), join(ROOT, 'runtime/vendor'), join(ROOT, 'patterns'), join(ROOT, 'styles/fonts')]);
   assert.ok(allowedRoots(join(ROOT, 'fixtures/kit-smoke/film')).includes(join(ROOT, 'fixtures')));
+});
+
+test('a request the page itself called off for a file that is there is no fault; a missing file and any other failure are', () => {
+  const here = join(ROOT, 'package.json'), gone = join(ROOT, 'no-such-file.png');
+  assert.equal(requestFault({ status: null, failed: 'net::ERR_ABORTED' }, here), null, 'the film moved on to a later frame');
+  assert.equal(requestFault({ status: 200, failed: null }, here), null);
+  assert.match(requestFault({ status: null, failed: 'net::ERR_ABORTED' }, gone), /ERR_ABORTED/);
+  assert.match(requestFault({ status: 404, failed: null }, gone), /404/);
+  assert.match(requestFault({ status: null, failed: 'net::ERR_FAILED' }, here), /ERR_FAILED/);
 });
 
 test('a layer pack found through its source.png must hold every file its media.json names; a plain source.png is not a pack', () => {

@@ -43,14 +43,14 @@
   font-family: var(--mm-font-display);
   font-weight: var(--mm-weight-display);
   letter-spacing: var(--mm-tracking-display);
-  font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.1);
+  font-size: min(calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.1), calc(var(--page-w) * 0.165));
   line-height: 1.04;
   color: var(--mm-color-ink);
   overflow-wrap: anywhere;
 }
-.talking-page__line + .talking-page__line { margin-top: 0.12em; }
+.talking-page__line + .talking-page__line { margin-top: 0.24em; }
 .talking-page__line[data-p-voice="small"] { font-family: var(--mm-font-text); font-weight: var(--mm-weight-text); letter-spacing: var(--mm-tracking-text); font-size: calc(var(--mm-size-body) * 1.5); line-height: 1.25; color: var(--mm-color-muted); }
-.talking-page__line[data-p-voice="mark"] { font-style: italic; color: var(--mm-color-accent); }
+.talking-page__line[data-p-voice="mark"] { font-style: italic; color: var(--mm-accent-text); }
 .talking-page__line[data-empty] { display: none; }
 .talking-page:has([data-p-photo="left"]) { --card-x: var(--mm-safe); --card-y: calc(var(--mm-frame-h) * 0.27); --card-w: calc(var(--page-w) * 0.45); --card-h: calc(var(--mm-frame-h) * 0.4); }
 .talking-page:has([data-p-photo="right"]) { --card-x: calc(var(--mm-safe) + var(--page-w) * 0.55); --card-y: calc(var(--mm-frame-h) * 0.27); --card-w: calc(var(--page-w) * 0.45); --card-h: calc(var(--mm-frame-h) * 0.4); --card-tilt: 2deg; }
@@ -58,6 +58,7 @@
 .talking-page:has([data-p-photo="left"]) .talking-page__words { left: calc(var(--mm-safe) + var(--page-w) * 0.5); }
 .talking-page:has([data-p-photo="left"], [data-p-photo="right"]) .talking-page__line:not([data-p-voice="small"]) { font-size: calc(var(--mm-size-h2) * var(--mm-headline-scale) * 1.3); }
 .talking-page:has([data-p-photo="foot"]) { --card-y: calc(var(--mm-frame-h) * 0.52); --card-tilt: 2deg; }
+.talking-page:has([data-p-photo="foot"]) .talking-page__line:not([data-p-voice="small"]) { font-size: min(calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.1), calc(var(--page-w) * 0.145)); }   /* the words over the photograph may be five lines */
 .talking-page:has([data-p-photo="foot"]) .talking-page__words { top: auto; bottom: calc(var(--mm-frame-h) - var(--card-y) + var(--mm-space-5) * 1.2); }
 .talking-page:has([data-p-photo="none"]) .talking-page__card { display: none; }
 .talking-page:has([data-p-photo="none"]) .talking-page__words { top: var(--mm-safe); bottom: calc(var(--mm-safe) * 1.6); justify-content: center; }

@@ -22,11 +22,11 @@
   letter-spacing: var(--mm-tracking-display);
   font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 0.8);
   line-height: 1.12;
-  padding-top: 0.06em;
+  padding-block: 0.13em 0.06em;   /* room for a tall face: its letters' box is up to 1.37 em */
   text-wrap: balance;
 }
-[data-format="1x1"] .drawing__headline { font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 0.68); }
-[data-format="9x16"] .drawing__headline { font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.25); }
+[data-format="1x1"] .drawing__headline { font-size: min(calc(var(--mm-size-h1) * var(--mm-headline-scale) * 0.68), calc((var(--mm-frame-w) - 2 * var(--mm-safe)) * 0.088)); }
+[data-format="9x16"] .drawing__headline { font-size: min(calc(var(--mm-size-h1) * var(--mm-headline-scale) * 1.25), calc((var(--mm-frame-w) - 2 * var(--mm-safe)) * 0.176)); }   /* a brand's large headings leave the picture its room */
 .drawing__line { margin: 0; font-size: calc(var(--mm-size-body) * 1.15); line-height: 1.3; color: var(--mm-color-ink); text-wrap: balance; }
 .drawing__picture { grid-row: 2; position: relative; min-width: 0; min-height: 0; }
 .drawing__source { grid-row: 3; margin: 0; font-size: var(--mm-size-body); line-height: 1.2; color: var(--mm-color-muted); }
@@ -41,5 +41,5 @@
 [data-format="16x9"] .drawing:has(> .drawing__head > .drawing__headline[data-empty] + .drawing__line[data-empty]) .drawing__picture { grid-area: 1 / 1; }
 /* full: the picture is the ground of the frame; the words stand on it, each on a coat of canvas */
 .drawing > .drawing__picture[data-p-full="true"] { position: absolute; inset: calc(var(--mm-safe) * -1); }
-.drawing:has(> [data-p-full="true"]) :is(.drawing__headline, .drawing__line, .drawing__source, .drawing__caption) { position: relative; justify-self: start; max-width: 100%; box-sizing: border-box; padding: var(--mm-space-1) var(--mm-space-3); background: var(--mm-color-canvas); }
+.drawing:has(> [data-p-full="true"]) :is(.drawing__headline, .drawing__line, .drawing__source, .drawing__caption) { position: relative; justify-self: start; max-width: 100%; box-sizing: border-box; padding: max(var(--mm-space-1), 0.13em) var(--mm-space-3); background: var(--mm-color-canvas); }
 .drawing:has(> [data-p-full="true"]) .drawing__caption { justify-self: center; }

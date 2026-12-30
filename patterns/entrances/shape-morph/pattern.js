@@ -64,7 +64,7 @@ export default {
     // what is drawn on the sign leaves in the first third of a change and the next one's comes in the last third
     const inner = (sign, op) => { if (op > 0) for (const [path, t] of SIGNS[sign].lines) shapes.push({ m: `translate(${X(0).toFixed(2)} ${Y(0).toFixed(2)}) scale(${(z * bump).toFixed(4)})`, kids: [{ d: path, stroke: solid ? 'accentInk' : orb ? 'ink' : 'accent', w: solid ? t * z : w * 0.8 }], op }); };
     inner(s[a].sign, 1 - clamp01(k / 0.3)); if (b !== a) inner(s[b].sign, clamp01((k - 0.7) / 0.3));
-    const texts = []; if (named) for (const [i, op, dy] of k <= 0 ? [[a, 1, 0]] : [[a, 1 - clamp01(k / 0.45), -k], [b, clamp01((k - 0.5) / 0.4), 1 - k]]) if (s[i].name) texts.push({ text: s[i].name, x: cx, y: H - 0.95 * em + dy * 0.5 * em, face: 'display', size: H > 14 * em ? 'l' : 'm', max: W, op });
+    const texts = []; if (named) for (const [i, op, dy] of k <= 0 ? [[a, 1, 0]] : [[a, 1 - clamp01(k / 0.45), -k], [b, clamp01((k - 0.5) / 0.4), 1 - k]]) if (s[i].name) texts.push({ text: s[i].name, x: cx, y: H - 1.15 * em + dy * 0.5 * em, face: 'display', size: H > 14 * em ? 'l' : 'm', max: W, op });
     paint(el, { shapes, texts }, { name: 'shape-morph', come: cameIn(q, ctx) });
   },
 };

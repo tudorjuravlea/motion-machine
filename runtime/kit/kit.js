@@ -195,7 +195,7 @@ async function mountInner({ story, style, root, patternsBase }) {
       el.dataset.scheme = 'inverse';
     }
     if (sc === story.scenes[0]) el.dataset.hook = '';   // the first scene is the hook
-    if (style.ground) el.append(groundOf(style.ground, spec, media));   // behind the camera, in every scene, so a cut carries it
+    if (style.ground && !(el.dataset.scheme === 'inverse' && style.ground.kind === 'blobs')) el.append(groundOf(style.ground, spec, media));   // behind the camera, in every scene, so a cut carries it; a painted ground's own colours belong to the base canvas, so an inverse scene stands on its plain one
     const camera = document.createElement('div');
     camera.className = 'mm-camera';
     camera.innerHTML = layouts[sc.layout];

@@ -28,13 +28,13 @@
 .fig__cast { filter: drop-shadow(0 var(--mm-space-1) var(--mm-space-2) color-mix(in srgb, var(--mm-device-shade) 26%, transparent)); }
 .fig__text { position: absolute; display: block; width: max-content; font-size: var(--mm-size-body); font-variant-numeric: tabular-nums; text-wrap: balance; }
 .fig__text--l { font-size: calc(var(--mm-size-h2) * 0.9); }
-.fig__text--xl { font-size: calc(var(--mm-size-h1) * 1.1); }
+.fig__text--xl { font-size: calc(var(--mm-size-h1) * 1.1); line-height: 1.37; }   /* as tall as a tall face, so a figure set on the edge stays inside it */
 .fig__text--display { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); }
 .fig__text--mono { font-family: var(--mm-font-mono); font-weight: var(--mm-weight-mono); letter-spacing: var(--mm-tracking-mono); }
 .fig-t-ink { color: var(--mm-color-ink); }
 .fig-t-canvas { color: var(--mm-color-canvas); }
 .fig-t-muted { color: var(--mm-color-muted); }
-.fig-t-accent { color: var(--mm-color-accent); }
+.fig-t-accent { color: var(--mm-accent-text); }
 .fig-t-accentInk { color: var(--mm-color-accentInk); background: var(--mm-color-accent); border-radius: 50%; }   /* it only ever stands on a solid accent shape */
 .fig-t-surfaceInk { color: var(--mm-color-surfaceInk); }
 .fig-p-accent, .fig-p-ink, .fig-p-canvas, .fig-p-surface { padding: var(--mm-space-1) var(--mm-space-2); border-radius: var(--mm-radius-1); }

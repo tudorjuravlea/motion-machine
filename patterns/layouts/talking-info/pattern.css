@@ -54,7 +54,7 @@
 }
 .talking-info__rail:not([data-empty]) + .talking-info__headline { top: calc(var(--head) + var(--rail-h) + var(--card) * 1.2 + var(--mm-space-3)); }
 /* a word called out beside the head; it leans toward the side with more room */
-.talking-info__shout { position: absolute; z-index: 4; margin: 0; left: calc(var(--edge) + var(--mm-space-3)); top: max(calc(var(--head) + var(--mm-space-2)), calc(var(--mm-face-y, calc(var(--mm-frame-h) * 0.3)) + var(--mm-face-h, 0px) * 0.05)); max-width: calc(var(--mm-frame-w) - 2 * var(--edge)); font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale)); line-height: 1.1; }
+.talking-info__shout { position: absolute; z-index: 4; margin: 0; left: calc(var(--edge) + var(--mm-space-3)); top: max(calc(var(--head) + var(--mm-space-2)), calc(var(--mm-face-y, calc(var(--mm-frame-h) * 0.3)) + var(--mm-face-h, 0px) * 0.05)); max-width: calc(var(--mm-frame-w) - 2 * var(--edge)); font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: calc(var(--mm-size-h1) * var(--mm-headline-scale)); line-height: 1.1; padding-top: 0.06em; }
 .talking-info__shout[data-p-side="right"] { left: auto; right: calc(var(--edge) + var(--mm-space-3)); text-align: right; }
 .talking-info__shout[data-p-side="top"] { left: 0; right: 0; margin: 0 auto; width: fit-content; top: var(--head); text-align: center; }
 /* no plate over the person: the words carry their own rim of the ground */
@@ -75,7 +75,7 @@
   text-wrap: balance;
   will-change: opacity;
 }
-.talking-info__caption { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); font-size: calc(var(--mm-size-body) * 1.25); }
+.talking-info__caption { padding-block: 0.05em; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); font-size: calc(var(--mm-size-body) * 1.25); }
 .talking-info__note { left: calc(var(--edge) + var(--mm-space-1)); right: auto; margin: 0; bottom: calc(var(--mm-safe) + var(--mm-space-1)); max-width: 60%; }
 [data-platform] .talking-info__note { bottom: var(--mm-zone-bottom); }
 /* wide: the card stands beside the speaker */
@@ -92,6 +92,9 @@
 .talking-info:has(> .talking-info__note:not([data-empty])) .talking-info__caption { bottom: calc(var(--foot) + var(--mm-size-body) * 1.6); }
 [data-format="1x1"] .talking-info__aside { bottom: calc(var(--mm-safe) + var(--mm-size-body) * 2.4 + var(--card)); height: calc(var(--mm-frame-h) * 0.26); }
 [data-format="1x1"] .talking-info__caption { bottom: var(--mm-safe); }
+/* a brand's large caption (its size param at subhead) may take two lines: the card stands clear of both */
+:is([data-format="9x16"], [data-format="4x5"]) [data-scene]:not([data-frame="side"]):not([data-frame="bottom"]) .talking-info:has(> .talking-info__caption[style*="--mm-size-h2"]) .talking-info__aside { bottom: calc(var(--foot) + max(var(--mm-size-body) * 3.6, var(--mm-size-h2) * 2.8) + var(--card)); }
+[data-format="1x1"] [data-scene]:not([data-frame="side"]):not([data-frame="bottom"]) .talking-info:has(> .talking-info__caption[style*="--mm-size-h2"]) .talking-info__aside { bottom: calc(var(--mm-safe) + max(var(--mm-size-body) * 2.4, var(--mm-size-h2) * 2.8) + var(--card)); }
 /* the speaker makes room: the card is the whole region they leave, and the rail and the words keep to it */
 :is([data-frame="side"], [data-frame="bottom"]) :is(.talking-info__rail, .talking-info__aside) > .fig::before { display: none; }
 :is([data-frame="side"], [data-frame="bottom"]) .talking-info__rail { left: calc(var(--mm-panel-x) + var(--card)); right: auto; width: calc(var(--mm-panel-w) - 2 * var(--card)); top: calc(var(--mm-panel-y) + var(--card) * 0.6); }

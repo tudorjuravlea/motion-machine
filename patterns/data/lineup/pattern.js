@@ -48,7 +48,7 @@ export default {
   at(el, p, ctx) {
     const prm = ctx.params ?? {}, things = thingsOf(prm.things), { W, H, u, em } = sizeOf(el);
     if (!W || !things.length) { el.replaceChildren(); return; }
-    const q = clock(p, ctx), n = things.length, foot = Math.max(15 * u, 3 * em), top = Math.max(9 * u, 2 * em), floor = H - foot, least = Math.max(20 * u, 5.4 * em), step = clamp01((q - 0.1) / 0.86) * (n - 1), i = Math.floor(step), view = viewOf(things, q >= 1 ? n : 1 + i + inOut((step - i) / 0.72), W, floor - top, 2 * u, least);
+    const q = clock(p, ctx), n = things.length, foot = Math.max(15 * u, 3 * em), top = Math.max(9.6 * u, 2.2 * em), floor = H - foot, least = Math.max(20 * u, 5.4 * em), step = clamp01((q - 0.1) / 0.86) * (n - 1), i = Math.floor(step), view = viewOf(things, q >= 1 ? n : 1 + i + inOut((step - i) / 0.72), W, floor - top, 2 * u, least);
     const pick = String(prm.pick ?? '').trim() || things.at(-1).name, unit = String(prm.unit ?? '').trim(), shapes = [], texts = [];
     things.forEach((t, j) => {
       const s = view.s * t.v, x = view.xs[j], w = s * FORMS[t.form].w;

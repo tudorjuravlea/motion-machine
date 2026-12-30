@@ -40,7 +40,7 @@ export default {
       { d: line(pad, ty, W - pad, ty), stroke: 'shade', w: 0.3 * em }, { d: line(pad, ty, Math.max(pad + 0.01, kx), ty), stroke: 'accent', w: 0.3 * em, op: on },
       { d: line(kx, ky, kx, ty), stroke: 'accent', w: 0.09 * em, dash: [0.22 * em, 0.24 * em], op: on }, { d: circle(kx, ky, 0.34 * em), fill: 'accent', stroke: 'canvas', w: 0.12 * em, op: on }, { d: circle(kx, ty, 0.52 * em), fill: 'accent', op: on }, { d: circle(kx, ty, 0.2 * em), fill: 'accentInk', op: on }];
     const lean = clamp01((kx - pad) / (W - 2 * pad));
-    const texts = [{ text: String(prm.y ?? ''), x: 0, y: 1.1 * em, ax: 0, role: 'ink', max: W * 0.5 }, { text: `${say(q >= 1 ? readAt(pts, at) : val, yd)}${unit ? ` ${unit}` : ''}`, x: W, y: 1.1 * em, ax: 1, size: 'l', face: 'display', op: on }, { text: `${say(at, xd)} ${String(prm.x ?? '')}`.trim(), x: kx, y: H - 0.75 * em, ax: lean, face: 'mono', max: W, op: on }];
+    const texts = [{ text: String(prm.y ?? ''), x: 0, y: 1.1 * em, ax: 0, role: 'ink', max: W * 0.5 }, { text: `${say(q >= 1 ? readAt(pts, at) : val, yd)}${unit ? ` ${unit}` : ''}`, x: W, y: 1.25 * em, ax: 1, size: 'l', face: 'display', op: on }, { text: `${say(at, xd)} ${String(prm.x ?? '')}`.trim(), x: kx, y: H - 0.75 * em, ax: lean, face: 'mono', max: W, op: on }];
     paint(el, { shapes, texts }, { name: 'what-if', come: cameIn(q, ctx) });
   },
 };

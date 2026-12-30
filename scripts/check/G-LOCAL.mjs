@@ -68,6 +68,14 @@ function footageMissing(dir, story) {
   return [...shown].sort((a, b) => a - b).map((i) => `f${String(i + 1).padStart(5, '0')}.jpg`).filter((n) => !existsSync(join(dir, base, n))).map(at);
 }
 
+/** Why a recorded request counts as a failure, or null. The page calls a frame off when the film moves on before it has
+ *  arrived (net::ERR_ABORTED); a file that is there has then travelled with the piece all the same. */
+export function requestFault({ status, failed }, file) {
+  if (!failed && !(status != null && status >= 400)) return null;
+  if (failed === 'net::ERR_ABORTED' && existsSync(file)) return null;
+  return `request failed (${failed ?? status})`;
+}
+
 export default async function (ctx) {
   const bad = [];
   const roots = allowedRoots(ctx.dir);
@@ -114,7 +122,7 @@ export default async function (ctx) {
     const file = resolve(ROOT, '.' + decodeURIComponent(u.pathname));
     const rel = relative(ROOT, file);
     if (!inside(file)) bad.push({ file: rel, reason: 'request resolves outside the piece and the shared roots' });
-    else if ((r.failed || (r.status != null && r.status >= 400)) && !unresolved.some((d) => isWithin(file, d))) bad.push({ file: rel, reason: `request failed (${r.failed ?? r.status})` });
+    else if (requestFault(r, file) && !unresolved.some((d) => isWithin(file, d))) bad.push({ file: rel, reason: requestFault(r, file) });
   }
 
   for (const f of ctx.meta.fonts ?? []) {
