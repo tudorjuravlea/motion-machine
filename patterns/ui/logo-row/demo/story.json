@@ -1,0 +1,102 @@
+{
+  "id": "demo-ui-logo-row",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: ui/logo-row",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "layout": "layouts/caption-bar",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/logo-row",
+          "params": {
+            "names": "Design|Research|Product|Service|Data|Support",
+            "rows": 3,
+            "dur": 3.8
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "Every team, side by side"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "layout": "layouts/caption-bar",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/logo-row",
+          "params": {
+            "names": "Design|Research|Product|Service|Data|Support",
+            "path": "arc",
+            "dur": 2.8
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "Over an arc"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "layout": "layouts/caption-bar",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "stage",
+          "fx": "ui/logo-row",
+          "params": {
+            "names": "Design|Research|Product|Service|Data|Support",
+            "path": "orbit",
+            "title": "One product",
+            "dur": 3.8
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "Or round one idea"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

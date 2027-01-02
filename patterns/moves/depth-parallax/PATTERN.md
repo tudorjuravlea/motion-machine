@@ -53,3 +53,12 @@ A still picture becomes a dolly shot through a lens that settles: its layers sta
 - The blur is one radius per layer: a band of a depth map is softened as a whole at its mean depth, not pixel by pixel, and a part is as sharp at its far edge as at its near one.
 - Past the 8 % extension (a picture shown much smaller than the frame, a strong aperture, or a drift well above the default) a sliding band opens onto the plate at the border, or a blurred layer thins there.
 - Drawn on the CPU canvas at the picture's size, so it costs more per frame than a CSS move; with a lens every frame of the rest is drawn too, each blurred layer adding a blur pass.
+
+## Library
+- elements: background
+- behaviour: parallax, camera-movement, blur
+- style: premium, editorial
+- purpose: atmosphere, emphasise
+- needs: picture
+- sound: none
+- settings: timing=end; movement=path,amount,focus; look=aperture,bands

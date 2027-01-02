@@ -33,3 +33,12 @@ At p = 1 scale is `none` and opacity is removed. Start scale is clamped to 0.9 t
 ## Known limits
 - with `origin: center` a left-aligned text block grows around its middle and its left edge drifts; pass `origin: auto` to pivot on the text edge
 - the clamp makes the landing a firm stop rather than a settle; for the softest landing use `rise` or `fade`
+
+## Library
+- elements: card, button, icon, shape, image, illustration, heading, word
+- behaviour: scale, spring, fade
+- style: minimal, corporate, playful
+- purpose: introduce
+- needs: none
+- sound: pop-in
+- settings: movement=from,origin

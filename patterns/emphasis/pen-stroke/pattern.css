@@ -1,0 +1,2 @@
+/* emphasis/pen-stroke: the ink sits over the slot's box and draws outside it. */
+.mm-pen-stroke { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }

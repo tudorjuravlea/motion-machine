@@ -60,3 +60,12 @@ original code; the idea follows Safiullah-Rahu/claude-video-skills (MIT), restat
 
 ## Known limits
 - Figures under zero are drawn as an empty ring.
+
+## Library
+- elements: chart, number
+- behaviour: stroke-drawing, counting, fade
+- style: corporate, digital, editorial
+- purpose: state, highlight-number, explain
+- needs: number
+- sound: tick, pop-in
+- settings: content=from,to,max,unit,label,why,good

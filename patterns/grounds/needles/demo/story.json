@@ -1,0 +1,46 @@
+{
+  "id": "demo-grounds-needles",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: grounds/needles",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/statement",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "Everyone turns to the same question."
+        },
+        {
+          "at": 0.9,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "The ones further away turn a moment later."
+        }
+      ],
+      "say": "A demo of the pattern.",
+      "ground": "grounds/needles"
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

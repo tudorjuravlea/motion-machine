@@ -40,3 +40,12 @@ Only opacity is written, on whole sections, so a box with a fill fades with its 
 - under `velocity-matched` text from the two scenes can still overlap mid-way; keep it out of the same boxes, or choose push
 - with text on both sides the dissolve is two fades in turn, so it reads slightly slower than an overlap of the same length
 - says "continues" whatever the content, so it softens a topic change it should mark
+
+## Library
+- elements: background
+- behaviour: fade
+- style: minimal, corporate, editorial, premium
+- purpose: transition
+- needs: none
+- sound: none
+- settings: none

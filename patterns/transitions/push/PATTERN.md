@@ -38,3 +38,12 @@ Only `transform` is written, on both sections, and only while 0 < p < 1; at p = 
 - the travel is a full frame whatever `--mm-travel` says
 - the incoming scene's own arrivals run while it slides, so give its first beat a start after the transition
 - one axis only; no diagonal push
+
+## Library
+- elements: background
+- behaviour: slide
+- style: minimal, editorial, corporate
+- purpose: transition
+- needs: none
+- sound: whoosh, swipe
+- settings: movement=direction

@@ -1,0 +1,74 @@
+{
+  "id": "demo-ui-icon-slash",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: ui/icon-slash",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "layout": "layouts/drawing",
+      "duration": 3.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "ui/icon-slash",
+          "params": {
+            "icon": "bell",
+            "dur": 3.0
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Quiet when you need it"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "layout": "layouts/drawing",
+      "duration": 3.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "ui/icon-slash",
+          "params": {
+            "icon": "mic",
+            "slash": "ink",
+            "dur": 3.0
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Or talk when you want"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

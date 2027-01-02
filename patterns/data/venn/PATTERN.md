@@ -44,3 +44,12 @@ Brand knobs: shape, line, accent, face.
 ## Known limits
 - Only one overlap is labelled (the middle of three); the pairwise overlaps of three circles are shown by tint only.
 - A set name wraps inside its circle: keep it to a word or two.
+
+## Library
+- elements: chart, shape
+- behaviour: scale, spring, stagger, slide
+- style: geometric, minimal, corporate
+- purpose: explain, emphasise
+- needs: series
+- sound: slide, pop-in
+- settings: content=nodes,overlap; look=shape,line,accent,edge,face

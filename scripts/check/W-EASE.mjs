@@ -9,6 +9,7 @@
 //                drops the backward stretch, or ends where it starts
 //   steps        steps(n) with an n that is not a whole number: the last step is partial, so the last frame, pinned to 1,
 //                arrives early
+//   own          a beat's own physics (motion: an ease, a spring or a bounce), which replaces the brand's for that element
 //   ends         linear(...) stops that do not run from 0 to 1, which the kit pins to 0 and 1
 // No ease at all in the piece: SKIP.
 import { easeIssues } from '../../runtime/kit/ease.js';
@@ -36,18 +37,28 @@ export function easeSpecs(style, story) {
     for (const b of s.beats ?? []) {
       const at = `[data-scene="${id}"] [data-slot="${b.slot}"]`;
       walk(b.params, `${at} params`);
+      walk(b.motion, `${at} motion`);
       for (const a of b.screen ?? []) walk(a.params, `${at} ${a.do} params`);
     }
   }
   return out;
 }
 
+/** A finding per beat that moves with physics of its own. */
+function ownPhysics(story) {
+  const scenes = (story?.scenes ?? []).flatMap((sc) => [sc, ...Object.values(sc.variants ?? {})].map((s) => ({ id: sc.id, s })));
+  return scenes.flatMap(({ id, s }) => (s.beats ?? []).filter((b) => b.motion).map((b) => {
+    const selector = `[data-scene="${id}"] [data-slot="${b.slot}"]`, [kind, v] = Object.entries(b.motion)[0];
+    return { selector, kind: 'own', reason: `${selector}: its ${kind} (${typeof v === 'object' ? JSON.stringify(v) : v}) is not the brand's` };
+  }));
+}
+
 const KIND = { unknown: 'unknown', 'curve-backward': 'curve', 'curve-flat': 'curve', 'steps-last': 'steps', ends: 'ends' };
 
 export default async function (ctx) {
-  const specs = easeSpecs(ctx.style, ctx.story);
-  if (!specs.length) return rule('W-EASE', 'SKIP', { reason: 'the piece spells no ease (style.motion.easings, beat params named ease)' });
-  const hits = [];
+  const specs = easeSpecs(ctx.style, ctx.story), own = ownPhysics(ctx.story);
+  if (!specs.length && !own.length) return rule('W-EASE', 'SKIP', { reason: 'the piece spells no ease (style.motion.easings, beat params named ease)' });
+  const hits = own;
   for (const { where, spec } of specs) {
     for (const issue of easeIssues(spec)) {
       const fallback = issue.kind === 'unknown' ? (where.startsWith('style.motion.easings') ? '; the kit stops when it draws it' : '; what asked for it falls back to its own default') : '';

@@ -188,10 +188,12 @@ test('into a scene whose slot pattern or move draws on a canvas of its own: a pl
   assert.equal(plain.parent.kids.filter((k) => k.name.endsWith('-copy')).length, 1);
 });
 
-test('every pattern that puts a canvas of its own into the page is one re-ink plates', () => {
+// what an element does once it has landed, how it leaves and the cuts are not on while a scene arrives, which is all re-ink copies
+const LATER = ['emphasis', 'exits', 'transitions'];
+test('every pattern that puts a canvas of its own into the page as its scene arrives is one re-ink plates', () => {
   const root = join(import.meta.dirname, '../../patterns');
   const drawers = [];
-  for (const g of readdirSync(root)) for (const n of readdirSync(join(root, g))) {
+  for (const g of readdirSync(root).filter((x) => !LATER.includes(x))) for (const n of readdirSync(join(root, g))) {
     const f = join(root, g, n, 'pattern.js');
     if (!existsSync(f)) continue;
     if (/canvas\.(className\s*=|setAttribute\(\s*'data-(media|3d)')/.test(readFileSync(f, 'utf8'))) drawers.push(`${g}/${n}`);

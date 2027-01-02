@@ -1,0 +1,48 @@
+{
+  "id": "demo-ui-icon-states",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: ui/icon-states",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "layout": "layouts/drawing",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "ui/icon-states",
+          "params": {
+            "words": "Queued|Building|Ready",
+            "dur": 5.4
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Every job ends somewhere"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

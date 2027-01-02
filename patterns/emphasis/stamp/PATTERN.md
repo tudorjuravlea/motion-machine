@@ -52,3 +52,12 @@ Give the beat `params.instant: true`, so the slam is the arrival: the stamp's lo
 - The slam's start scale is capped by the room around the word, so the documented 2.6× is reached only by a short word at h2 in a wide format: a one-word h1 verdict starts at 1.2× to 1.5×, and a long word that fills the column starts at about 1×, where the slam reads as an opacity pop.
 - A word broken at the floor breaks where its two halves are balanced in width, not at a syllable.
 - A slot that a layout absolutely positions keeps its position; the plate is drawn around it either way.
+
+## Library
+- elements: word, heading
+- behaviour: scale, bounce
+- style: retro, paper, editorial
+- purpose: emphasise, state
+- needs: text
+- sound: hit, sub-drop
+- settings: movement=personality,tilt,shake; look=tone,size,flash

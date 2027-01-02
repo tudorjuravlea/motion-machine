@@ -45,3 +45,12 @@ Only one scene is drawn in any frame, so no type is ever exposed twice: before t
 - a scene with a 3D device keeps its depth, but the filter flattens it for the frames the fringe is on
 - under a long cut (a calm style's standard role) the build-up and the settle both lengthen; the hit stays at its share of the cut
 - the shake is two sines per axis, so it never judders along a diagonal, but it is smooth: it is not a handheld jitter
+
+## Library
+- elements: background
+- behaviour: scale, camera-movement, distortion
+- style: experimental, digital
+- purpose: transition, emphasise
+- needs: none
+- sound: sub-drop, cut-hit
+- settings: timing=hit; movement=strength,shake; look=fringe,outer,inner

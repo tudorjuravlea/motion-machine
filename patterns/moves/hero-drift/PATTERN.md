@@ -33,3 +33,12 @@ showcase, MIT, same author: the float look's amplitudes (rotate 4 and 2 degrees,
 ## Known limits
 - A tilt of more than about 2 degrees makes small text shimmer in encoded video.
 - `end: settle` reads `ctx.settle` (the scene's settle instant, in seconds from its start) from the kit; a kit that does not supply it leaves the move running the whole scene. In a deck the move is unchanged.
+
+## Library
+- elements: background
+- behaviour: floating, 3d-rotation, camera-movement
+- style: premium, minimal
+- purpose: atmosphere, emphasise
+- needs: none
+- sound: none
+- settings: timing=end; movement=tilt,d

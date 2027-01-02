@@ -50,3 +50,12 @@ The reveal is a `clip-path` on the incoming section (`beam`, `portal`) or a hidd
 - `curtain` takes about a third of the cut to close before it opens, so its reveal is later than `beam`'s
 - `portal` is a circle: no ellipse, no moving origin; `streak` is horizontal only
 - one light role per cut: no second colour in the glow
+
+## Library
+- elements: background
+- behaviour: reveal, glow, masking
+- style: premium, futuristic
+- purpose: transition, introduce, atmosphere
+- needs: none
+- sound: whoosh, swipe
+- settings: movement=angle,side,at; look=variant,light,strength,width,weight,panel

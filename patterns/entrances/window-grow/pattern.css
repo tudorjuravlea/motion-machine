@@ -1,0 +1,5 @@
+/* entrances/window-grow: the window, its rim and its shadow; --mm-window-lift goes to 0 as it arrives. */
+.mm-window { position: absolute; overflow: hidden; pointer-events: none;
+  box-shadow: 0 calc(var(--mm-frame-h) * 0.018 * var(--mm-window-lift)) calc(var(--mm-frame-h) * 0.045 * var(--mm-window-lift)) color-mix(in srgb, var(--mm-device-shade) 38%, transparent); }
+.mm-window > img { position: absolute; display: block; max-width: none; }
+.mm-window > i { position: absolute; inset: 0; border-style: solid; border-radius: inherit; }

@@ -34,3 +34,12 @@ original
 ## Known limits
 - takes no params from the beat, so the side is always left unless the module default is changed
 - the distance is in px, not scaled by format
+
+## Library
+- elements: heading, paragraph, card, image, icon, button, shape, illustration, logo, chart
+- behaviour: slide, fade
+- style: minimal, editorial, corporate
+- purpose: transition
+- needs: none
+- sound: whoosh
+- settings: movement=d,side

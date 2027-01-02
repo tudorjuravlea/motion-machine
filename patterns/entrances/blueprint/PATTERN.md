@@ -21,6 +21,7 @@ A thing drawn the way an engineer explains it: a fine grid, the outline in one s
 | `up` | string | none | the height written on a dimension line beside it; empty draws none |
 | `forces` | string | none | arrows and their names in the same square, y going down: `Load: 50,14 > 50,38 \| Push: …`, up to five |
 | `grid` | boolean | `true` | the fine grid behind the drawing |
+| `word` | string | none | a word drawn large in place of the outline (its sizes and forces are not drawn): a soft round window travels along it once, showing construction lines where it is and the solid word everywhere else |
 
 Brand knobs: grid (under `style.patterns["entrances/blueprint"]`).
 
@@ -58,3 +59,12 @@ original
 
 ## Known limits
 - A drawing that explains, not one to build from: lengths are not to scale with the figures written.
+
+## Library
+- elements: illustration, line
+- behaviour: stroke-drawing, reveal, stagger
+- style: geometric, minimal, corporate
+- purpose: explain
+- needs: none
+- sound: step, tick
+- settings: content=shape,path,across,up,forces,word; look=grid

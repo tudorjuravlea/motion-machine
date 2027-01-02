@@ -1,0 +1,4 @@
+/* emphasis/border-light: the light rides the border, half outside the slot's box; its tail glows. */
+.mm-border-light { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.mm-border-light path { fill: none; stroke-linecap: butt; }
+.mm-border-light__tail { filter: drop-shadow(0 0 0.12em currentColor); }

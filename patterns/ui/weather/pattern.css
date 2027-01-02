@@ -1,0 +1,19 @@
+/* ui/weather: one icon large, or eight in a grid that turns with the room. */
+.mm-ui-weather { position: absolute; inset: 0; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--mm-color-ink); }
+.mm-ui-weather__grid { display: grid; gap: 3cqmin 2cqmin; justify-items: center; }
+.mm-ui-weather__cell { display: flex; flex-direction: column; align-items: center; gap: 2cqmin; }
+.mm-ui-weather svg { width: calc(78cqmin * var(--size)); height: calc(78cqmin * var(--size)); overflow: visible; fill: none; stroke: currentColor; stroke-width: var(--w); stroke-linecap: round; stroke-linejoin: round; }
+.mm-ui-weather--all .mm-ui-weather__grid { grid-template-columns: repeat(2, auto); }
+.mm-ui-weather--all svg { width: calc(min(44cqw, 18.5cqh) * var(--size)); height: calc(min(38cqw, 18cqh) * var(--size)); }
+@container (min-aspect-ratio: 1 / 1) {
+  .mm-ui-weather--all .mm-ui-weather__grid { grid-template-columns: repeat(4, auto); }
+  .mm-ui-weather--all svg { width: calc(min(23cqw, 38cqh) * var(--size)); height: calc(min(20cqw, 34cqh) * var(--size)); }
+}
+.mm-ui-weather .cloud { fill: var(--mm-color-surface); }
+.mm-ui-weather--line .cloud { fill: var(--mm-color-canvas); }
+.mm-ui-weather .sun { fill: color-mix(in srgb, var(--mm-color-accent) 35%, transparent); stroke: var(--mm-color-accent); }
+.mm-ui-weather .hot { stroke: var(--mm-color-accent); }
+.mm-ui-weather .thin { stroke-width: calc(var(--w) * 0.65); }
+.mm-ui-weather .bolt { fill: var(--mm-color-accent); stroke: var(--mm-color-accent); }
+.mm-ui-weather__word { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: calc(9cqmin * var(--size)); line-height: 1.2; white-space: nowrap; }
+.mm-ui-weather--all .mm-ui-weather__word { font-size: calc(max(4cqmin, min(5cqw, 4cqh)) * var(--size)); }

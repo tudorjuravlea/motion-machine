@@ -56,6 +56,128 @@
         }
       ],
       "say": "A demo of the pattern."
+    },
+    {
+      "id": "finger",
+      "layout": "layouts/caption-bar",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A finger drags and the page coasts.",
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "stage",
+          "fx": "devices/phone",
+          "asset": "assets/app/",
+          "params": {
+            "size": "large"
+          },
+          "screen": [
+            {
+              "do": "screen/scroll",
+              "at": 0.8,
+              "d": 2,
+              "params": {
+                "to": "Start",
+                "align": "center",
+                "hand": "finger"
+              }
+            }
+          ]
+        },
+        {
+          "at": 0.6,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "A finger drags and the page coasts."
+        }
+      ]
+    },
+    {
+      "id": "wheel",
+      "layout": "layouts/caption-bar",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "Wheel steps add up, and the end springs back.",
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "stage",
+          "fx": "devices/phone",
+          "asset": "assets/app/",
+          "params": {
+            "size": "large"
+          },
+          "screen": [
+            {
+              "do": "screen/scroll",
+              "at": 0.8,
+              "d": 2.4,
+              "params": {
+                "to": "2000",
+                "hand": "wheel",
+                "bounce": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "at": 0.6,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "Wheel steps add up, and the end springs back."
+        }
+      ]
+    },
+    {
+      "id": "sideways",
+      "layout": "layouts/caption-bar",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "One screen per flick.",
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "stage",
+          "fx": "devices/phone",
+          "asset": "assets/strip.png",
+          "params": {
+            "size": "large"
+          },
+          "screen": [
+            {
+              "do": "screen/scroll",
+              "at": 0.8,
+              "d": 1,
+              "params": {
+                "axis": "x",
+                "to": "2",
+                "hand": "finger"
+              }
+            },
+            {
+              "do": "screen/scroll",
+              "at": 2.6,
+              "d": 1,
+              "params": {
+                "axis": "x",
+                "to": "3",
+                "hand": "finger",
+                "bounce": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "at": 0.6,
+          "slot": "caption",
+          "fx": "entrances/fade",
+          "text": "One screen per flick."
+        }
+      ]
     }
   ],
   "cta": {

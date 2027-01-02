@@ -32,3 +32,12 @@ original; vocabulary after references/pacing.md (Camera moves).
 
 ## Known limits
 - Too subtle to count as an arrival for W-PACE; it is not meant to.
+
+## Library
+- elements: background
+- behaviour: pulse, floating, scale
+- style: minimal, organic
+- purpose: atmosphere
+- needs: none
+- sound: none
+- settings: timing=cycles; movement=amount,d

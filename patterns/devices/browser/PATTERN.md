@@ -51,3 +51,12 @@ showcase, MIT, same author: the abstract device specs in `src/core/devices.js` (
 - With an asset the beat's text (the page title) is hidden; a line to read goes in the scene's caption.
 - The kit instantiates `pattern.html` into the slot (`fragment: true`) and restores it before every seek; `pattern.js` still builds the same markup on a bare slot.
 - The toolbar dots and address pill are decoration drawn from the style colours; there is no tab strip.
+
+## Library
+- elements: interface, image
+- behaviour: scale, slide, fade
+- style: minimal, corporate, digital
+- purpose: introduce
+- needs: none
+- sound: slide
+- settings: content=asset; movement=from,d; look=size

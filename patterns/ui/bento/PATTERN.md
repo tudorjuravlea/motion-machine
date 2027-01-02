@@ -41,3 +41,12 @@ Stageshow, MIT: the idea of a tile grid whose tiles arrive in sequence and then 
 - A figure counts from zero; a value that is not a number is shown as written.
 - The tiles carry no fact: a claim in them is the story's to source.
 - A `cue` on the beat turns its sounds on; nothing is pressed here, so each part that lands has a soft `pop-in`, whatever the cue's name.
+
+## Library
+- elements: interface, card, number, chart
+- behaviour: stagger, scale, counting
+- style: geometric, corporate, digital
+- purpose: introduce, highlight-number
+- needs: text
+- sound: pop-in
+- settings: content=tiles,prefix,suffix; look=surface

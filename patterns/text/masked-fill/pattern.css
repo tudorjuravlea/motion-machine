@@ -18,3 +18,8 @@
 }
 .mm-masked-fill[data-fill="accent"] { --mm-mf-fill: var(--mm-accent-text) !important; --mm-mf-edge: currentColor; }
 .mm-masked-fill[data-edge="none"] { --mm-mf-edge: var(--mm-mf-fill); }
+/* fill=drift|picture: the painted words stacked on their own outline */
+.mm-mf-stack { display: inline-grid; }
+.mm-mf-stack > * { grid-area: 1 / 1; }
+.mm-mf-ghost::before { content: attr(data-t); color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 0.012em color-mix(in srgb, currentColor 35%, transparent); -webkit-text-stroke-color: color-mix(in srgb, var(--mm-color-ink) 35%, transparent); }
+.mm-mf-paint { padding-bottom: 0.18em; margin-bottom: -0.18em; color: transparent; -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text; }

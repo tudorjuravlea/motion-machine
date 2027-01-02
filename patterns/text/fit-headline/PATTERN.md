@@ -36,3 +36,12 @@ original
 - a headline with no newline is one line: a long one shrinks until it fits on that line rather than wrapping
 - the kit does not load `pattern.html` for the text group; the layout supplies the slot and the fragment is the reference
 - it runs a layout measurement on every seek
+
+## Library
+- elements: heading
+- behaviour: slide, fade
+- style: minimal, editorial, corporate
+- purpose: introduce
+- needs: text
+- sound: none
+- settings: movement=d; look=grow,minRatio

@@ -43,3 +43,12 @@ original
 ## Known limits
 - Objects pass in front of each other while they fall; they do not knock each other aside.
 - Only the two drawn shapes: not the user's own pictures.
+
+## Library
+- elements: shape, illustration, background
+- behaviour: bounce, stagger
+- style: playful, geometric
+- purpose: rhythm, atmosphere
+- needs: none
+- sound: tick, tap
+- settings: content=shape; timing=every; look=across; movement=fill; physics=bounce,react

@@ -93,6 +93,15 @@
         }
       ],
       "say": "Cut-outs snap onto one flat colour; a marker rings, points and underlines."
+    },
+    {
+      "id": "develop", "layout": "layouts/cutout-board", "duration": 4, "cut": "transitions/hard-cut", "move": null,
+      "beats": [
+        {"at": 0, "slot": "ground", "fx": "entrances/fade", "params": {"tone": "accent", "instant": true}},
+        {"at": 0, "slot": "headline", "fx": "entrances/fade", "text": "In colour", "params": {"instant": true}},
+        {"at": 0.4, "slot": "cutout-1", "fx": "entrances/halftone-cut", "asset": "assets/mug.svg", "text": "A cup of coffee", "params": {"develop": true}}
+      ],
+      "say": "The dots swell until they are the picture."
     }
   ],
   "cta": {

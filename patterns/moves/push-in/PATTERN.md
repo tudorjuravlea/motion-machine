@@ -39,3 +39,12 @@ original; vocabulary after references/pacing.md (Camera moves).
 - The cap means a layout that fills the safe box (caption-bar) is not pushed at all; the layouts here leave about 8 % headroom, so a push beyond about 1.08 is cut back.
 - Only films.
 - `end: settle` reads `ctx.settle` (the scene's settle instant, in seconds from its start) from the kit; a kit that does not supply it leaves the move running the whole scene. In a deck the move is unchanged.
+
+## Library
+- elements: background
+- behaviour: camera-movement, scale
+- style: minimal, corporate, premium
+- purpose: emphasise, guide
+- needs: none
+- sound: none
+- settings: content=focus,target; timing=end; movement=to

@@ -48,3 +48,12 @@ original
 - A step's words should be said at least 0.7 s into their scene, or the hero is already in the air when it starts.
 - The pictures are on canvases declared media: the palette gate does not read them; they use roles and mixes of two roles only.
 - The drawing is made for 9x16, 1x1 and 16x9; 4x5 is not tuned.
+
+## Library
+- elements: illustration, background, figure
+- behaviour: slide, bounce, stagger
+- style: retro, playful, digital
+- purpose: explain, celebrate, guide
+- needs: none
+- sound: tap, step
+- settings: content=moment,word; look=body,ground,backdrop; timing=fall

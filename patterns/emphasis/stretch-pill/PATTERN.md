@@ -32,3 +32,12 @@ A pill slides in behind the words with its leading edge running ahead, holds whi
 ## Known limits
 - Label colour does not follow the pill's coverage; the text keeps its own colour.
 - On a slot that wraps, one pill spans the union of the lines.
+
+## Library
+- elements: word, heading, button
+- behaviour: slide, elastic
+- style: digital, playful, corporate
+- purpose: emphasise, guide
+- needs: text
+- sound: slide, toggle-on
+- settings: look=strength

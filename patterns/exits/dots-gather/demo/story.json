@@ -1,0 +1,74 @@
+{
+  "id": "demo-exits-dots-gather",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
+  "title": "exits/dots-gather demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "point",
+      "layout": "layouts/statement",
+      "duration": 3.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "One point",
+          "params": {
+            "instant": true,
+            "align": "center",
+            "exit": {
+              "dur": 2.4
+            }
+          },
+          "out": 0.6,
+          "exit": "exits/dots-gather"
+        }
+      ],
+      "say": "The words come apart into dots that gather into a point."
+    },
+    {
+      "id": "line",
+      "layout": "layouts/statement",
+      "duration": 3.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Și o linie",
+          "params": {
+            "instant": true,
+            "align": "center",
+            "exit": {
+              "dur": 2.4,
+              "to": "line"
+            }
+          },
+          "out": 0.6,
+          "exit": "exits/dots-gather"
+        }
+      ],
+      "say": "The same, gathering into a short line."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

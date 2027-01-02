@@ -48,3 +48,12 @@ Brand knobs: variant, order, shape, line, accent, edge, face.
 - The bands are equal in height: a level's size says nothing; data that sizes the stages belongs in `data/funnel`.
 - The apex band is a truncated trapezoid (30 % of the base), so a long label in the top level wraps early.
 - `layers` draws three-dimensional slabs flat (an oblique projection), not a 3D scene.
+
+## Library
+- elements: chart, shape
+- behaviour: stagger, scale, spring, fade
+- style: geometric, corporate
+- purpose: explain
+- needs: series
+- sound: step, pop-in
+- settings: content=nodes,hero; timing=order; look=variant,shape,line,accent,edge,face

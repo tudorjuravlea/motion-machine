@@ -1,0 +1,36 @@
+{
+  "id": "demo-entrances-picture-trail",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "Demo: entrances/picture-trail",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/media",
+      "duration": 4.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.1, "slot": "headline", "fx": "entrances/rise", "text": "Many tries. One keeper." },
+        { "at": 0.4, "slot": "image", "fx": "entrances/picture-trail", "asset": "assets/desk.png", "params": { "pictures": "assets/compare-a.svg|assets/app.png|assets/grid.png|assets/compare-b.svg|assets/tall.png" } }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "plates",
+      "layout": "layouts/media",
+      "duration": 4.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.1, "slot": "headline", "fx": "entrances/rise", "text": "Plates, then the picture." },
+        { "at": 0.4, "slot": "image", "fx": "entrances/picture-trail", "asset": "assets/grid.png", "params": { "count": 8, "size": 0.4 } }
+      ],
+      "say": "A demo without other pictures."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

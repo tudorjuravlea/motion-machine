@@ -38,3 +38,12 @@ feitangyuan/motion-web, CC BY-NC 4.0: ideas only; no code taken. The idea taken 
 - lines are read from the layout when the entrance runs; a slot that changes width during the sweep keeps the places of its current lines
 - the slot's markup is rebuilt from its text while the sweep runs (spans per word); inline markup returns only at the rest
 - the unlit tone mixes ink toward the canvas role, so over a picture or a surface of another colour the waiting words lean toward the canvas, not toward what is behind them
+
+## Library
+- elements: heading, paragraph
+- behaviour: reveal, text-splitting
+- style: minimal, editorial, premium
+- purpose: guide, emphasise
+- needs: text
+- sound: none
+- settings: movement=soft; look=floor,edge

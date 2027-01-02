@@ -39,3 +39,12 @@ At the end of the entrance the plain text is restored, so the DOM and the pictur
 - a hyphenated word is one unit, a dash set between spaces is a unit of its own
 - in a script written without spaces (Japanese) the words come from the dictionary, so the cascade follows them
 - the cascade runs left to right whatever the script direction
+
+## Library
+- elements: heading, paragraph, word
+- behaviour: stagger, slide, fade, text-splitting
+- style: minimal, corporate, editorial
+- purpose: introduce
+- needs: text
+- sound: tick
+- settings: movement=d

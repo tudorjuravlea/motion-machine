@@ -1,0 +1,75 @@
+{
+  "id": "demo-entrances-logo-splash",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: entrances/logo-splash",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "layout": "layouts/statement",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "entrances/logo-splash",
+          "text": "motion-machine",
+          "params": {
+            "dur": 2.4
+          }
+        },
+        {
+          "at": 2.2,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "One drop, and the name is there"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "layout": "layouts/statement",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "entrances/logo-splash",
+          "text": "A fresh start for the whole team",
+          "params": {
+            "dur": 2.4,
+            "color": "ink",
+            "seed": 8
+          }
+        },
+        {
+          "at": 2.2,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "Two lines rise together"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

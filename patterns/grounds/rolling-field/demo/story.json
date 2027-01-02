@@ -1,0 +1,46 @@
+{
+  "id": "demo-grounds-rolling-field",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: grounds/rolling-field",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/statement",
+      "duration": 6.0,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "Small parts, one movement."
+        },
+        {
+          "at": 0.9,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "Each one follows the wave that reaches it."
+        }
+      ],
+      "say": "A demo of the pattern.",
+      "ground": "grounds/rolling-field"
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

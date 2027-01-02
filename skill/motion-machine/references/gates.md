@@ -149,7 +149,8 @@ Then start the studio once and leave it running: `mm studio pieces/<id> --open` 
 the `studio:` line of the export you just ran, never one you remember. Keep that URL for every round to gate 7; check it still answers
 before a round and start it again only if it died: a second `mm studio` is a second server and a
 second tab. Tell the director what it is for: the piece above a timeline, drag a line to retime it
-or a scene's end to change its length, `?` for the keys, every Instagram, LinkedIn and YouTube size
+or a scene's end to change its length, **Library** (B) to see how any element could move on its own words and to add
+elements, pictures and scenes (a wish it cannot meet comes to you as a comment: `mm version comments <piece>`), `?` for the keys, every Instagram, LinkedIn and YouTube size
 side by side in the format switch to preview, **Export** to check, render, mix and check the mix (a
 format ticked there that the piece does not ship yet joins the story, and its layout is checked then).
 

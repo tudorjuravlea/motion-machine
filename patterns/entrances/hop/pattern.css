@@ -1,0 +1,2 @@
+/* entrances/hop: the shadow a letter casts while it is off the line, in the ink role. */
+.mm-hop__shadow { position: absolute; border-radius: 50%; background: var(--mm-color-ink); pointer-events: none; }

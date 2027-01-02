@@ -47,3 +47,12 @@ Duration role: `slow`. The mark pops over the first 22 % of the window with a ba
 - The mark is sized in `ctx.unit`, not by the words, so beside very large display type it can still read small; raise `size` to 1.
 - At three quarters of a unit it needs more free room beside the words than before: in a crowded scene it moves to another side or is left out (with a warning) sooner; a smaller `size` makes room.
 - It frames the slot's own lines; a slot whose words sit in a nested slot is measured whole.
+
+## Library
+- elements: heading, paragraph, word, number
+- behaviour: scale, spring, fade
+- style: hand-drawn, playful
+- purpose: emphasise
+- needs: text
+- sound: pop-in
+- settings: content=mark; movement=side; look=size,color

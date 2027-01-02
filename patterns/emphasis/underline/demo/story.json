@@ -37,6 +37,14 @@
         }
       ],
       "say": "A demo of the pattern."
+    },
+    {
+      "id": "bar", "layout": "layouts/title-stack", "duration": 5, "cut": "transitions/hard-cut", "move": null,
+      "beats": [
+        {"at": 0.2, "slot": "headline", "fx": "entrances/rise", "text": "One big idea", "emphasis": "emphasis/underline", "params": {"start": "bar"}},
+        {"at": 1, "slot": "sub", "fx": "entrances/fade", "text": "A bar thins to a line"}
+      ],
+      "say": "The bar thins to a line."
     }
   ],
   "cta": {

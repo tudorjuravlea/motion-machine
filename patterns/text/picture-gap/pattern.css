@@ -1,0 +1,9 @@
+/* text/picture-gap: the picture is a box in the sentence, in the brand's surface radius; the plate is one role
+   with a light from the corner, and the rolled edge shades it from the canvas side. */
+.mm-pg__keep { white-space: nowrap; }
+.mm-pg__word { white-space: nowrap; }
+.mm-pg__plate { --mm-pg-role: var(--mm-color-accent); display: inline-block; position: relative; width: 0; height: 0; overflow: hidden; vertical-align: -0.08em; border-radius: var(--mm-radius-2); background: linear-gradient(135deg, var(--mm-pg-role), color-mix(in srgb, var(--mm-pg-role) 60%, transparent)); }
+.mm-pg__plate[data-plate="surface"] { --mm-pg-role: var(--mm-color-surface); }
+.mm-pg__plate[data-plate="ink"] { --mm-pg-role: var(--mm-color-ink); }
+.mm-pg__picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.mm-pg__curl { position: absolute; top: 0; bottom: 0; width: 0.26em; translate: -100% 0; transform-origin: right center; border-radius: 0.13em; background: linear-gradient(to right, transparent, color-mix(in srgb, var(--mm-color-canvas) 55%, transparent) 30%, color-mix(in srgb, var(--mm-color-ink) 85%, transparent) 68%, color-mix(in srgb, var(--mm-color-canvas) 60%, transparent)); }

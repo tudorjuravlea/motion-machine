@@ -1,0 +1,75 @@
+{
+  "id": "demo-ui-icon-strike",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: ui/icon-strike",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "layout": "layouts/drawing",
+      "duration": 4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "ui/icon-strike",
+          "params": {
+            "tool": "hammer",
+            "word": "Approved",
+            "dur": 3.4
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Decided, and done"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "layout": "layouts/drawing",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "ui/icon-strike",
+          "params": {
+            "tool": "click",
+            "word": "Go",
+            "dur": 2.4
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "One press starts it"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

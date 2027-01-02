@@ -42,3 +42,12 @@ On the beat's landing, a few short sparks leave the edges of the text and fly ou
 - Sparks leave the box of the text's line boxes, not each glyph's outline.
 - A slot inside an ancestor that clips its overflow clips the sparks too.
 - The burst never follows a moving slot: it is drawn where the text is at each instant, from where the text was laid out then.
+
+## Library
+- elements: heading, word, number
+- behaviour: particle-explosion, trail
+- style: playful, digital
+- purpose: emphasise, celebrate
+- needs: text, particles
+- sound: hit, tick
+- settings: look=count

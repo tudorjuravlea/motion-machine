@@ -1,0 +1,46 @@
+{
+  "id": "demo-grounds-cells",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: grounds/cells",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/statement",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "One step, then the next."
+        },
+        {
+          "at": 0.9,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "Progress can be quiet and still visible."
+        }
+      ],
+      "say": "A demo of the pattern.",
+      "ground": "grounds/cells"
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

@@ -46,6 +46,8 @@ test('a ui story on a device screen reads the same from any seek path', async ()
 });
 
 // every recipe with its demo's words on the devices that can hold them; a phone needs a tall frame
+// drawings with no panel of their own: their words stay on the glass
+const FREE = '.mm-badge, .mm-deck, .mm-foil, .mm-folder, .mm-ring, .mm-ticket, .mm-unroll, .mm-voice-orb, .mm-ui-foil, .mm-ui-icon-loop, .mm-ui-icon-sign, .mm-ui-icon-slash, .mm-ui-icon-states, .mm-ui-icon-strike, .mm-ui-logo-row, .mm-ui-weather';
 const HOSTS = [['devices/browser', '16x9'], ['devices/laptop', '16x9'], ['devices/phone', '9x16']];
 for (const name of readdirSync(join(ROOT, 'patterns/ui'))) for (const [device, format] of HOSTS) {
   test(`ui/${name} on ${device}, ${format}: the finished story fits the screen`, async () => {
@@ -64,9 +66,19 @@ for (const name of readdirSync(join(ROOT, 'patterns/ui'))) for (const [device, f
     writeFileSync(join(dir, 'story.json'), JSON.stringify(story));
     const o = await openPiece(dir, { server, browser, format });
     try {
-      const bad = await o.page.evaluate((t) => {
+      const bad = await o.page.evaluate(([t, free]) => {
         window.mm.seek(t);
-        const scr = document.querySelector('[data-screen]'), root = scr.querySelector('.mm-ui, .mo-field'), out = [];
+        const scr = document.querySelector('[data-screen]'), root = scr.querySelector('.mm-ui, .mo-field') ?? scr.querySelector(free), out = [];
+        if (root.matches(free)) {
+          const glass = scr.getBoundingClientRect();
+          if (!root.checkVisibility({ checkOpacity: true }) || root.offsetWidth < 20) return ['nothing is drawn'];
+          for (const n of root.querySelectorAll('*')) {
+            if (n.children.length || !n.textContent.trim() || !n.checkVisibility({ checkOpacity: true }) || n.closest('defs, [aria-hidden], .mm-ui-logo-row')) continue;   // a row of names runs off both sides on purpose
+            const r = n.getBoundingClientRect();
+            if (r.left < glass.left - 1 || r.right > glass.right + 1 || r.top < glass.top - 1 || r.bottom > glass.bottom + 1) out.push(`"${n.textContent.trim().slice(0, 24)}" leaves the screen`);
+          }
+          return out;
+        }
         if (root.scrollWidth > root.clientWidth + 1) out.push(`wider than the screen by ${root.scrollWidth - root.clientWidth}px`);
         if (root.scrollHeight > root.clientHeight + 1) out.push(`taller than the screen by ${root.scrollHeight - root.clientHeight}px`);
         const box = root.getBoundingClientRect(), glass = scr.getBoundingClientRect();
@@ -77,7 +89,7 @@ for (const name of readdirSync(join(ROOT, 'patterns/ui'))) for (const [device, f
           if (r.right > box.right + 1 || n.scrollWidth > n.clientWidth + 1 && getComputedStyle(n).overflow !== 'visible') out.push(`"${n.textContent.trim().slice(0, 24)}" is cut`);
         }
         return out;
-      }, scene.duration - 0.05);
+      }, [scene.duration - 0.05, FREE]);
       assert.deepEqual(bad, []);
     } finally { await o.close(); rmSync(dir, { recursive: true, force: true }); }
   });

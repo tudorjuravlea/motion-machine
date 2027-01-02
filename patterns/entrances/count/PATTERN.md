@@ -41,3 +41,12 @@ original
 - no thousands separator: the kit's `count()` writes plain digits, so "1,250" lands as "1250"
 - the counted width changes as digits grow; centre or right-align the slot to keep it steady
 - reads `data-value` (the beat's `value`) or the first number in the slot text
+
+## Library
+- elements: number
+- behaviour: counting, fade
+- style: minimal, corporate, editorial
+- purpose: highlight-number, explain
+- needs: number
+- sound: counter
+- settings: content=from,prefix,suffix,unit; look=fix,pad

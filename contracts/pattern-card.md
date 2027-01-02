@@ -36,10 +36,24 @@ the words `PROVENANCE.md` uses for it.
 
 ## Known limits
 Honest list: formats it suits less, sizes it breaks at, things it cannot do.
+
+## Library
+- elements: heading, paragraph
+- behaviour: slide, fade
+- style: minimal
+- purpose: introduce
+- needs: none
+- sound: none
+- settings: movement=d,side; timing=dur
 ```
 
+`Library` is how the studio's animation library finds the pattern. Every group but `layouts`, `screen`
+and `sound` has it, those three never. Its words come from `contracts/library-labels.json`; `sound` is
+a cue under `patterns/sound/` or `none`; `settings` puts every param of the card in exactly one group
+(`content` what it says, `timing`, `movement`, `look`, `physics`), or is `none` for a card with no params.
+
 Groups and required files (SPEC §5): `entrances`, `exits`, `emphasis`, `transitions`, `moves`,
-`data`, `sound`, `screen`, `3d` and `ui` need `pattern.js`; `layouts`, `text`, `data`, `devices` and `3d`
+`data`, `sound`, `screen`, `3d`, `ui` and `grounds` need `pattern.js`; `layouts`, `text`, `data`, `devices` and `3d`
 need `pattern.html`; every visual group needs `pattern.css` (may be empty for a pure-JS entrance)
 and `demo/story.json`; `sound` needs no CSS, HTML or demo story and instead a `demo/cue.json`
 naming `at` instants, and a `recipe.json` (a cue as data, `contracts/sound-recipe.schema.json`) may stand in for

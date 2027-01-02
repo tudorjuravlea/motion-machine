@@ -35,3 +35,12 @@ original code; the idea follows Oviainc/cinecode-ovia-inc (MIT), restated as a p
 
 ## Known limits
 - One or two short words.
+
+## Library
+- elements: word
+- behaviour: scale, stagger, bounce, text-splitting
+- style: playful, hand-drawn
+- purpose: emphasise, celebrate
+- needs: text
+- sound: pop-in
+- settings: movement=side,tilt; look=burst

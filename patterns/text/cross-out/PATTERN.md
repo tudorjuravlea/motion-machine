@@ -23,8 +23,11 @@ It is the beat's **`fx`**, not an `emphasis`: the pattern builds the whole figur
 | `tone` | enum(accent|ink|muted) | `accent` | the palette role of the strokes; the survivor is set in accent text when it is accent, else in ink |
 | `weight` | number | 0.006 | stroke weight, as a share of the frame's short side, 0.002 to 0.03 |
 | `sep` | string | `\|` | what separates the items in the beat's text |
+| `leave` | boolean | `false` | the struck items stay a moment, then fade and the list closes up on the survivor |
 
 Brand knobs: stroke, tone, weight, survivor.
+
+With `leave`, the whole figure above runs in the first 68 % of the window, the struck items leave from 78 % to 98 %, and at rest only the survivor shows.
 
 Duration role `hold` is the whole figure: the list arrives over the first eighth, the strikes run from 16 % to 72 % (each starts when the one before is two thirds drawn), the survivor lands from 74 % to 96 %.
 
@@ -46,3 +49,12 @@ At p = 1 every claim is struck through and dimmed to the muted role, and the sur
 - a long claim shrinks nothing: the h2 size is fixed, so keep claims to a few words
 - `grow` scales the last item from the h2 size to h1 with a transform: it needs the room of its final size from the start, which the layout gives it
 - no sound: pair the strikes with `sound/tick` cues if a piece wants them
+
+## Library
+- elements: heading, word
+- behaviour: stroke-drawing, stagger, scale, fade
+- style: editorial, hand-drawn, corporate
+- purpose: emphasise, explain
+- needs: text
+- sound: swipe, tick
+- settings: content=sep; movement=survivor,leave; look=stroke,tone,weight

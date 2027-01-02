@@ -14,7 +14,7 @@
     },
     {
       "id": "f2",
-      "text": "340 patterns in 13 groups, none carrying a brand.",
+      "text": "405 patterns in 14 groups, none carrying a brand.",
       "source": "node scripts/mm.mjs pattern list; README.md"
     },
     {
@@ -107,8 +107,8 @@
           "at": 0.5,
           "slot": "figure",
           "fx": "style:figure",
-          "value": 340,
-          "text": "340",
+          "value": 405,
+          "text": "405",
           "fact": "f2",
           "cue": "hit"
         },
@@ -116,11 +116,11 @@
           "at": 1.0,
           "slot": "body",
           "fx": "style:body",
-          "text": "in 13 groups",
+          "text": "in 14 groups",
           "fact": "f2"
         }
       ],
-      "say": "340 patterns, and the style decides how each one moves."
+      "say": "405 patterns, and the style decides how each one moves."
     },
     {
       "id": "cta",

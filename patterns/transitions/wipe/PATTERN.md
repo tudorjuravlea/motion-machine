@@ -42,3 +42,12 @@ The outgoing section is clipped (clip-path) and carries the plate as a pseudo-el
 - the plate's thickness and radius come from fixed variable steps, not from the format
 - on a style where surface is close to canvas the `surface` plate is barely visible
 - the plate is a flat band; no gradient, no shadow
+
+## Library
+- elements: background
+- behaviour: reveal, masking, slide
+- style: corporate, retro, geometric
+- purpose: transition
+- needs: none
+- sound: swipe
+- settings: movement=direction; look=plate

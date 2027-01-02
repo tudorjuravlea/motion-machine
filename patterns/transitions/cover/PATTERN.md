@@ -39,3 +39,12 @@ Only the incoming section moves: `transform` on it, one full frame of travel, fr
 - when both scenes share one canvas colour the edge of the incoming scene reads only against the scrim; `dim: 0` leaves the edge invisible on a plain ground
 - on a dark brand the darkest role is usually the canvas, so the scrim sinks the type and the lighter shapes into the ground while the ground itself stays as it is
 - no dwell inside the cut: a held outgoing scene is the end of the previous scene, set by its duration
+
+## Library
+- elements: background
+- behaviour: slide
+- style: editorial, minimal, corporate
+- purpose: transition
+- needs: none
+- sound: slide, whoosh
+- settings: movement=side; look=dim

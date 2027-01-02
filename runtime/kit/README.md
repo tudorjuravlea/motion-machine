@@ -9,7 +9,7 @@ receives, where a story's params end up, and every function the kit modules expo
 - [What each pattern kind receives](#what-each-pattern-kind-receives) · [Units of travel](#units-of-travel) · [Param routing](#param-routing) · [Cascades](#cascades-data-each--paramseach)
 - [Fragments](#fragments-patternhtml-for-text-data-and-devices) · [Assets](#assets) · [Overlays](#overlays) · [Sound cues](#sound-cues) · [Schedule output](#schedule-output) · [Warnings](#warnings)
 - [Screen actions](#screen-actions) · [3D devices](#3d-devices) · [Footage](#footage)
-- [Module reference](#module-reference): `kit.js` · `params.js` · `schedule.js` · `springs.js` · `ease.js` · `curve.js` · `stagger.js` · `inertia.js` · `component.js` · `maths.js` · `random.js` · `seeded.js` · `fit.js` · `count.js` · `room.js` · `glyphs.js` · `rough.js` · `points.js` · `emit.js` · `bounce.js` · `trail.js` · `screen.js` · `cursor.js` · `camera.js` · `demoframe.js` · `footage.js` · `scheme.js` · `captions.js` · `press.js` · `speaker.js` · `speaker-layer.js` · `device3d.js` · `look3d.js` · `dof3d.js` · `floor3d.js` · `hairline.js` · `drawn.js` · `synth.js` · `modes.js` · `aim.js` · `rig.js` · `clay.js` · `figure.js` · `cuts.js` · `land.js` · `diagram.js` · `pathkit.js` · `morph.js` · `dash.js` · `projection.js` · `ground.js` · `surface.js` · `finish.js` · `lens.js` · `split.js` · `scramble.js` · `code.js`
+- [Module reference](#module-reference): `kit.js` · `params.js` · `schedule.js` · `springs.js` · `ease.js` · `curve.js` · `stagger.js` · `inertia.js` · `component.js` · `maths.js` · `random.js` · `seeded.js` · `fit.js` · `count.js` · `room.js` · `glyphs.js` · `rough.js` · `points.js` · `emit.js` · `bounce.js` · `trail.js` · `screen.js` · `cursor.js` · `camera.js` · `demoframe.js` · `footage.js` · `scheme.js` · `captions.js` · `press.js` · `speaker.js` · `speaker-layer.js` · `device3d.js` · `look3d.js` · `dof3d.js` · `floor3d.js` · `hairline.js` · `drawn.js` · `synth.js` · `modes.js` · `aim.js` · `rig.js` · `clay.js` · `figure.js` · `cuts.js` · `land.js` · `diagram.js` · `pathkit.js` · `morph.js` · `dash.js` · `projection.js` · `ground.js` · `surface.js` · `finish.js` · `lens.js` · `split.js` · `letters.js` · `lift.js` · `scramble.js` · `code.js`
 
 ## Mount and seek
 
@@ -132,7 +132,7 @@ tolerance. Screen actions (`screen/`) export `reduce` instead; see [Screen actio
 | Kind | `el` | `p` | `ctx` beyond the common fields | `ctx.params` |
 |---|---|---|---|---|
 | entrance (`entrances/`, `text/`, `data/`, `devices/`, `3d/`, `ui/`) | the beat's slot | the entrance spring or the `enter` ease | `u`, `d`, `scene` | defaults ∪ the beat's scalar `params` |
-| exit | the slot | `exit` ease over `exitRatio` × one entrance | `d`, `scene` | defaults ∪ `params.exit` if the beat gives one, else the same scalar params |
+| exit | the slot | `exit` ease over `exitRatio` × one entrance (or the module's `dur`) | `d`, `scene` | defaults ∪ `params.exit` if the beat gives one, else the same scalar params |
 | emphasis | the slot | `move` ease over the role `slow` (or the module's `dur`) | `u`, `d`, `scene` | defaults ∪ `params.emphasis` if given, else the same scalar params |
 | transition | the incoming `<section>` | `move` ease over the cut's duration | `from`, `to`, `u`, `d`, `scene`, `policy` (= `style.transitions.policy`) | defaults ∪ the scene's `cutParams` |
 | move, film | the scene's `.mm-camera` | `move` ease of seconds through the scene | `u`, `d`, `scene`, `settle` | defaults ∪ the scene's `moveParams` |
@@ -784,6 +784,7 @@ A whole short interaction drawn from one beat's time, for the `ui/` patterns; th
 | `listOf` | `(v, sep = '\|')` | string[] | a list param, trimmed |
 | `part`, `bar` | `(parent, cls, text?)`, `(parent, w, cls?)` | element | a part, and a filler bar `w` em wide |
 | `panel`, `arrive` | `(el, cls)`, `(root, q, ctx)` | element, none | the panel rebuilt for this seek, and how it comes in |
+| `holdIn`, `roomIn` | `(el)` | none | keeps a drawing laid over the whole of `el` inside it; and gives an element with no size of its own (a line of words, emptied) most of the frame's width and half its height |
 | `drawCursor` | `(root, { x, y }, { type, press, opacity })` | svg | the authored cursor, in `cursor.js`'s art |
 | `scaleOf`, `pointIn` | `(root)`, `(n, root, fx, fy)` | number, `{ x, y }` | the type scale, and a point in a part in the panel's own px, unmoved by a camera |
 | `leaderRoute` | `(from, to, gap)` | points | leaves level, turns once through the empty ground, arrives level and `gap` px short |
@@ -1278,7 +1279,21 @@ parts on every seek.
 | `scanTop` | `scanTop(t, cycle, bandShare)` | share of the frame height | the scan band's top edge: above the frame at the cycle's start, below it at its end |
 | `heldTime` | `heldTime(t, frameHold)` | seconds | `t` on the style's stop-motion grid |
 | `groundOf` | `groundOf(ground, spec, media)` | `HTMLElement` | the ground element of one scene; `media` collects the mark's decode |
+| `drawGround` | `drawGround(el, ground, ctx)` | nothing | one of the kinds as a single scene's background (`patterns/grounds/`): built when its settings change, moved on every draw |
 | `paintGround` | `paintGround(el, spec, frame, at)` | nothing | draws the bloom's scale, the grid's offset and the scan band at `at = { t, u, windowS, enter, hold, deck }` |
+
+### `atmosphere.js`: what the moving backgrounds share
+
+Browser ESM; the noise is pure and imports in Node. The patterns in `patterns/grounds/` draw with it behind one scene.
+
+| Name | Signature | Returns | Note |
+|---|---|---|---|
+| `roleRgb` | `roleRgb(el, role)` | `[r, g, b]` | a palette role read where `el` stands, so an inverse scene gives its own |
+| `roomFor` | `roomFor(el, role, open = false)` | 0 to 1 | the most of a role that may lie over the canvas while the main text keeps 8:1 (nine tenths of the palette's own contrast where that is less); `open`: 2.6:1, for a background whose module says `quiet: [its role params]` |
+| `quietFor` | `quietFor(el, roles)` | 0 to 1 | how much canvas brings those roles from their open strength back to what words allow |
+| `quietWords` | `quietWords(el, camera, w, roles)` | nothing | the kit calls it once per scene with a `quiet` background: soft patches of the canvas under the scene's words |
+| `groundCanvas` | `groundCanvas(el, w, h, cols)` | `{ c, x, W, H }` | the background's one canvas, cleared: `cols` wide in the frame's shape and stretched over it, so few columns are soft and quick |
+| `loopNoise` | `loopNoise(seed, reach)` | `(x, y, lap) => 0..1` | a smooth noise that is the same at `lap` 0 and 1, so a background drawn at `t / cycle` closes its loop |
 
 ### `surface.js`: the glass surface
 
@@ -1403,6 +1418,36 @@ time. Used by `entrances/character` and `emphasis/act`.
   `data-eyes` report the pose; extra parts are `g.mm-rig__part` with `data-part` and `data-swing`; a screen face's
   plate is `rect.mm-rig__plate`); `draw(el, m, pose, opts)` replaces the rig the element shows.
 
+### `letters.js`: letters copied from one line to another
+
+Browser ESM. Measures each grapheme where the browser set it (kerning, wrapping, accents) and stamps copies there, for words that change into other words.
+
+| Name | Signature | Returns | Note |
+|---|---|---|---|
+| `lettersOf` | `lettersOf(root, el = root)` | `[{ ch, x, y, w, h, base, em, cs }]` | the visible letters under `root`, in `el`'s own pixels |
+| `stamp` | `stamp(into, letter)` | element | a copy of that letter, placed on it |
+| `hold` | `hold(el, display = 'inline')` | element | wraps the slot's content in a box that keeps its layout, and makes the slot the copies' origin |
+| `phrases` | `phrases(el, sep)` | elements | the phrases of a list, each on its own layer of one grid cell, so the slot keeps the tallest one's room |
+| `clamp01` · `smooth` · `linear` | `(x)` · `(x)` · `(ctx, p)` | number | 0 to 1; eased both ends; the beat's own linear time |
+
+### `cardcopy.js`: a stand-in of a whole element
+
+Browser ESM. For a pattern that takes an element apart or away (shredded, crumpled): the element is left unpainted and copies of it are drawn instead; the kit's next seek puts it back.
+
+| Name | Signature | Returns | Note |
+|---|---|---|---|
+| `takeCard` | `takeCard(el, { pad: [across, down], plate })` | `{ box, copy, em }` | `box` is the element's own, or its words' with `pad` em round them when it has no surface; `copy(opacity, ink)` is one more copy, on a plate of class `plate` where it had none |
+
+### `lift.js`: letters lifted off one line
+
+Browser ESM. Draws each grapheme or word again over the plain line, left unpainted, so a copy at rest sits exactly on it; the kit's next seek puts the line back.
+
+| Name | Signature | Returns | Note |
+|---|---|---|---|
+| `lift` | `lift(el, unit = 'char')` | `{ items, em, k, box }` | copies of each grapheme or word over the unpainted line: `{ text, x, y, w, h, line, word, node }` |
+| `inked` | `inked(el, items)` | a 2D context | gives each item its painted `top`, `bottom` and `base` from the face's own metrics |
+| `linearOf` | `linearOf(ctx, p)` | 0 to 1 | an exit's linear time, which the kit gives only eased |
+
 ### `split.js`: the text splitter
 
 Cuts a line into lines, words and letters that a pattern can animate; the pure part runs in Node. Words come from `Intl.Segmenter` (a white-space split without it), letters are graphemes, lines are read from the laid-out words, and at rest a pattern restores the plain text. The look is `split.css` (a pattern's css imports it): `.mm-split__line` (a block that does not wrap), `__word` and `__char` (inline blocks), `__mask` (an overflow-clip box, its clip reaching `--mm-split-pad` past a unit), `__rolls` with `__face` and `__twin--top|bottom|left|right`, and `__sr` (the hidden copy).
@@ -1469,6 +1514,7 @@ A vertical film that names its app also gets `--mm-zone-top` on the page: the he
 | `SWAP` | `SWAP` | `{ canvas: 'ink', ink: 'canvas', muted: 'surface', surface: 'muted', line: 'muted' }` | which role each role is drawn as on an inverse scene; the same swap `transitions/re-ink` makes |
 | `luminance` | `luminance(hex)` | number 0 to 1 | the WCAG relative luminance of a `#rrggbb` colour; `setVariables` uses it to find the accent's text colour |
 | `resolveScheme` | `resolveScheme(name, color)` | `'base'` \| `'inverse'` | `undefined` and `base` are `base`; `inverse` is `inverse`; `light` and `dark` are `base` when the style's canvas already is that, else `inverse`; any other name throws a `RangeError` |
+| `overGround` | `overGround(ink, muted)` | `#rrggbb` | small text's colour over a scene's own background: `muted`, 55 % of the way to `ink` |
 | `schemeProps` | `schemeProps(read)` | `{ '--mm-color-canvas': …, … }` | the custom properties an inverse scene's root takes, from `read(name)` (the root's value of a property): the swapped roles, and `--mm-color-surfaceInk`, `--mm-accent-text` and `--mm-surface-muted` again, each mapped back to the role it equals |
 
 ### `music.js`: the film's music as numbers

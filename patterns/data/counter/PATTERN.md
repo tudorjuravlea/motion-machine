@@ -48,3 +48,12 @@ original
 - No thousands separators (`format: compact` is the way to a short figure).
 - `format: compact` changes the unit as the count crosses 1000, so the figure's width changes while it counts; the box keeps its tabular digits but not its width.
 - A negative `from` or value is supported; counting through zero shows a minus only while the figure is below zero.
+
+## Library
+- elements: number
+- behaviour: counting, fade
+- style: minimal, corporate
+- purpose: highlight-number
+- needs: number
+- sound: counter
+- settings: content=from,fix,pad,prefix,suffix,format,unit; look=size

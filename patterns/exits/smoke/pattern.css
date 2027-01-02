@@ -1,0 +1,2 @@
+/* exits/smoke: the wisps canvas lies over the slot and the room above it. */
+.mm-smoke { position: absolute; max-width: none; pointer-events: none; }

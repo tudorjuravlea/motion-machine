@@ -1,0 +1,24 @@
+{
+  "id": "demo-ui-badge-swing",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "ui/badge-swing demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/drawing",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A name badge drops in and swings to rest.",
+      "beats": [
+        { "at": 0, "slot": "picture", "fx": "ui/badge-swing", "params": { "name": "Your Name", "role": "First day", "mark": "Welcome" } },
+        { "at": 0.1, "slot": "headline", "fx": "entrances/fade", "text": "Glad you are here" }
+      ]
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

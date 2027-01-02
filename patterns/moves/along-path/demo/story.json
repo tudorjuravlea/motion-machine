@@ -1,11 +1,19 @@
 {
   "id": "demo-moves-along-path",
   "kind": "film",
-  "formats": ["16x9", "9x16", "1x1"],
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
   "title": "moves/along-path demo",
   "language": "en",
   "facts": [],
-  "audio": { "track": null, "bpm": null, "beats": null },
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
   "scenes": [
     {
       "id": "demo",
@@ -22,11 +30,100 @@
         "soften": 0.04
       },
       "beats": [
-        { "at": 0, "slot": "headline", "fx": "entrances/fade", "text": "A path, then the point that rides it", "params": { "instant": true } },
-        { "at": 0, "slot": "sub", "fx": "entrances/fade", "text": "here", "params": { "instant": true } }
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "A path, then the point that rides it",
+          "params": {
+            "instant": true
+          }
+        },
+        {
+          "at": 0,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "here",
+          "params": {
+            "instant": true
+          }
+        }
       ],
       "say": "A single scene that shows moves/along-path."
+    },
+    {
+      "id": "pick",
+      "layout": "layouts/list-reveal",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": "moves/along-path",
+      "moveParams": {
+        "path": "M 0 0 L 0 100",
+        "target": "camera",
+        "pick": "item-3",
+        "start": 0.8,
+        "dur": 3,
+        "zoom": 1.6,
+        "lean": 1.5,
+        "inset": 0.2
+      },
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Four to choose from",
+          "params": {
+            "instant": true,
+            "align": "center"
+          }
+        },
+        {
+          "at": 0,
+          "slot": "item-1",
+          "fx": "entrances/fade",
+          "text": "The first",
+          "params": {
+            "instant": true,
+            "align": "center"
+          }
+        },
+        {
+          "at": 0,
+          "slot": "item-2",
+          "fx": "entrances/fade",
+          "text": "The second",
+          "params": {
+            "instant": true,
+            "align": "center"
+          }
+        },
+        {
+          "at": 0,
+          "slot": "item-3",
+          "fx": "entrances/fade",
+          "text": "This one",
+          "params": {
+            "instant": true,
+            "align": "center"
+          }
+        },
+        {
+          "at": 0,
+          "slot": "item-4",
+          "fx": "entrances/fade",
+          "text": "The last",
+          "params": {
+            "instant": true,
+            "align": "center"
+          }
+        }
+      ],
+      "say": "The camera rides the list, stops on one line and leans in."
     }
   ],
-  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
 }

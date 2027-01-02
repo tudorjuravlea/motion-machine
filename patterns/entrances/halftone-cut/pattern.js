@@ -15,6 +15,7 @@ const params = {
   contrast: { type: 'number', default: 1.25, meaning: 'how hard the tones are pushed before they are printed, 0.6 to 2' },
   steps: { type: 'number', default: 4, meaning: 'how many whole steps the cut-out takes to snap in, 2 to 6' },
   ink: { type: 'enum(ink|accent)', default: 'ink', meaning: 'the colour of the printed dots: the ink role, or the accent for one spot-colour object' },
+  develop: { type: 'boolean', default: false, meaning: 'after it lands, the dots swell and merge until they are the picture itself' },
   paper: { type: 'enum(surface|none)', default: 'surface', meaning: 'what the dots are printed on: pale paper with its white border, or nothing (the dots stand straight on the scene, with no border)' },
 };
 
@@ -32,6 +33,12 @@ export function filterMarkup(id, o) {
   const role = o.ink === 'accent' ? 'accent' : 'ink', bare = o.paper === 'none';
   const tile = `data:image/svg+xml;utf8,${encodeURIComponent(tileSvg(dot))}`;
   const grey = '0.2126 0.7152 0.0722 0 0';
+  const grow = num(o.grow, 0, 0, 1);   // 0 the print, 1 the picture: the picture shows through dots that swell until they meet
+  const photo = !(grow > 0) ? '' : grow >= 1 ? '<feMergeNode in="SourceGraphic"/>' : '<feMergeNode in="photo"/>';
+  const through = !(grow > 0) || grow >= 1 ? ''
+    : `<feComposite in="reach" in2="reach" operator="arithmetic" k1="0" k2="40" k3="0" k4="${r2(41.5 * grow - 40)}" result="swell"/>`
+      + `<feColorMatrix in="swell" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="holes"/>`
+      + `<feComposite in="SourceGraphic" in2="holes" operator="in" result="photo"/>`;
   return `<filter id="${id}" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB" primitiveUnits="userSpaceOnUse">`
     + `<feFlood style="flood-color:var(--mm-color-surface)" result="paper"/>`
     + `<feMerge result="flat"><feMergeNode in="paper"/><feMergeNode in="SourceGraphic"/></feMerge>`
@@ -44,7 +51,8 @@ export function filterMarkup(id, o) {
     + `<feColorMatrix in="hard" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="dots"/>`
     + `<feFlood style="flood-color:var(--mm-color-${role})"/>`
     + `<feComposite in2="dots" operator="in" result="ink"/>`
-    + `<feMerge result="print">${bare ? '' : '<feMergeNode in="paper"/>'}<feMergeNode in="ink"/></feMerge>`
+    + through
+    + `<feMerge result="print">${bare ? '' : '<feMergeNode in="paper"/>'}<feMergeNode in="ink"/>${photo}</feMerge>`
     + `<feComposite in="print" in2="SourceAlpha" operator="in" result="cut"/>`
     + (bare ? `<feMerge><feMergeNode in="cut"/></feMerge>`
       : `<feGaussianBlur in="SourceAlpha" stdDeviation="${r2(border * 0.75)}" result="soft"/>`
@@ -71,7 +79,9 @@ export default {
       const seed = (el.dataset.slot ?? '').split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 997, 7);
       const defs = doc.createElement('span');
       defs.className = 'mm-halftone__defs';
-      defs.innerHTML = `<svg width="0" height="0" aria-hidden="true" focusable="false"><defs>${filterMarkup(id, { ...prm, seed })}</defs></svg>`;
+      // half a second after landing, over 1.6 s, in whole hundredths
+      const grow = (prm.develop === true || prm.develop === 'true') && ctx.d > 0 ? Math.round(clamp01(((ctx.u ?? 0) - ctx.d - 0.5) / 1.6) * 100) / 100 : 0;
+      defs.innerHTML = `<svg width="0" height="0" aria-hidden="true" focusable="false"><defs>${filterMarkup(id, { ...prm, seed, grow })}</defs></svg>`;
       el.append(defs);
       img.style.filter = prm.paper === 'none' ? `url(#${id})` : `url(#${id}) drop-shadow(var(--mm-space-2) var(--mm-space-2) 0 color-mix(in srgb, var(--mm-color-ink) 32%, transparent))`;
     }

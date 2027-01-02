@@ -43,3 +43,12 @@ At p = 0 and p = 1 the pattern writes nothing: the slot is plain. While it runs,
 - it does not read a time: the hand makes `turns` turns however long the window is
 - the clock is placed against the slot's box, and does not check the room around it
 - the stripes cover the slot's box with a margin, so a slot as wide as its column gets a band as wide as the column
+
+## Library
+- elements: heading, word
+- behaviour: rotate, slide
+- style: geometric, digital
+- purpose: emphasise
+- needs: text
+- sound: tick, warning
+- settings: look=tone,size,stripes,weight; movement=place; timing=turns

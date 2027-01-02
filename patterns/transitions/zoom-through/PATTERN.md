@@ -38,3 +38,12 @@ Two halves that never share a frame. Before p = 0.5 only the outgoing scene is d
 - a large `depth` pushes text beyond the frame edge before it fades
 - no blur is applied (a blurred glyph is not a legal still); the outgoing growth is hidden by the dissolve alone
 - around p = 0.5 a frame or two show the canvas alone (the swap); at a high-energy duration (0.2-0.3 s) that is one frame
+
+## Library
+- elements: background
+- behaviour: camera-movement, scale, fade
+- style: futuristic, digital, experimental
+- purpose: transition, emphasise
+- needs: none
+- sound: whoosh, sub-drop
+- settings: movement=depth

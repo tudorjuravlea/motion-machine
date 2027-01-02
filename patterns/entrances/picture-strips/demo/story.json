@@ -1,0 +1,36 @@
+{
+  "id": "demo-entrances-picture-strips",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "Demo: entrances/picture-strips",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/media",
+      "duration": 5.0,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.1, "slot": "headline", "fx": "entrances/rise", "text": "One at a time." },
+        { "at": 0.2, "slot": "image", "fx": "entrances/picture-strips", "asset": "assets/desk.png", "params": { "pictures": "assets/compare-a.svg|assets/app.png|assets/grid.png|assets/compare-b.svg" } }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "plates",
+      "layout": "layouts/media",
+      "duration": 5.0,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.1, "slot": "headline", "fx": "entrances/rise", "text": "Each gets its turn." },
+        { "at": 0.2, "slot": "image", "fx": "entrances/picture-strips", "asset": "assets/grid.png", "params": { "count": 6 } }
+      ],
+      "say": "A demo without other pictures."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

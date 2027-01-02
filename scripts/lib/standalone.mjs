@@ -36,8 +36,9 @@ export function patternRefs(story, style) {
   for (const sc of scenes) {
     refs.add(sc.layout); refs.add(sc.cut);
     if (sc.move) refs.add(sc.move);
+    if (sc.ground && sc.ground !== 'none') refs.add(sc.ground);
     for (const b of sc.beats) {
-      refs.add(b.fx); if (b.exit) refs.add(b.exit); if (b.emphasis) refs.add(b.emphasis);
+      refs.add(b.fx); if (b.exit && b.exit !== 'reverse') refs.add(b.exit); if (b.emphasis) refs.add(b.emphasis);
       for (const a of b.screen ?? []) refs.add(a.do);
       if (b.asset?.endsWith('/')) refs.add('screen/play');
     }

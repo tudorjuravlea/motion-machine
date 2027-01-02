@@ -19,7 +19,7 @@ const json = async (url) => { try { const r = await fetch(url, { cache: 'no-stor
 function kitRefs(story) {
   const refs = new Set();
   for (const sc of story.scenes) {
-    refs.add(sc.cut); if (sc.move) refs.add(sc.move);
+    refs.add(sc.cut); if (sc.move) refs.add(sc.move); if (sc.ground) refs.add(sc.ground);
     if (sc.cutCue) refs.add(`sound/${sc.cutCue}`);
     for (const b of sc.beats) {
       refs.add(b.fx); if (b.exit) refs.add(b.exit); if (b.emphasis) refs.add(b.emphasis);
@@ -43,21 +43,22 @@ export function eachFromSchedule(sched) {
 export function createEngine({ piece, patternsBase }) {
   const modules = new Map();   // ref -> default export | null
   const metas = new Map();     // folder asset -> media.json | null
+  const loading = new Map();   // what is on its way: a second story asked for meanwhile waits for it too
+  const once = (key, load) => { if (!loading.has(key)) loading.set(key, load()); return loading.get(key); };
   let grid = { json: null, gate: { beats: null, declared: false } }, gridFor;
 
   async function ensure(story) {
-    const refs = kitRefs(story).filter((r) => !modules.has(r));
-    await Promise.all(refs.map(async (ref) => {
+    await Promise.all(kitRefs(story).map((ref) => once(ref, async () => {
       modules.set(ref, null);
       try { modules.set(ref, (await import(`/${patternsBase}/${ref}/pattern.js`)).default ?? null); } catch {
         // a cue that is data (recipe.json) gives its length like a code cue; any other missing module leaves the kit's default timing
         const recipe = ref.startsWith('sound/') ? await json(`/${patternsBase}/${ref}/recipe.json`) : null;
         if (recipe) modules.set(ref, recipeModule(recipe));
       }
-    }));
+    })));
     const folders = story.scenes.flatMap((sc) => sc.beats.flatMap((b) => [b.asset, ...(b.screen ?? []).map((a) => (a.do === 'screen/swap' || a.do === 'screen/compare' ? a.params?.to : null))]))
-      .filter((a) => typeof a === 'string' && a.endsWith('/') && !metas.has(a));
-    await Promise.all([...new Set(folders)].map(async (a) => { metas.set(a, null); metas.set(a, await json(`/${piece}/${a}media.json`)); }));
+      .filter((a) => typeof a === 'string' && a.endsWith('/'));
+    await Promise.all([...new Set(folders)].map((a) => once(a, async () => { metas.set(a, null); metas.set(a, await json(`/${piece}/${a}media.json`)); })));
   }
 
   async function loadGrid(raw) {

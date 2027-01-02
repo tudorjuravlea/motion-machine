@@ -34,3 +34,12 @@ original
 ## Known limits
 - two stages need a slow duration; at `quick` they blur into one
 - scale pivots on the text edge for left or right aligned text
+
+## Library
+- elements: heading, word, logo, image
+- behaviour: fade, scale, reveal, blur
+- style: premium, editorial, minimal
+- purpose: introduce, atmosphere
+- needs: none
+- sound: none
+- settings: look=ghost,blur; movement=from

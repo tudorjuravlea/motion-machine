@@ -57,3 +57,12 @@ The presets (`PENS` in `runtime/kit/rough.js`): pencil is 0.8 of the plain width
 - The slot's own fill and pictures are hidden for the whole scene, not only while drawing.
 - A `line` shape has no inside: `fill` draws nothing on it.
 - A wash in a role close to the ground (`surface` on most brands) barely shows; `accent` or `muted` read best.
+
+## Library
+- elements: card, button, shape, interface
+- behaviour: stroke-drawing, reveal
+- style: hand-drawn, paper, playful
+- purpose: explain, introduce
+- needs: none
+- sound: none
+- settings: look=shape,roughness,pen,fill,tint

@@ -1,0 +1,39 @@
+/* ui/unroll: a page of the surface role with a ruled frame, a rod at its head and the roll that pays it out. */
+.mm-unroll { position: absolute; inset: 0; font-family: var(--mm-font-text); font-weight: var(--mm-weight-text); letter-spacing: var(--mm-tracking-text); line-height: 1.22; }
+.mm-unroll__page { position: absolute; }
+.mm-unroll__sheet {
+  position: absolute; inset: 0; box-sizing: border-box; padding: 0.7em; background: var(--mm-color-surface); color: var(--mm-color-surfaceInk);
+  box-shadow: 0 var(--mm-space-2) var(--mm-space-4) color-mix(in srgb, var(--mm-device-shade) 34%, transparent);
+}
+.mm-unroll__frame {
+  height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8em; padding: 1.2em 0.8em; text-align: center; overflow: hidden;
+  border: 0.14em solid var(--mm-color-accent); outline: 0.05em solid var(--mm-color-accent); outline-offset: -0.5em; border-radius: var(--mm-radius-1);
+}
+.mm-unroll__art { position: relative; flex: 1; align-self: stretch; min-height: 0; margin: 0 0.3em; overflow: hidden; border-radius: var(--mm-radius-2); }
+.mm-unroll__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mm-unroll__kicker { font-family: var(--mm-font-mono); font-size: 78%; text-transform: uppercase; text-wrap: balance; }
+.mm-unroll__title { align-self: stretch; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: 220%; line-height: 1.08; text-wrap: balance; }
+.mm-unroll__rule { flex: none; width: 28%; height: 0.14em; background: var(--mm-color-accent); }
+.mm-unroll__line { text-wrap: balance; }
+.mm-unroll__sealroom { flex: none; display: grid; place-items: center; height: 5.2em; }
+.mm-unroll__seal {
+  display: grid; place-items: center; width: 5em; height: 5em; box-sizing: border-box; border-radius: 50%; background: var(--mm-color-accent); color: var(--mm-color-accentInk);
+  outline: 0.34em dashed var(--mm-color-accent); outline-offset: 0.06em;
+}
+.mm-unroll__word { max-width: 4.6em; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); font-size: 84%; text-transform: uppercase; }
+.mm-unroll__rod { position: absolute; border-radius: var(--mm-radius-4); background: var(--mm-color-muted); box-shadow: 0 var(--mm-space-1) var(--mm-space-2) color-mix(in srgb, var(--mm-device-shade) 40%, transparent); }
+.mm-unroll__roll { position: absolute; filter: drop-shadow(0 var(--mm-space-2) var(--mm-space-3) color-mix(in srgb, var(--mm-device-shade) 55%, transparent)); }
+.mm-unroll__body {
+  position: absolute; inset: 0; background-color: var(--mm-color-surface); box-shadow: inset 0 0 0 var(--mm-space-0) color-mix(in srgb, var(--mm-color-muted) 55%, transparent);
+  /* a round thing lit from above: shade at both edges, one soft highlight */
+  background-image: linear-gradient(180deg,
+    color-mix(in srgb, var(--mm-device-shade) 24%, transparent),
+    color-mix(in srgb, var(--mm-color-muted) 4%, transparent) 20%,
+    color-mix(in srgb, var(--mm-color-muted) 30%, transparent) 36%,
+    color-mix(in srgb, var(--mm-color-muted) 6%, transparent) 54%,
+    color-mix(in srgb, var(--mm-device-shade) 22%, transparent) 78%,
+    color-mix(in srgb, var(--mm-device-shade) 46%, transparent));
+}
+.mm-unroll__end { position: absolute; top: 0; overflow: visible; }
+.mm-unroll__end circle { fill: var(--mm-color-surface); stroke: var(--mm-color-muted); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.mm-unroll__end path { fill: none; stroke: var(--mm-color-muted); stroke-width: 2; vector-effect: non-scaling-stroke; }

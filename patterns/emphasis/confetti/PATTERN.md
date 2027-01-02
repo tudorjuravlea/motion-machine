@@ -17,6 +17,7 @@ On a milestone's landing, chips in the brand's particle roles burst up from the 
 | name | type | default | meaning |
 |---|---|---|---|
 | `count` | number | 32 | chips in the burst, 1 to 64, never more than the brand's `particles.max` |
+| `flight` | enum(flat\|tumble) | `flat` | `flat`: chips turning in the plane; `tumble`: larger pieces thrown harder, braked by the air, then drifting down, swaying and flipping in three dimensions (the back face paler) |
 
 ## Style variables consumed
 - `--mm-color-<role>` for each role in the brand's `particles.roles`
@@ -42,3 +43,12 @@ On a milestone's landing, chips in the brand's particle roles burst up from the 
 - Chips that fall back across the text fade out beside it, so the burst thins over the words by design.
 - A slot inside an ancestor that clips its overflow clips the chips too.
 - The burst never follows a moving slot: it is drawn where the text is at each instant, from where the text was laid out then.
+
+## Library
+- elements: heading, word, number
+- behaviour: confetti, particle-explosion
+- style: playful
+- purpose: celebrate
+- needs: text, particles
+- sound: pop-in, success
+- settings: look=count; physics=flight

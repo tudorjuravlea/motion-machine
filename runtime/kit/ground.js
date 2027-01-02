@@ -235,3 +235,10 @@ export function paintGround(g, spec, frame, at) {
     scan.style.top = px((at.deck ? -band : scanTop(t, cycle, band)) * frame.h);
   }
 }
+
+/** One of the kit's own kinds as a scene's background (patterns/grounds/): built when its settings change, moved on every draw. `ctx`: what the kit gives a background. */
+export function drawGround(el, ground, ctx) {
+  const key = JSON.stringify([ground, ctx.w, ctx.h]);
+  if (el.dataset.drawn !== key) { el.replaceChildren(...groundOf(ground, { w: ctx.w, h: ctx.h }).childNodes); el.dataset.drawn = key; }
+  paintGround(el, groundSpec(ground), { w: ctx.w, h: ctx.h }, { t: ctx.t, u: ctx.u, windowS: ctx.windowS, enter: (p) => ctx.ease('enter', p, ctx.style), hold: 1, deck: !!ctx.deck });
+}

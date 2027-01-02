@@ -35,3 +35,12 @@ pyang5166/gbro-collage-info, MIT: ideas only; no code taken. The idea of each ca
 - under an `enter` easing that starts fast (calm, kinetic) the first quarter turn, while the cover shows, is brief; `steps` or a slower duration gives the cover more time
 - the turn is about the vertical axis only
 - the perspective comes from the layout's room: a card pressed against the safe margin turns flat, without depth
+
+## Library
+- elements: card, heading, image
+- behaviour: 3d-rotation, reveal
+- style: paper, skeuomorphic, playful
+- purpose: introduce, transition
+- needs: none
+- sound: slide, swipe
+- settings: timing=steps

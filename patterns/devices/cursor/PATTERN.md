@@ -37,3 +37,12 @@ showcase, MIT, same author: credited as the device family this pattern belongs t
 ## Known limits
 - The host must be a positioned area; caption-bar's `overlay` slot is. Elsewhere it positions against the layout root.
 - Path points are relative to the overlay (the stage area), not to the device screen: a centred device has its screen near 50, 50.
+
+## Library
+- elements: cursor
+- behaviour: slide, ripple
+- style: minimal, digital
+- purpose: guide
+- needs: none
+- sound: tap, click
+- settings: movement=path; look=click

@@ -1,0 +1,75 @@
+{
+  "id": "demo-exits-heap",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
+  "title": "exits/heap demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "down",
+      "layout": "layouts/statement",
+      "duration": 4.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Let everything go",
+          "params": {
+            "instant": true,
+            "align": "center",
+            "exit": {
+              "dur": 3.2
+            }
+          },
+          "out": 0.5,
+          "exit": "exits/heap"
+        }
+      ],
+      "say": "The letters let go and lie in a heap."
+    },
+    {
+      "id": "back",
+      "layout": "layouts/statement",
+      "duration": 4.3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Și înapoi, ușor",
+          "params": {
+            "align": "center",
+            "instant": true,
+            "exit": {
+              "back": true,
+              "seed": 4,
+              "dur": 3.8
+            }
+          },
+          "out": 0.5,
+          "exit": "exits/heap"
+        }
+      ],
+      "say": "The letters fall and fly back into their line."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

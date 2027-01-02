@@ -48,3 +48,12 @@ Brand knobs: tone, format, size.
 - Two circles only.
 - The reference is drawn at the right and cannot be larger than two thirds of the left's full size.
 - Area is hard to read exactly: the figure is always shown beside it.
+
+## Library
+- elements: chart, shape, number
+- behaviour: scale, counting
+- style: minimal, geometric, editorial
+- purpose: highlight-number, explain
+- needs: number
+- sound: pop-in, counter
+- settings: content=ref,refLabel,fix,format,prefix,suffix; look=tone,size

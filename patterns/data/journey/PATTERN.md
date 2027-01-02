@@ -55,3 +55,12 @@ original code; the idea follows benelser/docent (MIT), restated as a pure functi
 
 ## Known limits
 - A mood runs from -5 to 5.
+
+## Library
+- elements: chart, line
+- behaviour: stroke-drawing, stagger, fade
+- style: corporate, editorial, minimal
+- purpose: explain, emphasise
+- needs: series
+- sound: step, tick
+- settings: content=stages,pick,moods

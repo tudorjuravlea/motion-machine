@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "kind": "sequence",
+  "name": "Animated title",
+  "scenes": [
+    {
+      "id": "title",
+      "layout": "layouts/title-stack",
+      "duration": 6.0,
+      "cut": "transitions/push",
+      "ground": "grounds/silk",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "entrances/hop",
+          "text": "Good morning",
+          "params": {
+            "seconds": 1.6
+          },
+          "cue": "hit"
+        },
+        {
+          "at": 2.25,
+          "slot": "sub",
+          "fx": "style:body",
+          "text": "A short line under the title",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "A title whose letters hop into place over moving silk.",
+      "move": null,
+      "cutCue": "whoosh"
+    }
+  ]
+}

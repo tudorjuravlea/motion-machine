@@ -323,6 +323,17 @@ fonts. `mm style compose` copies `ground`.
 
 **Moving blobs.** A blobs ground may give `drift` (0 to 1, default 0: still, the ground exactly as before) and `periodS` (1 to 120, default 12). Each blob then goes round a closed path, a circle through its own place whose radius is `drift` times 12 % of the frame's width, once per `periodS` seconds, each blob a different way round; the offset is a function of the film clock alone, so the picture at 0 s and at every whole lap is the one authored and any seek order draws the same pixels. A deck draws a still ground. Other kinds take neither field.
 
+**A scene's own ground.** A scene may name `ground`: `grounds/<name>`, a pattern of its own group with its params in `groundParams`, or
+`"none"` for the flat canvas; without it the style's ground stays. It is one ground in every format, stands behind the camera like the style's, so a
+cut carries it, and reads the palette where it stands, so an inverse scene gives it the inverse roles. A ground module draws into the scene's
+`.mm-ground` in `at(el, p, ctx)`: `p` the share of the scene that has passed, and in `ctx` `t` (the film's clock, stepped by `frameHold`), `u` (seconds into the
+scene), `d`, `w` and `h` (the frame in px) and `windowS` (the first beat's arrival). It is a function of these alone; one that moves repeats exactly every `cycle`
+seconds. A deck shows one still instant, the module's `stillS` (0 by default). It is atmosphere, not an event, so it needs no `particles` from the brand.
+`runtime/kit/atmosphere.js` gives a soft canvas, the roles as numbers, a noise that closes its loop, and `roomFor`, the strongest a role may lie over the canvas while
+the main text keeps 8:1: a ground's `strength` is a share of that. A module that says `quiet: true` may be bolder away from
+the words (`roomFor(el, role, true)`, 2.6:1): the kit lays soft patches of the canvas behind them, as strong as `quietFor` says, so they still have their 8:1. In such a scene the kit draws `muted` text 55 % of the way to `ink`. `grounds/bloom`, `grounds/dots` and
+`grounds/graph-paper` are the kinds below, for one scene.
+
 **Ground kinds.** `ground.kind` is `blobs` (the default, everything above: a ground written before kinds
 existed is a blobs ground and stays valid), `bloom`, `graph-paper` or `dots`; a newer kind needs no other field
 and takes only its own block, each field optional (the kit reads the defaults). They are drawn only in palette
@@ -534,7 +545,7 @@ A scene names its beat with the optional field `beat` (§4); a format part may n
   "title": "…", "language": "en",
   "date": "YYYY-MM-DD",                                       // optional, YYYY-MM-DD: the media's creation time at export (§8); without it a file carries none, never the clock's
   "autoReturn": true,                                          // loop only: the kit plays the last scene's arrivals back to p = 0 before the last frame
-  "facts": [ { "id": "f1", "text": "…", "source": "…" } ],     // every number on screen cites one (H-FACTS); "sample": true marks an illustrative number
+  "facts": [ { "id": "f1", "text": "…", "source": "…" } ],     // every number on screen cites one (H-FACTS); "sample": true marks an illustrative number, and a "label" on it ("Illustrative") is shown small in every scene that cites it
   "audio": { "track": "assets/audio/track.wav" | null, "bpm": 120 | null, "beats": "assets/beats.json" | null,
              "acceptLicences": ["by-sa"],
              "music": { "track": "assets/gen/music.wav", "gain": -14, "from": 0 } },  // optional: music under a voice (`audio.track` is the voice, §9); `gain` -24..0 dB of loudness against the voice (default -14), `from` the second of the file where it starts                     // optional: Openverse licence codes the person accepts for found sounds beyond the free ones (§9); only a name here widens what `mm sound find` offers and `mm sound fetch` allows
@@ -545,13 +556,16 @@ A scene names its beat with the optional field `beat` (§4); a format part may n
       "cut": "transitions/hard-cut",                             // how this scene arrives (optional when position is given)
       "position": "opening",                                     // or related | topic | climax | outro: without a cut, style.transitions.<position>
       "move": "moves/push-in" | null,                            // camera over the whole scene
+      "ground": "grounds/aurora", "groundParams": {…},           // optional: this scene's own background, or "none" (§3); without it, the style's
       "beats": [
         { "at": 0.0, "step": 1, "slot": "headline", "fx": "entrances/rise",  /* or "style:headline" */ "text": "…", "fact": "f1",
           "params": { "side": "up", "d": 40 }, "cue": "tick",
           "anchor": "the spoken word" },                         // film: the word or phrase this beat illustrates (W-ANCHOR)
         { "at": 1.2, "slot": "figure", "fx": "style:figure", "value": 35, "fact": "f2",
           "emphasis": "emphasis/indicate",                       // a there-and-back move after the arrival
-          "out": 3.0, "exit": "exits/push-out",                  // film: leaves at that scene-local second
+          "main": { "at": 0.5, "repeat": 3, "restS": 0.2 },       // optional: when the emphasis starts after the landing, its turns (or "until-exit"), the rest between
+          "speed": 1.5, "motion": { "bounce": 0.3 },             // optional: the element's own speed and its own physics (below)
+          "out": 3.0, "exit": "exits/push-out",                  // film: leaves at that scene-local second; "reverse" plays the entrance backwards
           "until": 3,                                            // deck: the press that removes it
           "asset": "assets/shot.png" }                           // a path under the piece's assets/
       ],
@@ -588,6 +602,18 @@ a beat's `params` may hold `exit` and `emphasis` sub-bags routed to those patter
 `each`/`stagger` for a cascade. Param values are strings, numbers or booleans; a series
 travels as a string (`"values": "3,5,8"`). A beat's `params.dur` or `params.spring` wins over the
 pattern module's `dur` or `spring` field, which wins over the duration role `standard`.
+`params.emphasis.dur` and `params.exit.dur` set those two lengths; an exit whose module has a `dur` takes it when the beat gives none.
+
+**A beat's own timing.** Four fields, each off until written. `main` places the emphasis: `at` seconds after the entrance
+lands, `repeat` 1 to 20 turns or `"until-exit"`, `restS` seconds of stillness between two turns. Every turn is whole and ends
+on the resting pose: one that would not finish before the beat leaves or the scene ends is not started. A scene counts as
+settled after the last of a counted repeat and after the first turn of `"until-exit"`, whose `move` event is `ambient`; a deck plays
+`"until-exit"` once. `"exit": "reverse"` runs the entrance's own time down to 0 over `exitRatio` of its length, children in
+turn. `speed` (0.25 to 4) divides the lengths and the stagger of the entrance, the emphasis and the exit; the pattern still
+counts in its own seconds and a spring keeps its overshoot. `motion` gives the entrance physics that are not the brand's,
+one of `{ "ease": … }` (§6), `{ "bounce": 0 to 0.9 }` or `{ "spring": { "stiffness", "damping", "mass" } }`; W-EASE warns and nothing
+fails. It does not reach a pattern that keeps its own clock (`durationOf`), nor make type overshoot (§15).
+
 A beat's `asset` reaches its slot as `data-asset`, and every `<img>` or `<video>` in the slot
 without a `src` gets it as a relative `src`; mount waits until each decodes.
 
@@ -706,7 +732,7 @@ free-floating object of points revealed from a seed through a burst and a front,
 (a per-point twinkle and a slow sway, closed forms of the item's seconds; still in a deck): its `colors: palette` canvas is not
 declared media and paints only roles and blends of two roles, its `colors: source` canvas is), `screen` (actions on a device screen; the module exports
 `reduce(state, p, ctx)` and may export `draw(el, p, ctx)` for its overlay and `paint(screenEl,
-state, ctx)` for state that persists, instead of `at()`). A `moves` module may export
+state, ctx)` for state that persists, instead of `at()`), `grounds` (what stands behind one scene, §3). A `moves` module may export
 `afterItems: true` to run after the entrances in a film seek (it sets its slots' own styles).
 Folder `patterns/<group>/<name>/` holds:
 
@@ -714,7 +740,7 @@ Folder `patterns/<group>/<name>/` holds:
 |---|---|---|
 | `pattern.html` | layouts, text, data, devices, 3d | a fragment with `data-slot="<name>"` placeholders; no copy. The kit always instantiates a layout's; a text, data or device module's only when it exports `fragment: true`, otherwise the module builds its own markup in `at()` |
 | `pattern.css` | all visual groups | styles over `--mm-*` variables only |
-| `pattern.js` | entrances, exits, emphasis, transitions, moves, data, sound, screen, 3d, ui | `export default { name, group, params, at(el, p, ctx), dur?, spring?, fragment? }`: `p` is the eased progress the kit computes from `t` (0 to 1; a spring entrance may pass 1, except on a type layer, §6) and `ctx` is listed below; sound patterns export `{ name, group, render(ctx, at, feel, opts), durationS, anchor? }`, where `anchor: "end"` places the cue to end on its beat's landing (§9); a sound pattern may instead be a `recipe.json` (a cue as data, §9) and then needs no `pattern.js` |
+| `pattern.js` | entrances, exits, emphasis, transitions, moves, data, sound, screen, 3d, ui, grounds | `export default { name, group, params, at(el, p, ctx), dur?, spring?, fragment? }`: `p` is the eased progress the kit computes from `t` (0 to 1; a spring entrance may pass 1, except on a type layer, §6) and `ctx` is listed below; sound patterns export `{ name, group, render(ctx, at, feel, opts), durationS, anchor? }`, where `anchor: "end"` places the cue to end on its beat's landing (§9); a sound pattern may instead be a `recipe.json` (a cue as data, §9) and then needs no `pattern.js` |
 | `PATTERN.md` | all | the card (below) |
 | `demo/story.json` | all visual groups | the smallest story that shows the pattern, used by `mm pattern stills` |
 
@@ -723,7 +749,7 @@ Folder `patterns/<group>/<name>/` holds:
 | Kind | `el` | `p` | `ctx` beyond the common fields | `ctx.params` |
 |---|---|---|---|---|
 | entrance (`entrances/`, `text/`, `data/`, `devices/`, `ui/`) | the beat's slot | the entrance spring or the `enter` ease | `u`, `d`, `scene` | defaults ∪ the beat's scalar `params` |
-| exit | the slot | `exit` ease over `exitRatio` × one entrance | `d`, `scene` | defaults ∪ `params.exit` if given, else the beat's scalar params |
+| exit | the slot | `exit` ease over `exitRatio` × one entrance (or the module's `dur`) | `d`, `scene` | defaults ∪ `params.exit` if given, else the beat's scalar params |
 | emphasis | the slot | `move` ease over the role `slow` (or the module's `dur`) | `u`, `d`, `scene` | defaults ∪ `params.emphasis` if given, else the beat's scalar params |
 | transition | the incoming scene's `<section>` | `move` ease over the cut's duration | `from`, `to` (the outgoing and incoming sections), `u`, `d`, `scene`, `policy` (= `style.transitions.policy`) | defaults ∪ the scene's `cutParams` |
 | move, film | the scene's `.mm-camera` | `move` ease of seconds through the scene | `u`, `d`, `scene`, `settle` | defaults ∪ the scene's `moveParams` |
@@ -1096,7 +1122,7 @@ how large it is are judged once it is in place).
 | W-SOUND-ARTIFACT | a cue the piece plays has a defect that synthesis or a sample can carry (*provisional*; no sound profile is needed): a **click** (a 1 ms frame of the second difference more than 18 dB over both neighbourhoods, which agree within 8 dB, with 60 % of its energy in 2 samples; or a first or last sample within 40 dB of the peak), a **DC offset** (the mean within 40 dB of the peak), **clipping** (a flat run of three equal samples at the peak, or a sample over full scale), a **truncated tail** (still decaying faster than 20 dB/s, or a final fade much faster than the decay before it, above −40 dB under the peak; a sound that ends on its loudest moment, a riser, is not cut), a **comb ring** (a cepstral peak at 2 to 40 ms more than 15 robust deviations over the rest of the tail's log spectrum; not judged for a tail whose power lies within 2 kHz, nor when the delay is the sound's own pitch), a **tail that rises again** (after falling 20 dB the 10 ms level climbs 6 dB or more above its running minimum and stays 18 dB or more under the peak), **stacked attacks** (a hit only, by `CUE_ROLE`: two peaks within 6 dB of the loudest in a 25 ms level with 10 dB of dip between them, or on 5 ms frames a second onset, a rise of 8 dB over the two frames before it within 30 dB of the peak, 40 ms or more after the first, or over 100 ms of build before the hit) or a **rising glide** (a tonal sound whose strongest partial climbs more than 4 semitones over 50 ms or more; a riser climbs by design) | each cue drawn as W-PALETTE draws it (a recipe voiced by the style's profile, when it has one, at the beat's emphasis, gain and seed; a sample as `mm sound` places it; a code cue as the library draws it in the style's palette), mono mix, by `scripts/lib/sound-artifacts.mjs`; one warning per finding naming the cue, the defect and its measure; a deck, no cues, or `sound.palette` "none" is SKIP, and a code cue outside the library's `patterns/sound/` is named as not measured (SKIP with `partial: true`, never PASS) |
 | W-SAY | a film's voice-over (a scene's `say`) holds a word a voice may get wrong that nothing marks (*provisional*): an acronym (`API`, `US`, `OK`), a camelCase or PascalCase name, an identifier with underscores, a file name, a web address or email, a number with a unit, a version, a date or a ratio, and, when the brand keeps a `voice.lexicon`, a capitalised word in mid-sentence the lexicon does not know. A `[display](spoken)` marker or a lexicon entry clears a word; a `<<slot>>` cue marker that names no beat of its scene, or sits inside a word, warns too. W-ANCHOR reads a cue marker as the anchor of its beat: the word it precedes and the two after | the story's `say` texts and the style's `voice.lexicon` (`scripts/lib/say.mjs`) | SKIP for a deck (its `say` is a note for the presenter) and for a film with no `say`; PASS names how many scenes it read |
 | W-VOICE-SCRIPT | a generated voice does not say the script it was sent (*provisional*; §8 *Round trip*): for each voice `mm gen voice` made (`assets/gen/<name>.gen.json`, kind `voice`, or kind `import` with `role: voice`, whose own words file is its transcript, its `request.text` read as sent: `[display](spoken)` resolved, the brand's `voice.lexicon` applied, `<<slot>>` cues taken out) that has a transcript of its audio beside it (the record of an `mm gen transcribe --audio` of that file), both texts are read without case, punctuation or diacritics, a figure in digits as its word (0 to 20 and the round tens 30 to 100), and aligned word by word (edit distance, `scripts/lib/voice-script.mjs`); the word error rate is (changed + missing + extra words) over the script's words. WARN above a word error rate of 0.1, or on any changed figure (a digit or a number word said as another word or number). The reason names the file, the rate and the first changed, missing and extra words; `all` holds each voice | the voices' `.gen.json` records and the words files of their transcripts | SKIP with the reason when the piece has no generated voice or none has a transcript beside it, and `partial: true` when some voice is heard back and another is not; PASS only when every generated voice was measured |
-| W-EASE | an ease the piece spells that the kit would not draw as written (*provisional*, §6): read through the kit's own parser, every ease in `style.motion.easings` (the three roles and any a brand added), `style.motion.stagger.ease`, `style.patterns`, and every beat param named `ease` or ending in `Ease` (also in `params.exit`, `params.emphasis`, `params.stagger`, `cutParams`, `moveParams`, screen actions and format variants). **unknown**: the name or arguments do not parse, so what asked for it falls back to its default (a style easing stops the kit); **curve**: a `curve(...)` whose path runs backwards in x (not a function of x) or ends at the height it starts; **steps**: `steps(n)` with an n that is not a whole number, so the last step is partial; **ends**: `linear(...)` stops that do not run from 0 to 1 (the kit pins both). Nothing spelled: SKIP | one warning per finding: the place, the ease and what is wrong |
+| W-EASE | an ease the piece spells that the kit would not draw as written (*provisional*, §6): read through the kit's own parser, every ease in `style.motion.easings` (the three roles and any a brand added), `style.motion.stagger.ease`, `style.patterns`, and every beat param named `ease` or ending in `Ease` (also in `params.exit`, `params.emphasis`, `params.stagger`, `cutParams`, `moveParams`, screen actions and format variants). **own**: a beat with physics of its own (`motion`, §4). **unknown**: the name or arguments do not parse, so what asked for it falls back to its default (a style easing stops the kit); **curve**: a `curve(...)` whose path runs backwards in x (not a function of x) or ends at the height it starts; **steps**: `steps(n)` with an n that is not a whole number, so the last step is partial; **ends**: `linear(...)` stops that do not run from 0 to 1 (the kit pins both). Nothing spelled: SKIP | one warning per finding: the place, the ease and what is wrong |
 | W-DECK-STEP | a deck beat is stepped but no press reaches it, or two steps share an id (*provisional*; a deck only, a film is SKIP): **step**, a beat's `step` is past its scene's `presses` (the kit plays it on the last press, which is not the press the story says); **exit**, a beat's `until` is at or before the press it arrives on, or past the scene's presses, so its exit never shows; **screen**, a screen action's `step` (counted from the beat's) lands past the scene's presses; **id**, two beats of one scene drive the same slot, which is one id and one element, so the later beat overwrites the earlier. The id of a step is its scene and slot. Reads the story, no page; the evidence lists each problem and WARN names the first | story |
 | W-RHYTHM | scene lengths too even: from four scenes, the longest scene over the shortest under 1.5 (*provisional*; measured on our films: the goldens 1.14, demo-film 1.38, the three demo-swaps 1.00, demo-launch 1.69, and 33 of the 57 tracked pieces warn; a style's `gate.rhythmRatio` sets the ratio) | the schedule's scene starts and ends; a deck, or a film of fewer than four scenes, is SKIP; a pass states the ratio and the scene count |
 | W-READS | too much at once: more than 5 arrivals inside any 1.3 s window (*provisional*; the peak on our tracked pieces runs 2 to 7, and four of them pass 5; a style's `gate.readsMax` and `gate.readsWindowS` set the count and the window) | the schedule's arrivals; the children of one cascade (`data-each`, a beat's parts) are one arrival, at the first child; the window includes both its ends; a deck is SKIP; a pass states the arrivals read and the peak |
@@ -1840,7 +1866,10 @@ does not hold.
 the raw story: a scene by `id`, a beat by its index in the scene's beats (in the variant's beats when
 the op's `format` names a variant that has beats). The ops are `scene.duration`,
 `scene.order`, `scene.cut`, `scene.move`, `scene.say`, `beat.at`, `beat.out`, `beat.set`,
-`beat.param`, `beat.add`, `beat.remove`, `story.formats` (the formats the piece ships: a non-empty
+`beat.param`, `beat.add`, `beat.remove`, `scene.add` (a whole scene; a copy is a scene added under a free
+id), `scene.remove`, `scene.layout` (the layout, and the new place of each old slot, in every format that
+wears it), `scene.variant` (one format's own layout, move, beats or narration; `null` takes it away),
+`fact.add` (undone by `fact.remove`, which only undo may use), `story.formats` (the formats the piece ships: a non-empty
 list of distinct film formats, written in the order 9x16, 1x1, 4x5, 16x9; removing a format leaves
 the scenes' `variants` for it in place, so adding it back restores them), and `audio.sample` (maps a
 cue to a sound file of the piece in `audio.samples`; `null` unmaps it, and the last file unmapped takes
@@ -1848,7 +1877,9 @@ the empty `samples` object with it; `mm sound fetch --cue` writes it). Each is c
 params (§5) before it applies; a refusal carries a code (`generated`, `deck`, `unknown-scene`,
 `ambiguous-scene`, `unknown-beat`, `out-of-range`, `bad-type`, `unknown-param`, `bad-value`,
 `schema`) and a hint. Times a forward op writes are rounded to 0.01 s. An accepted edit never leaves
-a story the schema rejects.
+a story the schema rejects. A change meant for every format is one batch: `expandAll` (`scripts/studio/ops.js`)
+finds the same element in the base and in each variant, by slot, then words, then order, and names the
+formats that do not have it.
 
 **16.2 Writing.** An op compiles to an RFC 6902 patch applied to the file's text so that only the
 edited bytes change; inserts copy their siblings' style; `JSON.parse` of the result equals the patch
@@ -1897,6 +1928,15 @@ studio it starts keeps running after the export and stops by itself when its pie
 would open it (the environment has `CI`, the export runs inside a test run, or `MM_STUDIO=off`), or when the studio
 does not answer within 10 s, the line is the `mm studio <piece> --open` command instead; `MM_STUDIO=on` starts one
 even there. On the page, play, the time, undo and redo sit in a bar under the film.
+
+The **Library** has three views. *Animations* lists every pattern that suits the chosen element, playing on the person's own words; trying
+one plays it in the film and writes nothing, using it is one batch of edits. *Add* puts words, a number, a picture, an icon, a button, a chart or a piece of
+interface into the scene: in a free place of its layout, on another layout that has room for everything already there, or in a new scene (`scripts/studio/compose.js`).
+A number needs its source or is marked a sample (a fact with `sample` and `label`); a picture from the computer is copied into `assets/` with a licence record
+(`POST /api/asset`, at most 20 MB, judged by its bytes; a drawing with anything active in it is refused). *Scenes* adds, copies and removes scenes, and puts in the examples of
+`examples/library/` and what the person saved. Saved animations and scenes are data files outside every project, in `~/.motion-machine/library` (or `MM_LIBRARY_DIR`): they hold no colour,
+path, address or markup, pictures are places to fill, and numbers come back as samples; a file brought in from elsewhere is held to the same rules, all of it or nothing
+(`GET` and `POST /api/saved`, `POST /api/saved/remove`, `GET /api/saved/export`, `POST /api/saved/import`; `scripts/lib/library-saved.mjs`).
 
 **16.6 Parallel capture.** `mm export --workers N` draws disjoint runs of frames in N pages and
 feeds one encoder in order, with at most N + 1 runs drawn ahead. Proved per release by

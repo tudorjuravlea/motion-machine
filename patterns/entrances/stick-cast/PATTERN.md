@@ -58,3 +58,12 @@ original
 ## Known limits
 - Eleven poses; another one is a line of angles in `POSES`.
 - One bubble a scene.
+
+## Library
+- elements: figure, illustration
+- behaviour: transform, stroke-drawing
+- style: hand-drawn, playful, minimal
+- purpose: explain
+- needs: script
+- sound: pop-in
+- settings: content=cast,pick,say,prop; look=weight

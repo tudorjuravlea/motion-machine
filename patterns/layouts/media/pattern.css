@@ -81,8 +81,8 @@
 }
 /* 16x9, a portrait or square picture (data-asset-shape, written by the kit): it stands at full
    height on the right and the headline and caption are a column beside it, centred on it. */
-[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="portrait"]:not([data-p-frame="bleed"])),
-[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="square"]:not([data-p-frame="bleed"])) {
+[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="portrait"]:not([data-p-frame="bleed"], [data-p-frame="bare"])),
+[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="square"]:not([data-p-frame="bleed"], [data-p-frame="bare"])) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
@@ -90,14 +90,14 @@
   row-gap: var(--media-gap);
   justify-items: var(--mm-align);
 }
-[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="portrait"]:not([data-p-frame="bleed"])) .media__headline,
-[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="square"]:not([data-p-frame="bleed"])) .media__headline { grid-column: 1; grid-row: 2; }
-[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="portrait"]:not([data-p-frame="bleed"])) .media__caption,
-[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="square"]:not([data-p-frame="bleed"])) .media__caption { grid-column: 1; grid-row: 3; max-width: 100%; }
-[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="portrait"]:not([data-p-frame="bleed"])) .media__area,
-[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="square"]:not([data-p-frame="bleed"])) .media__area { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
-[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="portrait"]:not([data-p-frame="bleed"])) .media__frame,
-[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="square"]:not([data-p-frame="bleed"])) .media__frame {
+[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="portrait"]:not([data-p-frame="bleed"], [data-p-frame="bare"])) .media__headline,
+[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="square"]:not([data-p-frame="bleed"], [data-p-frame="bare"])) .media__headline { grid-column: 1; grid-row: 2; }
+[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="portrait"]:not([data-p-frame="bleed"], [data-p-frame="bare"])) .media__caption,
+[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="square"]:not([data-p-frame="bleed"], [data-p-frame="bare"])) .media__caption { grid-column: 1; grid-row: 3; max-width: 100%; }
+[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="portrait"]:not([data-p-frame="bleed"], [data-p-frame="bare"])) .media__area,
+[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="square"]:not([data-p-frame="bleed"], [data-p-frame="bare"])) .media__area { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="portrait"]:not([data-p-frame="bleed"], [data-p-frame="bare"])) .media__frame,
+[data-format="16x9"] .media:has(> .media__area > [data-asset-shape="square"]:not([data-p-frame="bleed"], [data-p-frame="bare"])) .media__frame {
   width: min(60cqw, calc(100cqh * var(--mm-asset-ratio, 1)));
   height: min(100cqh, calc(60cqw / var(--mm-asset-ratio, 1)));
 }
@@ -124,6 +124,16 @@
   background: var(--mm-color-canvas);
 }
 .media:has(> .media__area > [data-p-frame="bleed"]) .media__caption { color: var(--mm-color-ink); }
+/* bare: a logo or a cut-out stands in the middle, small, with no card round it. */
+.media:has(> .media__area > [data-p-frame="bare"]) { align-items: center; text-align: center; }
+.media:has(> .media__area > [data-p-frame="bare"]) .media__area { justify-content: center; }
+.media__frame[data-p-frame="bare"] {
+  width: min(56cqw, calc(40cqh * var(--mm-asset-ratio, 1)));
+  height: min(40cqh, calc(56cqw / var(--mm-asset-ratio, 1)));
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+}
 /* film: a frame sequence (a folder asset from `mm media prep`) plays full frame from the scene's start, drawn by the kit's screen layer,
    so every frame is a function of t alone. cover (default) fills the frame; contain (param fit) keeps the whole film on the brand's canvas.
    The slot is a screen (data-screen): the beat's asset is the folder, and the implicit screen/play runs it. */

@@ -1,0 +1,6 @@
+/* ui/foil-balloons: the letters are set in the brand's display face; balloons on their way up may pass the slot's edge. */
+.mm-ui-foil { position: absolute; inset: 0; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); }
+.mm-ui-foil svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mm-ui-foil text { stroke-linejoin: round; paint-order: stroke; }
+.mm-ui-foil .string { fill: none; stroke: var(--mm-color-muted); stroke-linecap: round; }
+.mm-ui-foil .glint { opacity: 0.55; }

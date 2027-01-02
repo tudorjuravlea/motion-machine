@@ -1,0 +1,24 @@
+{
+  "id": "demo-ui-picture-ring",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "ui/picture-ring demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/drawing",
+      "duration": 9,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "The ring turns and brings each picture to the front.",
+      "beats": [
+        { "at": 0, "slot": "picture", "fx": "ui/picture-ring", "params": { "words": "Morning|Workshop|Results|Detail|Summit|Team" } },
+        { "at": 0.1, "slot": "headline", "fx": "entrances/fade", "text": "Take a look round" }
+      ]
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

@@ -56,3 +56,12 @@ original code; the idea follows ravvdevv/viral-animations-skill (MIT) and ifahim
 
 ## Known limits
 - The stops are evenly spaced; the gaps between dates are not to scale.
+
+## Library
+- elements: line, interface
+- behaviour: slide, fade
+- style: minimal, editorial, corporate
+- purpose: guide, state, transition
+- needs: series
+- sound: slide, tick
+- settings: content=stops,from,to; look=look

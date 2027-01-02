@@ -1,0 +1,42 @@
+{
+  "id": "cascade-emphasis",
+  "kind": "deck",
+  "formats": [
+    "16x9"
+  ],
+  "title": "cascade emphasis",
+  "language": "en",
+  "facts": [],
+  "scenes": [
+    {
+      "id": "a",
+      "layout": "layouts/statement",
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "Hello there",
+          "step": 1,
+          "until": 2,
+          "exit": "reverse",
+          "emphasis": "emphasis/indicate",
+          "main": {
+            "repeat": 2
+          }
+        },
+        {
+          "at": 0,
+          "step": 3,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "End"
+        }
+      ],
+      "presses": 3
+    }
+  ]
+}

@@ -44,3 +44,12 @@ Stageshow, MIT: the story shape only (two people editing one document at once, a
 - The line and the phrase must each fit on one line of the panel.
 - On a device's screen the type stays at the body floor, so a phone needs a tall frame.
 - A `cue` on the beat sounds at the press that starts the selection and at the click into the line; the phrase has the keys of a desk keyboard.
+
+## Library
+- elements: interface, cursor, paragraph
+- behaviour: typewriter, reveal, slide
+- style: digital, corporate, minimal
+- purpose: explain
+- needs: text
+- sound: click, key-desktop
+- settings: content=title,line,typed,one,two; look=surface

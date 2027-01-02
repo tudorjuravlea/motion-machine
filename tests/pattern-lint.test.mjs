@@ -21,6 +21,9 @@ const CASES = {
   'W-PATTERN-CARD/out-of-order': ['W-PATTERN-CARD', /out of order/],
   'W-PATTERN-CARD/missing-file': ['W-PATTERN-CARD', /missing pattern\.js/],
   'W-PATTERN-CARD/demo-unused': ['W-PATTERN-CARD', /never uses entrances\/snap-in/],
+  'W-PATTERN-CARD/no-labels': ['W-PATTERN-CARD', /missing "Library"/],
+  'W-PATTERN-CARD/unknown-label': ['W-PATTERN-CARD', /"whoosh" is not in/],
+  'W-PATTERN-CARD/unsorted-param': ['W-PATTERN-CARD', /"at" is in no settings group/],
   'W-PROVENANCE/unknown-source': ['W-PROVENANCE', /"Acme Motion Kit" has no row in PROVENANCE\.md/],
   'W-PROVENANCE/pattern-credit': ['W-PROVENANCE', /"entrances\/words" has no row/],   // a credits-table row is not a source row
   'W-PROVENANCE/substring': ['W-PROVENANCE', /"hyperframes" has no row/],             // a substring of a row is not the row

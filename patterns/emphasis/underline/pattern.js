@@ -13,6 +13,7 @@ const params = {
   weight: { type: 'number', default: 0.08, meaning: 'the stroke\'s width in em of the text, 0.02 to 0.3' },
   wobble: { type: 'number', default: 0.5, meaning: 'how far the stroke strays from a straight line, 0 to 1; 0 is straight' },
   drawMs: { type: 'number', default: 360, meaning: 'milliseconds the stroke takes to write itself, 80 to 3000' },
+  start: { type: 'enum(line|bar)', default: 'line', meaning: 'line: written as it stays; bar: wipes in as a fat bar behind the words, then thins to the line under them' },
 };
 
 export default {
@@ -48,7 +49,12 @@ export default {
     svg.setAttribute('width', String(w)); svg.setAttribute('height', String(h));
     svg.setAttribute('aria-hidden', 'true');
     svg.style.setProperty('--mm-underline-weight', `${r1(weight * em)}px`);
+    const bar = prm.start === 'bar';
+    // a bar: 0 fat behind the words, 1 the line under them
+    // in shares of the beat, so the line is there before the stroke lifts: wiped in by 30 %, thinned from 38 % to 70 %
+    const thin = bar ? ctx.ease('move', clamp01((q - 0.38) / 0.32)) : 1;
     const paths = lines.map((l) => {
+      const mid = ((l.top + l.bottom) / 2 - box.top) / k, tall = ((l.bottom - l.top) / k) * 0.8;
       const x0 = (l.left - box.left) / k, x1 = (l.right - box.left) / k, y = (l.bottom - box.top) / k - em * 0.04 + weight * em * 0.5;
       const n = Math.max(2, Math.round((x1 - x0) / STEP));
       const ph = [rnd(), rnd(), rnd()].map((x) => x * Math.PI * 2);
@@ -56,16 +62,19 @@ export default {
       const pts = [];
       for (let i = 0; i <= n; i++) {
         const u = i / n, wave = Math.sin(u * 5.2 + ph[0]) * 0.5 + Math.sin(u * 11 + ph[1]) * 0.25 + Math.sin(u * 2.1 + ph[2]) * 0.4;
-        pts.push(`${r1(x0 + (x1 - x0) * u)} ${r1(y + tilt * u + wave * 0.05 * em * wobble)}`);
+        const yy = y + tilt * u + wave * 0.05 * em * wobble;
+        pts.push(`${r1(x0 + (x1 - x0) * u)} ${r1(bar ? mid + (yy - mid) * thin : yy)}`);
       }
       const path = doc.createElementNS(NS, 'path');
       path.setAttribute('d', `M ${pts.join(' L ')}`);
+      if (bar && thin < 1) { path.style.strokeWidth = `${r1(tall + (weight * em - tall) * thin)}px`; path.style.strokeLinecap = 'butt'; path.style.opacity = (0.4 + 0.6 * thin ** 2).toFixed(4); }
       svg.append(path);
       return path;
     });
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    if (bar) { el.style.isolation = 'isolate'; svg.style.zIndex = '-1'; }   // behind the words, still over the scene
     el.append(svg);
-    const t = clamp01((q * d) / drawS);
+    const t = clamp01((q * d) / (bar ? Math.min(drawS, d * 0.3) : drawS));
     for (const path of paths) {
       const len = r1(path.getTotalLength() + 1);
       path.style.strokeDasharray = String(len);

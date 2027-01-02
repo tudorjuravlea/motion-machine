@@ -58,3 +58,12 @@ original code; the idea follows office212/reely (MIT), restated as a pure functi
 
 ## Known limits
 - A glass is wider at the top, so read the level, not the area; the figure says it exactly.
+
+## Library
+- elements: illustration, chart, number
+- behaviour: liquid, wave, counting
+- style: liquid, playful, skeuomorphic
+- purpose: state, highlight-number, explain
+- needs: number
+- sound: loading, pop-in
+- settings: content=value,from,max,unit,label,mark; look=form

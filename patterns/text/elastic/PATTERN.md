@@ -16,6 +16,7 @@ The line arrives stretched: a width wave starts at the middle letter and travels
 | name | type | default | meaning |
 |---|---|---|---|
 | `amp` | number | 0.22 | peak width gain at the wave front, 0.08 to 0.25 |
+| `wave` | enum(width\|weight) | `width` | what swells: each letter's width, from the middle out, or its weight, from the first letter to the last: a face with a weight range changes weight (each letter held in its resting width), any other thickens by a stroke. `amp` under 0.22 makes the weight wave fainter |
 
 ## Style variables consumed
 - the slot's own face, size and tracking (a `wdth` axis is used when the face has one)
@@ -32,3 +33,12 @@ The line arrives stretched: a width wave starts at the middle letter and travels
 ## Known limits
 - In a face with no width axis the swell is a horizontal scale, which thickens vertical strokes a little at the peak.
 - With a width axis the line reflows while letters are wide; a slot that is exactly full may shift a word between lines mid-entrance.
+
+## Library
+- elements: heading, word
+- behaviour: elastic, wave, scale, text-splitting
+- style: playful, experimental, digital
+- purpose: introduce, emphasise
+- needs: text
+- sound: whoosh, pop-in
+- settings: movement=amp,wave

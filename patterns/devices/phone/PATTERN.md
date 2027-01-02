@@ -63,3 +63,12 @@ showcase, MIT, same author: the abstract device specs in `src/core/devices.js` (
 - With an asset the beat's text (the screen title) is hidden; a line to read goes in the scene's caption.
 - The proportions (screen corner radius 0.12 of its width, a 2.2 % bezel, the island and notch sizes) approximate current hardware forms; they are not any maker's drawings.
 - With `status: true` over a picture, the bar is drawn in the brand's ink over whatever the screen shows and can be faint.
+
+## Library
+- elements: interface, image
+- behaviour: slide, 3d-rotation, fade
+- style: skeuomorphic, premium, minimal
+- purpose: introduce
+- needs: none
+- sound: slide, whoosh
+- settings: content=asset,frame,statusTime; movement=tilt,d; look=size,model,status

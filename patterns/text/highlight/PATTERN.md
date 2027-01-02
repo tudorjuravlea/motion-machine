@@ -34,3 +34,12 @@ original
 - on a wrapped line each line box sweeps in step instead of one after another
 - the marker height is fixed at half an em
 - the kit does not load `pattern.html` for the text group; the fragment is the reference
+
+## Library
+- elements: heading, paragraph, word
+- behaviour: reveal, fade
+- style: editorial, hand-drawn, minimal
+- purpose: emphasise, guide
+- needs: text
+- sound: swipe
+- settings: look=strength

@@ -2,6 +2,7 @@
 // maps the composed style to --mm-* variables, loads fonts, and paints any instant from t alone.
 // No timers, no frame loop, no clock: the live play clock belongs to `mm serve`.
 
+import { quietWords } from './atmosphere.js';
 import { spring } from './springs.js';
 import { ease, cssEasing } from './ease.js';
 import { random, hash } from './random.js';
@@ -15,14 +16,14 @@ import { markSvg } from './glyphs.js';
 import { paramsOf as brandParams } from './params.js';
 import { boilFrame, BOIL_PERIOD } from './rough.js';
 import { fitHeadline, fitWords, bodyFloor, wantsWordFit } from './fit.js';
-import { groundOf, groundSpec, firstBeatWindow, isAnimated, paintGround } from './ground.js';
+import { groundOf, groundSpec, firstBeatWindow, heldTime, isAnimated, paintGround } from './ground.js';
 import { surfaceVars, shinePosition } from './surface.js';
 import { recipeModule } from './synth.js';
 import { fxFilter, needsFx, overTextShares, grainSeed } from './finish.js';
 import { rampUrl, warmRamp } from './lens.js';
 import { readTrack } from './cursor.js';
 import { BANDS, captionClear } from './zones.js';
-import { luminance, resolveScheme, schemeProps } from './scheme.js';
+import { luminance, overGround, resolveScheme, schemeProps } from './scheme.js';
 import { nextRest, pressFromLocation, prevRest, reducedMotion } from './press.js';
 
 export { spring, track } from './springs.js';
@@ -128,9 +129,10 @@ async function mountInner({ story, style, root, patternsBase }) {
   for (const sc of story.scenes) {
     refs.add(sc.layout); refs.add(sc.cut);
     if (sc.move) refs.add(sc.move);
+    if (sc.ground && sc.ground !== 'none') refs.add(sc.ground);
     if (sc.cutCue) refs.add(`sound/${sc.cutCue}`);
     for (const b of sc.beats) {
-      refs.add(b.fx); if (b.exit) refs.add(b.exit); if (b.emphasis) refs.add(b.emphasis);
+      refs.add(b.fx); if (b.exit && b.exit !== 'reverse') refs.add(b.exit); if (b.emphasis) refs.add(b.emphasis);
       if (b.cue) refs.add(`sound/${b.cue}`);   // read for its anchor and durationS
       for (const a of b.screen ?? []) refs.add(a.do);   // screen actions are patterns
     }
@@ -195,16 +197,28 @@ async function mountInner({ story, style, root, patternsBase }) {
       el.dataset.scheme = 'inverse';
     }
     if (sc === story.scenes[0]) el.dataset.hook = '';   // the first scene is the hook
-    if (style.ground && !(el.dataset.scheme === 'inverse' && style.ground.kind === 'blobs')) el.append(groundOf(style.ground, spec, media));   // behind the camera, in every scene, so a cut carries it; a painted ground's own colours belong to the base canvas, so an inverse scene stands on its plain one
+    if (sc.ground) { if (sc.ground !== 'none') el.append(ownGround(sc.ground)); }   // the scene's own background, or none at all, instead of the style's
+    else if (style.ground && !(el.dataset.scheme === 'inverse' && style.ground.kind === 'blobs')) el.append(groundOf(style.ground, spec, media));   // behind the camera, in every scene, so a cut carries it; a painted ground's own colours belong to the base canvas, so an inverse scene stands on its plain one
     const camera = document.createElement('div');
     camera.className = 'mm-camera';
     camera.innerHTML = layouts[sc.layout];
+    if (sc.ground && sc.ground !== 'none') {   // small text stays readable where light moves behind it
+      const [ink, muted] = ['ink', 'muted'].map((r) => (el.style.getPropertyValue(`--mm-color-${r}`) || getComputedStyle(document.documentElement).getPropertyValue(`--mm-color-${r}`)).trim());
+      camera.style.setProperty('--mm-color-muted', overGround(ink, muted));
+    }
     const surfaceOf = sc.beats.map((b) => b.params?.surface).find((v) => v === 'glass' || v === 'flat') ?? style.patterns?.[sc.layout]?.surface;
     if (surfaceOf === 'glass' && camera.firstElementChild) camera.firstElementChild.dataset.surface = 'glass';   // the layout's cards marked data-glass wear the brand's surface
     el.append(camera);
     // a brand's defaults for the layout's params (style.patterns["layouts/x"]) land as data-p-* on the layout's root, unless a beat of the scene sets that param itself
     const own = new Set(sc.beats.flatMap((b) => Object.keys(shared(b))));
     for (const [k, v] of Object.entries(style.patterns?.[sc.layout] || {})) if (!own.has(k)) camera.firstElementChild?.setAttribute(`data-p-${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`, String(v));
+    const sampled = new Set((story.facts ?? []).filter((f) => f.sample && f.label && sc.beats.some((b) => b.fact === f.id)).map((f) => f.label));
+    if (sampled.size) {   // what is not measured says so, small, as long as the scene stands
+      const note = document.createElement('p');
+      note.className = 'mm-sample'; note.dataset.sample = ''; note.dataset.keep = ''; note.dataset.micro = '';
+      note.textContent = [...sampled].join(', ');
+      el.append(note);
+    }
     if (style.finish) el.append(finishOf(style.finish, style.color));   // above the camera, in every scene
     if (style.finish?.misregister > 0) el.dataset.misregister = '';   // the plate prints under the camera's shapes
     stage.append(el);
@@ -306,7 +320,12 @@ async function mountInner({ story, style, root, patternsBase }) {
   S.speaker = mountSpeaker(S, warnings);   // where the speaker stands scene by scene (scene.frame), read once the layouts have their boxes
   // a bloom ground rises over each scene's first beat (at least a standard duration); graph-paper drifts with the piece
   S.ground = style.ground ? groundSpec(style.ground) : null;
-  S.groundWindows = S.ground && isAnimated(S.ground) ? sched.scenes.map((s) => firstBeatWindow(sched.items.filter((it) => it.scene === s.id && !it.parent), s.start, style.motion.durations.standard / 1000)) : [];
+  S.groundWindows = (S.ground && isAnimated(S.ground)) || story.scenes.some((s) => s.ground) ? sched.scenes.map((s) => firstBeatWindow(sched.items.filter((it) => it.scene === s.id && !it.parent), s.start, style.motion.durations.standard / 1000)) : [];
+
+  story.scenes.forEach((sc, i) => {   // a bold background (a module with `quiet`) softens behind the scene's words
+    const mod = modules[sc.ground];
+    if (mod?.quiet) quietWords(scenes[i].el.querySelector(':scope > .mm-ground'), scenes[i].camera, spec.w, mod.quiet.map((k) => paramsOf(mod, sc.groundParams)[k]));
+  });
 
   const api = {
     ready: true, kind: story.kind, format,
@@ -701,6 +720,7 @@ html, body { margin: 0; padding: 0; background: var(--mm-color-canvas); }
 .mm-scene, .mm-camera { position: absolute; inset: 0; }
 /* the camera is a stacking context of its own (z-index, not isolation, so a 3D move's preserve-3d is not flattened): no layout's z-index rises above its scene's finish or a cut's overlay */
 .mm-camera { z-index: 0; }
+.mm-sample { position: absolute; z-index: 1; left: var(--mm-safe); bottom: var(--mm-safe); margin: 0; font-size: var(--mm-size-micro); line-height: 1.5; color: var(--mm-color-muted); }
 .mm-ground { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .mm-ground__blob { position: absolute; display: block; border-radius: 50%; }
 .mm-ground__bloom, .mm-ground__scan { position: absolute; display: block; }
@@ -879,7 +899,7 @@ function held(u, d, local) {
 
 function entrance(it, u) {
   if (u >= it.d - TOL) return 1;
-  const p = it.spring ? spring(u, it.spring) : ease('enter', u / it.d, S.style);
+  const p = it.spring ? spring(it.speed ? u * it.speed : u, it.spring) : ease(it.ease ?? 'enter', u / it.d, S.style);
   return it.type ? Math.min(1, p) : p;
 }
 
@@ -893,23 +913,26 @@ function progressOf(it, u) {
 function overshootOf(it, u) {
   if (it.type) return 0;
   const done = u >= it.d - TOL;
-  if (it.spring) return spring.overshoot(it.spring, done ? Infinity : u);
-  return ease.overshoot('enter', done ? 1 : u / it.d, S.style);
+  if (it.spring) return spring.overshoot(it.spring, done ? Infinity : it.speed ? u * it.speed : u);
+  return ease.overshoot(it.ease ?? 'enter', done ? 1 : u / it.d, S.style);
 }
 
+// A beat with a speed of its own is drawn in its pattern's own seconds: the pattern never knows it runs faster.
+const ownTime = (it, u) => (!it.speed ? u : u <= it.d ? (it.d > 0 ? (u / it.d) * it.own : u) : it.own + (u - it.d) * it.speed);
+
 function runFx(it, p, u) {
-  const mod = S.modules[it.fx] || fallbackFx;
+  const mod = S.modules[it.fx] || fallbackFx, d = it.own ?? it.d;
   it.el.style.visibility = '';
   // reduced motion: an entrance still under way is the finished element fading in, nothing travelling, scaling or revealing
   if (S.reduced && u < it.d - TOL) {
-    mod.at(it.el, 1, ctxFor(it.selector, { params: paramsOf(mod, shared(it.beat)), u: it.d, d: it.d, scene: it.scene }));
+    mod.at(it.el, 1, ctxFor(it.selector, { params: paramsOf(mod, shared(it.beat)), u: d, d, scene: it.scene }));
     const rest = it.el.style.opacity === '' ? 1 : Number(it.el.style.opacity);
     it.el.style.opacity = String(rest * clamp01(p));
     return;
   }
   // finished from TOL before the end, as entrance() and progressOf() count it: a pattern reading u / d sees exactly 1
   // there; past the end u runs on (a 3D device keeps turning after its entrance)
-  mod.at(it.el, p, ctxFor(it.selector, { params: paramsOf(mod, shared(it.beat)), u: u >= it.d - TOL && u < it.d ? it.d : u, d: it.d, scene: it.scene, type: !!it.type }));   // type: the beat sets type, which never bounces or overshoots
+  mod.at(it.el, p, ctxFor(it.selector, { params: paramsOf(mod, shared(it.beat)), u: u >= it.d - TOL && u < it.d ? d : ownTime(it, u), d, scene: it.scene, type: !!it.type }));   // type: the beat sets type, which never bounces or overshoots
   shineGlass(it.el, it.d > 0 ? clamp01(u / it.d) : 1);
   drawMark(it.el, p);
 }
@@ -932,15 +955,26 @@ function shineGlass(el, q) {
 function runExit(it, q) {
   const mod = it.exit.pattern && S.modules[it.exit.pattern];
   if (q >= 1) return hide(it.el);
+  if (it.beat.exit === 'reverse') return;   // 'reverse': the entrance is already running back
   if (S.reduced) { it.el.style.opacity = String(1 - q); return; }   // reduced motion: it fades out where it stands
   if (mod) mod.at(it.el, q, ctxFor(it.selector, { params: paramsOf(mod, bagFor(it.beat, 'exit')), d: it.exit.d, scene: it.scene }));
   else it.el.style.opacity = String(1 - q);
 }
 
+/** The seconds of one turn of an accent, in its pattern's own time. */
+const turn = (it) => (it.emphasis.cycle?.d ?? it.emphasis.d) * (it.beat.speed ?? 1);
+/** How far into its turn an accent is, `u` seconds after it starts; null in the rest between two turns. */
+function turnOf(em, u) {
+  if (!em.cycle) return u / em.d;
+  const x = u % (em.cycle.d + em.cycle.rest);
+  return x < em.cycle.d - TOL ? x / em.cycle.d : null;
+}
+
 function runEmphasis(it, q) {
+  if (q === null) return;
   if (S.reduced) return;   // an emphasis is movement (a pulse, a scale, a nudge); a rest is the same without it
   const mod = S.modules[it.emphasis.pattern];
-  if (mod) mod.at(it.el, ease('move', q, S.style), ctxFor(it.selector, { params: paramsOf(mod, bagFor(it.beat, 'emphasis')), d: it.emphasis.d, u: q * it.emphasis.d, scene: it.scene }));
+  if (mod) mod.at(it.el, ease('move', q, S.style), ctxFor(it.selector, { params: paramsOf(mod, bagFor(it.beat, 'emphasis')), d: turn(it), u: q * turn(it), scene: it.scene }));
 }
 
 function runTransition(i, u, d) {
@@ -968,12 +1002,36 @@ function runMove(i, p, extra) {
     ctxFor(`[data-scene="${sc.id}"] .mm-camera`, { params: paramsOf(mod, sc.moveParams), scene: sc.id, ...extra }));
 }
 
+/** The empty place behind a scene's camera that its own background (patterns/grounds/) draws in. */
+function ownGround(ref) {
+  const g = document.createElement('div');
+  g.className = 'mm-ground';
+  g.dataset.ground = ref;
+  g.setAttribute('aria-hidden', 'true');
+  g.setAttribute('data-chrome', '');
+  g.setAttribute('data-keep', '');
+  return g;
+}
+
+// The scenes' own backgrounds, those on screen: a function of the instant alone; a deck shows one still instant of each.
+function paintOwnGrounds() {
+  const deck = S.story.kind === 'deck', t = heldTime(S.t, S.style.motion?.frameHold);
+  S.sched.scenes.forEach((sc, i) => {
+    const s = S.story.scenes[i], mod = s.ground && S.modules[s.ground];
+    if (!mod || !S.vis[i]) return;
+    const still = mod.stillS ?? 0, d = deck ? 0 : sc.end - sc.start;
+    mod.at(S.scenes[i].el.querySelector(':scope > .mm-ground'), deck ? 1 : clamp01((S.t - sc.start) / d), ctxFor(`[data-scene="${sc.id}"] > .mm-ground`, {
+      params: paramsOf(mod, s.groundParams), scene: sc.id, w: S.spec.w, h: S.spec.h, t: deck ? still : t, u: deck ? still : S.t - sc.start, d, windowS: S.groundWindows[i],
+    }));
+  });
+}
+
 // the moving parts of the brand ground, per scene: a pure function of the instant, the scene's start and the style
 function paintGrounds() {
   const deck = S.story.kind === 'deck', hold = S.style.motion?.frameHold, enter = (p) => ease('enter', p, S.style);
   S.sched.scenes.forEach((sc, i) => {
     const g = S.scenes[i].el.querySelector(':scope > .mm-ground');
-    if (g) paintGround(g, S.ground, S.spec, { t: S.t, u: S.t - sc.start, windowS: S.groundWindows[i], enter, hold, deck });
+    if (g && !g.dataset.ground) paintGround(g, S.ground, S.spec, { t: S.t, u: S.t - sc.start, windowS: S.groundWindows[i], enter, hold, deck });
   });
 }
 
@@ -986,6 +1044,7 @@ export function seek(t) {
   placeFaceSafe(S);   // after every entrance: what a layout marks data-face-safe stands clear of the face
   if (S.style.finish?.grain > 0) finishSeed(S.reduced ? Math.ceil(S.t) : t);   // reduced motion: the grain of the rest the press ends on, not a shimmer between rests
   if (S.ground && isAnimated(S.ground)) paintGrounds();
+  paintOwnGrounds();
   if (S.style.finish?.misregister > 0) misregisterAt(S.t);
   runScreens();
   if (S.footage) paintFootage(S.footage, S.t, trackDecode, decodeWarning, (id) => S.sched.scenes.find((x) => x.id === id)?.start);
@@ -1164,7 +1223,7 @@ function seekFilm(t) {
     if (!vis[it.si]) continue;
     if (u < 0 || gone) { hide(it.el); continue; }
     if (it.each) it.el.style.visibility = ''; else runFx(it, entrance(it, hu), hu);
-    if (it.emphasis && t >= it.emphasis.start && t < it.emphasis.start + it.emphasis.d - TOL && !(it.ret && t >= it.ret.start)) emphases.push([it, held(t - it.emphasis.start, it.emphasis.d, (x) => x - it.emphasis.start) / it.emphasis.d]);
+    if (it.emphasis && t >= it.emphasis.start && t < it.emphasis.start + it.emphasis.d - TOL && !(it.ret && t >= it.ret.start)) emphases.push([it, turnOf(it.emphasis, held(t - it.emphasis.start, it.emphasis.d, (x) => x - it.emphasis.start))]);
     if (it.exit && t >= it.exit.start) runExit(it, it.exit.d > 0 ? ease('exit', held(t - it.exit.start, it.exit.d, (x) => x - it.exit.start) / it.exit.d, S.style) : 1);
   }
   for (const [it, q] of emphases) runEmphasis(it, q);   // after every entrance and exit: an emphasis may touch its siblings (emphasis/lens)
@@ -1201,12 +1260,14 @@ function seekDeck(x) {
   // a deck scene's move runs across its presses; p is the press position through the
   // scene, so every rest is a still, finished picture and the move plays only while a press does.
   sc.forEach((s, i) => { if (vis[i]) runMove(i, s.end > s.start ? (x - s.start) / (s.end - s.start) : 1, { presses: s.end - s.start }); });   // a first scene with no press is at its move's end
-  const pressU = (it) => (it.press < n ? Infinity : it.press === n ? u - it.at : -1);
+  // leaving backwards: the entrance's own time, run down to 0 over the exit
+  const back = (it) => (it.beat.exit === 'reverse' && it.exit?.press === n && it.exit.d > 0 ? it.d * (1 - Math.min(1, u / it.exit.d)) : null);
+  const pressU = (it) => back(it) ?? (it.press < n ? Infinity : it.press === n ? u - it.at : -1);
   const goneAt = (it) => { const X = it.exit ? it.exit.press : Infinity; return X < n || (X === n && (it.exit.d === 0 || u >= it.exit.d - TOL)); };
   for (const it of S.items) {
     if (it.parent) {
       if (!vis[it.si] || pressU(it.parent) < 0 || goneAt(it.parent)) continue;
-      const ub = pressU(it);
+      const b = back(it.parent), ub = b === null ? pressU(it) : b - it.offset;
       if (ub < 0) hide(it.el); else runFx(it, entrance(it, ub), ub);
       continue;
     }
@@ -1218,7 +1279,7 @@ function seekDeck(x) {
     if (!vis[it.si]) continue;
     if (ub < 0 || gone) { hide(it.el); continue; }
     if (it.each) it.el.style.visibility = ''; else runFx(it, entrance(it, ub), ub);
-    if (it.emphasis && it.press === n && u >= it.emphasis.at && u < it.emphasis.at + it.emphasis.d - TOL) emphases.push([it, (u - it.emphasis.at) / it.emphasis.d]);
+    if (it.emphasis && it.press === n && u >= it.emphasis.at && u < it.emphasis.at + it.emphasis.d - TOL) emphases.push([it, turnOf(it.emphasis, u - it.emphasis.at)]);
     if (X === n) runExit(it, ease('exit', clamp01(u / it.exit.d), S.style));
   }
   for (const [it, q] of emphases) runEmphasis(it, q);   // after every entrance and exit, as in a film

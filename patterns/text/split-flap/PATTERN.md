@@ -36,3 +36,12 @@ original
 - the flap is a squash on y, not a 3D flip
 - only the line's own letters flip, so a one-letter word never changes before it lands
 - the kit does not load `pattern.html` for the text group; the fragment is the reference
+
+## Library
+- elements: word, heading, number
+- behaviour: transform, scrambling, stagger, text-splitting
+- style: retro, skeuomorphic, digital
+- purpose: introduce, state
+- needs: text
+- sound: tick, key
+- settings: timing=flips

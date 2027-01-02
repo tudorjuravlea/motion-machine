@@ -1,0 +1,143 @@
+{
+ "id": "demo-emphasis-pen-stroke",
+ "kind": "film",
+ "formats": [
+  "16x9",
+  "9x16",
+  "1x1"
+ ],
+ "title": "emphasis/pen-stroke demo",
+ "language": "en",
+ "facts": [],
+ "audio": {
+  "track": null,
+  "bpm": null,
+  "beats": null
+ },
+ "scenes": [
+  {
+   "id": "loop",
+   "layout": "layouts/statement",
+   "duration": 4,
+   "cut": "transitions/hard-cut",
+   "move": null,
+   "beats": [
+    {
+     "at": 0,
+     "slot": "headline",
+     "fx": "entrances/fade",
+     "text": "Look here",
+     "emphasis": "emphasis/pen-stroke",
+     "params": {
+      "align": "center",
+      "mark": "loop"
+     }
+    },
+    {
+     "at": 0.8,
+     "slot": "sub",
+     "fx": "entrances/fade",
+     "text": "Thick in the turns, thin on the run",
+     "params": {
+      "align": "center"
+     }
+    }
+   ],
+   "say": "The pen draws: loop."
+  },
+  {
+   "id": "swash",
+   "layout": "layouts/statement",
+   "duration": 4,
+   "cut": "transitions/hard-cut",
+   "move": null,
+   "beats": [
+    {
+     "at": 0,
+     "slot": "headline",
+     "fx": "entrances/fade",
+     "text": "With a flourish",
+     "emphasis": "emphasis/pen-stroke",
+     "params": {
+      "align": "center",
+      "mark": "swash"
+     }
+    },
+    {
+     "at": 0.8,
+     "slot": "sub",
+     "fx": "entrances/fade",
+     "text": "Thick in the turns, thin on the run",
+     "params": {
+      "align": "center"
+     }
+    }
+   ],
+   "say": "The pen draws: swash."
+  },
+  {
+   "id": "arrow",
+   "layout": "layouts/statement",
+   "duration": 4,
+   "cut": "transitions/hard-cut",
+   "move": null,
+   "beats": [
+    {
+     "at": 0,
+     "slot": "headline",
+     "fx": "entrances/fade",
+     "text": "This one",
+     "emphasis": "emphasis/pen-stroke",
+     "params": {
+      "align": "center",
+      "mark": "arrow"
+     }
+    },
+    {
+     "at": 0.8,
+     "slot": "sub",
+     "fx": "entrances/fade",
+     "text": "Thick in the turns, thin on the run",
+     "params": {
+      "align": "center"
+     }
+    }
+   ],
+   "say": "The pen draws: arrow."
+  },
+  {
+   "id": "under",
+   "layout": "layouts/statement",
+   "duration": 4,
+   "cut": "transitions/hard-cut",
+   "move": null,
+   "beats": [
+    {
+     "at": 0,
+     "slot": "headline",
+     "fx": "entrances/fade",
+     "text": "Worth keeping",
+     "emphasis": "emphasis/pen-stroke",
+     "params": {
+      "align": "center",
+      "mark": "underline"
+     }
+    },
+    {
+     "at": 0.8,
+     "slot": "sub",
+     "fx": "entrances/fade",
+     "text": "Thick in the turns, thin on the run",
+     "params": {
+      "align": "center"
+     }
+    }
+   ],
+   "say": "The pen draws: underline."
+  }
+ ],
+ "cta": {
+  "text": "motion-machine",
+  "url": "github.com/tudorjuravlea/motion-machine"
+ }
+}

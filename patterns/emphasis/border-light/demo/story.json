@@ -1,0 +1,24 @@
+{
+  "id": "demo-emphasis-border-light",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "emphasis/border-light demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/statement",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "entrances/fade", "text": "Start here", "emphasis": "emphasis/border-light", "params": { "align": "center" } },
+        { "at": 0.8, "slot": "sub", "fx": "entrances/fade", "text": "A light goes round the button", "params": { "align": "center" } }
+      ],
+      "say": "A small light runs round the border."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

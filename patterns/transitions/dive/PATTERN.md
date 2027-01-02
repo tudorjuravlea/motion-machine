@@ -54,3 +54,12 @@ original code; the idea follows OneMoh/html-explainer (MIT) and office212/reely 
 
 ## Known limits
 - A place without a box in that scene is reported and the middle is used.
+
+## Library
+- elements: background
+- behaviour: camera-movement, scale
+- style: editorial, playful
+- purpose: transition, explain, guide
+- needs: none
+- sound: whoosh, swipe
+- settings: movement=way,at

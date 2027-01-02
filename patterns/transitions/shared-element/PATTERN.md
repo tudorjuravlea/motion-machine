@@ -49,3 +49,12 @@ Before writing anything the pattern clears its own writes on every shared slot a
 - two copies are shown, not one element: mid-way the outgoing and incoming text overlap
 - boxes are the elements' layout boxes, which for block text are as wide as their container, not as wide as the words
 - the incoming slot's own entrance writes after the transition, so give it an entrance that touches opacity only, starting at 0
+
+## Library
+- elements: background
+- behaviour: transform, scale, slide, fade
+- style: minimal, corporate, premium
+- purpose: transition, transform, guide
+- needs: none
+- sound: slide, whoosh
+- settings: movement=arc,side; look=fit,mismatch

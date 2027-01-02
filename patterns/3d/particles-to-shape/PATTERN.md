@@ -35,3 +35,12 @@ The words gather out of a cloud in real depth: seeded particles fly in from in f
 ## Known limits
 - Rendered in software (SwiftShader): slower to export than the flat `entrances/assemble`.
 - Text only: it samples the slot's words, not a picture or an SVG logo.
+
+## Library
+- elements: heading, word
+- behaviour: particle-explosion, reveal, 3d-rotation
+- style: futuristic, digital, neon
+- purpose: introduce
+- needs: text, 3d
+- sound: riser, whoosh
+- settings: movement=depth; look=particles

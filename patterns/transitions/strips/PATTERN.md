@@ -54,3 +54,12 @@ original code; the idea follows office212/reely (MIT), restated as a pure functi
 
 ## Known limits
 - The two scenes are held still under it unless the piece lets scenes overlap.
+
+## Library
+- elements: background
+- behaviour: slide, reveal, stagger
+- style: geometric, playful, editorial
+- purpose: transition, rhythm
+- needs: none
+- sound: swipe, whoosh
+- settings: movement=along; look=count,edge

@@ -36,3 +36,12 @@ original
 ## Known limits
 - It scales about the element's own centre: leave a tenth of its size free around it.
 - A track whose grid is marked unusable still gives its measured bass, but the tips may not sit on the beat.
+
+## Library
+- elements: image, shape, icon, illustration, logo
+- behaviour: scale, spring, pulse, rotate
+- style: playful, digital
+- purpose: rhythm, introduce
+- needs: none
+- sound: pop-in
+- settings: movement=amount,tip; content=band

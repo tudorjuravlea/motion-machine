@@ -35,3 +35,12 @@ original
 ## Known limits
 - the weight comes from the large start scale and the drop, not from a bounce; the type spring settles in about 0.5 s in the shipped presets
 - hold at least 2 s after it (H-STILL); the gate does not enforce this
+
+## Library
+- elements: heading, word, number
+- behaviour: scale, slide, spring
+- style: experimental, geometric, editorial
+- purpose: emphasise
+- needs: text
+- sound: hit, sub-drop
+- settings: movement=from,d,origin

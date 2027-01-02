@@ -40,3 +40,12 @@ The brand colour wakes a photo up: the picture arrives as a two-colour print in 
 - The picture is framed with `object-fit: cover` (as `layouts/media`, the device screens and the bento tiles frame it); another fit would misplace the print.
 - Drawn per pixel on the CPU canvas at the frame's size: a large bleed picture costs more per frame than a CSS entrance.
 - One front from one origin; it does not follow the picture's content or depth.
+
+## Library
+- elements: image
+- behaviour: reveal, masking, transform
+- style: editorial, experimental, liquid
+- purpose: transform, introduce
+- needs: picture
+- sound: ready, whoosh
+- settings: movement=origin; look=band,warp

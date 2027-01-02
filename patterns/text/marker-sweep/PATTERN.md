@@ -45,3 +45,12 @@ original (our own design; no source)
 - On a wrapped phrase the stroke goes line by line, not all lines at once.
 - The stroke is a solid tint, not a textured marker: the mark is judged at a distance, in the frame.
 - the kit does not load `pattern.html` for the text group; the fragment is the reference
+
+## Library
+- elements: paragraph, word, heading
+- behaviour: reveal, masking
+- style: hand-drawn, editorial, paper
+- purpose: emphasise, guide
+- needs: text
+- sound: swipe
+- settings: timing=leadMs,done,pending; look=strength,roughness

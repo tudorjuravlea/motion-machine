@@ -53,3 +53,12 @@ original code; the idea follows mahdi13830510/intuition-engine (MIT), restated a
 
 ## Known limits
 - The order in which the dots fall is evenly mixed, not the order in which people answered.
+
+## Library
+- elements: chart, number
+- behaviour: bounce, stagger, counting
+- style: playful, geometric, experimental
+- purpose: explain, highlight-number
+- needs: series
+- sound: tick, tap
+- settings: content=bins,pick

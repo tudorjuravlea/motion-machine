@@ -34,3 +34,12 @@ The element shows through slats that open one after another, each widening from 
 - It writes the element's `mask-image`, so on an element that has its own mask (a `layouts/paper-cards` card's torn edge) the own mask is replaced while the slats open and comes back at p = 1. Use another entrance there.
 - The slats are equal divisions of the element's own box, not of the frame, so two elements side by side do not line up their slats.
 - A spring-driven entrance that overshoots past p = 1 is clamped (masks cannot open beyond whole).
+
+## Library
+- elements: image, heading, card, illustration, logo
+- behaviour: reveal, masking, stagger
+- style: geometric, editorial, retro
+- purpose: introduce
+- needs: none
+- sound: slide, swipe
+- settings: timing=slats; movement=axis

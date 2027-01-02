@@ -56,3 +56,12 @@ original code; the idea follows Safiullah-Rahu/claude-video-skills (MIT), restat
 
 ## Known limits
 - A row holds two short lines at most.
+
+## Library
+- elements: card, paragraph
+- behaviour: stagger, slide, transform
+- style: corporate, minimal, editorial
+- purpose: explain, state, guide
+- needs: series
+- sound: pop-in, check
+- settings: content=rows,have,upto,done

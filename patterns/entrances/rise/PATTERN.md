@@ -34,3 +34,12 @@ original
 ## Known limits
 - the distance is in px and does not scale with the format; a 9x16 frame may want a larger d
 - `left` and `right` slide the whole block, so a full-width element appears to cross the frame
+
+## Library
+- elements: heading, paragraph, card, image, icon, button, shape, illustration, logo, chart
+- behaviour: slide, fade
+- style: minimal, corporate, editorial
+- purpose: introduce
+- needs: none
+- sound: slide
+- settings: movement=d,side

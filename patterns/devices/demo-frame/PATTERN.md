@@ -48,3 +48,12 @@ siddharthvaddem/openscreen, MIT: the padding law (1 minus 0.4 of the padding), t
 - The tilt is a CSS 3D transform: it leans this frame, not a `3d/` device, and a 3D device ignores `tilt`.
 - A recording much wider than the frame is shown small; give it a `padding` of 0 to fill the width.
 - The shadow is a CSS `drop-shadow` filter: it costs a little at 1x1 and 16x9 renders of long scenes.
+
+## Library
+- elements: image, interface
+- behaviour: scale, slide, 3d-rotation
+- style: premium, minimal
+- purpose: introduce
+- needs: picture
+- sound: slide
+- settings: content=ratio,asset; movement=from,d; look=padding,radius,shadow,shadowRole

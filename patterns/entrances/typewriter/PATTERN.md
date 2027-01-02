@@ -37,3 +37,12 @@ original
 - the caret is a function of p, so it cannot blink after the text is complete
 - surrogate pairs and combining marks type as one character each only when they are one code point
 - the pace is characters over the entrance duration; give a long line a longer `dur`
+
+## Library
+- elements: heading, paragraph, word, character
+- behaviour: typewriter, reveal
+- style: digital, retro
+- purpose: introduce, explain
+- needs: text
+- sound: key-desktop, key
+- settings: look=caret; timing=blinks

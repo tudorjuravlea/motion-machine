@@ -1,0 +1,13 @@
+/* ui/icon-states: the icon and its word, side by side where the room is wide, one over the other where it is not. */
+.mm-ui-icon-states { position: absolute; inset: 0; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqmin; color: var(--mm-color-ink); }
+.mm-ui-icon-states svg { flex: none; width: calc(66cqmin * var(--size)); height: calc(66cqmin * var(--size)); overflow: visible; }
+.mm-ui-icon-states .lines { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mm-ui-icon-states .coat { fill: color-mix(in srgb, var(--mm-color-accent) 20%, transparent); }
+.mm-ui-icon-states .dull { fill: color-mix(in srgb, var(--mm-color-muted) 24%, transparent); }
+.mm-ui-icon-states .ripple { fill: none; stroke: var(--mm-color-accent); }
+.mm-ui-icon-states__words { display: grid; justify-items: center; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: calc(11cqmin * var(--size)); line-height: 1.2; }
+.mm-ui-icon-states__word { grid-area: 1 / 1; white-space: nowrap; }
+@container (min-aspect-ratio: 13 / 10) {
+  .mm-ui-icon-states svg { width: calc(52cqmin * var(--size)); height: calc(52cqmin * var(--size)); }
+}
+.mm-ui-icon-states .pin { fill: var(--mm-color-ink); stroke: none; }

@@ -47,3 +47,12 @@ Brand knobs: hero, shape, line, accent, face.
 ## Known limits
 - Three items to a quadrant; more are dropped.
 - The vertical axis label is set horizontally above the grid (a rotated label is not measured by the legibility checks).
+
+## Library
+- elements: chart, card
+- behaviour: stagger, stroke-drawing, spring, slide
+- style: corporate, geometric, minimal
+- purpose: explain, guide
+- needs: series
+- sound: slide, pop-in
+- settings: content=nodes,x,y,hero; look=shape,line,accent,edge,face

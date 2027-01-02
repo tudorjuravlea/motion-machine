@@ -1,0 +1,40 @@
+{
+  "id": "demo-grounds-picture-wall",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "Demo: grounds/picture-wall",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/statement",
+      "duration": 5.0,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "ground": "grounds/picture-wall",
+      "groundParams": { "pictures": "assets/desk.png|assets/compare-a.svg|assets/app.png|assets/grid.png|assets/compare-b.svg" },
+      "beats": [
+        { "at": 0.2, "slot": "headline", "fx": "entrances/rise", "text": "Everything we made." },
+        { "at": 0.9, "slot": "sub", "fx": "entrances/fade", "text": "On one wall, still moving." }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "plates",
+      "layout": "layouts/statement",
+      "duration": 5.0,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "ground": "grounds/picture-wall",
+      "groundParams": { "rows": 3, "tilt": 8 },
+      "beats": [
+        { "at": 0.2, "slot": "headline", "fx": "entrances/rise", "text": "Or plain plates." },
+        { "at": 0.6, "slot": "sub", "fx": "entrances/fade", "text": "Painted in your own colours." }
+      ],
+      "say": "A demo without pictures."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

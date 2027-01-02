@@ -55,3 +55,12 @@ original code; the idea follows benelser/docent (MIT), restated as a pure functi
 
 ## Known limits
 - One short sentence a card.
+
+## Library
+- elements: card
+- behaviour: stagger, slide, fade
+- style: corporate, editorial, minimal
+- purpose: explain, introduce
+- needs: text
+- sound: slide, pop-in
+- settings: content=claim,but,answer,names

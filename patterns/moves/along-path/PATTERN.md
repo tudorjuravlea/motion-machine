@@ -33,10 +33,13 @@ A slot rides a path at constant speed, turning to face the way it goes, with an 
 | `ink` | enum(ink\|accent\|muted) | `accent` | the palette role the trail is drawn in |
 | `weight` | number | 0.006 | the trail's weight as a share of the frame's short side |
 | `zoom` | number | 1.5 | target camera: how far the camera dives towards the point (1 is not at all) |
+| `softStop` | number | 0 | how gently it comes to rest: 0 keeps the move curve, 1 gives a long slowing with no jolt at the end (0 to 1) |
+| `pick` | string | (none) | target camera: the item to stop on and lean into, a slot name, or `slot:3` for the third thing in it; empty is off |
+| `lean` | number | 1.35 | with `pick`: how much closer the camera comes once it has stopped (1 to 2) |
 
 Given as the scene's `move` with `moveParams`.
 
-Brand knobs: turn, soften, anchor, inset, trail, comet, ink, weight, zoom.
+Brand knobs: turn, soften, anchor, inset, trail, comet, ink, weight, zoom, softStop, lean.
 
 ## Style variables consumed
 - `--mm-color-ink`, `--mm-color-accent`, `--mm-color-muted` (the trail, by `ink`)
@@ -48,6 +51,7 @@ Brand knobs: turn, soften, anchor, inset, trail, comet, ink, weight, zoom.
 - The slot is placed by its `anchor`, to a fraction of a pixel, and rotated about that point: with `turn: follow` a line of type turns with the path, so keep it short; use `turn: off` for text that must stay level.
 - With a `comet` trail the trail has left the frame by the end; a `line` trail stays.
 - With `target: camera` the camera is exactly the whole frame at both ends of the move, so a rest is never cropped.
+- With `pick` the camera rides the path for the first 70 % of `dur`, stops with the item centred (as far as the frame allows) and leans in over the last quarter. It ends close up, so the things around the item are cut by the frame on purpose.
 - A path with no length (a single point, empty data) does nothing.
 
 ## Provenance
@@ -60,3 +64,12 @@ Brand knobs: turn, soften, anchor, inset, trail, comet, ink, weight, zoom.
 - One slot at a time; to carry two, use two scenes or give the second its own copy of the move in a fork.
 - The heading is the path's tangent: a path that doubles back on itself turns by at most half a turn at the corner.
 - Films and decks both work, but a deck's progress is in presses, so `start` and `dur` do not apply there.
+
+## Library
+- elements: background
+- behaviour: slide, trail, stroke-drawing, camera-movement
+- style: geometric, digital, playful
+- purpose: guide, explain
+- needs: script
+- sound: whoosh
+- settings: content=path,target,pick; timing=start,dur; movement=pathStart,pathEnd,turn,turnOffset,soften,anchor,inset,zoom,softStop,lean; look=trail,comet,ink,weight

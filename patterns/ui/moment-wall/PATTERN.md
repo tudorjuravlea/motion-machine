@@ -39,3 +39,12 @@ Public UI motion collections, films watched frame by frame in January 2027: the 
 ## Known limits
 - Only the lit moment is heard, at most three sounds of it; give each about half a second.
 - Forty-two moments drawn in every frame export more slowly than one.
+
+## Library
+- elements: interface, button, icon
+- behaviour: glow, stagger, transform
+- style: digital, geometric, experimental
+- purpose: introduce, rhythm
+- needs: none
+- sound: tick, click
+- settings: content=set,from,count,kinds; look=names,walk,board,columns

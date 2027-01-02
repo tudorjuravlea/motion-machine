@@ -40,3 +40,12 @@ The two scenes never share a frame: until the middle of the cut only the outgoin
 - the paint is flat fills with one streak per band: no watercolour texture and no hatching
 - the bands always run straight across; no curved or circular stroke
 - `tilt` beyond 20 degrees is clamped
+
+## Library
+- elements: background
+- behaviour: reveal, masking, slide, stagger
+- style: hand-drawn, playful, organic
+- purpose: transition, atmosphere
+- needs: none
+- sound: swipe, whoosh
+- settings: movement=tilt,side; look=pair,bands

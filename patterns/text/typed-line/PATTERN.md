@@ -43,3 +43,12 @@ original: our own design, no source.
 - The typing time is the beat's, not the line's length: give a longer command a longer `dur`, about a tenth of a second a key.
 - The next line is found as the next slot of the layout with a time of arrival; a layout that does not put its lines in order has no waiting cursor.
 - Surrogate pairs and combining marks type as one key each only when they are one code point.
+
+## Library
+- elements: paragraph, word
+- behaviour: typewriter, reveal
+- style: digital, retro, minimal
+- purpose: explain, introduce
+- needs: text
+- sound: key-desktop, key
+- settings: content=kind; timing=pace,blink; look=cursor,end

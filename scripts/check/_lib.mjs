@@ -6,6 +6,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { ROOT } from '../lib/browser.mjs';
 import { decodePng, oklabToRgb } from './_pixels.mjs';
+import { SWAP, overGround, resolveScheme } from '../../runtime/kit/scheme.js';
 import { EPS, round, words, banActive } from './_pure.mjs';
 
 export { ROOT };
@@ -52,9 +53,10 @@ export function refsOf(story) {
   for (const sc of story.scenes) {
     out.push({ ref: sc.layout, where: `${sc.id}.layout` }, { ref: sc.cut, where: `${sc.id}.cut` });
     if (sc.move) out.push({ ref: sc.move, where: `${sc.id}.move` });
+    if (sc.ground && sc.ground !== 'none') out.push({ ref: sc.ground, where: `${sc.id}.ground` });
     for (const b of sc.beats) {
       out.push({ ref: b.fx, where: `${sc.id}.${b.slot}.fx` });
-      if (b.exit) out.push({ ref: b.exit, where: `${sc.id}.${b.slot}.exit` });
+      if (b.exit && b.exit !== 'reverse') out.push({ ref: b.exit, where: `${sc.id}.${b.slot}.exit` });
       if (b.emphasis) out.push({ ref: b.emphasis, where: `${sc.id}.${b.slot}.emphasis` });
       (b.screen ?? []).forEach((a, i) => out.push({ ref: a.do, where: `${sc.id}.${b.slot}.screen[${i}]` }));
     }
@@ -336,11 +338,16 @@ export function parseColor(s) {
 }
 export const rgbKey = (c) => `${c[0]},${c[1]},${c[2]}`;
 /** The style's seven roles, and its ground colours as ground-<n>, as a map from "r,g,b" to role name. */
-export function palette(style) {
+export function palette(style, story) {
   const keys = new Map();
   for (const [role, hex] of Object.entries(style.color)) keys.set(rgbKey(hexToRgb(hex)), role);
   for (const [name, hex] of Object.entries(style.uiColors ?? {})) { const k = rgbKey(hexToRgb(hex)); if (!keys.has(k)) keys.set(k, `ui-${name}`); }
   (style.ground?.blobs ?? []).forEach((b, i) => { const k = rgbKey(hexToRgb(b.color)); if (!keys.has(k)) keys.set(k, `ground-${i}`); });
+  for (const sc of story?.scenes ?? []) {   // the small text of a scene with its own ground is drawn nearer to ink (SPEC §3)
+    if (!sc.ground || sc.ground === 'none') continue;
+    const [ink, muted] = resolveScheme(sc.scheme, style.color) === 'inverse' ? [SWAP.ink, SWAP.muted] : ['ink', 'muted'], k = rgbKey(hexToRgb(overGround(style.color[ink], style.color[muted])));
+    if (!keys.has(k)) keys.set(k, 'muted-over-ground');
+  }
   return keys;
 }
 const lin = (v) => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
@@ -581,7 +588,7 @@ export function mediaInPage(hide) {
  * for G-BRAND's pixel half; null for a style without a ground.
  */
 export async function groundAt(ctx, instant) {
-  if (!ctx.style.ground) return null;
+  if (!ctx.style.ground && !ctx.story.scenes.some((s) => s.ground && s.ground !== 'none')) return null;
   await ctx.mm.seek(instant);
   await ctx.page.evaluate(() => document.documentElement.classList.add('mm-ground-only'));
   const style = await ctx.page.addStyleTag({ content: '.mm-ground-only .mm-camera, .mm-ground-only .mm-ground__mark { visibility: hidden !important; }' });

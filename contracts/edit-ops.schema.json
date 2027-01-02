@@ -12,6 +12,7 @@
         { "$ref": "#/$defs/sceneOrder" },
         { "$ref": "#/$defs/sceneCut" },
         { "$ref": "#/$defs/sceneMove" },
+        { "$ref": "#/$defs/sceneGround" },
         { "$ref": "#/$defs/sceneSay" },
         { "$ref": "#/$defs/beatAt" },
         { "$ref": "#/$defs/beatOut" },
@@ -19,6 +20,12 @@
         { "$ref": "#/$defs/beatParam" },
         { "$ref": "#/$defs/beatAdd" },
         { "$ref": "#/$defs/beatRemove" },
+        { "$ref": "#/$defs/sceneAdd" },
+        { "$ref": "#/$defs/sceneRemove" },
+        { "$ref": "#/$defs/sceneLayout" },
+        { "$ref": "#/$defs/sceneVariant" },
+        { "$ref": "#/$defs/factAdd" },
+        { "$ref": "#/$defs/factRemove" },
         { "$ref": "#/$defs/storyFormats" },
         { "$ref": "#/$defs/audioSample" }
       ]
@@ -39,6 +46,40 @@
       "type": "object", "additionalProperties": false, "required": ["op", "scene", "index"],
       "properties": { "op": { "const": "scene.order" }, "scene": { "$ref": "#/$defs/scene" }, "index": { "type": "integer", "minimum": 0, "maximum": 39 } }
     },
+    "sceneAdd": {
+      "description": "a whole scene with an id of its own, at its place; a copy of a scene is a scene added with a free id",
+      "type": "object", "additionalProperties": false, "required": ["op", "index", "value"],
+      "properties": { "op": { "const": "scene.add" }, "index": { "type": "integer", "minimum": 0, "maximum": 39 }, "value": { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items" }, "raw": { "$ref": "#/$defs/raw" } }
+    },
+    "sceneRemove": {
+      "type": "object", "additionalProperties": false, "required": ["op", "scene"],
+      "properties": { "op": { "const": "scene.remove" }, "scene": { "$ref": "#/$defs/scene" } }
+    },
+    "sceneLayout": {
+      "description": "the layout, and where the elements of each old slot go; every format that wears the layout changes with it",
+      "type": "object", "additionalProperties": false, "required": ["op", "scene", "layout"],
+      "properties": {
+        "op": { "const": "scene.layout" }, "scene": { "$ref": "#/$defs/scene" }, "layout": { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/layout" },
+        "slots": { "type": "object", "additionalProperties": { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/slot" } }, "format": { "$ref": "#/$defs/format" }
+      }
+    },
+    "sceneVariant": {
+      "description": "one format's own version of a member of the scene; null takes it away, so the format draws the shared one again",
+      "type": "object", "additionalProperties": false, "required": ["op", "scene", "format", "key", "value"],
+      "properties": {
+        "op": { "const": "scene.variant" }, "scene": { "$ref": "#/$defs/scene" }, "format": { "$ref": "#/$defs/format" },
+        "key": { "enum": ["layout", "move", "moveParams", "beats", "say"] }, "value": true, "before": { "$ref": "#/$defs/before" }, "raw": { "$ref": "#/$defs/raw" }
+      }
+    },
+    "factAdd": {
+      "type": "object", "additionalProperties": false, "required": ["op", "value"],
+      "properties": { "op": { "const": "fact.add" }, "value": { "$ref": "urn:motion-machine:contracts:story#/properties/facts/items" }, "index": { "type": "integer", "minimum": 0 }, "raw": { "$ref": "#/$defs/raw" } }
+    },
+    "factRemove": {
+      "description": "only as the inverse of fact.add; whole removes the list that fact.add made",
+      "type": "object", "additionalProperties": false, "required": ["op", "id"],
+      "properties": { "op": { "const": "fact.remove" }, "id": { "$ref": "urn:motion-machine:contracts:story#/properties/facts/items/properties/id" }, "whole": { "type": "boolean" } }
+    },
     "sceneCut": {
       "description": "sets cut; params replaces cutParams (null removes it, absent leaves it); pattern null removes cut so the scene arrives by its position",
       "type": "object", "additionalProperties": false, "required": ["op", "scene", "pattern"],
@@ -57,6 +98,16 @@
         "pattern": { "oneOf": [{ "type": "null" }, { "type": "string", "pattern": "^moves/[a-z][a-z0-9-]*$" }] },
         "params": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/paramBag" }] },
         "format": { "$ref": "#/$defs/format" }, "before": { "$ref": "#/$defs/before" }, "raw": { "$ref": "#/$defs/raw" }
+      }
+    },
+    "sceneGround": {
+      "description": "sets the scene's own ground (\"none\": the flat canvas; null: the style's again); params replaces groundParams (null removes it, absent leaves it)",
+      "type": "object", "additionalProperties": false, "required": ["op", "scene", "pattern"],
+      "properties": {
+        "op": { "const": "scene.ground" }, "scene": { "$ref": "#/$defs/scene" },
+        "pattern": { "oneOf": [{ "type": "null" }, { "type": "string", "pattern": "^(none|grounds/[a-z][a-z0-9-]*)$" }] },
+        "params": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/paramBag" }] },
+        "before": { "$ref": "#/$defs/before" }, "raw": { "$ref": "#/$defs/raw" }
       }
     },
     "sceneSay": {
@@ -82,7 +133,7 @@
       "type": "object", "additionalProperties": false, "required": ["op", "scene", "beat", "key", "value"],
       "properties": {
         "op": { "const": "beat.set" }, "scene": { "$ref": "#/$defs/scene" }, "beat": { "$ref": "#/$defs/beat" },
-        "key": { "enum": ["text", "fx", "cue", "emphasis", "slot", "fact", "value", "asset"] },
+        "key": { "enum": ["text", "fx", "cue", "emphasis", "exit", "slot", "fact", "value", "asset", "speed", "main", "motion"] },
         "value": true,
         "format": { "$ref": "#/$defs/format" }, "before": { "$ref": "#/$defs/before" }, "raw": { "$ref": "#/$defs/raw" }
       },
@@ -91,10 +142,14 @@
         { "if": { "properties": { "key": { "const": "fx" } } }, "then": { "properties": { "value": { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/fx" } } } },
         { "if": { "properties": { "key": { "const": "cue" } } }, "then": { "properties": { "value": { "oneOf": [{ "type": "null" }, { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/cue" }] } } } },
         { "if": { "properties": { "key": { "const": "emphasis" } } }, "then": { "properties": { "value": { "oneOf": [{ "type": "null" }, { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/emphasis" }] } } } },
+        { "if": { "properties": { "key": { "const": "exit" } } }, "then": { "properties": { "value": { "oneOf": [{ "type": "null" }, { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/exit" }] } } } },
         { "if": { "properties": { "key": { "const": "slot" } } }, "then": { "properties": { "value": { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/slot" } } } },
         { "if": { "properties": { "key": { "const": "fact" } } }, "then": { "properties": { "value": { "oneOf": [{ "type": "null" }, { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/fact" }] } } } },
         { "if": { "properties": { "key": { "const": "value" } } }, "then": { "properties": { "value": { "oneOf": [{ "type": "null" }, { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/value" }] } } } },
-        { "if": { "properties": { "key": { "const": "asset" } } }, "then": { "properties": { "value": { "oneOf": [{ "type": "null" }, { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/asset" }] } } } }
+        { "if": { "properties": { "key": { "const": "asset" } } }, "then": { "properties": { "value": { "oneOf": [{ "type": "null" }, { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/asset" }] } } } },
+        { "if": { "properties": { "key": { "const": "speed" } } }, "then": { "properties": { "value": { "oneOf": [{ "type": "null" }, { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/speed" }] } } } },
+        { "if": { "properties": { "key": { "const": "main" } } }, "then": { "properties": { "value": { "oneOf": [{ "type": "null" }, { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/main" }] } } } },
+        { "if": { "properties": { "key": { "const": "motion" } } }, "then": { "properties": { "value": { "oneOf": [{ "type": "null" }, { "$ref": "urn:motion-machine:contracts:story#/properties/scenes/items/properties/beats/items/properties/motion" }] } } } }
       ]
     },
     "beatParam": {

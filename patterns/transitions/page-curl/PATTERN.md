@@ -52,3 +52,12 @@ original code; the idea follows 0xS4N4TG/papercut-explainer (MIT) and Hostlife22
 
 ## Known limits
 - The two scenes are held still under it unless the piece lets scenes overlap.
+
+## Library
+- elements: background
+- behaviour: reveal, 3d-rotation, slide
+- style: paper, skeuomorphic, retro
+- purpose: transition
+- needs: none
+- sound: slide, whoosh
+- settings: movement=from

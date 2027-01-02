@@ -200,6 +200,9 @@ export function createExport({ panel, button, getStory, getMixable, onGo, toast,
       return [h('p', 'ex-status fail', { role: 'alert' }, 'The sound mix failed, so the export stopped there.'), h('p', 'ex-line', {}, ev.reason ?? 'no reason given'),
         h('p', 'ex-warn', {}, `The ${ev.files?.length === 1 ? 'MP4 below was' : 'MP4s below were'} rendered by this run, without the mix.`), fileList(ev), againActions('Try again')];
     }
+    if (ev.mixFaulty) {
+      return [h('p', 'ex-status fail', { role: 'alert' }, 'The video is made, with its sound, but something in it is off.'), h('p', 'ex-line', {}, `${ev.reason[0].toUpperCase()}${ev.reason.slice(1)}.`), fileList(ev), againActions('Try again')];
+    }
     return [h('p', 'ex-status fail', { role: 'alert' }, 'The export stopped.'), h('p', 'ex-line', {}, ev.reason ?? 'no reason given'), againActions('Try again')];
   }
 

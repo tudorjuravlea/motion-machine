@@ -160,6 +160,16 @@ export function rollFigure(parent, from, to, t, { stagger = 0.05 } = {}) {
 /** A list param, split on `sep`, trimmed and with blanks gone. */
 export const listOf = (v, sep = '|') => String(v ?? '').split(sep).map((s) => s.trim()).filter(Boolean);
 
+/** What is drawn over the whole of `el` stays in it: its place is where the drawing is measured from. */
+export function holdIn(el) { if (el.ownerDocument.defaultView.getComputedStyle(el).position === 'static') el.style.position = 'relative'; }
+
+/** Gives an element whose own place has no size (a line of words, emptied for a drawing) room to draw in: most of the frame's width, half its height. */
+export function roomIn(el) {
+  holdIn(el);
+  if (el.clientHeight >= 1 && el.clientWidth >= 1) return;
+  Object.assign(el.style, { minWidth: 'min(100%, calc(var(--mm-frame-w) * 0.8))', minHeight: 'calc(var(--mm-frame-h) * 0.5)' });
+}
+
 /** An element of class `cls` under `parent`, holding `text` if given. */
 export function part(parent, cls, text) {
   const n = parent.ownerDocument.createElement('div');

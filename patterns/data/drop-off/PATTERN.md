@@ -54,3 +54,12 @@ original code; the idea follows agr-sameer/OpenExplainer (MIT), restated as a pu
 
 ## Known limits
 - Figures below zero are drawn as zero.
+
+## Library
+- elements: chart
+- behaviour: scale, counting, fade
+- style: minimal, editorial, corporate
+- purpose: emphasise, highlight-number, explain
+- needs: number
+- sound: downlifter, hit
+- settings: content=before,after,unit,names

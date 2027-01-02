@@ -44,3 +44,12 @@ original
 - Stretch pattern: no connectors between stages and no percentage labels.
 - Values should descend; an ascending value draws a wider bar than the stage above, which reads as an error.
 - Names are plain text, not truncated: keep them short at 9x16.
+
+## Library
+- elements: chart
+- behaviour: stagger, scale, counting
+- style: corporate, minimal, geometric
+- purpose: explain, highlight-number
+- needs: series
+- sound: step, tick
+- settings: content=values,labels,fix,prefix,suffix; look=size

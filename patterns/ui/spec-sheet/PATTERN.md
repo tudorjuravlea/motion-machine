@@ -42,3 +42,12 @@ Public UI motion collections, films watched frame by frame in January 2027: the 
 - In a square the graph is left out and the steps are shown one at a time, so the moment stays large.
 - Only the tab bars have steps and measures of their own; any other moment shows its steps when the story gives them in `steps`, and its graph then shows when it is heard.
 - The numbers beside a moment are drawing units, not pixels of a real product.
+
+## Library
+- elements: interface, button, chart
+- behaviour: stagger, reveal
+- style: editorial, geometric, paper
+- purpose: explain
+- needs: none
+- sound: step, tick
+- settings: content=kind,title,tech,steps,words,number,of; timing=pace; look=hatch

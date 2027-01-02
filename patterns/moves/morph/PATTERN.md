@@ -61,3 +61,12 @@ Brand knobs: mode, smoothing, rotate, origin, originTo, ink, render, weight, fil
 - Path mode draws one palette role; a mark's own colours are not carried. Gradients, strokes, clip paths and masks in an SVG are ignored; a shape that carries a `transform` is not moved by it (a note in `mm.warnings` says so): flatten it in the drawing tool.
 - An SVG asset is taken as drawn to fit its box whole (contain), the way an `<img>` in a slot shows it; a picture cropped to fill (`cover`) will not line up.
 - Two shapes of very different complexity (a ring and a lettering) pair their biggest pieces and grow or shrink the rest; the result is a morph, not a transformation of one into the other letter by letter.
+
+## Library
+- elements: background
+- behaviour: morph, transform, spring
+- style: geometric, minimal, futuristic
+- purpose: transform, explain, state
+- needs: none
+- sound: slide, whoosh
+- settings: content=from,to,fromPath,toPath; timing=start,dur; movement=rotate,origin,originTo; look=mode,smoothing,ink,render,weight,fillRule

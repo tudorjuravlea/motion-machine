@@ -57,3 +57,12 @@ Brand knobs: variant, tone, thick, ticks, settle, format, size.
 - No gradient stroke and no zones (red, amber, green): colour is the series role, so a status needs a second pattern or the story's words.
 - The dial is a fixed multiple of the readout's size role: a long prefix or suffix may crowd the centre of an `arc`; use `size` to scale both.
 - A legend row's name is one line: keep names to a word or two.
+
+## Library
+- elements: chart, number
+- behaviour: stroke-drawing, counting, rotate, spring
+- style: digital, skeuomorphic, corporate
+- purpose: state, highlight-number
+- needs: number
+- sound: loading, counter
+- settings: content=min,max,values,labels,fix,format,prefix,suffix; physics=settle; look=variant,tone,thick,ticks,size

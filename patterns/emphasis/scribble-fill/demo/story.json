@@ -1,0 +1,24 @@
+{
+  "id": "demo-emphasis-scribble-fill",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "emphasis/scribble-fill demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/statement",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "entrances/rise", "text": "Colour it in", "emphasis": "emphasis/scribble-fill", "params": { "align": "center" } },
+        { "at": 1, "slot": "sub", "fx": "entrances/fade", "text": "One stroke, back and forth", "params": { "align": "center" } }
+      ],
+      "say": "A hand colours in a block behind the words, then takes the ink back."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

@@ -44,7 +44,7 @@ export default async function (ctx) {
   }
 
   const rests = auditInstants(ctx.schedule);
-  const roles = palette(ctx.style);
+  const roles = palette(ctx.style, ctx.story);
   const families = new Set(Object.values(ctx.style.type).map((f) => f.family.toLowerCase()));
   const off = [], fam = [];
   const check = (instant, el, what, value) => {

@@ -1,0 +1,20 @@
+/* ui/folder-pages: a folder of one role in two layers, the back in shade, with pages of the surface role between them. */
+.mm-folder { position: absolute; inset: 0; font-family: var(--mm-font-text); font-weight: var(--mm-weight-text); letter-spacing: var(--mm-tracking-text); line-height: 1.2; --mm-folder-tone: var(--mm-color-accent); --mm-folder-print: var(--mm-color-accentInk); }
+.mm-folder[data-tone="muted"] { --mm-folder-tone: var(--mm-color-muted); --mm-folder-print: var(--mm-color-canvas); }
+.mm-folder[data-tone="line"] { --mm-folder-tone: var(--mm-color-line); --mm-folder-print: var(--mm-color-ink); }
+.mm-folder > * { position: absolute; box-sizing: border-box; }
+.mm-folder__back, .mm-folder__tab { background: linear-gradient(color-mix(in srgb, var(--mm-device-shade) 34%, transparent), color-mix(in srgb, var(--mm-device-shade) 34%, transparent)), var(--mm-folder-tone); border-radius: var(--mm-radius-3); }
+.mm-folder__back { box-shadow: 0 var(--mm-space-3) var(--mm-space-5) color-mix(in srgb, var(--mm-device-shade) 40%, transparent); }
+.mm-folder__page {
+  display: flex; flex-direction: column; gap: 0.5em; padding: 1.5em 0.9em 0.9em; transform-origin: 50% 100%;
+  background: var(--mm-color-surface); color: var(--mm-color-surfaceInk); border: 0.08em solid var(--mm-color-line); border-radius: var(--mm-radius-2);
+  box-shadow: 0 0 var(--mm-space-3) color-mix(in srgb, var(--mm-device-shade) 36%, transparent);
+}
+.mm-folder__index { position: absolute; top: 0; width: 24%; height: 0.55em; border-radius: 0 0 var(--mm-radius-1) var(--mm-radius-1); background: var(--mm-color-accent); }
+.mm-folder__words { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: 140%; line-height: 1.12; }
+.mm-folder__note { font-size: 90%; }
+.mm-folder__front {
+  transform-origin: 50% 100%; display: flex; align-items: flex-end; padding: 1.1em 1.3em; background: var(--mm-folder-tone); color: var(--mm-folder-print);
+  border-radius: var(--mm-radius-3); box-shadow: 0 calc(var(--mm-space-2) * -1) var(--mm-space-3) color-mix(in srgb, var(--mm-device-shade) 30%, transparent);
+}
+.mm-folder__label { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: 140%; }

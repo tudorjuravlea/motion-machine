@@ -5,7 +5,7 @@
 import { sameJSON } from './json-splice.js';
 
 // ops that set a value outright: a later one on the same target supersedes the earlier
-const MERGES = new Set(['scene.duration', 'scene.order', 'scene.cut', 'scene.move', 'scene.say', 'beat.at', 'beat.out', 'beat.set', 'beat.param']);
+const MERGES = new Set(['scene.duration', 'scene.order', 'scene.cut', 'scene.move', 'scene.ground', 'scene.say', 'beat.at', 'beat.out', 'beat.set', 'beat.param']);
 const target = (e) => JSON.stringify([e.op, e.scene, e.beat ?? null, e.key ?? null, e.format ?? null]);
 // the later edit replaces the earlier only when it sets every member the earlier set: a
 // scene.cut without params after one with params would otherwise lose those params on redo

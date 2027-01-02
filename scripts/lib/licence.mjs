@@ -48,9 +48,9 @@ export function writeLicence(dir, relPath, record) {
   renameSync(`${file}.partial`, file);
 }
 
-/** Every string in a value that names a file or folder under assets/. */
+/** Every string in a value that names a file or folder under assets/, and each name of a list written with | between them. */
 function assetStrings(value, out = new Set()) {
-  if (typeof value === 'string') { if (/^assets\/[^\s]+$/.test(value)) out.add(value); } else if (Array.isArray(value)) value.forEach((v) => assetStrings(v, out));
+  if (typeof value === 'string') { for (const v of value.split('|').map((x) => x.trim())) if (/^assets\/[^\s]+$/.test(v)) out.add(v); } else if (Array.isArray(value)) value.forEach((v) => assetStrings(v, out));
   else if (value && typeof value === 'object') Object.values(value).forEach((v) => assetStrings(v, out));
   return out;
 }

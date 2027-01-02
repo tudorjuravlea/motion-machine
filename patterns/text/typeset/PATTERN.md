@@ -44,3 +44,12 @@ original (our own design; no source)
 - A deck has no clock for a spoken word: the words stand evenly over the entrance.
 - The heavy weight is the larger of the display weight and the text weight plus 300: a face with no heavier cut shows the nearest one it has.
 - the kit does not load `pattern.html` for the text group; the fragment is the reference
+
+## Library
+- elements: paragraph, heading
+- behaviour: reveal, stagger, text-splitting
+- style: editorial, minimal, paper
+- purpose: rhythm, emphasise
+- needs: text
+- sound: none
+- settings: timing=leadMs,opening; look=strong

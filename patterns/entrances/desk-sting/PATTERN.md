@@ -43,3 +43,12 @@ original
 - The big title is sized from its own ink, so a long mark is scaled less than a short one.
 - Under a camera move the big title and the bars move with the frame, not with the camera.
 - The bars stand at the middle of the frame: give the scene nothing else there until the title has docked (`open`), and put the sentence of a close below the middle (`layouts/news-desk` does).
+
+## Library
+- elements: heading, word, logo
+- behaviour: scale, reveal, spring, slide
+- style: editorial, corporate, geometric
+- purpose: introduce, transition
+- needs: text
+- sound: whoosh, sting
+- settings: content=dir; timing=hold; movement=fill; look=bars

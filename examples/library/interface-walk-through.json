@@ -1,0 +1,92 @@
+{
+  "v": 1,
+  "kind": "sequence",
+  "name": "Interface walk-through",
+  "scenes": [
+    {
+      "id": "open",
+      "layout": "layouts/drawing",
+      "duration": 6.0,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "Open the menu",
+          "cue": "pop-in"
+        },
+        {
+          "at": 0.55,
+          "slot": "picture",
+          "fx": "ui/component",
+          "params": {
+            "kind": "menu",
+            "app": "Orders",
+            "label": "Actions",
+            "items": "Duplicate|Rename|Share…|!Delete",
+            "steps": "0.8 open\n1.4 highlight 1\n1.8 highlight 2\n2.2 highlight 3\n2.7 press 3"
+          }
+        }
+      ],
+      "say": "A menu opens and one item is picked.",
+      "move": null,
+      "cutCue": "whoosh"
+    },
+    {
+      "id": "choose",
+      "layout": "layouts/drawing",
+      "duration": 6.0,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "Choose who sees it",
+          "cue": "pop-in"
+        },
+        {
+          "at": 0.55,
+          "slot": "picture",
+          "fx": "ui/component",
+          "params": {
+            "kind": "sheet",
+            "app": "Orders",
+            "label": "Share with",
+            "rows": "Only me|My team|Anyone with the link",
+            "steps": "0.6 open\n2.6 drag up"
+          }
+        }
+      ],
+      "say": "A sheet of choices comes up.",
+      "move": null,
+      "cutCue": "whoosh"
+    },
+    {
+      "id": "done",
+      "layout": "layouts/statement",
+      "duration": 4.0,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "Shared.",
+          "cue": "complete"
+        },
+        {
+          "at": 1.25,
+          "slot": "sub",
+          "fx": "style:body",
+          "text": "Three taps, no message needed",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "It is done.",
+      "move": null,
+      "cutCue": "whoosh"
+    }
+  ]
+}

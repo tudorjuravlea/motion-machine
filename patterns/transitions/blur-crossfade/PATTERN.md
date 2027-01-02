@@ -37,3 +37,12 @@ Opacity and filter are written on the sections only while 0 < p < 1; at p = 1 bo
 ## Known limits
 - blur on a full-frame section is the most expensive thing in the set to paint; render at 60 fps with care
 - the blur is not scaled by format, so a 9x16 frame shows it relatively smaller than a 16x9 one
+
+## Library
+- elements: background
+- behaviour: fade, blur
+- style: premium, minimal
+- purpose: transition, atmosphere
+- needs: none
+- sound: none
+- settings: look=amount

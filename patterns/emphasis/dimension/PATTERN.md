@@ -53,3 +53,12 @@ The slot's text is the value (`"71.5 mm"`); let the beat cite its fact. Give the
 - `axis` and `tone` inside `params.emphasis` are not seen by the stylesheet (the kit writes only the beat's own params onto the slot).
 - W-CONTRAST may warn on the value: the gate measures the slot's whole box, and the line halves are inside it, in a role close to the value's contrast. The value itself sits on the ground.
 - The value stays on one line; a value too wide for a gap and two least halves sends the line under it.
+
+## Library
+- elements: number, image
+- behaviour: stroke-drawing, reveal
+- style: geometric, editorial, premium
+- purpose: explain, highlight-number
+- needs: number
+- sound: slide, tick
+- settings: content=for; movement=axis; look=tone

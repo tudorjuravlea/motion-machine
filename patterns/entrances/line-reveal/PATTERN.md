@@ -44,3 +44,12 @@ At the end of the entrance the plain text is restored, so the DOM and the pictur
 - the lines are blocks that do not wrap: a headline whose width would change after the split (a justified one) keeps the width it had but is not re-justified
 - a roll turns each unit over by one box, then returns to the plain text: it suits a letter or a short word, not a line
 - the clip box reaches 0.16 em beyond a unit; a face with ink taller than that is cut as it passes the edge
+
+## Library
+- elements: heading, paragraph, word, character
+- behaviour: reveal, masking, stagger, text-splitting
+- style: editorial, minimal, corporate
+- purpose: introduce
+- needs: text
+- sound: slide
+- settings: content=unit; movement=from,travel; look=mode,mask

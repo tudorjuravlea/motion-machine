@@ -43,3 +43,12 @@ original
 - Digits only: a negative value gets a leading minus, but thousands separators are not drawn.
 - Seven or more digits at the `display` size will not fit a 9x16 frame; use `h1` or `h2`.
 - The roll is a pure function of p, so it follows the entrance easing; there is no extra spin.
+
+## Library
+- elements: number
+- behaviour: counting, slide, masking
+- style: retro, skeuomorphic, premium
+- purpose: highlight-number
+- needs: number
+- sound: tick, counter
+- settings: content=from,fix,pad,prefix,suffix; look=size

@@ -32,3 +32,12 @@ original
 ## Known limits
 - text mid-blur is unreadable, so the entrance must finish well before the reading time starts (W-READ)
 - the blur radius is in px and not scaled by format
+
+## Library
+- elements: heading, paragraph, card, image, icon, illustration, logo
+- behaviour: fade, reveal, blur
+- style: minimal, premium, editorial
+- purpose: introduce
+- needs: none
+- sound: none
+- settings: look=blur

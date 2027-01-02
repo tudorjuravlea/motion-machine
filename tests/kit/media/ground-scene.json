@@ -1,0 +1,182 @@
+{
+  "id": "ground-scene",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16"
+  ],
+  "title": "ground per scene",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "own",
+      "layout": "layouts/statement",
+      "duration": 3,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Words on a sky"
+        },
+        {
+          "at": 0.2,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "a smaller line to read"
+        }
+      ]
+    },
+    {
+      "id": "sky",
+      "layout": "layouts/statement",
+      "duration": 3,
+      "cut": "transitions/crossfade",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Words on a sky"
+        },
+        {
+          "at": 0.2,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "a smaller line to read"
+        }
+      ],
+      "ground": "grounds/aurora",
+      "groundParams": {
+        "cycle": 4
+      }
+    },
+    {
+      "id": "light",
+      "layout": "layouts/statement",
+      "duration": 3,
+      "cut": "transitions/crossfade",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Words on a sky"
+        },
+        {
+          "at": 0.2,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "a smaller line to read"
+        }
+      ],
+      "ground": "grounds/bloom"
+    },
+    {
+      "id": "paper",
+      "layout": "layouts/statement",
+      "duration": 3,
+      "cut": "transitions/crossfade",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Words on a sky"
+        },
+        {
+          "at": 0.2,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "a smaller line to read"
+        }
+      ],
+      "ground": "grounds/graph-paper"
+    },
+    {
+      "id": "grid",
+      "layout": "layouts/statement",
+      "duration": 3,
+      "cut": "transitions/crossfade",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Words on a sky"
+        },
+        {
+          "at": 0.2,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "a smaller line to read"
+        }
+      ],
+      "ground": "grounds/dots"
+    },
+    {
+      "id": "plain",
+      "layout": "layouts/statement",
+      "duration": 3,
+      "cut": "transitions/crossfade",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Words on a sky"
+        },
+        {
+          "at": 0.2,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "a smaller line to read"
+        }
+      ],
+      "ground": "none"
+    },
+    {
+      "id": "dark",
+      "layout": "layouts/statement",
+      "duration": 3,
+      "cut": "transitions/crossfade",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Words on a sky"
+        },
+        {
+          "at": 0.2,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "a smaller line to read"
+        }
+      ],
+      "ground": "grounds/aurora",
+      "scheme": "inverse"
+    }
+  ]
+}

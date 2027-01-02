@@ -35,3 +35,12 @@ original
 ## Known limits
 - The trace follows glyph outlines, not a pen's single stroke: in a script face it reads as handwriting, in a sans as drawing.
 - The dash length is estimated from the line's advance (three times its length), so the trace may finish a little before or after its share of the time.
+
+## Library
+- elements: heading, word
+- behaviour: stroke-drawing, reveal, text-splitting
+- style: hand-drawn, editorial, premium
+- purpose: introduce
+- needs: text
+- sound: none
+- settings: look=stroke

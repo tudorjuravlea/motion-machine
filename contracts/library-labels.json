@@ -1,0 +1,9 @@
+{
+  "elements": ["heading", "paragraph", "word", "character", "number", "icon", "button", "shape", "card", "illustration", "logo", "image", "chart", "line", "figure", "particles", "background", "cursor", "interface"],
+  "behaviours": ["still", "fade", "blur", "slide", "scale", "rotate", "bounce", "elastic", "spring", "morph", "transform", "reveal", "masking", "stagger", "typewriter", "scrambling", "text-splitting", "stroke-drawing", "liquid", "wave", "ripple", "shimmer", "glow", "pulse", "floating", "parallax", "magnetic", "particle-explosion", "confetti", "trail", "distortion", "glitch", "motion-blur", "3d-rotation", "camera-movement", "counting"],
+  "styles": ["minimal", "geometric", "playful", "organic", "hand-drawn", "editorial", "futuristic", "digital", "retro", "liquid", "skeuomorphic", "paper", "neon", "corporate", "premium", "experimental"],
+  "purposes": ["introduce", "emphasise", "explain", "transform", "state", "transition", "highlight-number", "celebrate", "atmosphere", "rhythm", "guide"],
+  "needs": ["none", "text", "number", "picture", "video", "series", "script", "device", "particles", "3d"],
+  "settings": ["content", "timing", "movement", "look", "physics"],
+  "parts": {"entrances": "entry", "text": "entry", "data": "entry", "3d": "entry", "devices": "entry", "ui": "entry", "emphasis": "main", "exits": "exit", "moves": "camera", "transitions": "cut", "grounds": "background"}
+}

@@ -13,6 +13,36 @@ export const FORMS = {
 /** Arrows written `Load: 50,14 > 50,38`: a name, where it starts and where it points. */
 export const forcesOf = (text) => list(text).map((r) => { const at = r.lastIndexOf(':'), [a, b] = r.slice(at + 1).split('>').map(numbers); return { name: r.slice(0, at).trim(), a, b }; }).filter((f) => f.a?.length === 2 && f.b?.length === 2).slice(0, 5);
 
+/** The word, solid, with a round window passing once: inside it only construction lines (each letter's outline, its box, the guides). */
+function xray(root, word, q, W, H, u) {
+  const doc = root.ownerDocument, NS = 'http://www.w3.org/2000/svg';
+  const make = (cls) => { const s = doc.createElementNS(NS, 'svg'); s.setAttribute('class', `fig__svg mm-bp-word ${cls}`); s.setAttribute('width', String(W)); s.setAttribute('height', String(H)); s.setAttribute('aria-hidden', 'true'); root.append(s); return s; };
+  const add = (to, tag, attrs) => { const e = doc.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v)); to.append(e); return e; };
+  const solid = make('mm-bp-solid'), draft = make('mm-bp-draft');
+  let size = H * 0.6;
+  const t = add(solid, 'text', { x: W / 2, y: 0, 'text-anchor': 'middle', 'font-size': size });
+  t.textContent = word;
+  size *= Math.min(1, (W * 0.88) / (t.getComputedTextLength() || 1));
+  const y = H / 2 + size * 0.35;
+  t.setAttribute('font-size', size.toFixed(2)); t.setAttribute('y', y.toFixed(2));
+  const outline = add(draft, 'text', { x: W / 2, y: y.toFixed(2), 'text-anchor': 'middle', 'font-size': size.toFixed(2), 'stroke-width': (0.25 * u).toFixed(2) });
+  outline.textContent = word;
+  const len = outline.getComputedTextLength(), x0 = (W - len) / 2, thin = (0.14 * u).toFixed(2);
+  for (const gy of [y, y - size * 0.53, y - size * 0.72]) add(draft, 'line', { x1: 0, x2: W, y1: gy.toFixed(2), y2: gy.toFixed(2), 'stroke-width': thin });
+  for (let i = 0; i < outline.getNumberOfChars(); i++) {
+    const b = outline.getExtentOfChar(i), a = outline.getStartPositionOfChar(i);
+    add(draft, 'line', { x1: b.x.toFixed(2), x2: b.x.toFixed(2), y1: (y - size * 0.86).toFixed(2), y2: (y + size * 0.14).toFixed(2), 'stroke-width': thin });
+    add(draft, 'circle', { cx: a.x.toFixed(2), cy: a.y.toFixed(2), r: (0.45 * u).toFixed(2), 'stroke-width': thin });
+  }
+  // the window: from off one end of the word to off the other
+  const R = size * 0.55, k = inOut(clamp01((q - 0.18) / 0.74)), cx = x0 - R * 1.3 + k * (len + R * 2.6), cy = y - size * 0.36;
+  const at = `circle ${R.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px`;
+  solid.style.maskImage = `radial-gradient(${at}, transparent 82%, black 100%)`;
+  draft.style.maskImage = `radial-gradient(${at}, black 82%, transparent 100%)`;
+  solid.style.opacity = String(clamp01((q - 0.05) / 0.15));
+  if (k > 0 && k < 1) add(draft, 'circle', { cx: cx.toFixed(1), cy: cy.toFixed(1), r: (R * 0.84).toFixed(1), class: 'mm-bp-rim', 'stroke-width': (0.3 * u).toFixed(2) });
+}
+
 export default {
   name: 'blueprint',
   group: 'entrances',
@@ -26,6 +56,7 @@ export default {
     up: { type: 'string', default: '', meaning: 'the height written on a dimension line beside it; empty draws none' },
     forces: { type: 'string', default: '', meaning: 'arrows and their names, in the same square: `Load: 50,14 > 50,38 | Push: …`, up to five' },
     grid: { type: 'boolean', default: true, meaning: 'the fine grid behind the drawing' },
+    word: { type: 'string', default: '', meaning: 'a word drawn in place of the outline: a soft round window travels along it once and shows it as construction lines' },
   },
   at(el, p, ctx) {
     const prm = ctx.params ?? {}, { W, H, u } = sizeOf(el);
@@ -33,6 +64,7 @@ export default {
     const own = prm.shape === 'own' && prm.path, form = FORMS[prm.shape] ?? FORMS.beam, q = clock(p, ctx), S = Math.min(W, H) / 100, ox = (W - 100 * S) / 2, oy = (H - 100 * S) / 2, X = (x) => ox + x * S, Y = (y) => oy + y * S, shapes = [], texts = [];
     const [x0, y0, x1, y1] = own ? [8, 8, 92, 84] : form.at;
     if (prm.grid !== false) { const g = 5 * S, k = clamp01(q / 0.15); for (let i = 0, x = ox % g; x <= W; x += g, i++) shapes.push({ d: line(x, 0, x, H), stroke: 'hush', w: 0.12 * u, op: k }); for (let y = oy % g; y <= H; y += g) shapes.push({ d: line(0, y, W, y), stroke: 'hush', w: 0.12 * u, op: k }); }
+    if (prm.word) { paint(el, { shapes }, { name: 'blueprint', clip: true }); xray(el.firstElementChild, String(prm.word), q, W, H, u); return; }
     const m = `translate(${ox.toFixed(2)} ${oy.toFixed(2)}) scale(${S.toFixed(4)})`, d = own ? prm.path : form.d, k = inOut((q - 0.05) / 0.4);
     shapes.push({ d, fill: 'surface', m, op: clamp01((k - 0.7) / 0.3) }, { d, stroke: 'ink', w: 0.7 * u, m, draw: k });
     const dim = clamp01((q - 0.45) / 0.18), tick = 1.4;

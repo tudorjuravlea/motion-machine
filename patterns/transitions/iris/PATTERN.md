@@ -42,3 +42,12 @@ Only `clip-path` on the incoming section, only while 0 < p < 1; at p = 1 it is r
 - no mark- or silhouette-shaped aperture, and no closing iris
 - the clip edge is hard: no feather, no ring
 - the diamond's corners meet the frame corners late in the transition
+
+## Library
+- elements: background
+- behaviour: reveal, masking, scale
+- style: geometric, retro
+- purpose: transition, guide
+- needs: none
+- sound: open, whoosh
+- settings: movement=target; look=shape

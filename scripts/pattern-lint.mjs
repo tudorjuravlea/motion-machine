@@ -21,11 +21,14 @@ import { fileURLToPath } from 'node:url';
 import { rule } from './lib/report.mjs';
 import { ROOT, contractError, cssLiterals, jsLiterals, refsOf, timeOffenders } from './check/_lib.mjs';
 import { validators } from './lib/validate.mjs';
+import { cardParams, labelProblems, LABELS } from './lib/library.mjs';
 import { layerEndS, resolveRecipe } from '../runtime/kit/synth.js';
 
-export const GROUPS = ['entrances', 'exits', 'emphasis', 'transitions', 'layouts', 'moves', 'text', 'data', 'devices', 'sound', 'screen', '3d', 'ui'];
+export const GROUPS = ['entrances', 'exits', 'emphasis', 'transitions', 'layouts', 'moves', 'text', 'data', 'devices', 'sound', 'screen', '3d', 'ui', 'grounds'];
 export const SECTIONS = ['Purpose', 'Use when / Do not use when', 'Params', 'Style variables consumed', 'Legibility and rest notes', 'Provenance', 'Known limits'];
-const NEEDS_JS = new Set(['entrances', 'exits', 'emphasis', 'transitions', 'moves', 'data', 'sound', 'screen', '3d', 'ui']);
+/** The sections a group's card has: the groups the editor's library offers also carry their labels. */
+export const sectionsOf = (group) => (LABELS.parts[group] ? [...SECTIONS, 'Library'] : SECTIONS);
+const NEEDS_JS = new Set(['entrances', 'exits', 'emphasis', 'transitions', 'moves', 'data', 'sound', 'screen', '3d', 'ui', 'grounds']);
 const NEEDS_HTML = new Set(['layouts', 'text', 'data', 'devices', '3d']);
 
 /** The card's `## ` sections in order: [{ title, body }], plus its `# ` title. */
@@ -72,7 +75,8 @@ export function cardSources(body) {
   return body.split('\n').map((l) => l.replace(/^\s*[-*]\s*/, '').trim()).filter(Boolean).map((l) => l.split(',')[0].trim());
 }
 
-let recipeValidator = null;
+let recipeValidator = null, cueList = null;
+const cueNames = () => (cueList ??= readdirSync(join(ROOT, 'patterns/sound')));
 
 /** Lints one pattern folder. Returns { ref, group, name, complete, rules }. */
 export function lintPattern(dir, { provenance = join(ROOT, 'PROVENANCE.md') } = {}) {
@@ -108,12 +112,12 @@ export function lintPattern(dir, { provenance = join(ROOT, 'PROVENANCE.md') } = 
   if (has('PATTERN.md')) {
     const { title, sections } = parseCard(read('PATTERN.md'));
     if (title !== ref) card.push({ file: `${ref}/PATTERN.md`, reason: `title "# ${title}" should be "# ${ref}"` });
-    const got = sections.map((s) => s.title);
-    if (got.join('|') !== SECTIONS.join('|')) {
-      const missing = SECTIONS.filter((s) => !got.includes(s)), extra = got.filter((s) => !SECTIONS.includes(s));
+    const got = sections.map((s) => s.title), want = sectionsOf(group);
+    if (got.join('|') !== want.join('|')) {
+      const missing = want.filter((s) => !got.includes(s)), extra = got.filter((s) => !want.includes(s));
       card.push({ file: `${ref}/PATTERN.md`, reason: missing.length || extra.length ? `sections ${[...missing.map((s) => `missing "${s}"`), ...extra.map((s) => `unexpected "${s}"`)].join(', ')}` : `sections out of order: ${got.join(' · ')}` });
     }
-    for (const s of sections) if (SECTIONS.includes(s.title) && !s.body) card.push({ file: `${ref}/PATTERN.md`, reason: `section "${s.title}" is empty` });
+    for (const s of sections) if (want.includes(s.title) && !s.body) card.push({ file: `${ref}/PATTERN.md`, reason: `section "${s.title}" is empty` });
     const params = sections.find((s) => s.title === 'Params');
     if (params) {
       for (const row of params.body.split('\n').filter((l) => /^\|/.test(l) && !/^\|\s*-/.test(l)).slice(1)) {
@@ -121,6 +125,8 @@ export function lintPattern(dir, { provenance = join(ROOT, 'PROVENANCE.md') } = 
         if (/#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(|\d\s*ms\b/i.test(def)) card.push({ file: `${ref}/PATTERN.md`, reason: `param default "${def}" is a literal; use a role or a unitless number` });
       }
     }
+    const lib = sections.find((s) => s.title === 'Library');
+    if (lib?.body && want.includes('Library')) for (const reason of labelProblems(lib.body, { params: cardParams(params?.body ?? ''), cues: cueNames() })) card.push({ file: `${ref}/PATTERN.md`, reason });
     const p = sections.find((s) => s.title === 'Provenance');
     if (p && p.body) {
       const known = provenanceSources(provenance);

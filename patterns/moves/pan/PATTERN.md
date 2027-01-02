@@ -36,3 +36,12 @@ original; vocabulary after references/pacing.md (Camera moves).
 ## Known limits
 - Each half-sweep is cut back to the room between the slots and the safe margin (about 33 px in 9x16, 62 px in 16x9 on these layouts), so a large `d` saturates.
 - `end: settle` reads `ctx.settle` (the scene's settle instant, in seconds from its start) from the kit; a kit that does not supply it leaves the move running the whole scene. In a deck the move is unchanged.
+
+## Library
+- elements: background
+- behaviour: camera-movement, slide
+- style: minimal, editorial
+- purpose: guide, atmosphere
+- needs: none
+- sound: none
+- settings: content=target; timing=end; movement=dir,d

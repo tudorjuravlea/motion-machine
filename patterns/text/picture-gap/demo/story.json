@@ -1,0 +1,43 @@
+{
+  "id": "demo-text-picture-gap",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
+  "title": "text/picture-gap demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/statement",
+      "duration": 4.5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "text/picture-gap",
+          "text": "Start with a sketch",
+          "params": {
+            "align": "center",
+            "between": "a sketch"
+          }
+        }
+      ],
+      "say": "The sentence parts and a picture unrolls between two words."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

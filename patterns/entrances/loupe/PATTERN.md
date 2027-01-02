@@ -54,3 +54,12 @@ original code; the idea follows office212/reely (MIT), restated as a pure functi
 
 ## Known limits
 - Use a picture at least `zoom` times larger than it is shown, or a vector drawing.
+
+## Library
+- elements: image, interface
+- behaviour: scale, reveal, stroke-drawing
+- style: editorial, skeuomorphic, corporate
+- purpose: explain, guide, emphasise
+- needs: picture
+- sound: open, pop-in
+- settings: content=spot; movement=zoom; look=size

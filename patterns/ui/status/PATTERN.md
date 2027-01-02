@@ -44,3 +44,12 @@ Stageshow, MIT: the story shape only (one status changes, the list around it res
 - On a device's screen the type stays at the body floor, so a phone needs a tall frame.
 - Labels are one word each; a long label widens the pill and narrows the row text.
 - A `cue` on the beat turns its sounds on; nothing is pressed here: the checkmark has its own `check` and the row pushing in its own `slide`, whatever the cue's name.
+
+## Library
+- elements: interface, card
+- behaviour: rotate, slide, fade
+- style: corporate, minimal, digital
+- purpose: state
+- needs: script
+- sound: check, slide
+- settings: content=title,from,to,rows,added; look=surface

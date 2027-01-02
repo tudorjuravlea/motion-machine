@@ -36,3 +36,12 @@ original; vocabulary after references/pacing.md (Camera moves).
 - Focus position is read from layout offsets, so it follows the layout the format chose.
 - Because nothing may cross the safe margin, a focus far from the centre ends short of the centre; with these layouts the visible shift is a few tens of pixels, a nudge rather than a re-frame.
 - `end: settle` reads `ctx.settle` (the scene's settle instant, in seconds from its start) from the kit; a kit that does not supply it leaves the move running the whole scene. In a deck the move is unchanged.
+
+## Library
+- elements: background
+- behaviour: camera-movement, scale, slide
+- style: corporate, editorial, minimal
+- purpose: emphasise, guide
+- needs: none
+- sound: none
+- settings: content=focus; timing=end; movement=to,amount

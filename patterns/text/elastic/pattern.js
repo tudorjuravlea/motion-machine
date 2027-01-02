@@ -8,6 +8,7 @@ const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 
 const params = {
   amp: { type: 'number', default: 0.22, meaning: 'peak width gain at the wave front, 0.08 to 0.25' },
+  wave: { type: 'enum(width|weight)', default: 'width', meaning: 'what swells: each letter\'s width, from the middle out, or its weight, running from the first letter to the last' },
 };
 
 function linear(ctx, p) {
@@ -30,6 +31,23 @@ function hasWidthAxis(el) {
   return b > a * 1.03;
 }
 
+// A weight wave from the first letter to the last. A face with a weight range changes weight, each letter held in the width it
+// has at rest; any other face thickens by a stroke. Neither moves a letter's neighbours.
+function weigh(el, letters, q, strength) {
+  const cs = getComputedStyle(el), base = Number(cs.fontWeight) || 400, family = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+  const range = [...el.ownerDocument.fonts].filter((f) => f.family.replace(/["']/g, '') === family).map((f) => String(f.weight).split(' ').map(Number)).find((w) => w.length === 2);
+  const wide = range ? letters.map((l) => l.offsetWidth) : [];
+  const to = range && (base <= (range[0] + range[1]) / 2 ? range[1] : range[0]);
+  for (const [i, l] of letters.entries()) {
+    const local = clamp01((q - (i / Math.max(1, letters.length - 1)) * 0.65) / 0.35);
+    const s = Math.sin(Math.PI * local) * Math.min(1, strength);
+    if (range) { l.style.width = `${wide[i]}px`; l.style.textAlign = 'center'; }
+    if (s <= 0.001) continue;
+    if (range) l.style.fontWeight = String(Math.round(base + (to - base) * s));
+    else l.style.webkitTextStroke = `${(0.065 * s).toFixed(4)}em currentColor`;
+  }
+}
+
 export default {
   name: 'elastic',
   group: 'text',
@@ -41,7 +59,8 @@ export default {
     if (q >= 1 || !text) { el.textContent = text; return; }
     const amp = Math.min(0.25, Math.max(0.08, Number(ctx.params?.amp ?? 0.22)));
     const doc = el.ownerDocument;
-    const axis = hasWidthAxis(el);
+    const heavy = ctx.params?.wave === 'weight';
+    const axis = !heavy && hasWidthAxis(el);
     el.textContent = '';
     const letters = [];
     for (const [i, word] of text.split(' ').entries()) {
@@ -57,6 +76,7 @@ export default {
       }
       el.append(w);
     }
+    if (heavy) { weigh(el, letters.filter(Boolean), q, amp / 0.22); return; }
     // distance of each letter from the middle, 0 at the centre and 1 at either end
     const n = letters.length, c = (n - 1) / 2 || 1;
     const box = el.getBoundingClientRect();

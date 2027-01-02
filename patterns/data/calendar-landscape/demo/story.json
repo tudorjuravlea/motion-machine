@@ -1,0 +1,23 @@
+{
+  "id": "demo-data-calendar-landscape",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "data/calendar-landscape demo",
+  "language": "en",
+  "facts": [ { "id": "f1", "text": "Sample month for data/calendar-landscape", "source": "demo fixture, an invented series that carries no claim", "sample": true } ],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "month",
+      "layout": "layouts/stage",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.2, "slot": "stage", "fx": "data/calendar-landscape", "fact": "f1", "params": { "values": "3,5,4,6,7,1,0,4,6,8,7,9,2,1,5,7,9,11,10,3,2,6,8,12,14,11,4,2,7,9", "start": 2, "label": "Busiest day, sample data" } }
+      ],
+      "say": "A month of sample values rises into a small landscape."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

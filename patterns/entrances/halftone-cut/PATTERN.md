@@ -23,6 +23,7 @@ A picture becomes a cut-out printed in coarse black dots on white paper, with a 
 | `steps` | number | 4 | how many whole steps the cut-out takes to snap in, 2 to 6 |
 | `ink` | enum(ink\|accent) | ink | the colour of the printed dots: the ink role, or the accent for one spot-colour object |
 | `paper` | enum(surface\|none) | surface | what the dots are printed on: pale paper with its white border, or nothing (the dots stand straight on the scene, with no border) |
+| `develop` | boolean | false | half a second after it lands, the dots swell and merge over 1.6 s until they are the picture itself; the white border and the shadow stay |
 
 Brand knobs: dot, border, rough, contrast (under `style.patterns["entrances/halftone-cut"]`). The dots, the white border and the snap are not knobs; `ink` and `paper` are chosen by the format that uses the pattern.
 
@@ -48,3 +49,12 @@ original
 - The dot grid is a 45 degree grid of round dots; it is not a print-accurate halftone screen.
 - Fine detail smaller than about two dots disappears: draw the subject with big, plain tones.
 - A picture with no alpha is printed as a filled rectangle with a rough border.
+
+## Library
+- elements: image
+- behaviour: reveal, scale, rotate
+- style: paper, retro, editorial
+- purpose: introduce
+- needs: picture
+- sound: slide, tap
+- settings: look=dot,border,rough,contrast,ink,paper; timing=steps,develop

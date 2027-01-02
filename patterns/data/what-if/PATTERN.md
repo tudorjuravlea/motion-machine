@@ -57,3 +57,12 @@ original code; the idea follows Manimater/manimater-components (MIT) and ifrit98
 
 ## Known limits
 - One driving value and one result.
+
+## Library
+- elements: chart, line, number
+- behaviour: slide, stroke-drawing, counting
+- style: digital, geometric, corporate
+- purpose: explain, guide
+- needs: series
+- sound: slide, tick
+- settings: content=points,x,y,unit; movement=go

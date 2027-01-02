@@ -56,3 +56,12 @@ original
 ## Known limits
 - Silhouettes, not portraits: seven simple forms.
 - Long names under neighbours of very different size may need to be shortened.
+
+## Library
+- elements: illustration, chart, shape
+- behaviour: camera-movement, scale, stagger
+- style: geometric, minimal, editorial
+- purpose: explain, emphasise
+- needs: series
+- sound: whoosh, tick
+- settings: content=things,unit,pick

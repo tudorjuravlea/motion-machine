@@ -35,3 +35,12 @@ lemomo-ai/lemo-opuscar, MIT: ideas only; no code taken. The idea of a deletion d
 - the slits span each line's text, not the element's box, so a padded plate is cut across its text only
 - the exit lasts `exitRatio` of the entrance, so after an `instant: true` entrance it has no length and the cut never shows: give such a beat its own entrance, or another exit
 - the cut height is a fixed share of each line's text box, so a face with an unusual x-height is cut a little above or below its lowercase middle
+
+## Library
+- elements: heading, paragraph, word, number
+- behaviour: text-splitting, scale, masking
+- style: geometric, editorial, experimental
+- purpose: state, emphasise, transition
+- needs: text
+- sound: close, whoosh
+- settings: look=rule

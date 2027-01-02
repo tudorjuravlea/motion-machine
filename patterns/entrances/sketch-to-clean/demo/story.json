@@ -1,0 +1,39 @@
+{
+  "id": "demo-entrances-sketch-to-clean",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "entrances/sketch-to-clean demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "flow",
+      "layout": "layouts/stage",
+      "duration": 4.5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [ { "at": 0.1, "slot": "stage", "fx": "entrances/sketch-to-clean", "params": { "drawing": "flow" } } ],
+      "say": "A rough sketch of a flow snaps into its clean drawing."
+    },
+    {
+      "id": "phone",
+      "layout": "layouts/stage",
+      "duration": 4.5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [ { "at": 0.1, "slot": "stage", "fx": "entrances/sketch-to-clean", "params": { "drawing": "phone" } } ],
+      "say": "Then a phone."
+    },
+    {
+      "id": "chart",
+      "layout": "layouts/stage",
+      "duration": 4.5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [ { "at": 0.1, "slot": "stage", "fx": "entrances/sketch-to-clean", "params": { "drawing": "chart" } } ],
+      "say": "Then a chart."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

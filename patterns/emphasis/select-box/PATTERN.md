@@ -34,3 +34,12 @@ original code; the idea follows shyan-shah/engineering-shorts (MIT), restated as
 
 ## Known limits
 - A phrase that is not in the line is reported as a warning and draws nothing.
+
+## Library
+- elements: word, heading, paragraph
+- behaviour: scale, reveal
+- style: digital, geometric, minimal
+- purpose: emphasise
+- needs: text
+- sound: tap
+- settings: content=phrase; look=color,pad

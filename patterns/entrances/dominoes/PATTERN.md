@@ -55,3 +55,12 @@ original
 
 ## Known limits
 - One row, one direction. Names longer than two words make their column wide.
+
+## Library
+- elements: shape, illustration, chart
+- behaviour: rotate, stagger
+- style: geometric, playful, minimal
+- purpose: explain
+- needs: script
+- sound: tap, step
+- settings: content=names,out; look=grow

@@ -69,3 +69,12 @@ At the end of the beat the last state rests: every token drawn once on its grid,
 - a deck plays every step on the beat's own timeline when its press arrives; it has no press per step
 - the first code is the beat's `text`, at most 400 characters
 - the gate counts arrivals, not morphs: a code beat longer than the style's dead-air limit draws W-DEAD, W-READ reads its text as words and a numeric `params.dur` draws W-DUR-LITERAL; end a beat on `select none`, since dimmed text at a rest draws W-FOCUS
+
+## Library
+- elements: paragraph
+- behaviour: transform, morph, fade, stagger
+- style: digital, futuristic, minimal
+- purpose: explain, transform
+- needs: text, script
+- sound: key-desktop, slide
+- settings: content=steps,lang; look=tab,size,leading,frame,italic,keyword,name,type,string,number,atom,comment,punct

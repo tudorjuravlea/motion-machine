@@ -45,3 +45,12 @@ original: our own design, no source.
 - The bars follow the beat and the measured bands, not the notes: they are a meter's look, not a spectrum.
 - A hit lasts a quarter of a beat: at a slow tempo the bars are mostly at rest.
 - Up to sixteen bars; more would be thinner than a finger on a phone.
+
+## Library
+- elements: shape, background
+- behaviour: scale, pulse, wave
+- style: digital, neon, retro, geometric
+- purpose: rhythm, atmosphere
+- needs: none
+- sound: none
+- settings: timing=every; movement=floor; look=bars,gap,seed,tone

@@ -37,3 +37,12 @@ original
 - One pivot per object; a chain of two (a tag on a cord on a hook) is not modelled.
 - The rotation is about the element's own box: an element wider than the room beside it can swing past the safe area at the start.
 - Rotated type is only on screen while it swings, never at a rest (bans: no rotated type at rest).
+
+## Library
+- elements: card, image, icon, shape, illustration, logo
+- behaviour: rotate, elastic, fade
+- style: skeuomorphic, playful, paper
+- purpose: introduce
+- needs: none
+- sound: tap
+- settings: movement=pivot,angle; physics=swings

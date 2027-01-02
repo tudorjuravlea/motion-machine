@@ -52,3 +52,12 @@ Brand knobs: tone, glow, weight, format, size.
 - Names wrap by character in a narrow column: keep them to one short word in 9x16.
 - No subtotal bars in the middle.
 - No legend, axis or gridlines (data restraint).
+
+## Library
+- elements: chart
+- behaviour: stagger, scale, counting, glow
+- style: corporate, minimal, editorial
+- purpose: explain, highlight-number
+- needs: series
+- sound: step, tick
+- settings: content=values,labels,total,fix,format,prefix,suffix; look=tone,glow,weight,size

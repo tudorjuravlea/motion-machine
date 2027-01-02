@@ -57,3 +57,12 @@ original
 
 ## Known limits
 - On a wide frame the field lies on its side and we play to the right.
+
+## Library
+- elements: illustration, line
+- behaviour: stroke-drawing, slide, stagger
+- style: geometric, minimal, corporate
+- purpose: explain, guide
+- needs: script
+- sound: step, tick
+- settings: content=ours,theirs,ball,moves; look=field

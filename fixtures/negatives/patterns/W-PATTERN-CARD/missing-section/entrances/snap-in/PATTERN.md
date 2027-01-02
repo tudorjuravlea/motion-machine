@@ -21,3 +21,12 @@ At p = 1 the element is fully opaque with no transform; it adds no text and chan
 
 ## Provenance
 original
+
+## Library
+- elements: heading
+- behaviour: reveal
+- style: minimal
+- purpose: introduce
+- needs: none
+- sound: none
+- settings: timing=at

@@ -10,7 +10,7 @@ const EXPORT = MAC ? ['⌘E'] : ['Ctrl', 'E'];
 
 // each key is a list of caps and what they do; caps are drawn as <kbd>, side by side (none: a mouse action)
 const SETS = {
-  play: [[['Space'], 'play'], [['J', 'K', 'L'], 'shuttle'], [['←', '→'], 'a frame (⇧ 1 s)'], [['I', 'O'], 'loop in, out'], [['=', '−'], 'zoom'], [['Tab'], 'into the timeline'], [EXPORT, 'export']],
+  play: [[['Space'], 'play'], [['J', 'K', 'L'], 'shuttle'], [['←', '→'], 'a frame (⇧ 1 s)'], [['I', 'O'], 'loop in, out'], [['B'], 'library'], [['=', '−'], 'zoom'], [['Tab'], 'into the timeline'], [EXPORT, 'export']],
   beat: [[['←', '→'], 'nudge a frame (⇧ 0.1 s)'], [['[', ']'], 'exit'], [['Alt', '←', '→'], 'next clip'], [['↑', '↓'], 'lane'], [['Enter'], 'edit'], [['Delete'], 'remove'], [UNDO, 'undo']],
   scene: [[['←', '→'], 'move the scene'], [['[', ']'], 'scene end'], [['Alt', '←', '→'], 'next item'], [['↑', '↓'], 'lane'], [['Enter'], 'edit'], [UNDO, 'undo']],
   view: [[['Alt', '←', '→'], 'next item'], [['↑', '↓'], 'lane'], [['Enter'], 'inspect'], [['Space'], 'play']],

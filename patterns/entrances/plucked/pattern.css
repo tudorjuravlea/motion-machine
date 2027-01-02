@@ -1,0 +1,4 @@
+/* entrances/plucked: the string and its two pegs, in the muted role, behind the letters that ride it. */
+.mm-plucked { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.mm-plucked path { fill: none; stroke: var(--mm-color-muted); stroke-opacity: 0.55; stroke-linecap: round; stroke-linejoin: round; }
+.mm-plucked circle { fill: var(--mm-color-muted); fill-opacity: 0.55; }

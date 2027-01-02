@@ -36,3 +36,12 @@ lemomo-ai/lemo-opuscar, MIT: ideas only; no code taken. The idea of a title clip
 - while it runs the slot holds its content in a block span plus an aria-hidden copy; a slot laid out as a flex row of several children is not supported
 - the cut is straight; there is no torn or scissor edge
 - a gap capped to 0 (a half with no room at all) leaves that half fading in place
+
+## Library
+- elements: heading, word
+- behaviour: slide, text-splitting, fade
+- style: geometric, editorial, experimental
+- purpose: introduce, emphasise
+- needs: text
+- sound: slide, whoosh
+- settings: movement=angle,gap

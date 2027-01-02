@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "sequence",
+  "name": "Social announcement",
+  "scenes": [
+    {
+      "id": "news",
+      "layout": "layouts/statement",
+      "duration": 5.0,
+      "cut": "transitions/push",
+      "ground": "grounds/light-streaks",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "entrances/plucked",
+          "text": "Doors open Friday",
+          "cue": "hit"
+        },
+        {
+          "at": 1.85,
+          "slot": "sub",
+          "fx": "style:body",
+          "text": "Six in the evening, no ticket needed",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "The news, large.",
+      "move": null,
+      "cutCue": "whoosh"
+    },
+    {
+      "id": "where",
+      "layout": "layouts/media",
+      "duration": 5.0,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "Come as you are",
+          "cue": "pop-in"
+        },
+        {
+          "at": 0.75,
+          "slot": "image",
+          "fx": "entrances/mask-reveal",
+          "asset": "assets/saved-picture-1.jpg",
+          "cue": "hit"
+        },
+        {
+          "at": 1.55,
+          "slot": "caption",
+          "fx": "style:body",
+          "text": "Bring a friend",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "A picture of the place and how to join.",
+      "move": null,
+      "cutCue": "whoosh"
+    }
+  ]
+}

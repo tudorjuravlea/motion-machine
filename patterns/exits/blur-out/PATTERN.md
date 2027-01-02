@@ -34,3 +34,12 @@ original
 - on a text layer it is the same as `fade-out`; the blur shows only on non-text layers
 - takes no params from the beat unless the beat gives `params.exit`
 - the blur radius is in px, not scaled by format
+
+## Library
+- elements: image, shape, illustration, logo, icon, card, heading, paragraph
+- behaviour: blur, fade
+- style: minimal, premium
+- purpose: transition
+- needs: none
+- sound: none
+- settings: look=blur

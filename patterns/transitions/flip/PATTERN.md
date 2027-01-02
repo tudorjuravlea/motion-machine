@@ -40,3 +40,12 @@ Transform and visibility are written on the sections only while 0 < p < 1; at p 
 - the sections have no thickness: at the half-way point the frame is empty for a frame or two
 - rotateX on a tall 9x16 frame is very deep: raise `perspective`
 - content with its own 3D transform inside a scene is flattened by the section transform
+
+## Library
+- elements: background
+- behaviour: 3d-rotation, rotate
+- style: playful, skeuomorphic
+- purpose: transition, transform
+- needs: none
+- sound: swipe, whoosh
+- settings: movement=perspective,axis

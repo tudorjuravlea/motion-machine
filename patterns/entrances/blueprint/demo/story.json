@@ -66,6 +66,14 @@
           "text": "A wheel turns"
         }
       ]
+    },
+    {
+      "id": "xray", "layout": "layouts/drawing", "duration": 4, "cut": "transitions/hard-cut", "move": null,
+      "beats": [
+        {"at": 0, "slot": "picture", "fx": "entrances/blueprint", "params": {"word": "Engine", "dur": 3.4}},
+        {"at": 0.1, "slot": "headline", "fx": "entrances/fade", "text": "Look inside"}
+      ],
+      "say": "A window passes over the word and shows how it is built."
     }
   ],
   "cta": {

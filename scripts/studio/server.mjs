@@ -3,8 +3,9 @@
 // 127.0.0.1:<port>, localhost:<port> or [::1]:<port> gets 403 (DNS rebinding); a POST or PUT, or any /api/
 // request, whose Origin is present and not the studio's own gets 403 (a cross-origin page in the
 // same browser); a path that leaves the root, or enters .git (in any case, before or after symlinks),
-// gets 403. A write takes JSON only, at most 1 MB. The server writes nothing but the piece's story.json
-// (through scripts/lib/story-edit.mjs) and <piece>/out/studio/; POST /api/check runs the gate, which
+// gets 403. A write takes JSON only, at most 1 MB (a picture: its bytes, at most 20 MB). The server writes
+// nothing but the piece's story.json (through scripts/lib/story-edit.mjs), a picture the person adds under
+// <piece>/assets/, what they save in the library's own folder, and <piece>/out/studio/; POST /api/check runs the gate, which
 // writes the gate's own <piece>/out/check.json; POST /api/export runs `mm check`, `mm export` and
 // `mm sound` on the piece, which write only under <piece>/out/ (their own contract: staged, renamed
 // when complete; an interrupted gate writes no report, an interrupted film render replaces no file). An
@@ -17,6 +18,19 @@
 //                        (patterns: the refs the patterns folder offers, by group, for the inspector's lists;
 //                        invalid: the story-schema problems [{ path, message }] of a story that parses, or null;
 //                        sound: whether `mm sound` would mix anything, by its own predicate)
+//   GET  /api/library    → { labels, entries, lacks, layouts } (scripts/lib/library.mjs: every animation the piece's patterns
+//                        folder offers, read from the cards; layouts: each layout's places)
+//   GET  /api/saved      → { entries, unusable, examples } (scripts/lib/library-saved.mjs: what the person saved, outside
+//                        every project, and the example sequences of examples/library/)
+//   POST /api/saved      { kind: 'animation', name, entry, settings } | { kind: 'sequence', name, scenes: [scene ids] } (the scenes
+//                        as story.json has them) → 200 the entry | 422 { error: 'refused', reason }
+//   POST /api/saved/remove { id } → 200 { removed: id } (to the folder's trash) | 404 { error: 'no-saved', reason }
+//   GET  /api/saved/export?ids=a,b → the entries as one file to hand on (no ids: all)
+//   POST /api/saved/import { text } → 200 { entries } | 422 { error: 'refused', reason } (all of them, or none)
+//   GET  /api/assets     → { pictures: ['assets/…'] }
+//   POST /api/asset?name=&licence=&author=&source=  the picture's bytes, application/octet-stream, at most 20 MB → 200
+//                        { asset, record } (copied into assets/ with its licence record: scripts/lib/piece-pictures.mjs)
+//                        | 422 { error: 'refused', reason }
 //   GET  /api/journal    → { receipts } (the piece's journal; empty when it has none)
 //   POST /api/edit       { version, edits, label? } → 200 { version, receipt } | 409 { error: 'stale', version, text }
 //                        | 422 { error: 'refused', code, reason, hint, index } | 422 { error: 'schema', of, errors }
@@ -52,7 +66,8 @@
 //                                    recheckReason? (sound: why the gate could not run again), stale? (story.json
 //                                    changed during the run, outside the lock) }
 //                          failed    { failed: [rule ids], rules: [FAIL rows] (at the gate) | reason, and after
-//                                    the render files and soundFailed: true (the MP4s are this run's, not mixed) }
+//                                    the render files and soundFailed: true (the MP4s are this run's, not mixed)
+//                                    or mixFaulty: true (they are mixed, and their own check failed: `reason`) }
 //                          cancelled { stage: the step it stopped in, files? (after the render) }
 //   GET  /api/export     → the last export event of this server's life, or null
 //   POST /api/export/cancel {} → 200 { cancelled: true } | 409 { error: 'idle' }: SIGTERM to the running step
@@ -92,11 +107,14 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, ren
 import { join, relative, resolve, sep } from 'node:path';
 import { ROOT } from '../lib/browser.mjs';
 import { UsageError } from '../lib/cli.mjs';
+import { addPicture, MAX_PICTURE, picturesOf } from '../lib/piece-pictures.mjs';
+import { EXAMPLES, exportSaved, importSaved, listSaved, removeSaved, saveEntry, sequenceOf } from '../lib/library-saved.mjs';
 import { addComment, closeComments, listComments, saveAnswering } from '../lib/piece-comments.mjs';
 import { CorruptVersion, InTheWay, RestoreBlocked, UnsavedChanges, diffFiles, listVersions, objectFile, restoreVersion, unsavedChanges } from '../lib/piece-versions.mjs';
 import { byteRange, hostAllowed, isWithin, loopbackHosts, staticFiles } from '../lib/static.mjs';
 
 export { byteRange } from '../lib/static.mjs';
+import { layoutSlotsOf, libraryOf } from '../lib/library.mjs';
 import { patternsBaseOf } from '../lib/patterns-base.mjs';
 import { scoreReview } from '../lib/score.mjs';
 import { mixable } from '../sound.mjs';
@@ -120,19 +138,24 @@ function send(res, status, body) {
   res.end(text);
 }
 
+/** What `fn` returns; what it refuses is a 422 (or `as`) with its reason. */
+const refusing = (fn, as = [422, 'refused']) => { try { return fn(); } catch (e) { if (e instanceof UsageError) throw new HttpError(as[0], { error: as[1], reason: e.message }); throw e; } };
+
 /** The request body as parsed JSON: 415 unless JSON, 413 past 1 MB, 400 when it does not parse. */
-function readBody(req) {
+const readBody = async (req) => { const b = await readBytes(req, 'application/json', MAX_BODY); try { return JSON.parse(b.toString('utf8') || 'null'); } catch { throw bad('the body is not JSON'); } };
+/** The request body's bytes: 415 unless it is `want`, 413 past `max`. */
+function readBytes(req, want, max) {
   const type = String(req.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase();
   return new Promise((ok, fail) => {
     const chunks = [];
-    let size = 0, tooBig = Number(req.headers['content-length'] ?? 0) > MAX_BODY;
-    req.on('data', (c) => { size += c.length; if (size > MAX_BODY) tooBig = true; if (!tooBig) chunks.push(c); });
+    let size = 0, tooBig = Number(req.headers['content-length'] ?? 0) > max;
+    req.on('data', (c) => { size += c.length; if (size > max) tooBig = true; if (!tooBig) chunks.push(c); });
     req.on('error', fail);
     req.on('end', () => {
       // the body is drained before answering, so the client always reads the status
-      if (type !== 'application/json') return fail(new HttpError(415, { error: 'unsupported-media-type', reason: 'send application/json' }));
-      if (tooBig) return fail(new HttpError(413, { error: 'too-large', reason: `a request body is at most ${MAX_BODY} bytes` }));
-      try { ok(JSON.parse(Buffer.concat(chunks).toString('utf8') || 'null')); } catch { fail(bad('the body is not JSON')); }
+      if (type !== want) return fail(new HttpError(415, { error: 'unsupported-media-type', reason: `send ${want}` }));
+      if (tooBig) return fail(new HttpError(413, { error: 'too-large', reason: `a request body is at most ${max} bytes` }));
+      ok(Buffer.concat(chunks));
     });
   });
 }
@@ -154,9 +177,15 @@ function freshJson(dir, name, since) {
 }
 const failRows = (report) => (report?.rules ?? []).filter((r) => r.status === 'FAIL');
 
-/** The line of a step's output that says why it failed: its last `mm`, `sound:` or error line, else its
+/** What `mm sound` found wrong in the MP4s it had just mixed, a line each (`verdictLines` in lib/export-qa.mjs). */
+const readBack = (lines) => lines.map((l) => /^QA-[A-Z]+: (.+)/.exec(l.trim())?.[1]).filter(Boolean);
+/** Whether a failed sound step had mixed its MP4s, and it is their check that failed. */
+export const mixedOf = (lines) => readBack(lines).length > 0;
+
+/** The line of a step's output that says why it failed: what the read-back found, its last `mm`, `sound:` or error line, else its
  *  last line that is not part of a stack trace. */
 export function reasonOf(lines) {
+  if (mixedOf(lines)) return readBack(lines).join('; ');
   const plain = lines.filter((l) => !/^(at |node:|\^|[{}[\]]$|Node\.js v)/.test(l));
   return plain.findLast((l) => /^(mm[: ]|sound: |export refused|\w*Error\b)/.test(l)) ?? plain.at(-1) ?? '';
 }
@@ -326,7 +355,7 @@ export async function startStudio({ piece, port = 0, exportFps, codeRoots = CODE
       child.stdout.on('data', lines);
       child.stderr.on('data', lines);
       child.on('error', (e) => { tail.push(e.message); });
-      child.on('close', (code, signal) => { clearTimeout(limit); run.child = null; ok({ code: signal ? null : code, reason: reasonOf(tail) }); });
+      child.on('close', (code, signal) => { clearTimeout(limit); run.child = null; ok({ code: signal ? null : code, reason: reasonOf(tail), mixed: mixedOf(tail) }); });
     });
   }
   /** The gate as a step: one at a time with the inspector's Run gate (a cancel does not wait for its turn). */
@@ -379,7 +408,7 @@ export async function startStudio({ piece, port = 0, exportFps, codeRoots = CODE
       at('sound');
       const so = await step(run, ['sound', dir, '--formats', formats.join(',')], say);
       if (run.cancelled) return final({ state: 'cancelled', stage: 'sound', files: sized(files) });
-      if (so.code !== 0) return final({ state: 'failed', reason: so.reason || `mm sound exited ${so.code}`, files: sized(files), soundFailed: true });
+      if (so.code !== 0) return final({ state: 'failed', reason: so.reason || `mm sound exited ${so.code}`, files: sized(files), ...(so.mixed ? { mixFaulty: true } : { soundFailed: true }) });
       // G-PEAK and W-LOUDNESS measure the muxed MP4s, so the gate runs again on the mix (as the skill's workflow does)
       at('recheck');
       const since2 = Date.now() - 1;
@@ -419,6 +448,25 @@ export async function startStudio({ piece, port = 0, exportFps, codeRoots = CODE
         const style = readStyle(dir);   // 409 unreadable when missing or not JSON
         const base = patternsBaseOf(dir);
         return send(res, 200, { piece: rel, text, story, version, generator: story.generator ?? null, kind: story.kind, formats: story.formats, format: formatNameOf(dir), style, patternsBase: relative(ROOT, base).split(sep).join('/'), patterns: listPatterns(base), invalid: storyErrors(story), sound: mixable(story, style), codeStale: codeStale() });
+      }
+      case 'GET /api/library': { const base = patternsBaseOf(dir); return send(res, 200, { ...libraryOf(base), layouts: layoutSlotsOf(base) }); }
+      case 'GET /api/saved': { const base = patternsBaseOf(dir); return send(res, 200, { ...listSaved({ base }), examples: listSaved({ base, dir: EXAMPLES }).entries }); }
+      case 'POST /api/saved': {
+        const b = await readBody(req);
+        if (b?.kind === 'sequence') { if (!Array.isArray(b.scenes)) throw bad('scenes is a list of scene ids'); return send(res, 200, refusing(() => saveEntry(sequenceOf(readStory(dir).story, b.scenes, b.name)))); }
+        return send(res, 200, refusing(() => saveEntry(b)));
+      }
+      case 'POST /api/saved/remove': { const b = await readBody(req); refusing(() => removeSaved(b?.id), [404, 'no-saved']); return send(res, 200, { removed: b.id }); }
+      case 'GET /api/saved/export': {
+        const ids = new URL(req.url, 'http://x').searchParams.get('ids'), text = refusing(() => exportSaved(ids ? ids.split(',') : undefined));
+        res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'content-disposition': 'attachment; filename="motion-library.json"', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
+        return res.end(text);
+      }
+      case 'POST /api/saved/import': { const b = await readBody(req); if (typeof b?.text !== 'string') throw bad('send { text }'); return send(res, 200, { entries: refusing(() => importSaved(b.text)) }); }
+      case 'GET /api/assets': return send(res, 200, { pictures: picturesOf(dir) });
+      case 'POST /api/asset': {
+        const q = new URL(req.url, 'http://x').searchParams, bytes = await readBytes(req, 'application/octet-stream', MAX_PICTURE);
+        return send(res, 200, refusing(() => addPicture(dir, { name: q.get('name'), bytes, licence: q.get('licence'), author: q.get('author'), source: q.get('source') })));
       }
       case 'GET /api/journal': return send(res, 200, { receipts: journal() });
       case 'POST /api/edit': {
@@ -582,7 +630,7 @@ export async function startStudio({ piece, port = 0, exportFps, codeRoots = CODE
         return undefined;
       }
     }
-    const known = ['/api/piece', '/api/edit', '/api/undo', '/api/events', '/api/selection', '/api/check', '/api/export', '/api/export/cancel', '/api/sound', '/api/score', '/api/versions', '/api/versions/restore', '/api/versions/diff', '/api/versions/film', '/api/comments', '/api/comments/close'];
+    const known = ['/api/piece', '/api/library', '/api/saved', '/api/saved/remove', '/api/saved/export', '/api/saved/import', '/api/assets', '/api/asset', '/api/edit', '/api/undo', '/api/events', '/api/selection', '/api/check', '/api/export', '/api/export/cancel', '/api/sound', '/api/score', '/api/versions', '/api/versions/restore', '/api/versions/diff', '/api/versions/film', '/api/comments', '/api/comments/close'];
     throw known.includes(path) ? new HttpError(405, { error: 'method-not-allowed' }) : new HttpError(404, { error: 'not-found' });
   }
 

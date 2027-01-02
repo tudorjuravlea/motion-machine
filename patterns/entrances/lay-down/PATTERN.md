@@ -37,3 +37,12 @@ original: our own design, no source.
 ## Known limits
 - The turn is a few degrees: a thing seen from above that spins fully is not set down but thrown.
 - It draws no shadow of its own: a layout that does not read `--mm-lay-cast` and `--mm-lay-blur` shows the size and turn only.
+
+## Library
+- elements: image, card, shape, illustration, icon
+- behaviour: scale, rotate
+- style: paper, skeuomorphic, premium
+- purpose: introduce
+- needs: none
+- sound: tap, slide
+- settings: movement=turn,size

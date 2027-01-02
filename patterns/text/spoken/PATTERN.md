@@ -43,3 +43,12 @@ original
 - A line that repeats a word the voice says twice is matched as a whole phrase first, then word by word in order, so a repeated word may take the other's time when the line is not said as written
 - A deck has no clock for a spoken word: the words arrive evenly over the entrance
 - the kit does not load `pattern.html` for the text group; the fragment is the reference
+
+## Library
+- elements: heading, paragraph
+- behaviour: stagger, scale, fade, text-splitting
+- style: minimal, corporate, editorial
+- purpose: rhythm, introduce
+- needs: text
+- sound: none
+- settings: timing=leadMs; movement=enter,scale

@@ -38,3 +38,12 @@ original
 ## Known limits
 - Five rooms. Another one is a list of strokes in `rooms.js`.
 - No people and no signs with words in it.
+
+## Library
+- elements: illustration, background
+- behaviour: stroke-drawing, reveal
+- style: hand-drawn, playful, paper
+- purpose: atmosphere, introduce
+- needs: none
+- sound: none
+- settings: content=kind,place; look=weight,roughness

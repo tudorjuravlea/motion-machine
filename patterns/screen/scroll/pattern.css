@@ -1,1 +1,12 @@
-/* screen/scroll draws no overlay: the kit's screen layer places the page tiles. */
+/* screen/scroll draws one thing, and only with `hand: finger`: the touch, a soft disc in the accent role. The kit's
+   screen layer places the page tiles. */
+.mm-screen-fx .mm-scroll-finger {
+  position: absolute;
+  width: calc(var(--mm-space-6) * 1.3);
+  height: calc(var(--mm-space-6) * 1.3);
+  margin: calc(var(--mm-space-6) * -0.65);
+  box-sizing: border-box;
+  border: var(--mm-space-1) solid var(--mm-color-accent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mm-color-accent) 30%, transparent);
+}

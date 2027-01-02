@@ -33,3 +33,12 @@ original
 
 ## Known limits
 - A band cuts words at both edges: the word must be short enough for one whole copy to be in the frame.
+
+## Library
+- elements: word
+- behaviour: slide, glow
+- style: neon, retro, experimental
+- purpose: atmosphere, rhythm
+- needs: text
+- sound: none
+- settings: movement=speed; look=glow

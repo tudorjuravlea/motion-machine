@@ -57,3 +57,12 @@ A brand's product cut-out, mark or headline rebuilt as a free-floating 3D object
 - Painted in the order of a seeded shuffle, not sorted by depth: where points overlap, a far one can cover a near one (additive glow hides this; plain blends show it rarely, the points being sparse).
 - The first frames are nearly empty by design (one small seed): open a film on another scene, or expect W-EMPTY.
 - A raster picture is read at most 640 px on its long side; one picture per slot.
+
+## Library
+- elements: image, logo, heading, word
+- behaviour: particle-explosion, 3d-rotation, trail, shimmer
+- style: futuristic, experimental, neon
+- purpose: introduce, atmosphere
+- needs: 3d
+- sound: riser, whoosh
+- settings: content=asset,depthMap; movement=yaw,sway,drift,origin; look=points,density,colors,relief,depth,streak

@@ -60,7 +60,7 @@
     },
     {
       "id": "f11",
-      "text": "340 patterns in 13 groups: 3d 6, data 41, devices 7, emphasis 21, entrances 54, exits 7, layouts 58, moves 19, screen 9, sound 33, text 31, transitions 37, ui 17. None carries a brand. The wall shows each one's demo still in this film's style.",
+      "text": "405 patterns in 14 groups: 3d 6, data 42, devices 7, emphasis 27, entrances 67, exits 13, grounds 18, layouts 58, moves 19, screen 9, sound 33, text 35, transitions 38, ui 33. None carries a brand. The wall shows each one's demo still in this film's style.",
       "source": "node scripts/mm.mjs pattern list; node scripts/pattern-lint.mjs; capture/assets.json library-wall"
     },
     {
@@ -538,7 +538,7 @@
           "at": 0.3,
           "slot": "headline",
           "fx": "style:headline",
-          "text": "340 patterns. None branded.",
+          "text": "405 patterns. None branded.",
           "fact": "f11",
           "step": 1,
           "cue": "tick"
@@ -553,7 +553,7 @@
           "cue": "tick"
         }
       ],
-      "say": "Underneath sits a library of 340 patterns in 13 groups. Every still on this wall is drawn in this deck's brand, because no pattern carries one of its own.",
+      "say": "Underneath sits a library of 405 patterns in 14 groups. Every still on this wall is drawn in this deck's brand, because no pattern carries one of its own.",
       "presses": 1
     },
     {

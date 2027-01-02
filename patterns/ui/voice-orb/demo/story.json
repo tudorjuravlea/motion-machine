@@ -1,0 +1,23 @@
+{
+  "id": "demo-ui-voice-orb",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "ui/voice-orb demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "shot",
+      "layout": "layouts/stage",
+      "duration": 9.5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "stage", "fx": "ui/voice-orb", "params": { "labels": "Listening|Thinking|Speaking" } }
+      ],
+      "say": "An orb listens, thinks, then speaks."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

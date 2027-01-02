@@ -41,3 +41,12 @@ Every pixel shows one print of one scene; no section is ever faded. In the first
 - pictures in an `<img>` (a photo in `layouts/media`) are copied as they are and keep their colours in the second role set
 - colours resolved at mount (ground blobs, pictures) keep their colours in the second role set
 - two role sets only; a brand's own named colourways are not read
+
+## Library
+- elements: background
+- behaviour: reveal, masking, transform
+- style: paper, retro, experimental
+- purpose: transition, transform
+- needs: none
+- sound: swipe
+- settings: movement=side; look=inks

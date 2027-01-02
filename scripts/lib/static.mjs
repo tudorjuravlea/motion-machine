@@ -93,7 +93,9 @@ export function staticFiles(root) {
       if (!isWithin(real, realBase) || inGit(real, realBase)) return reply(403);   // a link that leaves the root or enters .git
       try { accessSync(target, constants.R_OK); } catch { return reply(403); }
       const size = statSync(target).size;
-      const head = { ...FILE_HEADERS, 'content-type': MIME[extname(target).toLowerCase()] ?? 'application/octet-stream' };
+      const type = MIME[extname(target).toLowerCase()] ?? 'application/octet-stream';
+      const head = { ...FILE_HEADERS, 'content-type': type };
+      if (type === 'image/svg+xml') head['content-security-policy'] += '; sandbox';   // a drawing opened as a page runs nothing
       const range = byteRange(req.headers.range, size);
       if (range === 'unsatisfiable') return reply(416, { ...head, 'content-range': `bytes */${size}` });
       if (range) res.writeHead(206, { ...head, 'content-range': `bytes ${range.start}-${range.end}/${size}`, 'content-length': range.end - range.start + 1 });

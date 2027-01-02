@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "kind": "sequence",
+  "name": "Explainer",
+  "scenes": [
+    {
+      "id": "question",
+      "layout": "layouts/statement",
+      "duration": 4.0,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "How does a letter find its way?",
+          "cue": "hit"
+        }
+      ],
+      "say": "The question people have.",
+      "move": null,
+      "cutCue": "whoosh"
+    },
+    {
+      "id": "steps",
+      "layout": "layouts/drawing",
+      "duration": 5.3,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "Three stops",
+          "cue": "pop-in"
+        },
+        {
+          "at": 0.75,
+          "slot": "picture",
+          "fx": "data/timeline",
+          "params": {
+            "nodes": "Post box | Sorting hall | Your door",
+            "variant": "stepper"
+          },
+          "cue": "hit"
+        }
+      ],
+      "say": "The three steps, one after another.",
+      "move": null,
+      "cutCue": "whoosh"
+    },
+    {
+      "id": "answer",
+      "layout": "layouts/statement",
+      "duration": 4,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "One day, door to door.",
+          "cue": "hit"
+        },
+        {
+          "at": 1.45,
+          "slot": "sub",
+          "fx": "style:body",
+          "text": "The code on the envelope does the rest",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "The answer in one line.",
+      "move": null,
+      "cutCue": "whoosh"
+    }
+  ]
+}

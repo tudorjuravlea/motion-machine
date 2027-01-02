@@ -43,3 +43,12 @@ Bars grow from a baseline in turn, then each bar draws in to a dot on its own to
 ## Known limits
 - No axes, ticks or gridlines; the headline names the unit.
 - The line is measured once per frame from the laid-out wells; a slot that changes width mid-beat redraws it at the new size.
+
+## Library
+- elements: chart
+- behaviour: morph, scale, stroke-drawing, stagger
+- style: minimal, geometric, corporate
+- purpose: transform, explain
+- needs: series
+- sound: step, slide
+- settings: content=values,labels,max,focus,fix,prefix,suffix

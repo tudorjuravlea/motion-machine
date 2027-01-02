@@ -57,3 +57,12 @@ original
 
 ## Known limits
 - One receipt a scene. No tax is worked out: write it as a line.
+
+## Library
+- elements: card, illustration
+- behaviour: reveal, slide, counting, stagger
+- style: paper, skeuomorphic, retro
+- purpose: explain, highlight-number
+- needs: series
+- sound: tick, ding
+- settings: content=lines,title,total,unit,pick

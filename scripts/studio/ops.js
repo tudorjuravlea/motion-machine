@@ -8,6 +8,7 @@
 // edit refused that would leave an invalid story; a caller applying an inverse passes
 // `ctx.inverse`, so the exact old values go back unrounded and unchecked against today's patterns.
 // Pure: no node: module, no package; runs in Node and the browser.
+import { easeIssues } from '../../runtime/kit/ease.js';
 import { applyPatchText, applyPatchValue, parseRanges, badJSON, rawAt, sameJSON } from './json-splice.js';
 
 /** A time as a story stores it: to 0.01 s, never float noise or -0. */
@@ -28,6 +29,7 @@ const MEMBERS = {
   'scene.order': ['index'],
   'scene.cut': ['pattern', 'params', 'before', 'raw'],
   'scene.move': ['pattern', 'params', 'format', 'before', 'raw'],
+  'scene.ground': ['pattern', 'params', 'before', 'raw'],
   'scene.say': ['value', 'format', 'raw'],
   'beat.at': ['beat', 'value', 'format', 'raw'],
   'beat.out': ['beat', 'value', 'format', 'before', 'raw'],
@@ -35,32 +37,46 @@ const MEMBERS = {
   'beat.param': ['beat', 'key', 'value', 'format', 'before', 'raw'],
   'beat.add': ['beat', 'index', 'format', 'raw'],
   'beat.remove': ['beat', 'format'],
+  'scene.add': ['index', 'value', 'raw'],
+  'scene.remove': [],
+  'scene.layout': ['layout', 'slots', 'format'],
+  'scene.variant': ['format', 'key', 'value', 'before', 'raw'],
+  'fact.add': ['value', 'index', 'raw'],
+  'fact.remove': ['id', 'whole'],
   'story.formats': ['value', 'raw'],
   'audio.sample': ['cue', 'value', 'raw'],
 };
 // ops on the story itself, addressed to no scene
-const STORY_OPS = ['story.formats', 'audio.sample'];
+const STORY_OPS = ['story.formats', 'audio.sample', 'scene.add', 'fact.add', 'fact.remove'];
+const VARIANT_KEYS = ['layout', 'move', 'moveParams', 'beats', 'say'];
+const SCENE_ID = /^[a-z][a-z0-9-]{0,40}$/;
 const OPS = Object.keys(MEMBERS);
 const FORMATS = ['9x16', '1x1', '4x5', '16x9'];
 // a beat's keys: the type and the shape each takes (the story schema's, restated without Ajv so the
 // module stays browser-safe; ctx.validate is the backstop). beat.set and beat.add both check by it.
+const within = (a, b) => (x) => typeof x === 'number' && x >= a && x <= b;
+const only = (v, rules) => Object.keys(v).length > 0 && Object.entries(v).every(([k, x]) => Object.hasOwn(rules, k) && rules[k](x));
+const DURATIONS = ['quick', 'standard', 'slow', 'hold'], EASES = ['enter', 'exit', 'move'];
 const KEY = {
   text: ['string', (v) => v.length <= 400, 'at most 400 characters'],
-  fx: ['string', (v) => /^((entrances|text|data|devices|3d)\/[a-z][a-z0-9-]*|style:(headline|body|figure|plate))$/.test(v), 'an entrance pattern (entrances/, text/, data/, devices/, 3d/) or style:headline|body|figure|plate'],
+  fx: ['string', (v) => /^((entrances|text|data|devices|3d|ui)\/[a-z][a-z0-9-]*|style:(headline|body|figure|plate))$/.test(v), 'an entrance pattern (entrances/, text/, data/, devices/, 3d/, ui/) or style:headline|body|figure|plate'],
   cue: ['string', (v) => /^[a-z][a-z0-9-]{0,30}$/.test(v), 'a cue name: a folder of patterns/sound/ (lower-case letters, digits and hyphens)'],
   emphasis: ['string', (v) => /^emphasis\/[a-z][a-z0-9-]*$/.test(v), 'an emphasis/<name> pattern'],
-  exit: ['string', (v) => /^exits\/[a-z][a-z0-9-]*$/.test(v), 'an exits/<name> pattern'],
+  exit: ['string', (v) => /^(exits\/[a-z][a-z0-9-]*|reverse)$/.test(v), 'an exits/<name> pattern, or "reverse" for the entrance played backwards'],
   slot: ['string', (v) => /^[a-z][a-z0-9-]{0,30}$/.test(v), 'a lower-case slot name of the layout'],
   fact: ['string', (v) => /^f[0-9]{1,3}$/.test(v), 'a fact id like f1'],
   value: ['number', () => true, 'a number'],
   asset: ['string', (v) => /^(?!https?:)assets\/[^\s]+$/.test(v), 'a path under assets/'],
+  speed: ['number', (v) => v >= 0.25 && v <= 4, 'from 0.25 to 4, 1 is the speed it has'],
+  main: ['object', (v) => only(v, { at: within(0, 60), repeat: (x) => x === 'until-exit' || (Number.isInteger(x) && x >= 1 && x <= 20), restS: within(0, 10) }), '{ at: seconds after it lands, repeat: 1 to 20 or "until-exit", restS: 0 to 10 }, at least one of them'],
+  motion: ['object', (v) => Object.keys(v).length === 1 && only(v, { ease: (x) => typeof x === 'string' && x.length > 0 && x.length <= 600, bounce: within(0, 0.9), spring: (x) => isBag(x) && isNum(x.stiffness) && isNum(x.damping) && only(x, { stiffness: within(1, 1000), damping: within(1, 200), mass: within(0.1, 10) }) }), 'one of { ease: an easing the kit knows, like back.out }, { bounce: 0 to 0.9 } or { spring: { stiffness: 1 to 1000, damping: 1 to 200, mass } }'],
   step: ['integer', (v) => v >= 0 && v <= 12, 'a press from 0 to 12'],
   until: ['integer', (v) => v >= 2 && v <= 13, 'a press from 2 to 13'],
 };
-const SET_KEYS = ['text', 'fx', 'cue', 'emphasis', 'slot', 'fact', 'value', 'asset'];
+const SET_KEYS = ['text', 'fx', 'cue', 'emphasis', 'exit', 'slot', 'fact', 'value', 'asset', 'speed', 'main', 'motion'];
 // params the kit itself reads from a beat, whatever its pattern (runtime/kit/schedule.js, kit.js)
-const KIT_PARAMS = ['instant', 'dur', 'spring', 'each', 'sep', 'stagger', 'exit', 'emphasis', 'cue', 'frame', 'move'];
-const BEAT_KEYS = ['at', 'step', 'until', 'out', 'exit', 'slot', 'fx', 'text', 'fact', 'value', 'asset', 'screen', 'params', 'cue', 'emphasis', 'anchor'];
+export const KIT_PARAMS = ['instant', 'dur', 'spring', 'each', 'sep', 'stagger', 'exit', 'emphasis', 'cue', 'frame', 'move'];
+const BEAT_KEYS = ['at', 'step', 'until', 'out', 'exit', 'slot', 'fx', 'text', 'fact', 'value', 'asset', 'screen', 'params', 'cue', 'emphasis', 'anchor', 'speed', 'main', 'motion'];
 const PARAM_KEY = /^[A-Za-z][A-Za-z0-9_-]{0,40}$/;
 
 const no = (code, reason, hint) => ({ code, reason, hint });
@@ -93,6 +109,39 @@ export function beatPath(story, scene, beat, format) {
   return `${beatsOf(story.scenes[i], i, format)[1]}/beats/${beat}`;
 }
 
+/**
+ * Where beat `b` of `from` is in `to`, another format's beats: the same slot, then the same words, in their turn; else, by
+ * turn, among those of the slot whose words neither side shares (it was reworded there). -1 when it is not there.
+ */
+function sameBeat(from, b, to) {
+  const mine = from.filter((x) => x.slot === b.slot), there = to.flatMap((x, k) => (x.slot === b.slot ? [k] : []));
+  const shared = (text) => mine.some((x) => x.text === text) && there.some((k) => to[k].text === text);
+  const like = (text) => (shared(b.text) ? text === b.text : !shared(text));
+  return there.filter((k) => like(to[k].text))[mine.filter((x) => like(x.text)).indexOf(b)] ?? -1;
+}
+
+/**
+ * One edit, as the edits that make it in every format: the base and each variant with its own copy of
+ * what the edit writes. The edit addresses the element as its own `format` draws it. `skipped` names
+ * the formats that do not have the element.
+ */
+export function expandAll(story, edit) {
+  const key = edit.op.startsWith('beat.') ? 'beats' : { 'scene.move': 'move', 'scene.say': 'say' }[edit.op];
+  const i = story.scenes.findIndex((s) => s.id === edit.scene), sc = story.scenes[i];
+  const own = key && sc ? Object.keys(sc.variants ?? {}).filter((f) => Object.hasOwn(sc.variants[f], key)) : [];
+  if (!own.length) return { edits: [edit], skipped: [] };
+  const { format, ...bare } = edit, from = beatsOf(sc, i, format)[0].beats, b = from[edit.beat], edits = [], skipped = [];
+  for (const f of [undefined, ...own]) {
+    const e = f ? { ...bare, format: f } : { ...bare };
+    if (key === 'beats' && edit.op !== 'beat.add') {
+      e.beat = b ? sameBeat(from, b, f ? sc.variants[f].beats : sc.beats) : edit.beat;
+      if (e.beat < 0) { skipped.push({ format: f ?? 'the shared version', reason: `${f ?? 'the shared version'} has no ${b.text ? `"${b.text}"` : b.slot} in this scene` }); continue; }
+    }
+    edits.push(e);
+  }
+  return { edits, skipped };
+}
+
 /** Checks a param bag (or one param) against a pattern's params schema; null when it passes. */
 function checkParam(ref, meta, key, value) {
   if (!meta) return null;
@@ -106,11 +155,13 @@ function checkParam(ref, meta, key, value) {
   }
   return null;
 }
+/** A length the schedule can take: seconds above 0, or a role of the brand. */
+const checkDur = (v, what, ctx) => (ctx.inverse || (isNum(v) && v > 0 && v <= 60) || DURATIONS.includes(v) ? null : no('bad-value', `${what} cannot be ${JSON.stringify(v)}`, `give seconds above 0, or one of ${DURATIONS.join(', ')}`));
 function checkBag(ref, ctx, bag, what) {
   if (!isBag(bag)) return no('bad-type', `${what} must be an object of params`, 'give an object like { "key": value }, or null to remove it');
   for (const [k, v] of Object.entries(bag)) {
     if (!isParam(v)) return no('bad-type', `${what}.${k} must be a string, number or boolean`, 'params take plain values');
-    const r = ctx.patterns ? checkParam(ref, ctx.patterns[ref], k, v) : null;
+    const r = k === 'dur' ? checkDur(v, `${what}.dur`, ctx) : ctx.patterns ? checkParam(ref, ctx.patterns[ref], k, v) : null;   // dur: the accent's or the exit's own length, the kit's
     if (r) return r;
   }
   return null;
@@ -123,11 +174,12 @@ function checkRef(v, group, ctx) {
 }
 /** Checks beat key `k` (a KEY) set to `v`, not null. */
 function checkKey(story, ctx, k, v) {
-  const [type, ok, shape] = KEY[k], a = type === 'integer' ? 'an' : 'a';
-  if (type === 'integer' ? !Number.isInteger(v) : typeof v !== type || (type === 'number' && !isNum(v))) return no('bad-type', `${k} must be ${a} ${type}`, `give ${k} ${a} ${type}: ${shape}`);
+  const [type, ok, shape] = KEY[k], a = type === 'integer' || type === 'object' ? 'an' : 'a';
+  if (type === 'integer' ? !Number.isInteger(v) : type === 'object' ? !isBag(v) : typeof v !== type || (type === 'number' && !isNum(v))) return no('bad-type', `${k} must be ${a} ${type}`, `give ${k} ${a} ${type}: ${shape}`);
   if (!ok(v)) return no('bad-value', `${k} cannot be ${JSON.stringify(v)}`, `${k} is ${shape}`);
+  if (k === 'motion' && v.ease && !ctx.inverse && !EASES.includes(v.ease) && !Object.hasOwn(ctx.style?.motion?.easings ?? {}, v.ease) && easeIssues(v.ease).some((i) => i.kind === 'unknown')) return no('bad-value', `no easing ${JSON.stringify(v.ease)}`, 'give one the kit knows, like back.out or cubic-bezier(0.2, 0, 0, 1)');
   if (k === 'fact' && !(story.facts ?? []).some((f) => f.id === v)) return no('bad-value', `no fact ${v}`, story.facts?.length ? `the story's facts are: ${story.facts.map((f) => f.id).join(', ')}` : 'the story has no facts; add the fact to facts first');
-  if (ctx.patterns && (k === 'fx' || k === 'emphasis' || k === 'exit') && !v.startsWith('style:') && !ctx.patterns[v]) return no('bad-value', `no pattern ${v}`, 'pick an installed pattern');
+  if (ctx.patterns && (k === 'fx' || k === 'emphasis' || k === 'exit') && !v.startsWith('style:') && v !== 'reverse' && !ctx.patterns[v]) return no('bad-value', `no pattern ${v}`, 'pick an installed pattern');
   return null;
 }
 /**
@@ -140,6 +192,7 @@ function checkBeatParam(b, k, v, ctx, layout = null) {
   if (!PARAM_KEY.test(k)) return no('bad-type', `params.${k} is not a param name`, 'a param name is a letter then letters, digits, _ or -');
   if (k === 'exit' || k === 'emphasis') return checkBag(b[k], ctx, v, `params.${k}`);
   if (!isParam(v)) return no('bad-type', `params.${k} must be a string, number or boolean`, 'params take plain values');
+  if (k === 'dur') return checkDur(v, 'params.dur', ctx);
   if (k === 'instant') return typeof v === 'boolean' ? null : no('bad-type', 'instant takes a boolean', 'give true or false');
   if (!ctx.patterns || KIT_PARAMS.includes(k)) return null;
   const ref = fxRef(b.fx, ctx.style);
@@ -179,6 +232,64 @@ function checkSample(story, { cue, value: v, raw }) {
   return null;
 }
 
+/** An id no scene has: `id`, else id-2, id-3… */
+export function freeId(story, id) {
+  const base = id.replace(/-\d+$/, '').slice(0, 36), has = (x) => story.scenes.some((s) => s.id === x);
+  if (!has(id)) return id;
+  let n = 2;
+  while (has(`${base}-${n}`)) n++;
+  return `${base}-${n}`;
+}
+
+const rawBad = (raw) => (raw !== undefined && typeof raw !== 'string' ? no('bad-type', 'raw must be a string of JSON text', 'leave raw out: inverses carry it so that undo restores the original bytes') : null);
+
+/** scene.add: a whole scene with an id of its own. The story schema (ctx.validate) checks the rest. */
+function checkSceneAdd(story, { index, value: v, raw }) {
+  const n = story.scenes.length, shape = 'give { "id": …, "layout": …, "duration": …, "beats": [ … ] }';
+  if (rawBad(raw)) return rawBad(raw);
+  if (!isBag(v)) return no('bad-type', 'value must be a scene object', shape);
+  if (typeof v.id !== 'string' || !SCENE_ID.test(v.id)) return no('bad-value', 'the scene needs an id', 'an id is lower-case letters, digits and hyphens, starting with a letter');
+  if (story.scenes.some((s) => s.id === v.id)) return no('bad-value', `there is a scene "${v.id}" already`, `each scene id is unique: "${freeId(story, v.id)}" is free`);
+  if (!Array.isArray(v.beats) || !v.beats.length) return no('bad-value', 'the scene has no beat', shape);
+  if (!Number.isInteger(index) || index < 0 || index > n) return no('out-of-range', `no position ${index}`, `index runs 0 to ${n}`);
+  return n < 40 ? null : no('bad-value', 'the film already has 40 scenes', 'a film holds at most 40 scenes; remove one first');
+}
+
+function checkFactAdd(story, { value: v, index, raw }) {
+  const n = story.facts?.length ?? 0;
+  if (rawBad(raw)) return rawBad(raw);
+  if (!isBag(v)) return no('bad-type', 'value must be a fact', 'give { "id": "f1", "text": …, "source": … }');
+  if (!KEY.fact[1](String(v.id))) return no('bad-value', 'the fact needs an id', 'a fact id is f1 to f999');
+  if ((story.facts ?? []).some((f) => f.id === v.id)) return no('bad-value', `there is a fact ${v.id} already`, 'give it the next free number');
+  for (const k of ['text', 'source']) if (typeof v[k] !== 'string' || !v[k]) return no('bad-value', `the fact needs a ${k}`, 'say what the number is and where it comes from; one that is not measured is a sample: "sample": true');
+  return index === undefined || (Number.isInteger(index) && index >= 0 && index <= n) ? null : no('out-of-range', `no position ${index}`, `index runs 0 to ${n}`);
+}
+function checkFactRemove(story, { id }, ctx) {
+  if (!ctx.inverse) return no('bad-value', 'a fact is removed only by undo', 'the facts are the film\'s record: take one out of story.json by hand when nothing cites it');
+  return (story.facts ?? []).some((f) => f.id === id) ? null : no('bad-value', `no fact ${id}`, `the story's facts are: ${(story.facts ?? []).map((f) => f.id).join(', ') || 'none'}`);
+}
+
+/** The lists of beats drawn on the layout `format` wears, as [beats, pointer]; null when they are not its own. */
+function beatsOnLayout(sc, i, format) {
+  const at = holder(sc, i, 'layout', format)[1], base = `/scenes/${i}`, vs = Object.entries(sc.variants ?? {});
+  if (at !== base) { const [h, p] = beatsOf(sc, i, format); return p === base ? null : [[h.beats, `${p}/beats`]]; }
+  if (vs.some(([, v]) => v.layout && !v.beats)) return null;
+  return [[sc.beats, `${base}/beats`], ...vs.filter(([, v]) => v.beats && !v.layout).map(([f, v]) => [v.beats, `${base}/variants/${esc(f)}/beats`])];
+}
+function checkLayout(sc, i, { layout, slots = {}, format }, ctx) {
+  const e = checkRef(layout, 'layouts', ctx.layoutSlots ? { patterns: ctx.layoutSlots } : {});
+  if (e) return e;
+  if (!isBag(slots) || Object.values(slots).some((s) => typeof s !== 'string' || !KEY.slot[1](s))) return no('bad-type', 'slots must map old places to new ones', 'give an object like { "headline": "statement" }');
+  const lists = beatsOnLayout(sc, i, format), moved = Object.entries(slots).some(([a, b]) => a !== b);
+  if (!lists) return moved ? no('bad-value', 'this layout shares its elements with another format', 'give the format its own elements first (scene.variant beats)') : null;
+  // over every format at once: undo sends the places back by the one map
+  const used = [...new Set(lists.flatMap(([beats]) => beats.map((b) => b.slot)))], to = used.map((s) => slots[s] ?? s);
+  const lost = ctx.inverse ? undefined : used.find((s) => ctx.layoutSlots && !ctx.layoutSlots[layout].includes(slots[s] ?? s));
+  if (new Set(to).size !== to.length) return no('bad-value', 'two elements would share a place', 'send each old place to a place of its own');
+  if (lost !== undefined) return no('bad-value', `${layout} has no place for "${lost}"`, `its places: ${ctx.layoutSlots[layout].join(', ')}`);
+  return null;
+}
+
 /** Why `edit` cannot apply to `story` (raw), or null when it can (exactly when compile succeeds). */
 export function validateEdit(story, edit, ctx = {}) {
   const r = check(story, edit, ctx.inverse ? { ...ctx, patterns: null } : ctx);
@@ -202,6 +313,9 @@ function check(story, edit, ctx) {
   if (story.kind === 'deck') return no('deck', 'decks are read-only in the studio', 'edit the deck\'s story.json by hand; the studio edits films and loops');
   if (edit.op === 'story.formats') return checkFormats(edit);
   if (edit.op === 'audio.sample') return checkSample(story, edit);
+  if (edit.op === 'scene.add') return checkSceneAdd(story, edit);
+  if (edit.op === 'fact.add') return checkFactAdd(story, edit);
+  if (edit.op === 'fact.remove') return checkFactRemove(story, edit, ctx);
   if (typeof edit.scene !== 'string') return no('bad-type', 'scene must be a scene id', `scenes: ${story.scenes.map((s) => s.id).join(', ')}`);
   const i = story.scenes.findIndex((s) => s.id === edit.scene);
   if (i < 0) return no('unknown-scene', `no scene "${edit.scene}"`, `scenes: ${story.scenes.map((s) => s.id).join(', ')}`);
@@ -238,20 +352,30 @@ function check(story, edit, ctx) {
       if (left.length) return no('out-of-range', `${left[0].where} of ${sc.id} leaves at ${left[0].b.out} s`, `make the scene at least ${lastOut} s (its last out), or move those outs earlier first`);
       return null;
     }
+    case 'scene.remove':
+      return story.scenes.length > 1 ? null : no('bad-value', `${sc.id} is the only scene`, 'a film needs at least one scene; add another before removing this one');
+    case 'scene.layout':
+      return checkLayout(sc, i, edit, ctx);
+    case 'scene.variant':
+      if (edit.format === undefined) return no('bad-value', 'format is required', `the formats are ${FORMATS.join(', ')}`);
+      if (!VARIANT_KEYS.includes(edit.key)) return no('bad-value', `a format cannot have its own ${JSON.stringify(edit.key)}`, `a format may have its own ${VARIANT_KEYS.join(', ')}`);
+      if (edit.key === 'beats' && v !== null && !(Array.isArray(v) && v.length)) return no('bad-type', 'beats must be a list with at least one beat', 'give a copy of the scene\'s beats, or null for none of its own');
+      return null;
     case 'scene.order':
       if (!Number.isInteger(edit.index)) return no('bad-type', 'index must be an integer', `index runs 0 to ${story.scenes.length - 1}`);
       if (edit.index < 0 || edit.index >= story.scenes.length) return no('out-of-range', `no position ${edit.index}`, `index runs 0 to ${story.scenes.length - 1}`);
       return null;
     case 'scene.cut':
+    case 'scene.ground':
     case 'scene.move': {
-      const cut = edit.op === 'scene.cut', group = cut ? 'transitions' : 'moves';
+      const cut = edit.op === 'scene.cut', [group, pkey] = { 'scene.cut': ['transitions', 'cutParams'], 'scene.ground': ['grounds', 'groundParams'], 'scene.move': ['moves', 'moveParams'] }[edit.op], flat = group === 'grounds' && edit.pattern === 'none';
       if (edit.pattern === undefined) return no('bad-type', 'pattern is required (null for none)', `give a ${group}/<name> pattern${cut ? ', or null when the scene has a position' : ' or null'}`);
-      if (edit.pattern !== null) { const e = checkRef(edit.pattern, group, ctx); if (e) return e; }
+      if (edit.pattern !== null && !flat) { const e = checkRef(edit.pattern, group, ctx); if (e) return e; }
       else if (cut && !sc.position) return no('bad-value', `${sc.id} would have neither a cut nor a position`, 'a scene arrives by its cut or its position; give it a position first, or pick another cut');
       if (edit.params != null) {
         // with no cut the scene arrives by its position, which each style resolves differently, and
         // with no move the params wait: neither can be checked against one pattern
-        return checkBag(edit.pattern, edit.pattern ? ctx : {}, edit.params, cut ? 'cutParams' : 'moveParams');
+        return checkBag(edit.pattern, edit.pattern && !flat ? ctx : {}, edit.params, pkey);
       }
       return null;
     }
@@ -339,6 +463,15 @@ function build(story, edit, ctx) {
     else patch = samples ? setMember('/audio/samples', samples, cue, edit.value) : [{ op: 'add', path: '/audio/samples', value: { [cue]: edit.value } }];
     return { patch, inverse: [{ op: 'audio.sample', cue, value: prev }] };
   }
+  if (edit.op === 'scene.add') return { patch: [{ op: 'add', path: `/scenes/${edit.index}`, value: edit.value }], inverse: [{ op: 'scene.remove', scene: edit.value.id }] };
+  if (edit.op === 'fact.add') {
+    const { value } = edit, inv = (whole) => [{ op: 'fact.remove', id: value.id, ...(whole ? { whole } : {}) }];
+    return story.facts ? { patch: [{ op: 'add', path: `/facts/${edit.index ?? story.facts.length}`, value }], inverse: inv(false) } : { patch: [{ op: 'add', path: '/facts', value: [value] }], inverse: inv(true) };
+  }
+  if (edit.op === 'fact.remove') {
+    const index = story.facts.findIndex((f) => f.id === edit.id);
+    return { patch: [{ op: 'remove', path: edit.whole ? '/facts' : `/facts/${index}` }], inverse: [{ op: 'fact.add', value: story.facts[index], index }] };
+  }
   const i = story.scenes.findIndex((s) => s.id === edit.scene), sc = story.scenes[i], base = `/scenes/${i}`;
   const fmt = edit.format !== undefined ? { format: edit.format } : {};
   const rt = (x) => (ctx.inverse ? x : roundTime(x));
@@ -346,14 +479,37 @@ function build(story, edit, ctx) {
   switch (op) {
     case 'scene.duration':
       return { patch: setMember(base, sc, 'duration', rt(edit.value)), inverse: [{ op, scene, value: sc.duration }] };
+    case 'scene.remove':
+      return { patch: [{ op: 'remove', path: base }], inverse: [{ op: 'scene.add', index: i, value: sc }] };
+    case 'scene.layout': {
+      const [h, hp] = holder(sc, i, 'layout', edit.format), slots = edit.slots ?? {}, back = Object.fromEntries(Object.entries(slots).map(([a, b]) => [b, a]));
+      const patch = setMember(hp, h, 'layout', edit.layout);
+      for (const [beats, p] of beatsOnLayout(sc, i, edit.format) ?? []) beats.forEach((b, j) => patch.push(...setMember(`${p}/${j}`, b, 'slot', slots[b.slot] ?? b.slot)));
+      return { patch, inverse: [{ op, scene, layout: h.layout, ...(edit.slots ? { slots: back } : {}), ...fmt }] };
+    }
+    case 'scene.variant': {
+      const { format, key } = edit, vs = sc.variants, v = vs?.[format], vp = `${base}/variants`, old = v && Object.hasOwn(v, key) ? v[key] : null;
+      const inv = { op, scene, format, key, value: old };
+      // null takes the member away, and with the last one the format's own version and `variants`; `move` may itself be null, so its own null is written by scene.move
+      if (edit.value === null) {
+        if (!v || !Object.hasOwn(v, key)) return { patch: [], inverse: [inv] };
+        const path = Object.keys(v).length > 1 ? `${vp}/${esc(format)}/${key}` : Object.keys(vs).length > 1 ? `${vp}/${esc(format)}` : vp;
+        return { patch: [{ op: 'remove', path }], inverse: [withBefore(inv, Object.keys(v).length > 1 ? nextKey(v, key) : Object.keys(vs).length > 1 ? nextKey(vs, format) : nextKey(sc, 'variants'))] };
+      }
+      const at = edit.before != null ? { before: edit.before } : {};
+      if (v) return { patch: setMember(`${vp}/${esc(format)}`, v, key, edit.value, edit.before), inverse: [inv] };
+      if (vs) return { patch: [{ op: 'add', path: `${vp}/${esc(format)}`, value: { [key]: edit.value }, ...at }], inverse: [inv] };
+      return { patch: [{ op: 'add', path: vp, value: { [format]: { [key]: edit.value } }, ...at }], inverse: [inv] };
+    }
     case 'scene.order':
       return { patch: edit.index === i ? [] : [{ op: 'move', from: base, path: `/scenes/${edit.index}` }], inverse: [{ op, scene, index: i }] };
     case 'scene.cut':
+    case 'scene.ground':
     case 'scene.move': {
-      const [key, pkey] = op === 'scene.cut' ? ['cut', 'cutParams'] : ['move', 'moveParams'];
-      const [h, hp] = op === 'scene.cut' ? [sc, base] : holder(sc, i, 'move', edit.format);
+      const [key, pkey] = { 'scene.cut': ['cut', 'cutParams'], 'scene.ground': ['ground', 'groundParams'], 'scene.move': ['move', 'moveParams'] }[op];
+      const [h, hp] = op !== 'scene.move' ? [sc, base] : holder(sc, i, 'move', edit.format);
       const gone = [];
-      if (op === 'scene.cut' && edit.pattern === null && Object.hasOwn(h, key)) gone.push(key);
+      if (op !== 'scene.move' && edit.pattern === null && Object.hasOwn(h, key)) gone.push(key);
       if (edit.params === null && Object.hasOwn(h, pkey)) gone.push(pkey);
       const patch = setMember(hp, h, key, edit.pattern, edit.before, op === 'scene.move');   // a scene always has a move, null for none
       if (edit.params !== undefined) patch.push(...setMember(hp, h, pkey, edit.params, edit.before));

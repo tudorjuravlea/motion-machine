@@ -44,3 +44,12 @@ original: our own design, no source.
 - It reads the order and the times of the cards from their beats; a card with no beat is not visited, and neither is a card with `stop: none`.
 - The line is straight S-curves between card centres, cut at the cards' edges; it does not avoid a card that lies between two others.
 - With no clock to read (a deck), the cards are landed on evenly across the scene.
+
+## Library
+- elements: background
+- behaviour: camera-movement, stroke-drawing, scale
+- style: geometric, corporate, digital
+- purpose: explain, guide
+- needs: none
+- sound: whoosh
+- settings: content=stop; timing=travel,dwell,land,out; movement=fill,pull,push; look=line,ink,weight

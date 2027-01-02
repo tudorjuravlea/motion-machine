@@ -4,6 +4,7 @@
 // A node is { d, f }: a measured duration and a function of local time u, clamped outside [0, d].
 
 import { spring } from './springs.js';
+import { easeIssues } from './ease.js';
 import { staggerOffsets } from './stagger.js';
 
 const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -134,6 +135,46 @@ export function entranceTiming(beat, style, meta = {}, instant = false) {
   return { d: roleSeconds(role, style), spring: null, role };
 }
 
+// A beat's own timing, off until it is written (SPEC §6). `motion` gives the entrance its own physics, outside
+// the brand's: a spring { stiffness, damping, mass }, a `bounce` of 0 to 0.9 (a spring of BOUNCE_PERIOD), or an
+// `ease`. `speed` divides its lengths and delays: the whole entrance, accent and exit run faster or slower, a
+// spring with the same overshoot. `own` is the length at speed 1, the time its pattern still counts in.
+const BOUNCE_PERIOD = 0.5;
+function ownTiming(beat, style, meta, instant) {
+  // an easing nobody knows is left to the brand's (W-EASE says so)
+  const given = beat.motion, odd = given?.ease != null && !Object.hasOwn(style.motion.easings ?? {}, given.ease) && easeIssues(given.ease).some((i) => i.kind === 'unknown');
+  const mo = odd || typeof meta.durationOf === 'function' ? null : given, still = instant || beat.params?.instant === true;
+  let t;
+  if (still || !mo) t = entranceTiming(beat, style, meta, instant);
+  else if (mo.ease != null) { const role = beat.params?.dur ?? meta.dur ?? 'standard'; t = { d: roleSeconds(role, style), spring: null, role }; }
+  else {
+    const sp = mo.spring ? { k: mo.spring.stiffness, c: mo.spring.damping, m: mo.spring.mass ?? 1 } : { bounce: mo.bounce, period: BOUNCE_PERIOD };
+    t = { d: ms(spring.settle(sp)), spring: sp, role: null };
+  }
+  const ease = !still && mo?.ease != null ? { ease: mo.ease } : {}, speed = beat.speed ?? 1;
+  return speed === 1 ? { ...t, ...ease } : { ...t, ...ease, own: t.d, speed, d: ms(t.d / speed) };
+}
+
+// The accent of a beat whose entrance ends at `from`, with `to` the instant it must be over by (Infinity in a
+// deck): main.at later, main.repeat times (or 'until-exit': as often as fits) with main.restS between, every turn
+// whole; null when `main` is written and not one turn fits. `d` is the whole stretch; `cycle`, when it repeats, one turn and its rest. `settles`: when the eye may read.
+function accent(beat, from, to, style, meta) {
+  const own = beat.params?.emphasis?.dur, d = ms(roleSeconds(own ?? meta(beat.emphasis).dur ?? 'slow', style) / (beat.speed ?? 1)), main = beat.main ?? {};
+  const start = ms(from + (main.at ?? 0)), rest = main.restS ?? 0, forever = main.repeat === 'until-exit';
+  const room = Math.floor((to - start + rest) / (d + rest) + 1e-6);
+  if (beat.main && room < 1) return null;
+  const fits = Math.max(1, room), n = Math.min(forever ? (to < Infinity ? fits : 1) : main.repeat ?? 1, fits);
+  const whole = n > 1 ? ms(n * d + (n - 1) * rest) : d;
+  return { start, d: whole, ...(n > 1 ? { cycle: { d, rest } } : {}), forever: forever && n > 1, settles: forever ? start + d : start + whole };
+}
+
+// A beat leaves over exitRatio of one entrance (the whole of it, backwards, for 'reverse'), or its own params.exit.dur.
+function exitSeconds(it, style, meta) {
+  const own = it.beat.params?.exit?.dur ?? meta(it.beat.exit).dur;
+  if (own != null) return ms(roleSeconds(own, style) / (it.beat.speed ?? 1));
+  return ms(style.motion.exitRatio * (it.beat.exit === 'reverse' ? it.d : unitD(it)));
+}
+
 // The parts a cascade beat's text splits into (params.sep, default "|"); the kit makes one child each.
 export const eachParts = (text, sep = '|') => String(text ?? '').split(String(sep)).map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
 
@@ -162,7 +203,7 @@ function cascade(beat, style, d, given, warn) {
     warn?.(`params.stagger: ${e.message.replace(/^(stagger|ease): /, '')}; the children come in order, linear`);
     offsets = staggerOffsets(n, { cap: sty.capS, each });
   }
-  offsets = offsets.map(ms);
+  offsets = offsets.map((o) => ms(o / (beat.speed ?? 1)));
   const span = Math.max(...offsets);
   return { n, step: n > 1 ? span / (n - 1) : each, offsets, d, total: ms(span + d) };
 }
@@ -200,12 +241,13 @@ export function schedule(story, style, { patterns = {}, each = {} } = {}) {
 // A beat's item. A cascade beat's item is the parent: it lasts the whole cascade, carries `each`
 // and owns the exit and the emphasis; childrenOf() lists one item per child.
 function beatItem(sc, beat, style, meta, eachOpts, instant = false, warnings = null) {
-  const timing = entranceTiming(beat, style, meta(beat.fx), instant);
+  const timing = ownTiming(beat, style, meta(beat.fx), instant);
   const selector = selectorOf(sc.id, beat.slot);
   const each = cascade(beat, style, timing.d, eachOpts[selector], warnings && ((m) => warnings.push(`${selector}: ${m}`)));
   return {
     selector, scene: sc.id, slot: beat.slot, fx: beat.fx,
     d: each ? each.total : timing.d, spring: timing.spring, role: timing.role, beat, each,
+    ...(timing.ease ? { ease: timing.ease } : {}), ...(timing.speed ? { speed: timing.speed, own: timing.own } : {}),
   };
 }
 
@@ -214,6 +256,7 @@ function childrenOf(it) {
   return it.each.offsets.map((off, k) => ({
     selector: `${it.selector} > :nth-child(${k + 1})`, scene: it.scene, slot: it.slot, fx: it.fx,
     d: it.each.d, spring: it.spring, role: it.role, beat: it.beat, parent: it, offset: off, exit: null, emphasis: null,
+    ...(it.ease ? { ease: it.ease } : {}), ...(it.speed ? { speed: it.speed, own: it.own } : {}),
   }));
 }
 
@@ -267,13 +310,13 @@ function filmSchedule(story, style, meta, eachOpts) {
         for (const s of inner.steps) if (s > 0) events.push({ t: ms(it.start + s * (it.d / inner.dur)), kind: 'step', selector: it.selector, scene: sc.id, fx: beat.fx });
       } else if (typeof inner.stepsOf === 'function') {
         // a pattern played from the beat's own script (ui/component) reads its steps from the beat, in seconds
-        for (const s of inner.stepsOf(beat.params ?? {})) if (s > 0 && s < it.d) events.push({ t: ms(it.start + s), kind: 'step', selector: it.selector, scene: sc.id, fx: beat.fx });
+        for (const s of inner.stepsOf(beat.params ?? {}).map((x) => x / (beat.speed ?? 1))) if (s > 0 && s < it.d) events.push({ t: ms(it.start + s), kind: 'step', selector: it.selector, scene: sc.id, fx: beat.fx });
       }
       // a pattern that keeps moving after it arrives (a 3D turn) is a move until its scene ends; it does not move the rest
       if (meta(beat.fx).ambient && beat.params?.move !== 'still' && end > it.start) events.push({ t: it.start, kind: 'move', selector: it.selector, scene: sc.id, pattern: beat.fx, d: ms(end - it.start), ambient: true, ...(meta(beat.fx).music === true ? { music: true } : {}) });
       // an entrance that touches down more than once (a bounce) marks each contact as a visible event, and a cue
       // sounds on every contact, each a little quieter; an interface pattern's contact may name its own cue (a key, a click)
-      const touches = it.d > 0 && typeof meta(beat.fx).contactsOf === 'function' ? meta(beat.fx).contactsOf(beat.params ?? {}, { text: beat.text, d: it.d, cue: beat.cue }) : null;
+      const touches = it.d > 0 && typeof meta(beat.fx).contactsOf === 'function' ? meta(beat.fx).contactsOf(beat.params ?? {}, { text: beat.text, d: it.own ?? it.d, cue: beat.cue })?.map((k) => (it.speed ? { ...k, t: k.t / it.speed } : k)) : null;
       for (const k of touches ?? []) events.push({ t: ms(it.start + k.t), kind: 'contact', selector: it.selector, scene: sc.id, fx: beat.fx, n: k.n });
       if (beat.cue) {
         if (touches?.length) for (const k of touches) events.push({ t: ms(it.start + k.t), kind: 'cue', selector: it.selector, scene: sc.id, cue: k.cue ?? beat.cue, d: 0, anchor: null, contact: k.n, ...(k.cue ? { own: true } : {}), ...(k.levelDb ? { levelDb: k.levelDb } : {}), ...cueParams(k, beat.params?.cue) });
@@ -284,10 +327,14 @@ function filmSchedule(story, style, meta, eachOpts) {
       }
       settled = Math.max(settled, it.start + it.d);
       if (beat.emphasis) {
-        const ed = roleSeconds(meta(beat.emphasis).dur ?? 'slow', style);
-        it.emphasis = { start: ms(it.start + it.d), d: ed, pattern: beat.emphasis };
-        events.push({ t: it.emphasis.start, kind: 'move', selector: it.selector, scene: sc.id, pattern: beat.emphasis, d: ed });
-        settled = Math.max(settled, it.emphasis.start + ed);
+        const turn = accent(beat, it.start + it.d, beat.out != null ? start + beat.out : end, style, meta);
+        if (!turn) warnings.push(`${it.selector}: ${beat.emphasis} does not fit before the element leaves or the scene ends; left out`);
+        else {
+          const { settles, forever, ...em } = turn;
+          it.emphasis = { ...em, pattern: beat.emphasis };
+          events.push({ t: em.start, kind: 'move', selector: it.selector, scene: sc.id, pattern: beat.emphasis, d: em.d, ...(forever ? { ambient: true } : {}) });
+          settled = Math.max(settled, settles);
+        }
       }
       // screen actions play on the beat's device screen; the scene rests after the last
       for (const a of beat.screen ?? []) {
@@ -303,8 +350,9 @@ function filmSchedule(story, style, meta, eachOpts) {
         settled = Math.max(settled, t + sd);
       }
       if (beat.out != null) {
-        const xd = ms(style.motion.exitRatio * unitD(it));
+        const xd = exitSeconds(it, style, meta);
         it.exit = { start: ms(start + beat.out), d: xd, pattern: beat.exit ?? null };
+        if (beat.exit === 'reverse') it.ret = { start: it.exit.start, d: xd };   // its entrance, played back (kit.js returnTime)
         events.push({ t: it.exit.start, kind: 'depart', selector: it.selector, scene: sc.id, pattern: beat.exit ?? null, d: xd });
       }
       if (it.start + it.d > end + 1e-9) warnings.push(`${it.selector} is still arriving when its scene ends`);
@@ -377,9 +425,9 @@ function deckSchedule(story, style, meta, eachOpts) {
       if (!still) L[it.press] = Math.max(L[it.press], ms(it.at + it.d));
       if (beat.emphasis && still) warnings.push(`${it.selector}: step 0 has no press to play its emphasis in; ignored`);
       else if (beat.emphasis) {
-        const ed = roleSeconds(meta(beat.emphasis).dur ?? 'slow', style);
-        it.emphasis = { at: ms(it.at + it.d), d: ed, pattern: beat.emphasis };
-        L[it.press] = Math.max(L[it.press], ms(it.emphasis.at + ed));
+        const { start: at, settles, forever, ...em } = accent(beat, it.at + it.d, Infinity, style, meta);
+        it.emphasis = { at, ...em, pattern: beat.emphasis };
+        L[it.press] = Math.max(L[it.press], ms(at + em.d));
       }
       // a screen action plays across its whole press, which lasts at least the action
       // a step past the scene is clamped to its last press, with a screen warning; the kit
@@ -392,7 +440,7 @@ function deckSchedule(story, style, meta, eachOpts) {
         return press;
       });
       if (beat.until != null && beat.until <= sc.presses) {
-        const xd = ms(style.motion.exitRatio * unitD(it));
+        const xd = exitSeconds(it, style, meta);
         it.exit = { press: P + beat.until, d: xd, pattern: beat.exit ?? null };
         L[it.exit.press] = Math.max(L[it.exit.press], xd);
       }

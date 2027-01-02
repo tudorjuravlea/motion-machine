@@ -1,0 +1,36 @@
+{
+  "id": "demo-entrances-developing",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "Demo: entrances/developing",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/media",
+      "duration": 4.8,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.1, "slot": "headline", "fx": "entrances/rise", "text": "Watch it take shape." },
+        { "at": 0.2, "slot": "image", "fx": "entrances/developing", "asset": "assets/grid.png" }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "page",
+      "layout": "layouts/media",
+      "duration": 4.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.1, "slot": "headline", "fx": "entrances/rise", "text": "Draft first, then detail." },
+        { "at": 0.2, "slot": "image", "fx": "entrances/developing", "asset": "assets/desk.png", "params": { "noise": "muted" } }
+      ],
+      "say": "A demo of the pattern on a page."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

@@ -45,6 +45,14 @@
         }
       ],
       "say": "A demo of the pattern."
+    },
+    {
+      "id": "tumble", "layout": "layouts/title-stack", "duration": 6, "cut": "transitions/hard-cut", "move": null,
+      "beats": [
+        {"at": 0.2, "slot": "headline", "fx": "entrances/slam", "text": "We made it", "emphasis": "emphasis/confetti", "cue": "success", "params": {"flight": "tumble"}},
+        {"at": 2.2, "slot": "sub", "fx": "entrances/fade", "text": "Pieces that flip and drift down"}
+      ],
+      "say": "The same burst, tumbling."
     }
   ],
   "cta": {

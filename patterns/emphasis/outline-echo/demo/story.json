@@ -1,0 +1,24 @@
+{
+  "id": "demo-emphasis-outline-echo",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "emphasis/outline-echo demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/statement",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "entrances/rise", "text": "Pass it on", "emphasis": "emphasis/outline-echo", "params": { "align": "center" } },
+        { "at": 0.9, "slot": "sub", "fx": "entrances/fade", "text": "One ring after another", "params": { "align": "center" } }
+      ],
+      "say": "Outlines step out from the words in rhythm."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

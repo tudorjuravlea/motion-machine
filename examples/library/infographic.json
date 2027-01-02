@@ -1,0 +1,98 @@
+{
+  "v": 1,
+  "kind": "sequence",
+  "name": "Infographic",
+  "scenes": [
+    {
+      "id": "facts",
+      "layout": "layouts/stat-hero",
+      "duration": 6.0,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "figure",
+          "fx": "data/unit-grid",
+          "value": 38,
+          "fact": "f1",
+          "params": {
+            "suffix": " %"
+          },
+          "cue": "hit"
+        },
+        {
+          "at": 1.15,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "of a day is spent waiting",
+          "cue": "pop-in"
+        },
+        {
+          "at": 1.95,
+          "slot": "body",
+          "fx": "style:body",
+          "text": "Each square is one part of a hundred",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "One share of a hundred, drawn square by square.",
+      "move": null,
+      "cutCue": "whoosh"
+    },
+    {
+      "id": "ways",
+      "layout": "layouts/list-reveal",
+      "duration": 6.0,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "Four ways to win it back",
+          "cue": "pop-in"
+        },
+        {
+          "at": 1.05,
+          "slot": "item-1",
+          "fx": "style:plate",
+          "text": "Ask once",
+          "cue": "hit"
+        },
+        {
+          "at": 1.45,
+          "slot": "item-2",
+          "fx": "style:plate",
+          "text": "Share the plan",
+          "cue": "pop-in"
+        },
+        {
+          "at": 1.85,
+          "slot": "item-3",
+          "fx": "style:plate",
+          "text": "Decide together",
+          "cue": "pop-in"
+        },
+        {
+          "at": 2.25,
+          "slot": "item-4",
+          "fx": "style:plate",
+          "text": "Close the loop",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "Four ways to win it back.",
+      "move": null,
+      "cutCue": "whoosh"
+    }
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "text": "38 % of a day is spent waiting",
+      "source": "sample: replace it with a real number and where it comes from",
+      "sample": true,
+      "label": "Illustrative"
+    }
+  ]
+}

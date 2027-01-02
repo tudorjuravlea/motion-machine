@@ -56,6 +56,18 @@ export function trailWindow(kind, q, { start = 0, end = 1, comet = 0.25 } = {}) 
   return end < start ? { a: hi - (w.b - lo), b: hi - (w.a - lo) } : w;
 }
 
+/** A carry that sets off from rest, is fastest a third of the way and slows for the rest of it: no speed and no pull at the end. */
+export const settleAt = (x) => { const s = clamp01(x); return 1 - (1 - s) ** 3 * (1 + 3 * s); };
+
+/** The thing to lean into: a slot, or with `slot:3` the third child of the slot (through a lone wrapper). */
+function picked(camera, ref) {
+  const [name, n] = String(ref).split(':');
+  let node = camera.querySelector(`[data-slot="${name.trim()}"]`);
+  if (!node || !n) return node;
+  while (node.children.length === 1) node = node.children[0];
+  return node.children[Math.max(0, Math.round(Number(n)) - 1)] ?? null;
+}
+
 /** 0 at both ends of the move and 1 in the middle: how far the camera has dived towards the point. */
 export const bump = (q) => Math.sin(Math.PI * clamp01(q));
 
@@ -83,6 +95,9 @@ const params = {
   ink: { type: 'enum(ink|accent|muted)', default: 'accent', meaning: 'the palette role the trail is drawn in' },
   weight: { type: 'number', default: 0.006, meaning: 'the trail\'s weight as a share of the frame\'s short side' },
   zoom: { type: 'number', default: 1.5, meaning: 'target camera: how far the camera dives towards the point (1 is not at all)' },
+  softStop: { type: 'number', default: 0, meaning: 'how gently it comes to rest: 0 keeps the move curve, 1 gives a long slowing with no jolt at the end (0 to 1)' },
+  pick: { type: 'string', default: '', meaning: 'target camera: the item to stop on and lean into, a slot name, or `slot:3` for the third thing in it; empty is off' },
+  lean: { type: 'number', default: 1.35, meaning: 'with pick: how much closer the camera comes once it has stopped (1 to 2)' },
 };
 
 export default {
@@ -99,7 +114,11 @@ export default {
     if (!frame) return;
     const dur = Math.max(0.1, Number(prm.dur) || 1.8);
     const raw = ctx.u != null ? clamp01((ctx.u - (Number(prm.start) || 0)) / dur) : clamp01(p);
-    const q = ctx.ease('move', raw);
+    const soft = clamp01(Number(prm.softStop) || 0);
+    const item = prm.target === 'camera' && prm.pick ? picked(camera, prm.pick) : null;
+    // with an item to stop on, the ride takes the first 70 % and the lean the rest
+    const ride = item ? clamp01(raw / 0.7) : raw;
+    const q = item ? settleAt(ride) : soft ? lerp(ctx.ease('move', raw), settleAt(raw), soft) : ctx.ease('move', raw);
     const opts = { start: Number(prm.pathStart) || 0, end: prm.pathEnd == null || prm.pathEnd === '' ? 1 : Number(prm.pathEnd), offset: Number(prm.turnOffset) || 0, window: Math.max(0, Number(prm.soften) || 0) };
     const at = carry(frame, q, opts);
     const doc = camera.ownerDocument;
@@ -116,6 +135,18 @@ export default {
       camera.append(layer);
     }
 
+    if (item) {
+      // along the path, drawn in to the item as it slows; then closer, and it stays there
+      const box = boxIn(camera, item), pull = ctx.ease('move', clamp01((ride - 0.35) / 0.65));
+      const x = lerp(at.x, box.x + box.w / 2, pull), y = lerp(at.y, box.y + box.h / 2, pull);
+      const near = Math.max(1, Number(prm.zoom) || 1.5), lean = Math.min(2, Math.max(1, Number(prm.lean) || 1.35));
+      const z = lerp(1, near, ctx.ease('move', clamp01(ride / 0.45))) * lerp(1, lean, ctx.ease('move', clamp01((raw - 0.76) / 0.24)));
+      if (z > 1.0005) {
+        camera.style.transformOrigin = '0 0';
+        camera.style.transform = `translate(${r2(Math.min(0, Math.max(W - z * W, W / 2 - z * x)))}px, ${r2(Math.min(0, Math.max(H - z * H, H / 2 - z * y)))}px) scale(${r3(z)})`;
+      }
+      return;
+    }
     if (prm.target === 'camera') {
       const z = 1 + (Math.max(1, Number(prm.zoom) || 1.5) - 1) * bump(raw);
       if (z > 1.0005) {

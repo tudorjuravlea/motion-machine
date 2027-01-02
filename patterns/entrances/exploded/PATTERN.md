@@ -56,3 +56,12 @@ original
 
 ## Known limits
 - Flat layers only: a thing whose parts sit beside each other needs a drawing of its own.
+
+## Library
+- elements: illustration
+- behaviour: stagger, slide, transform
+- style: geometric, corporate, digital
+- purpose: explain
+- needs: script
+- sound: open, step
+- settings: content=layers,pick; look=shape; movement=apart

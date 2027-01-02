@@ -1,0 +1,36 @@
+{
+  "id": "demo-exits-dust-away",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "Demo: exits/dust-away",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/media",
+      "duration": 4.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.1, "slot": "headline", "fx": "entrances/rise", "text": "The old way goes." },
+        { "at": 0.1, "slot": "image", "fx": "entrances/fade", "asset": "assets/grid.png", "out": 1.4, "exit": "exits/dust-away" }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "page",
+      "layout": "layouts/media",
+      "duration": 4.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.1, "slot": "headline", "fx": "entrances/rise", "text": "Clear the page." },
+        { "at": 0.1, "slot": "image", "fx": "entrances/fade", "asset": "assets/desk.png", "out": 1.2, "exit": "exits/dust-away", "params": { "exit": { "wind": "left", "grain": 3, "lift": 0.6 } } }
+      ],
+      "say": "A demo with the wind the other way."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

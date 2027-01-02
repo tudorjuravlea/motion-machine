@@ -37,3 +37,12 @@ original; vocabulary after references/pacing.md (Camera moves).
 ## Known limits
 - Ends scaled, so the final frame is not the authored layout.
 - `end: settle` reads `ctx.settle` (the scene's settle instant, in seconds from its start) from the kit; a kit that does not supply it leaves the move running the whole scene. In a deck the move is unchanged.
+
+## Library
+- elements: background
+- behaviour: camera-movement, scale, slide
+- style: editorial, corporate, retro
+- purpose: atmosphere
+- needs: none
+- sound: none
+- settings: content=target; timing=end; movement=to,dir

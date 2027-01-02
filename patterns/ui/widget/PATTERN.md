@@ -52,3 +52,12 @@ d3motion-pro, no licence stated: ideas only, in our own words, numbers and code:
 - The words are short: about 16 characters on a button or in the copied line, 9 in a plan's option, 12 in a wallet's card.
 - The tag hangs from above the frame, so it stands on the stage and not on a device's screen.
 - The inner corners follow the control's own radius, the same in every brand.
+
+## Library
+- elements: interface, card, button, number
+- behaviour: spring, transform, scale
+- style: premium, playful, digital
+- purpose: state, emphasise
+- needs: text
+- sound: press, check
+- settings: content=kind,title,label,done,options,from,to,prefix,suffix,badge,rows,pick,keyboard; physics=bounce; look=surface

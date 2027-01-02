@@ -51,3 +51,12 @@ Brand knobs: variant, order, corner, tone, of, format, size.
 - Isotype draws one glyph shape: a brand that wants another can ask for `glyph` as a knob later.
 - Two compared grids take two beats in a layout with two slots.
 - Up to 20 units in isotype and pictobar; more is a waffle.
+
+## Library
+- elements: chart, number, icon
+- behaviour: stagger, counting, scale
+- style: geometric, minimal, corporate
+- purpose: highlight-number, explain
+- needs: number
+- sound: tick, counter
+- settings: content=of,fix,format,prefix,suffix; timing=order; movement=corner; look=variant,tone,size

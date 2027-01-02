@@ -1,0 +1,48 @@
+{
+  "id": "demo-text-melt",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
+  "title": "text/melt demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/title-stack",
+      "duration": 7,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "text/melt",
+          "text": "Ideas | Sketches | Prototipuri | Împreună",
+          "params": {
+            "seconds": 6
+          }
+        },
+        {
+          "at": 1.0,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "One shape runs into the next"
+        }
+      ],
+      "say": "A single scene that shows text/melt."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

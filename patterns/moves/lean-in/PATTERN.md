@@ -39,3 +39,12 @@ original (our own design; no source)
 - Only films.
 - The camera is the first element with `.mm-camera`'s box: a layout whose sheet does not fill the frame shows its edge when the camera leans.
 - A focus name that is not in the scene is the whole page: the camera then does not move.
+
+## Library
+- elements: background
+- behaviour: camera-movement, scale
+- style: editorial, paper
+- purpose: guide, explain, emphasise
+- needs: text
+- sound: none
+- settings: content=focus,from; timing=share; movement=zoom,height

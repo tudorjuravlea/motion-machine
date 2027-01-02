@@ -26,9 +26,9 @@ test('the allowlist: own, generated, CC0, CC-BY-<version>, public domain; anythi
 test('which story strings are assets MM did not draw: media files and frame-sequence folders, not data', () => {
   const story = { scenes: [{ beats: [
     { asset: 'assets/photo.png' }, { asset: 'assets/rec/' }, { src: 'assets/gen/vo.mp3' }, { words: 'assets/gen/vo.words.json' }, { beats: 'assets/beats.json' },
-    { logo: 'assets/mark.svg' }, { x: 'https://example.com/assets/a.png' }, { x: 'assets/notes.md' }, { x: 'assets/site/' },
+    { logo: 'assets/mark.svg' }, { x: 'https://example.com/assets/a.png' }, { x: 'assets/notes.md' }, { x: 'assets/site/' }, { pictures: 'assets/one.jpg | assets/two.jpg|assets/one.jpg' },
   ] }], audio: { track: 'assets/audio/track.wav' } };
-  assert.deepEqual(assetsIn(story), ['assets/audio/track.wav', 'assets/gen/vo.mp3', 'assets/mark.svg', 'assets/photo.png', 'assets/rec/', 'assets/site/']);
+  assert.deepEqual(assetsIn(story), ['assets/audio/track.wav', 'assets/gen/vo.mp3', 'assets/mark.svg', 'assets/one.jpg', 'assets/photo.png', 'assets/rec/', 'assets/site/', 'assets/two.jpg']);
 });
 
 test('a reference finds its record beside it, then by the folder it lives in', () => {

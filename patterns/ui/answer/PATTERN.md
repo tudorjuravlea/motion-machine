@@ -43,3 +43,12 @@ Stageshow, MIT: the story shape only (question, thinking, answer, sources last; 
 - On a device's screen the type stays at the body floor, so a phone needs a tall frame.
 - The question and answer carry no fact: a claim in them is the story's to source.
 - A `cue` on the beat sounds at the send button; the question is typed on the `keyboard` named and the sources land with a soft pop.
+
+## Library
+- elements: interface, card
+- behaviour: typewriter, stagger, pulse
+- style: digital, futuristic, minimal
+- purpose: explain
+- needs: text
+- sound: key-desktop, pop-in
+- settings: content=ask,answer,sources,thinking,keyboard; look=surface

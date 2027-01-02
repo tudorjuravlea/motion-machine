@@ -6,6 +6,7 @@
 <title>studio</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="library.css">
 </head>
 <body>
 <header class="topbar">
@@ -20,6 +21,7 @@
     <button id="gate-pill" class="pill" type="button" data-state="pass"><span class="dot" aria-hidden="true"></span><span class="pill-text">gate</span></button>
     <button class="btn" type="button" data-run-gate title="Run the full gate (mm check) for this format">Run gate</button>
     <button id="copy" class="btn" type="button" title="Copy the piece, format, time, selection and live verdicts as JSON for an agent">Copy<span class="long"> for agent</span></button>
+    <button id="library-btn" class="btn" type="button" aria-expanded="false" aria-controls="library" title="See how the selected element could move, try it, use it (B)">Library</button>
     <button id="comment-btn" class="btn" type="button" aria-pressed="false" title="Comment on the film at this instant, and draw on the frame (C)">Comment</button>
     <button id="keys-btn" class="icon-btn" type="button" aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)" aria-haspopup="dialog">?</button>
     <div class="menu-anchor">
@@ -51,6 +53,7 @@
     <section id="stage" class="stage" aria-label="Stage">
       <div class="stage-hit" title="Click an element to select its beat"></div>
       <div class="stage-outline" hidden></div>
+      <p class="stage-trying" role="status" hidden></p>
       <p class="stage-message" role="alert" hidden></p>
     </section>
     <div class="transport" role="group" aria-label="Playback and history">
@@ -81,6 +84,7 @@
       <div class="gate-full"></div>
     </section>
   </aside>
+  <section id="library" class="library" aria-label="Animation library" hidden></section>
 </main>
 
 <section id="timeline" class="timeline" aria-label="Timeline. Tab into it; arrows move the selected beat a frame, Alt and arrows move between clips, up and down between lanes; press ? for the keys">
@@ -108,6 +112,7 @@
           <dt><kbd>=</kbd> <kbd>−</kbd> <kbd>⇧Z</kbd></dt><dd>zoom in, out, fit (or ⌘ + wheel)</dd>
           <dt><kbd>S</kbd></dt><dd>snap on or off (hold Alt while dragging)</dd>
           <dt><kbd>?</kbd></dt><dd>this list</dd>
+          <dt><kbd>B</kbd></dt><dd>the animation library: try and use; Esc puts the film back</dd>
           <dt><kbd>C</kbd></dt><dd>comment on the film at this instant, and draw on the frame</dd>
           <dt><kbd>⌘E</kbd></dt><dd>export: check the gate, render the MP4s</dd>
         </dl>

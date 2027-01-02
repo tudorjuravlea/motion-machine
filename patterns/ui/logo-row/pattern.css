@@ -1,0 +1,7 @@
+/* ui/logo-row: the way runs out to the frame's sides; the plates are placed from its corner; an orbit's words stand in its middle. */
+.mm-ui-logo-row { position: absolute; top: 0; bottom: 0; color: var(--mm-color-ink); font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); }
+.mm-ui-logo-row__item { position: absolute; left: 0; top: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 0.6em; width: max-content; white-space: nowrap; line-height: 1.2; border: 0.08em solid color-mix(in srgb, var(--mm-color-muted) 60%, transparent); border-radius: var(--mm-radius-2); background: var(--mm-color-surface); color: var(--mm-color-surfaceInk); }
+.mm-ui-logo-row--plain .mm-ui-logo-row__item { border-color: transparent; background: none; color: var(--mm-color-ink); }
+.mm-ui-logo-row__item img { display: block; max-width: 100%; height: 1.6em; object-fit: contain; }
+.mm-ui-logo-row__title { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max-content; text-align: center; text-wrap: balance; line-height: 1.15; z-index: 50; }
+.mm-ui-logo-row--line, .mm-ui-logo-row--arc { -webkit-mask-image: linear-gradient(90deg, transparent 0%, var(--mm-color-ink) 13%, var(--mm-color-ink) 87%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, var(--mm-color-ink) 13%, var(--mm-color-ink) 87%, transparent 100%); }

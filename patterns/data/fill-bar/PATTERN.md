@@ -43,3 +43,12 @@ original
 - Horizontal only; the track takes the full width of its slot.
 - Track and fill contrast is the brand's `line` against `accent`; W-CONTRAST does not read shapes.
 - A value above `max` shows a full bar and the larger number, which is honest but may need a note.
+
+## Library
+- elements: chart, line, number
+- behaviour: scale, counting
+- style: minimal, corporate, digital
+- purpose: state, highlight-number
+- needs: number
+- sound: loading, counter
+- settings: content=max,fix,prefix,suffix; look=readout,size

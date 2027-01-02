@@ -33,3 +33,12 @@ original
 ## Known limits
 - the fall height scales with the format's base size (`ctx.unit`), so it is the same share of the type in every format
 - the element starts above its place and may be off the top edge for the first frames
+
+## Library
+- elements: heading, word, card, button, icon, shape, logo, image
+- behaviour: slide, spring, fade
+- style: minimal, playful, geometric
+- purpose: introduce, emphasise
+- needs: none
+- sound: tap, pop-in
+- settings: movement=d

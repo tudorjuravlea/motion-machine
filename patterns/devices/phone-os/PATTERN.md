@@ -64,3 +64,12 @@ original
 - A list shows what fits: about eight rows in 9x16, six in 16x9; longer lists are cut at the foot of the screen.
 - The dock holds four places; a move always goes to its last one.
 - With `frame`, the screens fill the frame's measured hole; a frame whose hole is not upright and rounded shows the corners square.
+
+## Library
+- elements: interface, icon, button
+- behaviour: slide, ripple, scale
+- style: skeuomorphic, digital
+- purpose: explain, guide
+- needs: none
+- sound: tap, toggle-on
+- settings: content=screen,action,app,mark,docked,badge,title,back,rows,tap,next,nextRows,note,time,frame; movement=rise,place; look=columns,corner,wallpaper,model,status,size

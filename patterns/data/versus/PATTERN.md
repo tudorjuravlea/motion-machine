@@ -49,3 +49,12 @@ Brand knobs: axis, recess, tone, format, size.
 - Two figures, no third.
 - A very long figure (a long prefix and suffix) wraps the grid cell: keep units short.
 - `recess` is a share of the after's size, not a number of pixels; the after's size is the `size` role.
+
+## Library
+- elements: number
+- behaviour: counting, scale, stroke-drawing
+- style: editorial, minimal, corporate
+- purpose: highlight-number, transform, emphasise
+- needs: number
+- sound: counter, tick
+- settings: content=values,labels,fix,format,prefix,suffix; movement=axis; look=recess,tone,size

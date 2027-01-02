@@ -34,3 +34,12 @@ original
 - scaling squashes text glyphs horizontally while it grows
 - only the x axis; a vertical draw is not provided
 - the empty-slot rule is full width; give the slot a width in a layout for a short one
+
+## Library
+- elements: line, shape
+- behaviour: stroke-drawing, scale, reveal
+- style: minimal, geometric, editorial
+- purpose: introduce, guide, emphasise
+- needs: none
+- sound: slide
+- settings: movement=origin

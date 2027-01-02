@@ -1,0 +1,7 @@
+/* entrances/logo-splash: the liquid covers the frame behind the scene's content and never takes a pointer. */
+.mm-logo-splash { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mm-logo-splash--accent { color: var(--mm-color-accent); }
+.mm-logo-splash--ink { color: var(--mm-color-ink); }
+.mm-logo-splash .wet { fill: currentColor; }
+.mm-logo-splash .ring { fill: none; stroke: currentColor; opacity: 0.45; }
+.mm-logo-splash .soak { fill: currentColor; opacity: 0.3; }

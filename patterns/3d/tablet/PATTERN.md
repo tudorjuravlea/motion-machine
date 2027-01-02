@@ -70,3 +70,12 @@ three.js (mrdoob/three.js), MIT: the vendored library, its RoundedBoxGeometry ad
 - The mirror floor shows a hard vertical cut at the edge of its reflection on some poses (seen on a dark ground); it is off by default.
 - Screen overlays other than tap rings (callouts) are not drawn into the glass yet.
 - One tablet per slot, drawn in code only (no frame image).
+
+## Library
+- elements: interface, image
+- behaviour: 3d-rotation, slide, floating
+- style: premium, skeuomorphic, corporate
+- purpose: introduce
+- needs: 3d
+- sound: whoosh, slide
+- settings: content=statusTime,asset,screen; movement=move; look=orientation,status,metal,aa,glow,contact,contactSoft,occlusion,reflection,reflectSoft,studio,dof,tilt,brushed,lightSweep

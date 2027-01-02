@@ -35,3 +35,12 @@ original
 
 ## Known limits
 - The camera is not moved: use a push on another scene.
+
+## Library
+- elements: background
+- behaviour: rotate, 3d-rotation, floating
+- style: playful, digital
+- purpose: atmosphere, rhythm, introduce
+- needs: none
+- sound: none
+- settings: timing=turns,on,beats; movement=way

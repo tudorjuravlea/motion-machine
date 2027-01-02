@@ -34,3 +34,12 @@ The motion is `sin(pi p)`, zero at both ends, and the pattern writes nothing at 
 ## Known limits
 - takes no params from the beat: the kit passes emphasis its defaults only
 - tints the text colour, so it does nothing visible to an element with no text
+
+## Library
+- elements: heading, word, number
+- behaviour: pulse, scale
+- style: minimal, corporate
+- purpose: emphasise, guide
+- needs: text
+- sound: tick
+- settings: movement=amp; look=tint

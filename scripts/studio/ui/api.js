@@ -12,6 +12,8 @@ async function call(method, path, body) {
 }
 
 export const getPiece = () => call('GET', '/api/piece');
+/** Every animation there is, with its labels: { labels, entries, layouts }. */
+export const getLibrary = async () => { const r = await call('GET', '/api/library'); if (r.status !== 200) throw new Error(r.body?.reason ?? r.body?.error ?? `status ${r.status}`); return r.body; };
 export const postEdit = ({ version, edits, label }) => call('POST', '/api/edit', { version, edits, ...(label ? { label: label.slice(0, 200) } : {}) });
 /** Undo by receipt: refused with 409 `changed` once the file is not that receipt's result. */
 export const postUndo = (receipt) => call('POST', '/api/undo', { receipt });
@@ -78,4 +80,18 @@ export function listen({ onChanged, onHello, onDown, onExport, onVersions, onCom
   };
   open();
   return () => { closed = true; clearTimeout(retry); es?.close(); };
+}
+
+const done = async (r) => { const { status, body } = await r; if (status !== 200) throw new Error(body?.reason ?? body?.error ?? `status ${status}`); return body; };
+/** What the person saved, outside every project, and the examples: { entries, unusable, examples }. These throw the server's reason. */
+export const getSaved = () => done(call('GET', '/api/saved'));
+/** Save { kind: 'animation', name, entry, settings } or { kind: 'sequence', name, scenes: [ids] }. */
+export const postSaved = (entry) => done(call('POST', '/api/saved', entry));
+export const removeSaved = (id) => done(call('POST', '/api/saved/remove', { id }));
+export const importSaved = (text) => done(call('POST', '/api/saved/import', { text }));
+export const getPictures = async () => (await done(call('GET', '/api/assets'))).pictures;
+/** Copies a picture (a File) into the piece with where it is from: its path there. */
+export async function postPicture(file, { licence, author = '', source = '' }) {
+  const r = await fetch(`/api/asset?${new URLSearchParams({ name: file.name, licence, author, source })}`, { method: 'POST', headers: { 'content-type': 'application/octet-stream' }, body: file });
+  return (await done(r.json().catch(() => null).then((body) => ({ status: r.status, body })))).asset;
 }

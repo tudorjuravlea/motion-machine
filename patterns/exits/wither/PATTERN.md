@@ -35,3 +35,12 @@ A beat's scalar params reach the exit too, so the garden's own params (`kind`, `
 ## Known limits
 - Reads the garden's plan from `text/garden` in the same seek; another entrance's ornament is not withered, only faded.
 - A garden with `sway: breathe` is withered from its still pose, so the ornament settles at the exit's first frame.
+
+## Library
+- elements: heading, word
+- behaviour: stroke-drawing, scale, fade
+- style: organic, hand-drawn
+- purpose: transition, atmosphere
+- needs: text
+- sound: none
+- settings: look=type

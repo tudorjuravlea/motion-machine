@@ -6,8 +6,9 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { createServer, request } from 'node:http';
-import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { startStudio } from '../../scripts/studio/server.mjs';
 import { editStory, readStory, undoReceipt } from '../../scripts/lib/story-edit.mjs';
@@ -103,6 +104,44 @@ test('GET /api/piece: the piece, its text, story, version, generator, kind and f
   assert.deepEqual(r.json.formats, ['16x9', '9x16', '1x1']);
   assert.equal(r.json.patternsBase, `${w.dir.split('/').pop()}/kit-smoke/patterns`);
   assert.deepEqual(r.json.style, JSON.parse(readFileSync(join(w.film, 'style.json'), 'utf8')));
+});
+
+test('GET /api/library: every animation of the patterns folder, its labels and the layouts\' places', async () => {
+  const r = await call('GET', '/api/library');
+  assert.equal(r.status, 200);
+  assert.ok(Array.isArray(r.json.entries) && r.json.labels.elements.includes('heading'));
+  assert.ok(Object.values(r.json.layouts).every((s) => Array.isArray(s)) && Object.keys(r.json.layouts).length);   // this piece brings its own small patterns folder
+});
+
+test('saved animations and sequences: kept outside the piece, listed with the examples, exported, imported, removed', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'mm-saved-'));
+  process.env.MM_LIBRARY_DIR = home;
+  try {
+    const before = readFileSync(storyFile(), 'utf8'), { story } = readStory(w.film);
+    const a = await call('POST', '/api/saved', { body: { kind: 'animation', name: 'Soft', entry: 'entrances/rise', settings: { 'own.speed': 2 } } });
+    assert.equal(a.status, 200, a.body);
+    const q = await call('POST', '/api/saved', { body: { kind: 'sequence', name: 'Start', scenes: [story.scenes[0].id] } });
+    assert.equal(q.status, 200, q.body);
+    assert.equal((await call('POST', '/api/saved', { body: { kind: 'animation', name: 'Bad', entry: 'entrances/rise', settings: { tint: '#ff0000' } } })).status, 422);
+    const list = (await call('GET', '/api/saved')).json;
+    assert.deepEqual(list.entries.map((e) => e.name).sort(), ['Soft', 'Start']);
+    assert.ok(Array.isArray(list.examples));
+    const out = await call('GET', `/api/saved/export?ids=${a.json.id}`);
+    assert.match(out.headers['content-disposition'], /attachment/);
+    assert.equal((await call('POST', '/api/saved/import', { body: { text: out.body } })).json.entries[0].name, 'Soft');
+    assert.equal((await call('POST', '/api/saved/remove', { body: { id: a.json.id } })).status, 200);
+    assert.equal((await call('POST', '/api/saved/remove', { body: { id: '../x' } })).status, 404);
+    assert.equal(readFileSync(storyFile(), 'utf8'), before);
+  } finally { delete process.env.MM_LIBRARY_DIR; rmSync(home, { recursive: true, force: true }); }
+});
+test('POST /api/asset: a picture by its bytes, never JSON or a page', async () => {
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64'), type = { 'content-type': 'application/octet-stream' };
+  const ok = await call('POST', '/api/asset?name=a%20b.png&licence=own', { raw: png, headers: type });
+  assert.equal(ok.json?.asset, 'assets/a-b.png', ok.body);
+  assert.ok((await call('GET', '/api/assets')).json.pictures.includes('assets/a-b.png'));
+  assert.equal((await call('POST', '/api/asset?name=a.png&licence=own', { raw: '<html>', headers: type })).status, 422);
+  assert.equal((await call('POST', '/api/asset?name=a.png&licence=own', { body: {} })).status, 415);
+  assert.equal((await call('POST', '/api/asset?name=a.png&licence=own', { raw: png, headers: { ...type, origin: 'http://evil.example' } })).status, 403);
 });
 
 test('GET /api/piece: format is the name in the piece\'s format.json, null without one', async () => {

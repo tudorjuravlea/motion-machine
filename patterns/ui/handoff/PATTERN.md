@@ -43,3 +43,12 @@ Stageshow, MIT: the story shape only (a press, a chip carried to a list, the tot
 - The total is a figure on the screen: a beat using it should be given a `fact` in a real story, so the number is sourced; the demo's numbers are invented.
 - One item moves; the other rows are filler bars. The word "Total" is fixed.
 - On a device's screen the type stays at the body floor, so a phone needs a tall frame.
+
+## Library
+- elements: interface, button, card, number
+- behaviour: slide, counting, scale
+- style: digital, playful, corporate
+- purpose: explain, highlight-number
+- needs: text, number
+- sound: slide, pop-in
+- settings: content=action,item,from,to,prefix,suffix; look=surface

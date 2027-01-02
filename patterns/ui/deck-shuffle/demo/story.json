@@ -1,0 +1,24 @@
+{
+  "id": "demo-ui-deck-shuffle",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "ui/deck-shuffle demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/drawing",
+      "duration": 8,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "The front card goes round to the back and the next comes forward.",
+      "beats": [
+        { "at": 0, "slot": "picture", "fx": "ui/deck-shuffle", "params": { "cards": "Listen first|Sketch it|Try it out|Keep what works", "notes": "Hear the whole story|Rough is enough|With real people|Let the rest go" } },
+        { "at": 0.1, "slot": "headline", "fx": "entrances/fade", "text": "One card at a time" }
+      ]
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

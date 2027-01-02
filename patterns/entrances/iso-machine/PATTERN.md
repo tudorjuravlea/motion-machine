@@ -42,3 +42,12 @@ original
 - Three machines. Another one is a list of boxes, cylinders and wheels in `machines.js`, each with the part it belongs to.
 - Solids may touch but not cross each other: what is in front is worked out from where each one ends.
 - No words on the machine: the layout names the part.
+
+## Library
+- elements: illustration
+- behaviour: camera-movement, transform, glow
+- style: geometric, corporate, digital
+- purpose: explain, guide
+- needs: none
+- sound: step
+- settings: content=kind,lit; movement=from,near; timing=period

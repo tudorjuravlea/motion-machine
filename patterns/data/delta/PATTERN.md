@@ -48,3 +48,12 @@ Brand knobs: good, corner, format, suffix, size.
 - One chip per slot.
 - The sign is a plus or a minus sign written beside the number: a prefix such as a currency sign goes between the sign and the digits.
 - No colours other than the accent and the line role: "bad" is quiet, not red.
+
+## Library
+- elements: number, button
+- behaviour: counting, slide, fade
+- style: minimal, corporate, digital
+- purpose: state, highlight-number
+- needs: number
+- sound: counter, tick
+- settings: content=label,good,fix,format,prefix,suffix; movement=dir; look=corner,size

@@ -28,6 +28,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { applyEdits, EditRefused } from '../studio/ops.js';
+import { layoutSlotsOf } from './library.mjs';
 import { patternsBaseOf } from './patterns-base.mjs';
 import { validators } from './validate.mjs';
 import { ExportBusy, exportHolder, takeExportLock } from './export-lock.mjs';
@@ -246,7 +247,7 @@ async function compute(pieceDir, text, edits, { inverse = false } = {}) {
   const validate = (story) => (c.story(story) ? null : explain(c.story.errors));
   const { patterns, errors } = await loadPatternsOf(patternsBaseOf(pieceDir));
   let r;
-  try { r = applyEdits(text, edits, { patterns, style: readStyle(pieceDir), validate, inverse }); } catch (e) {
+  try { r = applyEdits(text, edits, { patterns, layoutSlots: layoutSlotsOf(patternsBaseOf(pieceDir)), style: readStyle(pieceDir), validate, inverse }); } catch (e) {
     // the ops' own schema refusal surfaces as the service's SchemaRefused, so callers see one shape
     if (e instanceof EditRefused && e.code === 'schema') throw new SchemaRefused(Array.isArray(e.errors) ? e.errors : [{ path: '/', message: e.reason }], 'story');
     // a pattern that is there but does not import: say why, not just "no pattern"

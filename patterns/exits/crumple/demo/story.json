@@ -1,0 +1,23 @@
+{
+  "id": "demo-exits-crumple",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "exits/crumple demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/statement",
+      "duration": 4.6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "The first attempt is crumpled and thrown away.",
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "entrances/fade", "text": "First attempt", "out": 0.9, "exit": "exits/crumple", "params": { "instant": true, "align": "center", "exit": { "dur": 3 } } }
+      ]
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

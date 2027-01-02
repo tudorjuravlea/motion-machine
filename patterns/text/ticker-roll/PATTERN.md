@@ -41,3 +41,12 @@ original
 - Fewer than two items show one item that rolls in once.
 - Items are paced evenly, not on spoken words: keep the ticker for lines that need not be said.
 - The strip is a single line high: the layout gives it a height of its own.
+
+## Library
+- elements: paragraph, word
+- behaviour: slide, masking
+- style: corporate, editorial, digital
+- purpose: state, introduce
+- needs: text
+- sound: slide, tick
+- settings: content=sep; timing=span,dwell

@@ -54,3 +54,12 @@ original; the idea of one uncut shape that changes size, corners and colour foll
 - A line whose kind is unknown is left out.
 - A chart takes eight figures at most, and they must be real ones.
 - Words are set on one line: keep a label under about 20 characters.
+
+## Library
+- elements: shape, button, interface, cursor
+- behaviour: morph, elastic, transform
+- style: minimal, geometric, liquid
+- purpose: transform, introduce
+- needs: script
+- sound: slide, click
+- settings: content=states; timing=loop; look=fill

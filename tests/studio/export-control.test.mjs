@@ -9,7 +9,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { byteRange, reasonOf, startStudio } from '../../scripts/studio/server.mjs';
+import { byteRange, mixedOf, reasonOf, startStudio } from '../../scripts/studio/server.mjs';
 import { mixable } from '../../scripts/sound.mjs';
 import { mm, workCopy } from '../cli/cli-helpers.mjs';
 import { call, ended, exportEvents } from './studio-bench-lib.mjs';
@@ -155,6 +155,9 @@ test('a failure\'s reason is the line that says why, never a stack frame', () =>
   assert.equal(reasonOf(['sound: audio.track x does not exist']), 'sound: audio.track x does not exist');
   assert.equal(reasonOf(['plain last words', 'at x (y:1:1)']), 'plain last words');
   assert.equal(reasonOf([]), '');
+  const read = ['sound: 7 cues -> out/mix.wav -16.9 LUFS, -2.2 dBTP (limiter); muxed 1 MP4', 'FAIL out/a-16x9.mp4: 22 pass, 1 fail, 1 skipped, 2 warned', 'QA-SILENCE: silent from 4.73 to 10.499 s (5.769 s) and 2 more', 'QA-QUIET warns: 92 % of the film is under -50 dB'];
+  assert.equal(reasonOf(read), 'silent from 4.73 to 10.499 s (5.769 s) and 2 more', 'a mixed video that fails its own check says what is wrong with it, not that it was mixed');
+  assert.equal(mixedOf(read), true); assert.equal(mixedOf(['sound: audio.track x does not exist']), false);
 });
 
 test('cancel takes JSON only (415), unknown export keys are a 400, and a range that ends before it starts is ignored (200)', async () => {

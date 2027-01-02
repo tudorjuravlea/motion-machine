@@ -33,3 +33,12 @@ showcase, MIT, same author: the orbit look (turn about Y with a smaller X sway);
 - Writes `transform: translateZ(...)` on the layer slots; an entrance that also writes `transform` (pop, punch, slam) wins over it on that slot, and the parallax is then carried by the camera turn alone.
 - Text on turned layers is resampled; keep `turn` small for small type.
 - `end: settle` reads `ctx.settle` (the scene's settle instant, in seconds from its start) from the kit; a kit that does not supply it leaves the move running the whole scene. In a deck the move is unchanged.
+
+## Library
+- elements: background
+- behaviour: 3d-rotation, parallax, camera-movement
+- style: premium, digital, corporate
+- purpose: emphasise, atmosphere
+- needs: none
+- sound: none
+- settings: timing=end; movement=turn,gap

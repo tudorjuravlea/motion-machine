@@ -33,3 +33,12 @@ original
 ## Known limits
 - the fall is in px, not scaled by format
 - takes no params from the beat: the kit passes exits their defaults only
+
+## Library
+- elements: heading, paragraph, card, image, icon, button, shape, illustration, logo, chart
+- behaviour: slide, fade
+- style: minimal, playful
+- purpose: transition
+- needs: none
+- sound: whoosh
+- settings: movement=d

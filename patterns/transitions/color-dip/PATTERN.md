@@ -39,3 +39,12 @@ The veil is drawn by a pseudo-element that exists only while pattern.js has writ
 ## Known limits
 - the veil is flat: it is not a fade through the style's accent, and `veil` takes only canvas or ink
 - the dip covers everything in the frame, including a persistent logo or caption bar
+
+## Library
+- elements: background
+- behaviour: fade
+- style: minimal, editorial, corporate
+- purpose: transition, rhythm
+- needs: none
+- sound: none
+- settings: timing=hold; look=veil

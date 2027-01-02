@@ -76,3 +76,12 @@ three.js (mrdoob/three.js), MIT: the vendored library, its RoundedBoxGeometry ad
 - The mirror floor shows a hard vertical cut at the edge of its reflection on some poses (seen on a dark ground); it is off by default.
 - Screen overlays other than tap rings (callouts, the island action) are not drawn into the glass yet.
 - One phone per slot. A frame image (`frame`) is flat and stays with devices/phone; the 3D phone is drawn in code only.
+
+## Library
+- elements: interface, image
+- behaviour: 3d-rotation, slide, floating
+- style: premium, skeuomorphic, futuristic
+- purpose: introduce, emphasise
+- needs: 3d
+- sound: whoosh, slide
+- settings: content=statusTime,asset,screen; movement=move,from,to,side; timing=crossAt,crossFor,riseAt,riseFor; look=metal,status,model,aa,glow,contact,contactSoft,occlusion,reflection,reflectSoft,studio,dof,tilt,brushed,lightSweep

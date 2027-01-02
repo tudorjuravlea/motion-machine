@@ -1,0 +1,16 @@
+/* ui/picture-ring: framed pictures of the surface role on a ring of the line role, the front one's name and a row of dots under it. */
+.mm-ring { position: absolute; inset: 0; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); line-height: 1.2; isolation: isolate; }
+.mm-ring > * { position: absolute; box-sizing: border-box; }
+.mm-ring__floor { border: var(--mm-space-0) solid color-mix(in srgb, var(--mm-color-muted) 55%, transparent); border-radius: 50%; }
+.mm-ring__shadow { border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--mm-device-shade) 42%, transparent), transparent); }
+.mm-ring__card { padding: 0.4em; background: var(--mm-color-surface); border: 0.07em solid var(--mm-color-line); border-radius: var(--mm-radius-3); }
+.mm-ring__face { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: var(--mm-radius-2); background: color-mix(in srgb, var(--mm-color-accent) 16%, transparent); }
+.mm-ring__face > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mm-ring__a { fill: var(--mm-color-accent); }
+.mm-ring__b { fill: var(--mm-color-surfaceInk); }
+.mm-ring__c { fill: var(--mm-color-muted); }
+.mm-ring__veil { position: absolute; inset: 0; border-radius: inherit; background: var(--mm-color-canvas); }
+.mm-ring__name { left: 0; right: 0; z-index: 2000; text-align: center; color: var(--mm-color-ink); transform: translateY(-50%); white-space: nowrap; }
+.mm-ring__dots { left: 0; right: 0; z-index: 2000; display: flex; justify-content: center; gap: 0.35em; }
+.mm-ring__dot { width: 0.28em; height: 0.28em; border-radius: var(--mm-radius-4); background: var(--mm-color-line); }
+.mm-ring__dot[data-on] { width: 0.9em; background: var(--mm-color-accent); }

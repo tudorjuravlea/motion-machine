@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "kind": "sequence",
+  "name": "Logo reveal",
+  "scenes": [
+    {
+      "id": "mark",
+      "layout": "layouts/media",
+      "duration": 3.5,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "image",
+          "fx": "entrances/logo-splash",
+          "asset": "assets/saved-picture-1.svg",
+          "cue": "hit",
+          "params": {
+            "dur": 2.2,
+            "frame": "bare"
+          }
+        }
+      ],
+      "say": "One drop, a splash, and the logo rises out of the water.",
+      "move": null,
+      "cutCue": "whoosh"
+    },
+    {
+      "id": "name",
+      "layout": "layouts/endcard",
+      "duration": 5.0,
+      "cut": "transitions/push",
+      "ground": "grounds/aurora",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "entrances/specks",
+          "text": "Your name here",
+          "params": {
+            "seconds": 1.8
+          },
+          "cue": "complete"
+        },
+        {
+          "at": 2.25,
+          "slot": "line",
+          "fx": "style:body",
+          "text": "What you do, in one line",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "The name gathers out of specks of light, over an aurora.",
+      "move": null,
+      "cutCue": "whoosh"
+    }
+  ]
+}

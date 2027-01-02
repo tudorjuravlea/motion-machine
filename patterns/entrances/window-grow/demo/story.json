@@ -1,0 +1,36 @@
+{
+  "id": "demo-entrances-window-grow",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "Demo: entrances/window-grow",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/media",
+      "duration": 4.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.1, "slot": "headline", "fx": "entrances/rise", "text": "Step closer." },
+        { "at": 0.3, "slot": "image", "fx": "entrances/window-grow", "asset": "assets/desk.png" }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "full",
+      "layout": "layouts/media",
+      "duration": 4.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.1, "slot": "image", "fx": "entrances/window-grow", "asset": "assets/grid.png", "params": { "frame": "bleed", "from": "right", "round": 1 } },
+        { "at": 1.9, "slot": "headline", "fx": "entrances/rise", "text": "Now you are inside." }
+      ],
+      "say": "A demo that fills the frame."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

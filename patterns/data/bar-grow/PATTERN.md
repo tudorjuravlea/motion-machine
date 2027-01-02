@@ -47,3 +47,12 @@ original
 - Six bars at 9x16 are narrow: keep labels short.
 - Negative values draw as zero-height bars; use another pattern for a series that crosses zero.
 - Stagger runs in the progress domain, so the visible spacing follows the entrance easing.
+
+## Library
+- elements: chart
+- behaviour: scale, stagger, counting
+- style: minimal, corporate, editorial
+- purpose: explain, highlight-number
+- needs: series
+- sound: step, tick
+- settings: content=values,labels,max,focus,fix,prefix,suffix; look=size

@@ -1,0 +1,14 @@
+/* ui/voice-orb: a canvas round the orb; the caption sits under it. */
+.mm-voice-orb { position: absolute; }
+.mm-voice-orb__label {
+  position: absolute;
+  left: var(--mm-safe);
+  right: var(--mm-safe);
+  margin: 0;
+  text-align: center;
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  font-size: var(--mm-size-h2);
+  line-height: 1.2;
+  color: var(--mm-color-ink);
+}

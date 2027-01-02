@@ -36,3 +36,12 @@ original code; the idea follows office212/reely (MIT), restated as a pure functi
 
 ## Known limits
 - Break the lines yourself with `|` when the even break reads badly.
+
+## Library
+- elements: heading, paragraph
+- behaviour: stagger, scale, text-splitting
+- style: editorial, geometric, retro
+- purpose: emphasise, rhythm
+- needs: text
+- sound: tick, sub-drop
+- settings: timing=leadMs; look=lines,most

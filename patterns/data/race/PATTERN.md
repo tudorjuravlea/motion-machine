@@ -59,3 +59,12 @@ original
 
 ## Known limits
 - Between two years a figure moves in a straight line: that is a drawing choice, not data.
+
+## Library
+- elements: chart
+- behaviour: slide, scale, counting
+- style: digital, editorial, playful
+- purpose: explain, rhythm
+- needs: series
+- sound: slide, tick
+- settings: content=years,rows,pick,unit; look=show

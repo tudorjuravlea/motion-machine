@@ -41,3 +41,12 @@ None: the move writes `transform` and `transform-origin` on the footage picture 
 - The anchor is a fixed point per scene; nothing finds the speaker's eyes. Measure the eye line on a still and give it as `x` and `y`.
 - An anchor in a part of the recording the format crops away is held off-screen: the punch then reads as a plain scale. Keep the eye line inside what every format shows.
 - Alternation counts footage clips inside the scene; a scene that starts within half a frame before a cut opens on the clip after it.
+
+## Library
+- elements: background
+- behaviour: scale, camera-movement
+- style: editorial, digital
+- purpose: emphasise, rhythm
+- needs: video
+- sound: none
+- settings: timing=count,flip; movement=scale,x,y

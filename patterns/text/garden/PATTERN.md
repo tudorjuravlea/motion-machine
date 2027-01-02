@@ -113,3 +113,12 @@ The leaves: `lance` narrow with a bowed midrib; `round` nearly as wide as long, 
 - Typed, a glyph that overhangs its own advance (an italic f, a swash) is cut at the boundary with the next character until that one is typed. The typed text sits in a block while it is typed: in a slot whose text is laid out in normal flow (every shipped layout) that block sets every glyph where the plain text sets it; a slot that sets its text some other way may shift while typing.
 - A bed under a headline set low in the frame has little room: its unit shrinks with the room under the text, down to 0.3 of the frame's short side, and its flowers with it. Set the headline high (a piece's CSS can lift a statement's headline to the top) for the full bed.
 - With a bed, `stem`, `leaf`, `bloom`, `stemScale`, `bridges`, `lean` and `layer` do not apply; `density` widens or narrows the spacing of each row.
+
+## Library
+- elements: heading, word
+- behaviour: stroke-drawing, reveal, stagger, typewriter
+- style: organic, hand-drawn, premium, experimental
+- purpose: celebrate, atmosphere, introduce
+- needs: text
+- sound: riser
+- settings: timing=text,typeShare; movement=stemScale,lean,sway,drift; look=kind,stem,leaf,bloom,bloomShare,density,seed,bridges,layer,bed,petals

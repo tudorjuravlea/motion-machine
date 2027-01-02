@@ -51,3 +51,12 @@ original code; the idea follows office212/reely (MIT), restated as a pure functi
 
 ## Known limits
 - The two scenes are held still under it unless the piece lets scenes overlap.
+
+## Library
+- elements: background
+- behaviour: reveal, slide, masking
+- style: paper, skeuomorphic, editorial
+- purpose: transition
+- needs: none
+- sound: slide, whoosh
+- settings: movement=from

@@ -55,3 +55,12 @@ original code; the idea follows ifahimkhan/explainer-reel-engine (MIT) and Deban
 
 ## Known limits
 - The question itself is the layout's headline.
+
+## Library
+- elements: card
+- behaviour: stagger, fade, stroke-drawing
+- style: playful, corporate
+- purpose: explain, guide, state
+- needs: text, series
+- sound: tick, success
+- settings: content=choices,answer,why

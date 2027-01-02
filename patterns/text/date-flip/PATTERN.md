@@ -34,3 +34,12 @@ A before-and-after change: the old value shows, a strike line is drawn through i
 ## Known limits
 - Old and new values share one cell sized to the wider of the two, so a much longer old value widens the slot mid-entrance.
 - One value per slot: a sentence with a date inside it flips as a whole.
+
+## Library
+- elements: word, number, heading
+- behaviour: 3d-rotation, stroke-drawing, transform
+- style: editorial, corporate, retro
+- purpose: transform, emphasise
+- needs: text
+- sound: slide, tick
+- settings: content=from

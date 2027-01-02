@@ -1,0 +1,3 @@
+/* emphasis/scribble-fill: the scribble lies behind the slot's words and may reach a little past them. */
+.mm-scribble-fill { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: -1; }
+.mm-scribble-fill path { fill: none; stroke-linecap: round; stroke-linejoin: round; }

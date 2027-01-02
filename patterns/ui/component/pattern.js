@@ -5,20 +5,22 @@
 // trigger is pressed, the menu grows from it, the pointer walks its items and presses one, and it closes) and
 // tabs (the pointer presses a tab, its underline slides there, and the panels slide toward the side they lie on)
 // and the sheet (it rises from the foot of the screen to a detent on the iOS sheet spring, is dragged and flicked
-// to the next, the screen behind it scaling back and dimming as it rises).
+// to the next, the screen behind it scaling back and dimming as it rises) and the drawer (it slides in from the side
+// empty, its rows then fill it; they leave last first, quicker, and it slides away).
 import { arrive, bar, cursorAt, drawCursor, elapsed, enters, heard, listOf, panel, part, pointIn, pressAt, scaleOf, pops } from '../../../runtime/kit/ui.js';
 import { playParts } from '../../../runtime/kit/component.js';
 import { spring } from '../../../runtime/kit/springs.js';
 import { inertia, SNAP } from '../../../runtime/kit/inertia.js';
 
-const KINDS = ['toast', 'menu', 'tabs', 'sheet'];
-const VERBS = { toast: ['add', 'dismiss', 'expand', 'close'], menu: ['open', 'highlight', 'press', 'close'], tabs: ['select'], sheet: ['open', 'drag', 'close'] };
+const KINDS = ['toast', 'menu', 'tabs', 'sheet', 'drawer'];
+const VERBS = { toast: ['add', 'dismiss', 'expand', 'close'], menu: ['open', 'highlight', 'press', 'close'], tabs: ['select'], sheet: ['open', 'drag', 'close'], drawer: ['open', 'fill', 'empty', 'close'] };
 // the sheet: where it rests, as shares of the screen's height (the medium and large detents of an iOS sheet),
 // how long a finger drags before it lets go, and the screen height the flick threshold is measured against
 const DETENTS = [0.5252, 0.9291];
 const SOUNDS = {
   toast: { add: { cue: 'slide' }, dismiss: { cue: 'slide', levelDb: -3 }, expand: { cue: 'open', levelDb: -4 }, close: { cue: 'close', levelDb: -4 } },
   menu: { close: { cue: 'close', levelDb: -4 } }, tabs: {}, sheet: { open: { cue: 'slide' }, drag: { cue: 'slide' }, close: { cue: 'slide', levelDb: -3 } },
+  drawer: { open: { cue: 'slide' }, fill: { cue: 'open', levelDb: -4 }, empty: { cue: 'close', levelDb: -4 }, close: { cue: 'slide', levelDb: -3 } },
 };
 const DRAG_S = 0.25;
 const POINTS = 844;
@@ -34,7 +36,8 @@ const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
  * `add <title> | <text>`, `dismiss` (the front one) or `dismiss <n>` (the nth added), `expand`, `close`.
  * Menu: `open`, `highlight <n>` and `press <n>` (the nth item; a press closes the menu), `close`. Tabs:
  * `select <n>` (the nth tab). Sheet: `open` or `open <n>` (to the nth detent), `drag up` or `drag down` (a finger
- * flicks it to the next detent that way; down from the lowest closes it), `close`.
+ * flicks it to the next detent that way; down from the lowest closes it), `close`. Drawer: `open`, `fill` (its
+ * rows come in), `empty` (they leave), `close`.
  */
 export function stepsOf(prm) {
   const kind = prm?.kind ?? 'toast';
@@ -264,14 +267,8 @@ export function sheetMotion(steps, H) {
   return { at: ext, speed: vel, drags, top: rests.at(-1) };
 }
 
-/**
- * The sheet's parts. The panel is a screen: the app behind is the `outlet` that scales back and dims as the
- * sheet rises to its first detent; the sheet itself is as tall as its top detent, moved up by its height. The
- * pointer reaches the sheet's grabber at each drag's start and holds it to the release.
- */
-function sheetDraw(root, app, prm, t) {
-  const steps = stepsOf(prm);
-  // on a device the screen is the panel; on the stage the panel is a portrait screen as tall as the safe area allows
+/** A panel that is a screen: on a device the screen is the panel; on the stage a portrait screen as tall as the safe area allows. */
+function asScreen(root) {
   const screen = root.parentElement?.classList.contains('mm-screen-fx');
   if (!screen) {
     const stage = root.closest('.mm-stage'), safe = parseFloat(root.ownerDocument.defaultView.getComputedStyle(root).getPropertyValue('--mm-safe')) || 0;
@@ -280,6 +277,52 @@ function sheetDraw(root, app, prm, t) {
     root.style.height = `${r1(h)}px`;
     root.style.width = `${r1(Math.min(root.offsetWidth, h * 0.75))}px`;
   }
+}
+
+/**
+ * The drawer, as closed forms in t: how far it is out (0 to 1, on the sheet's spring) and, for row `i` of `n`, how far
+ * in that row is. Rows come in first to last; they leave last to first, in half the time.
+ */
+export function drawerAt(steps, t, i, n) {
+  const w = (2 * Math.PI) / SNAP.response, calm = { k: w * w, c: 2 * w, m: 1 };
+  let out = 0, from = 0, to = 0, t0 = 0, row = 0;
+  for (const s of steps) {
+    if (s.at > t) break;
+    if (s.verb === 'open' || s.verb === 'close') {
+      from = s.at > t0 ? spring.from(s.at - t0, calm, { from, to, velocity: 0 }) : from;
+      to = s.verb === 'open' ? 1 : 0; t0 = s.at;
+    } else if (s.verb === 'fill') row = clamp01((t - s.at - i * 0.09) / 0.32);
+    else row *= 1 - clamp01((t - s.at - (n - 1 - i) * 0.045) / 0.16);
+  }
+  out = spring.from(t - t0, calm, { from, to, velocity: 0 });
+  return { out: clamp01(out), row };
+}
+
+function drawerDraw(root, app, prm, t, ctx) {
+  const steps = stepsOf(prm), rows = listOf(prm.rows);
+  asScreen(root);
+  const dim = part(root, 'mm-uc-sheet__dim'), drawer = part(root, 'mm-uc-drawer');
+  if (prm.label && prm.label !== '…') part(drawer, 'mm-uc-sheet__title', prm.label);
+  const { out } = drawerAt(steps, t, 0, rows.length);
+  rows.forEach((text, i) => {
+    const row = part(drawer, 'mm-uc-sheet__row', text), q = ctx.ease('enter', drawerAt(steps, t, i, rows.length).row);
+    row.style.opacity = String(Math.round(q * 1000) / 1000);
+    row.style.translate = `${r1((1 - q) * drawer.offsetWidth * 0.25)}px 0`;
+  });
+  drawer.style.translate = `${r1((1 - out) * 104)}% 0`;
+  drawer.style.display = out < 0.002 ? 'none' : '';
+  dim.style.opacity = String(Math.round(0.35 * out * 1000) / 1000);
+  app.style.translate = `${r1(-root.clientWidth * 0.06 * out)}px 0`;
+}
+
+/**
+ * The sheet's parts. The panel is a screen: the app behind is the `outlet` that scales back and dims as the
+ * sheet rises to its first detent; the sheet itself is as tall as its top detent, moved up by its height. The
+ * pointer reaches the sheet's grabber at each drag's start and holds it to the release.
+ */
+function sheetDraw(root, app, prm, t) {
+  const steps = stepsOf(prm);
+  asScreen(root);
   const H = root.clientHeight;
   const m = sheetMotion(steps, H);
   const dim = part(root, 'mm-uc-sheet__dim');
@@ -320,15 +363,15 @@ export default {
   // what is heard: a pointer's press takes the beat's cue; a part that comes or goes by itself has a sound of its own; a highlight is silent
   contactsOf: (prm) => heard(enters(), stepsOf(prm).filter((s) => s.verb !== 'highlight').map((s) => ({ t: s.at, ...(SOUNDS[prm?.kind ?? 'toast'][s.verb] ?? {}) })), prm?.kind === 'tabs' ? stepsOf(prm).map((s) => ({ t: s.at + 0.09, cue: 'slide', levelDb: -5 })) : prm?.kind === 'menu' ? stepsOf(prm).filter((s) => s.verb === 'open').map((s) => pops(s.at + 0.06, -6)) : []),   // a menu pops out of its button
   params: {
-    kind: { type: 'enum(toast|menu|tabs|sheet)', default: 'toast', meaning: 'the component: toast, a stack of notifications; menu, a trigger and the menu it opens; tabs, a tab list and its panels; sheet, a bottom sheet over the screen' },
-    steps: { type: 'string', default: '', meaning: 'the script, one step a line, "<seconds> <verb> <argument>" with the seconds into the beat: toast takes "add <title> | <text>" (a notification arrives at the front), "dismiss" or "dismiss <n>" (the front one, or the nth added, leaves), "expand" (the stack fans out) and "close" (it closes); menu takes "open", "highlight <n>" and "press <n>" (the nth item lights; a press also closes the menu) and "close"; tabs take "select <n>" (the nth tab); sheet takes "open" or "open <n>" (to the nth detent), "drag up" or "drag down" (flicked to the next detent that way; down from the lowest closes it) and "close"' },
+    kind: { type: 'enum(toast|menu|tabs|sheet|drawer)', default: 'toast', meaning: 'the component: toast, a stack of notifications; menu, a trigger and the menu it opens; tabs, a tab list and its panels; sheet, a bottom sheet over the screen; drawer, a side panel that opens, fills, empties and closes' },
+    steps: { type: 'string', default: '', meaning: 'the script, one step a line, "<seconds> <verb> <argument>" with the seconds into the beat: toast takes "add <title> | <text>" (a notification arrives at the front), "dismiss" or "dismiss <n>" (the front one, or the nth added, leaves), "expand" (the stack fans out) and "close" (it closes); menu takes "open", "highlight <n>" and "press <n>" (the nth item lights; a press also closes the menu) and "close"; tabs take "select <n>" (the nth tab); sheet takes "open" or "open <n>" (to the nth detent), "drag up" or "drag down" (flicked to the next detent that way; down from the lowest closes it) and "close"; drawer takes "open", "fill" (its rows come in, one after another), "empty" (they leave, last first) and "close"' },
     max: { type: 'number', default: 3, meaning: 'toast: how many show in the stack at once; older ones wait out of sight' },
     items: { type: 'string', default: 'Duplicate|Rename|Move to…|!Delete', meaning: 'menu: its items, split on "|"; a leading "!" marks a destructive one, drawn in the alert role' },
-    label: { type: 'string', default: '…', meaning: 'menu: the words on the trigger; sheet: its title' },
+    label: { type: 'string', default: '…', meaning: 'menu: the words on the trigger; sheet and drawer: its title' },
     tabs: { type: 'string', default: 'Overview|Activity|Settings', meaning: 'tabs: the tabs, split on "|"' },
     panels: { type: 'string', default: '', meaning: 'tabs: a short line heading each tab\'s panel, split on "|" in the tabs\' order (the rest of a panel is quiet bars)' },
     active: { type: 'number', default: 1, meaning: 'tabs: the tab selected when the beat starts' },
-    rows: { type: 'string', default: '', meaning: 'sheet: its rows, split on "|", under its title (label)' },
+    rows: { type: 'string', default: '', meaning: 'sheet and drawer: its rows, split on "|", under its title (label)' },
     hold: { type: 'number', default: 1.2, meaning: 'seconds after the last step for its motion to run and the component to rest' },
     app: { type: 'string', default: '', meaning: 'a few words for the screen behind the component, as its title' },
   },
@@ -350,6 +393,7 @@ export default {
         drawCursor(root, { x: r1(at.x), y: r1(at.y) }, { press: Math.round(press * 1000) / 1000 });
       }
     } else if (kind === 'sheet') sheetDraw(root, app, prm, t);
+    else if (kind === 'drawer') drawerDraw(root, app, prm, t, ctx);
     else playParts(toastParts(root, prm), t);
     arrive(root, clamp01(t / OPEN), ctx);
     root.style.opacity = String(Math.round(parseFloat(root.style.opacity) * 1000) / 1000);

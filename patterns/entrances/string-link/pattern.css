@@ -1,0 +1,14 @@
+/* entrances/string-link: the strings and the two things fill the slot; a word stands inside its capsule. */
+.mm-link { position: absolute; left: 0; top: 0; overflow: visible; }
+.mm-link path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mm-link__word {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  width: max-content;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  line-height: 1.15;
+  color: var(--mm-color-ink);
+  white-space: nowrap;
+}

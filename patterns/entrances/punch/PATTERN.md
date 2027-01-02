@@ -38,3 +38,12 @@ original
 ## Known limits
 - with a long line the start scale makes the box wider than the frame for the first frames
 - no sound cue is attached; pair with a `hit` cue in the story
+
+## Library
+- elements: heading, word, number
+- behaviour: scale, fade, motion-blur
+- style: editorial, geometric, experimental
+- purpose: emphasise
+- needs: text
+- sound: hit, cut-hit
+- settings: movement=from,origin; look=blur

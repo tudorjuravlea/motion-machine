@@ -1,0 +1,10 @@
+/* ui/icon-slash: the icon over its word; the cut is left out of both halves, so the ground shows through it whatever it is. */
+.mm-ui-icon-slash { position: absolute; inset: 0; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqmin; }
+.mm-ui-icon-slash svg { flex: none; width: calc(70cqmin * var(--size)); height: calc(70cqmin * var(--size)); overflow: visible; }
+.mm-ui-icon-slash .icon { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.mm-ui-icon-slash .slash { fill: none; stroke: currentColor; stroke-linecap: round; }
+.mm-ui-icon-slash .in-accent { color: var(--mm-color-accent); }
+.mm-ui-icon-slash .in-ink { color: var(--mm-color-ink); }
+.mm-ui-icon-slash .chip { fill: currentColor; }
+.mm-ui-icon-slash__words { display: grid; justify-items: center; color: var(--mm-color-ink); font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: calc(10cqmin * var(--size)); line-height: 1.2; }
+.mm-ui-icon-slash__word { grid-area: 1 / 1; white-space: nowrap; }

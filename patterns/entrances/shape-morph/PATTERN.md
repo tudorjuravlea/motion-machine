@@ -53,3 +53,12 @@ original code; the idea follows Safiullah-Rahu/claude-video-skills (MIT), restat
 
 ## Known limits
 - The signs are drawn in the pattern; a new one is a ring of points in `SIGNS`.
+
+## Library
+- elements: icon, illustration
+- behaviour: morph, transform
+- style: geometric, minimal, playful
+- purpose: transform, explain
+- needs: script
+- sound: pop-in
+- settings: content=signs; look=look

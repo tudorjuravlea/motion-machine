@@ -31,3 +31,12 @@ original
 
 ## Known limits
 - takes no params from the beat: the kit passes exits their defaults only
+
+## Library
+- elements: heading, paragraph, word, number, icon, button, shape, card, illustration, logo, image, chart, line, figure, cursor, interface
+- behaviour: fade
+- style: minimal, corporate, editorial
+- purpose: transition
+- needs: none
+- sound: none
+- settings: none

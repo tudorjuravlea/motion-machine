@@ -48,3 +48,12 @@ Duration: 1 s, fixed (weight is measured in seconds, whatever the style's durati
 - One act per beat; the act's key is fixed at 0.16 s after the entrance lands, so a beat's `at` places it.
 - The new mood stays only when `to` is among the beat's shared params (an emphasis-only bag is not seen by the entrance, which draws the character after the act).
 - Painted reaction marks (a "!" or a sweat drop beside the head) are not drawn.
+
+## Library
+- elements: figure
+- behaviour: transform, bounce, spring
+- style: playful, organic
+- purpose: emphasise, transform
+- needs: none
+- sound: pop-in
+- settings: content=mood,to,who; movement=amount,facing,look,idle; look=view; timing=bpm,offset

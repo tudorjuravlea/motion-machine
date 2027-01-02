@@ -1,0 +1,24 @@
+{
+  "id": "demo-ui-unroll",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "ui/unroll demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/drawing",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A certificate unrolls and gets its seal.",
+      "beats": [
+        { "at": 0, "slot": "picture", "fx": "ui/unroll", "params": { "kicker": "Certificate", "title": "Well done", "line": "For seeing it through", "seal": "Passed" } },
+        { "at": 0.1, "slot": "headline", "fx": "entrances/fade", "text": "You made it" }
+      ]
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

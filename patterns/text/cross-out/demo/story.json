@@ -28,6 +28,13 @@
         { "at": 0.2, "slot": "headline", "fx": "text/cross-out", "text": "Too many tools|Too many meetings|One clear plan", "params": { "stroke": "scribble", "survivor": "grow" } }
       ],
       "say": "The same, with a scribble, and the survivor grows."
+    },
+    {
+      "id": "leave", "layout": "layouts/statement", "duration": 4.6, "cut": "transitions/hard-cut", "move": null,
+      "beats": [
+        {"at": 0.2, "slot": "headline", "fx": "text/cross-out", "text": "Endless decks|Long meetings|A clear plan", "params": {"leave": true, "dur": 4}}
+      ],
+      "say": "The struck claims leave and the survivor takes the middle."
     }
   ],
   "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }

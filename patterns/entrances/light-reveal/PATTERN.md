@@ -38,3 +38,12 @@ lemomo-ai/lemo-opuscar, MIT: ideas only; no code taken. The idea of a soft diago
 - the glint is drawn only on bare text; a slot with child elements, its own box or ink past its box gets the light without the glint
 - the soft edge is measured in shares of the mask (the slot's box plus half an em on each side), so a wide slot gets a wider edge in pixels than a narrow one
 - the waiting block is an opacity, so a picture behind the slot shows through it until the light arrives
+
+## Library
+- elements: heading, word, number, logo, card
+- behaviour: reveal, masking, shimmer
+- style: premium, futuristic, neon
+- purpose: introduce, emphasise
+- needs: none
+- sound: ready
+- settings: movement=angle; look=soft,base,glint

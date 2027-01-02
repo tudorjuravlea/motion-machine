@@ -41,3 +41,12 @@ At p = 1 nothing is written: the slot is exactly as its layout draws it. Before 
 - the line spans the slot's box: a slot as wide as its column draws a line as wide as the column
 - the flicker is a few held frames, not a scan: no scanlines, no rolling bar
 - no sound: pair it with a `sound/hit` or `sound/tick` cue on the beat
+
+## Library
+- elements: heading, word, number, logo, image, card
+- behaviour: glitch, reveal, glow, masking
+- style: digital, retro, neon, futuristic
+- purpose: introduce, state
+- needs: none
+- sound: ready, open
+- settings: timing=flicker; movement=split; look=tone,weight

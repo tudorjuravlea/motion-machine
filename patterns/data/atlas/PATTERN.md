@@ -62,3 +62,12 @@ original; the land is Natural Earth's (public domain), see `runtime/kit/land.js`
 - The Mercator projection makes land near the poles look too large; it stops at 80 degrees, and Antarctica is not drawn.
 - A route does not cross the edge of the map at 180 degrees.
 - The land is Natural Earth's, which is in the public domain.
+
+## Library
+- elements: chart, illustration
+- behaviour: camera-movement, stroke-drawing, ripple, reveal
+- style: editorial, geometric, digital
+- purpose: explain, guide, introduce
+- needs: series
+- sound: whoosh, tick
+- settings: content=places,area,pick; movement=view,from; look=route,look,full

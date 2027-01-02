@@ -36,3 +36,12 @@ A hard cut takes 0 s, so the kit never calls at() mid-way and neither section is
 ## Known limits
 - nothing to tune: if the cut feels abrupt, the answer is another transition, not a parameter
 - takes no time, so a film made only of hard cuts is as long as the sum of its scenes and no shorter
+
+## Library
+- elements: background
+- behaviour: still
+- style: minimal, editorial
+- purpose: transition, rhythm, emphasise
+- needs: none
+- sound: cut-hit
+- settings: none

@@ -110,7 +110,7 @@ judges a look, never timing, flow or sound, and a mid-entrance frame cannot be j
 gate report of an older story or other formats; `--force` stamps the MP4 `UNCHECKED`, never delivered; for a quick look at a piece with 3D or glow, `mm export <piece> --draft` draws on the graphics card into `out/draft/`, several times faster, never delivered), `mm sound <piece> --no-verify`. Pacing is judged
 from the whole film with its sound, never stills; show motion decisions as options. **Then** start `mm studio <piece> --open` once, in the
 background; give the director its URL and reuse it to gate 7 (restart only if it died). Every export ends with a `studio:` link (it starts a studio when none runs): every report of a finished video gives that link with the file. Each round read the new
-`who: "studio"` receipts of `<piece>/out/studio/journal.jsonl`, the director's direction: log, never undo (`references/gates.md`).
+`who: "studio"` receipts of `<piece>/out/studio/journal.jsonl`, the director's direction: log, never undo (`references/gates.md`). Its **Library** (B) lets them pick and add animations, elements and scenes; "Ask for a new one" arrives as a comment.
 
 **Gate 6 · Cut.** Until **lock**, never while the studio exports: `mm check <piece>` (exit 0, or fix or ask the
 director) → `mm export <piece> --prove` (it reads each MP4 back) → `mm sound <piece>` (cues, bed, loudness, muxed, each file read back) →

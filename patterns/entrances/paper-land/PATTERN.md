@@ -34,3 +34,12 @@ A cut piece of paper is carried in from an edge of the frame and set down, its h
 ## Known limits
 - The shadow is a `drop-shadow` filter on the piece: a very large piece costs more per frame.
 - A piece crosses whatever lies between its edge and its place: choose `from` so it does not cross a text being read.
+
+## Library
+- elements: card, image, shape, illustration
+- behaviour: slide, rotate
+- style: paper, skeuomorphic, playful
+- purpose: introduce
+- needs: none
+- sound: slide, tap
+- settings: movement=from,turn

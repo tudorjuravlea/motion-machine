@@ -38,3 +38,12 @@ A picture arrives as a field of glyphs, each cell's glyph chosen by the picture'
 ## Known limits
 - One glyph role: the field does not carry the picture's colours, only its light.
 - The ramp is fixed; a brand's own glyph set is not read.
+
+## Library
+- elements: image
+- behaviour: scrambling, reveal, fade
+- style: digital, retro, futuristic
+- purpose: introduce, transform
+- needs: picture
+- sound: loading
+- settings: look=cell,role

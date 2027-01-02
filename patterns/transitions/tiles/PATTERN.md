@@ -53,3 +53,12 @@ original code; the idea follows Hostlife22/art-motion (MIT), restated as a pure 
 
 ## Known limits
 - The two scenes are held still under it unless the piece lets scenes overlap.
+
+## Library
+- elements: background
+- behaviour: 3d-rotation, stagger, reveal
+- style: playful, digital, geometric
+- purpose: transition, rhythm
+- needs: none
+- sound: swipe, whoosh
+- settings: movement=from; look=count,back

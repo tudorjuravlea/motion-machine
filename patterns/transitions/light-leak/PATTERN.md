@@ -40,3 +40,12 @@ The glow is a pseudo-element drawn only while pattern.js has written `--mm-tx-le
 - the glow is two soft ellipses in the accent colour; there is no grain, flare or colour shift
 - on a light canvas an accent with low contrast to it shows only faintly
 - no params: strength and path are fixed
+
+## Library
+- elements: background
+- behaviour: glow, fade
+- style: retro, organic, premium
+- purpose: transition, atmosphere
+- needs: none
+- sound: downlifter, whoosh
+- settings: none

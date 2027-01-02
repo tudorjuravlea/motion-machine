@@ -46,3 +46,12 @@ Brand knobs: from, bobs, hold, tone, size.
 - The chip is as wide as its text plus padding: a long phrase wraps inside it.
 - `hold` is only the rest look. How long the frame stays on is the beat's `out` (or the scene's end): end the beat after the speech, not with it.
 - `from` and `bobs` inside `params.emphasis` are read by the module; `hold`, `tone` and `size` there are not seen by the slot's style.
+
+## Library
+- elements: word
+- behaviour: scale, bounce
+- style: playful, digital
+- purpose: emphasise, guide
+- needs: text
+- sound: pop-in, hit
+- settings: movement=from; timing=bobs; look=hold,tone,size

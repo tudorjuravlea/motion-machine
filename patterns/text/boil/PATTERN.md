@@ -33,3 +33,12 @@ original
 
 ## Known limits
 - The noise bends the letters, it does not redraw them: a very thin face breaks up above `wander: 1.5`.
+
+## Library
+- elements: heading, word
+- behaviour: reveal, distortion, masking
+- style: hand-drawn, organic, playful, paper
+- purpose: introduce, atmosphere
+- needs: text
+- sound: none
+- settings: movement=tilt; look=wander

@@ -42,3 +42,12 @@ Where a heavy word lands, a low puff of dust spreads out to both sides along its
 - The base is the bottom of the text's line boxes, not a floor the layout draws.
 - A slot inside an ancestor that clips its overflow clips the dust too.
 - The burst never follows a moving slot: it is drawn where the text is at each instant, from where the text was laid out then.
+
+## Library
+- elements: heading, word
+- behaviour: particle-explosion
+- style: organic, playful
+- purpose: emphasise
+- needs: text, particles
+- sound: sub-drop
+- settings: look=count

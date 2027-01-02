@@ -29,3 +29,12 @@ original
 ## Known limits
 - It imports the lower third's module, so the two travel together; a piece that names the exit also names the entrance.
 - The stamp does not bounce backwards: it lifts and fades.
+
+## Library
+- elements: heading
+- behaviour: reveal, slide, scale, typewriter
+- style: editorial, corporate
+- purpose: transition
+- needs: text
+- sound: close, whoosh
+- settings: none

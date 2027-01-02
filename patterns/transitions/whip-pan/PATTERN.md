@@ -41,3 +41,12 @@ Transform and filter are written on both sections only while 0 < p < 1; at p = 1
 - places one hidden SVG node in the document body while the transition runs (the only pattern in the set that does); it is marked `data-mm-overlay`, so the kit removes it on every seek and a seek that jumps away mid-transition leaves nothing behind
 - travel is one full frame whatever `--mm-travel` says; the multiplier scales the blur only
 - under a velocity-matched policy the outgoing scene is still whole at p = 0: the pattern does not pre-roll the pan
+
+## Library
+- elements: background
+- behaviour: motion-blur, slide, camera-movement
+- style: digital, playful, experimental
+- purpose: transition, rhythm
+- needs: none
+- sound: whoosh, swipe
+- settings: movement=direction; look=amount

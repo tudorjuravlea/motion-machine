@@ -36,3 +36,12 @@ original; vocabulary after references/pacing.md (Camera moves).
 - Writes `filter` on the layers; a slot that also uses blur-fade or blur-out is overwritten on that property.
 - With `rest = keep` text on out-of-focus layers is soft at the final frame; the gate does not see blur.
 - `end: settle` reads `ctx.settle` (the scene's settle instant, in seconds from its start) from the kit; a kit that does not supply it leaves the move running the whole scene. In a deck the move is unchanged.
+
+## Library
+- elements: background
+- behaviour: blur, parallax
+- style: premium, editorial
+- purpose: guide, emphasise
+- needs: none
+- sound: none
+- settings: timing=end; movement=from,to; look=rest,blur

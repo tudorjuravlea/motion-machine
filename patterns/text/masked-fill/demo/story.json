@@ -39,6 +39,20 @@
         }
       ],
       "say": "A demo of the pattern."
+    },
+    {
+      "id": "drift", "layout": "layouts/statement", "duration": 4, "cut": "transitions/hard-cut", "move": null,
+      "beats": [
+        {"at": 0.2, "slot": "headline", "fx": "text/masked-fill", "text": "Still moving", "params": {"fill": "drift", "dur": 1.6}}
+      ],
+      "say": "The brand colours drift inside the letters."
+    },
+    {
+      "id": "picture", "layout": "layouts/statement", "duration": 4, "cut": "transitions/hard-cut", "move": null,
+      "beats": [
+        {"at": 0.2, "slot": "headline", "fx": "text/masked-fill", "text": "Inside", "asset": "assets/grid.png", "params": {"fill": "picture", "dur": 1.6}}
+      ],
+      "say": "A picture fills the letters."
     }
   ],
   "cta": {

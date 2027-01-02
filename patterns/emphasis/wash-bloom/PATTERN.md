@@ -42,3 +42,12 @@ Duration role: `slow`. The window opens as the slot's sketch lands. Three layers
 - `cycle` counts the scene's sketched slots that carry this emphasis; slots in other scenes start their own count.
 - `surface` sits close to the ground on most brands, so a fourth slot's bloom is faint; give it `bloom` explicitly when it should read.
 - A `line` shape has no inside and gets no bloom.
+
+## Library
+- elements: shape, illustration, icon, card
+- behaviour: reveal, liquid
+- style: hand-drawn, paper, organic
+- purpose: explain, emphasise
+- needs: none
+- sound: none
+- settings: look=bloom,offset

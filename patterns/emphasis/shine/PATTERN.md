@@ -36,3 +36,12 @@ original
 - the band is a gradient clipped to the glyphs; antialiasing can differ by a hair while it runs
 - on wrapped text the band sweeps line by line, as the gradient is sliced across the line boxes
 - takes no params from the beat: the kit passes emphasis its defaults only
+
+## Library
+- elements: heading, word, number
+- behaviour: shimmer
+- style: premium, corporate
+- purpose: emphasise
+- needs: text
+- sound: none
+- settings: movement=angle; look=width

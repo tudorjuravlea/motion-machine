@@ -75,7 +75,7 @@ copies the style into the piece, with its fonts and any ground mark from `styles
 
 ### Patterns
 
-Folder: `patterns/<group>/<name>/` in thirteen groups (`3d`, `data`, `devices`, `emphasis`,
+Folder: `patterns/<group>/<name>/` in fourteen groups (`grounds`, `3d`, `data`, `devices`, `emphasis`,
 `entrances`, `exits`, `layouts`, `moves`, `screen`, `sound`, `text`, `transitions`, `ui`). Contract:
 [SPEC §5](../SPEC.md#5-pattern-contract) and [contracts/pattern-card.md](../contracts/pattern-card.md).
 Tests: `tests/pattern-lint.test.mjs`, the pattern browser tests in `tests/kit/`.

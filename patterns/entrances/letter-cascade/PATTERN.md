@@ -36,3 +36,12 @@ At the end of the entrance the plain text is restored, so the face's own kerning
 ## Known limits
 - while moving, letters are inline blocks and lose kerning with their neighbours; at rest the kerning returns, which can shift a pair by a pixel on the last frame
 - a letter is a whole grapheme: an accent stays with its letter, an emoji with its tone is one unit
+
+## Library
+- elements: heading, word, character
+- behaviour: stagger, slide, spring, text-splitting
+- style: playful, experimental, digital
+- purpose: introduce, emphasise
+- needs: text
+- sound: tick
+- settings: movement=d

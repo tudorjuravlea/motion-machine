@@ -34,3 +34,12 @@ original
 
 ## Known limits
 - A thin face shows little of the metal: use the display weight.
+
+## Library
+- elements: word, heading
+- behaviour: shimmer, glow, fade, scale
+- style: premium, skeuomorphic, neon
+- purpose: introduce, emphasise, atmosphere
+- needs: text
+- sound: ready
+- settings: look=finish,tint

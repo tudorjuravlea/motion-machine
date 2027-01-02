@@ -39,3 +39,12 @@ original (our own design; no source)
 - eight subjects only; another needs a function in `subjects.js` built from the same few primitives
 - it does not turn a brand's image into engraved lines
 - the light is fixed, from the upper left, so every plate in a film is lit the same way
+
+## Library
+- elements: illustration
+- behaviour: stroke-drawing, reveal
+- style: retro, editorial, paper, hand-drawn
+- purpose: introduce, atmosphere
+- needs: none
+- sound: none
+- settings: content=subject; look=weight; timing=drawS

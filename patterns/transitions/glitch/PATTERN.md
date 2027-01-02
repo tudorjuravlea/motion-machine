@@ -40,3 +40,12 @@ Brand knobs: strength, bands, stutter
 ## Known limits
 - No colour split: the scenes' grounds are opaque, so a channel ghost would only show over bare canvas.
 - The slip is horizontal only.
+
+## Library
+- elements: background
+- behaviour: glitch, distortion
+- style: digital, futuristic, experimental
+- purpose: transition, emphasise
+- needs: none
+- sound: cut-hit, whoosh
+- settings: timing=stutter; look=strength,bands

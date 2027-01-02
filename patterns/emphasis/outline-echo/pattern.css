@@ -1,0 +1,2 @@
+/* emphasis/outline-echo: the outlines run out past the slot's box. */
+.mm-outline-echo { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }

@@ -36,3 +36,12 @@ One node fans out to several and they gather into one, on curves: the curves dra
 ## Known limits
 - Three columns only (source, middle, sink); no deeper graphs.
 - Node pills do not wrap; in 9x16 keep labels to one short word.
+
+## Library
+- elements: chart
+- behaviour: stroke-drawing, pulse, ripple, trail
+- style: digital, futuristic, corporate
+- purpose: explain, guide
+- needs: series
+- sound: step, tick
+- settings: content=nodes

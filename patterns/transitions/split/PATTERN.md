@@ -37,3 +37,12 @@ Only `clip-path` on the incoming section, only while 0 < p < 1; at p = 1 it is r
 - the outgoing scene does not move: it is uncovered, not pulled apart
 - the diagonal runs bottom-left to top-right in every format
 - the seam edge is hard
+
+## Library
+- elements: background
+- behaviour: reveal, masking
+- style: geometric, minimal, corporate
+- purpose: transition
+- needs: none
+- sound: open, swipe
+- settings: look=shape

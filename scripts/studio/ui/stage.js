@@ -25,15 +25,16 @@ export function createStage(root, { onPick }) {
 
   const mm = () => frame?.contentWindow?.mm?.ready ? frame.contentWindow.mm : null;
 
-  /** Loads the piece at `t`; resolves with its mm once mounted (or throws with the kit's error). */
-  async function load({ piece, format, t }) {
+  /** Loads the piece at `t` (with `give`, a story from memory: preview.html, nothing is written); resolves with its mm once mounted (or throws with the kit's error). */
+  async function load({ piece, format, t, give }) {
     const seq = ++loadSeq;
     size = SIZES[format] ?? SIZES['16x9'];
     const next = document.createElement('iframe');
     next.title = 'The piece';
     next.tabIndex = -1;
     next.className = 'stage-frame loading';
-    next.src = `/${piece}/index.html?${new URLSearchParams({ format, t: String(Math.max(0, t)) })}`;
+    if (give) next.give = give;
+    next.src = give ? `preview.html?format=${format}` : `/${piece}/index.html?${new URLSearchParams({ format, t: String(Math.max(0, t)) })}`;
     root.insertBefore(next, hit);
     layout();
     const win = await new Promise((ok) => next.addEventListener('load', () => ok(next.contentWindow), { once: true }));

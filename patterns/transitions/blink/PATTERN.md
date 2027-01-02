@@ -51,3 +51,12 @@ original code; the idea follows Safiullah-Rahu/claude-video-skills (MIT), restat
 
 ## Known limits
 - The two scenes are held still under it unless the piece lets scenes overlap.
+
+## Library
+- elements: background
+- behaviour: masking, reveal
+- style: playful, organic, editorial
+- purpose: transition
+- needs: none
+- sound: close, open
+- settings: look=lid

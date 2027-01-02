@@ -32,3 +32,12 @@ original; vocabulary after references/pacing.md (Camera moves).
 ## Known limits
 - The start scale is capped like push-in's, so p = 0 also keeps every slot inside the safe margin; a large `from` is cut back on a full layout.
 - `end: settle` reads `ctx.settle` (the scene's settle instant, in seconds from its start) from the kit; a kit that does not supply it leaves the move running the whole scene. In a deck the move is unchanged.
+
+## Library
+- elements: background
+- behaviour: camera-movement, scale
+- style: minimal, editorial, corporate
+- purpose: explain, introduce
+- needs: none
+- sound: none
+- settings: timing=end; movement=from

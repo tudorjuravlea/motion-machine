@@ -36,3 +36,12 @@ The outline lives inside the element and exists only for 0 < p < 1; at p = 1 not
 - a wrapped text block is outlined by one rectangle around all its lines
 - measures the element on every call (a layout read), so it is not free
 - takes no params from the beat
+
+## Library
+- elements: word, number, heading, card
+- behaviour: stroke-drawing, reveal
+- style: minimal, geometric, corporate
+- purpose: emphasise, guide
+- needs: none
+- sound: tick
+- settings: none

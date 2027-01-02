@@ -41,3 +41,12 @@ An object drops onto its place and bounces, each hop lower, then settles, as its
 - The floor is the element's own place: it bounces on where it rests, not on another element below it.
 - One cue name for every contact; the level falls, the sound does not change character.
 - In a deck the contacts sound in the press's sprite at their times, but at one level: the later contacts are not quieter there.
+
+## Library
+- elements: icon, image, card, shape, illustration, logo, button
+- behaviour: bounce, slide, elastic
+- style: playful, organic
+- purpose: introduce, emphasise
+- needs: none
+- sound: tap, hit
+- settings: physics=material,weight; movement=d; timing=fall

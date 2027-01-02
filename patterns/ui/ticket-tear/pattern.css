@@ -1,0 +1,14 @@
+/* ui/ticket-tear: a ticket of two papers that fit along one bitten edge; the ticket is the surface role, the stub the accent.
+   The shadow is on the wrapper, so it follows the torn outline. */
+.mm-ticket { position: absolute; inset: 0; font-family: var(--mm-font-text); font-weight: var(--mm-weight-text); letter-spacing: var(--mm-tracking-text); line-height: 1.2; }
+.mm-ticket__half { position: absolute; filter: drop-shadow(0 var(--mm-space-2) var(--mm-space-3) color-mix(in srgb, var(--mm-device-shade) 36%, transparent)); }
+.mm-ticket__paper { position: absolute; inset: 0; box-sizing: border-box; border-radius: var(--mm-radius-2); }
+.mm-ticket__main .mm-ticket__paper { right: auto; display: flex; flex-direction: column; justify-content: center; gap: 0.45em; padding: 0 1.2em; background: var(--mm-color-surface); color: var(--mm-color-surfaceInk); }
+.mm-ticket__main { z-index: 1; }
+.mm-ticket__stub { z-index: 2; }
+.mm-ticket__stub .mm-ticket__paper { background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.mm-ticket__mark { font-family: var(--mm-font-mono); font-size: 70%; text-transform: uppercase; opacity: 0.75; }
+.mm-ticket__title { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: 180%; line-height: 1.08; text-wrap: balance; }
+.mm-ticket__line { font-size: 88%; text-wrap: balance; }
+.mm-ticket__stubwords { position: absolute; top: 0; bottom: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 0.6em; text-align: center; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); text-wrap: balance; }
+.mm-ticket__crumb { position: absolute; z-index: 3; background: var(--mm-color-muted); }

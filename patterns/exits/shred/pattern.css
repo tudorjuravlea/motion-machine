@@ -1,0 +1,6 @@
+/* exits/shred: the card a bare line gets, and the slot that eats it. */
+.mm-shred__plate { position: absolute; z-index: -1; box-sizing: border-box; background: var(--mm-color-surface); border: var(--mm-space-0) solid color-mix(in srgb, var(--mm-color-muted) 40%, transparent); border-radius: var(--mm-radius-2); }
+.mm-shred__slot { position: absolute; z-index: 2; pointer-events: none; border-radius: var(--mm-radius-4); background: var(--mm-color-accent); box-shadow: 0 var(--mm-space-2) var(--mm-space-3) color-mix(in srgb, var(--mm-device-shade) 38%, transparent); }
+.mm-shred__slot::after { content: ''; position: absolute; left: 3%; right: 3%; top: 34%; height: 32%; border-radius: var(--mm-radius-4); background: var(--mm-device-shade); }
+.mm-shred__slot[data-lip="line"] { background: var(--mm-color-line); }
+.mm-shred__slot[data-lip="muted"] { background: var(--mm-color-muted); }

@@ -53,3 +53,12 @@ three.js (mrdoob/three.js), MIT: the vendored library (runtime/vendor/three/0.17
 - A still object: bones, shape changes and animations in the file are not played.
 - Above 400,000 triangles each frame takes seconds; it says so.
 - Not tried: a model made by a picture-to-3D service, a one-file page.
+
+## Library
+- elements: shape, illustration
+- behaviour: 3d-rotation, floating
+- style: premium, skeuomorphic
+- purpose: introduce, atmosphere
+- needs: 3d
+- sound: whoosh
+- settings: content=model; movement=move,face,tip; look=size,aa,glow,contact,contactSoft,occlusion,reflection,reflectSoft,studio,dof,tilt,brushed,lightSweep

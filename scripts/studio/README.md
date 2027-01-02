@@ -30,6 +30,9 @@ gesture ─▶ edit ops ─▶ JSON patch ─▶ story.json (only the edited byt
 | `ui/review.js` | The Review panel: the score, six areas, the fixes in order (each seeks the film as a gate row does), what is already good, what no check can say; Run the gate and Refresh | browser |
 | `ui/sound.js` | The preview's sound: the mix in `out/mix.wav`, following the transport while it plays forward at normal speed; silent on a pause, a step, a scrub and a shuttle; the button (M) says when no sound has been made yet and when the mix is older than the last edit | browser |
 | `ui/versions.js`, `ui/comments.js` | The Versions panel (save, list, watch a kept film, restore), the compare view (two versions' films on one playhead), and comments typed in the side panel and drawn on the stage | browser |
+| `../lib/library.mjs`, `fit.js`, `library-pick.js`, `compose.js` | The Library's brain, no page in it: every pattern that can be picked, with its plain labels and settings (read from each card's Library section); which suit an element; the edits that use one, a saved sequence or a new element; where an element fits, or which layouts have room | Node, browser |
+| `../lib/library-saved.mjs`, `../lib/piece-pictures.mjs` | What a person saves for other films (data files in `~/.motion-machine/library`, or `MM_LIBRARY_DIR`), and pictures taken into the piece with their licence | Node |
+| `ui/library.js` and the `ui/library-*.js` beside it | The Library panel: Animations, Add and Scenes, with previews drawn from the person's own film | browser |
 | `ui/` | The studio page: stage, transport, timeline, inspector, a key legend under the timeline that shows only the keys that work now (`keybar.js`), the format switch with every film format side by side, named by platform (`formats.js`), and Export (`export.js`), which adds a format to the piece when it renders it. Plain ESM, no framework, no build | browser |
 | `../timeline.mjs` | `mm timeline`: the model as a table or JSON, and `move`, `trim`, `out`, `set`, `apply`, `undo`, `check`, `selection`, with a time grammar (`4.5`, `+0.5`, `30f`, `beat:12`, `bar:3`, `end`), `--plan` diffs and receipts; a refusal exits 2 with its hint | Node |
 
@@ -66,6 +69,32 @@ A read-only story exports too (export does not edit the story); its formats cann
 `out/studio/server.json` (`scripts/lib/studio-link.mjs`), so `mm export` ends with the live link; when no
 studio is serving, the export starts one, which keeps running (not in CI, in a test run, or with
 `MM_STUDIO=off`: there the line is the command that starts one).
+
+## Library
+
+**Library** (B) opens beside the film and follows what is selected. It has three views.
+
+**Animations** shows how the selected element could move, playing on its own words in the film's own brand.
+Choose a part first: Entry (how it comes in), Main (a movement while it is there), Exit (how it leaves), or for the
+whole scene its Background, Camera, and the cut To next. Narrow the list by style, by what it does or what it is for, or
+search in plain words ("letters that melt"). Press one: it plays in the film and nothing is written;
+**Put back** (or Esc) shows the film as it was. **Use this** is one change, and one undo. Before using it, its settings (amount, speed, colour role, physics, sound) can be
+changed, two to four can be compared side by side, and several elements can be ticked to get it at once: keeping their times, one
+after another with a gap, or all together. Colours are always the brand's roles, so a change of brand changes them too.
+Nothing fits? "None of these? Ask for a new one" leaves a comment on the film at that element; an agent reads it with the
+other comments.
+
+**Add** puts in words, a number, a picture, an icon, a button, a chart or a piece of interface. When the scene has no free
+place, the cards show the same scene on layouts with room, with everything it holds already placed, or a new scene after it.
+A number needs its source, or the tick that says it is only a sample: the film then shows a small "Illustrative". A picture
+from the computer is copied into the piece with its licence written down.
+
+**Scenes** adds, copies and removes scenes, and puts in the eight example sets (a title, a data story, a feature, an infographic,
+a logo, an explainer, an announcement, an interface walk-through) or scenes saved from another film. Saving keeps the words,
+the timing and the movement; the colours and fonts come from the film they go into, and pictures are asked for again.
+Saved animations and scenes can be exported as one file and brought in on another computer; that file can only hold data.
+
+On the timeline each bar is drawn in its parts (entry, main, exit); hover it to read which and how long.
 
 ## Review
 

@@ -1,0 +1,117 @@
+{
+  "v": 1,
+  "kind": "sequence",
+  "name": "Data story",
+  "scenes": [
+    {
+      "id": "number",
+      "layout": "layouts/stat-hero",
+      "duration": 5.5,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "figure",
+          "fx": "data/counter",
+          "value": 64,
+          "fact": "f1",
+          "params": {
+            "suffix": " %",
+            "size": "display"
+          },
+          "cue": "hit"
+        },
+        {
+          "at": 1.05,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "finish on the first try",
+          "cue": "pop-in"
+        },
+        {
+          "at": 1.75,
+          "slot": "body",
+          "fx": "style:body",
+          "text": "Say who was asked, and when",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "One number, counted up.",
+      "move": null,
+      "cutCue": "whoosh"
+    },
+    {
+      "id": "growth",
+      "layout": "layouts/title-stack",
+      "duration": 5.5,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "data/bar-grow",
+          "fact": "f2",
+          "params": {
+            "values": "24,31,38,52,64",
+            "labels": "Jan,Feb,Mar,Apr,May",
+            "focus": 5,
+            "suffix": " %"
+          },
+          "cue": "hit"
+        },
+        {
+          "at": 1.75,
+          "slot": "sub",
+          "fx": "style:body",
+          "text": "Every month a little more",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "Five months side by side.",
+      "move": null,
+      "cutCue": "whoosh"
+    },
+    {
+      "id": "meaning",
+      "layout": "layouts/statement",
+      "duration": 4,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "Small steps add up.",
+          "emphasis": "emphasis/marker-circle",
+          "cue": "hit"
+        },
+        {
+          "at": 1.45,
+          "slot": "sub",
+          "fx": "style:body",
+          "text": "Say here what to do next",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "What the numbers mean.",
+      "move": null,
+      "cutCue": "whoosh"
+    }
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "text": "64 % finish on the first try",
+      "source": "sample: replace it with a real number and where it comes from",
+      "sample": true,
+      "label": "Illustrative"
+    },
+    {
+      "id": "f2",
+      "text": "24, 31, 38, 52 and 64 % from January to May",
+      "source": "sample: replace it with a real number and where it comes from",
+      "sample": true,
+      "label": "Illustrative"
+    }
+  ]
+}

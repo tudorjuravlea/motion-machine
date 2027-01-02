@@ -50,3 +50,12 @@ At p = 1 the winner is the stamped name (level type in the stamp's ink on a tilt
 - the stamp's plate is the stamp's: the same mask of pits for every use, and `size` is h1 or h2, not a fitted size
 - in 16x9 the names sit in a row only when they fit the slot's width, else they stack
 - the others dim to muted; there is no hide or strike-out for them (use `text/cross-out` for that)
+
+## Library
+- elements: heading, word
+- behaviour: scale, stagger, fade, glow
+- style: editorial, corporate, experimental
+- purpose: emphasise, state
+- needs: text
+- sound: hit, cut-hit
+- settings: content=winner,sep; timing=land; movement=personality,shake; look=tone,tilt,size,flash

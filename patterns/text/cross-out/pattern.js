@@ -20,6 +20,7 @@ const params = {
   survivor: { type: 'enum(reveal|grow)', default: 'reveal', meaning: 'reveal: the last item is hidden until the strikes end, then lands; grow: it shows at the size of the others and grows into its own' },
   tone: { type: 'enum(accent|ink|muted)', default: 'accent', meaning: 'the palette role of the strokes (and, as accent text, of the survivor when it is accent)' },
   weight: { type: 'number', default: 0.006, meaning: 'stroke weight, as a share of the frame\'s short side, 0.002 to 0.03' },
+  leave: { type: 'boolean', default: false, meaning: 'the struck items stay a moment, then leave and the list closes up on the survivor' },
   sep: { type: 'string', default: '|', meaning: 'what separates the items in the beat\'s text' },
 };
 const DEFAULTS = Object.fromEntries(Object.entries(params).map(([k, v]) => [k, v.default]));
@@ -78,7 +79,10 @@ export default {
     const prm = { ...DEFAULTS, ...ctx.params };
     const items = itemsOf(el.textContent, prm.sep);
     if (items.length < 1) return;
-    const q = p >= 1 ? 1 : ctx.u != null && ctx.d > 0 ? clamp01(ctx.u / ctx.d) : clamp01(p);
+    const whole = p >= 1 ? 1 : ctx.u != null && ctx.d > 0 ? clamp01(ctx.u / ctx.d) : clamp01(p);
+    const leave = prm.leave === true || prm.leave === 'true';
+    const q = leave ? clamp01(whole / 0.68) : whole;   // leaving takes the last part: the strikes run in the first 68 %
+    const gone = leave ? clamp01((whole - 0.78) / 0.2) : 0;
     const kind = ['straight', 'diagonal', 'scribble'].includes(prm.stroke) ? prm.stroke : 'straight';
     const tone = ['accent', 'ink', 'muted'].includes(prm.tone) ? prm.tone : 'accent';
     const grow = prm.survivor === 'grow';
@@ -151,6 +155,14 @@ export default {
       // the item dims as its strike finishes: ink to muted
       const dim = clamp01((pr.strike[i] - 0.5) / 0.5);
       if (dim > 0) t.style.color = dim >= 1 ? 'var(--mm-color-muted)' : `color-mix(in oklab, var(--mm-color-muted) ${r1(dim * 1000) / 10}%, var(--mm-color-ink))`;
+      if (gone > 0) {
+        // it fades first, then its room closes
+        const k = clamp01((gone - 0.3) / 0.7), shut = k * k * (3 - 2 * k), tall = item.offsetHeight, gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+        item.style.opacity = r4(arrive * (1 - clamp01(gone * 2.2)));
+        if (gone >= 1) { item.style.display = 'none'; return; }
+        item.style.height = `${r1(tall * (1 - shut))}px`;
+        item.style.marginBottom = `${r1(-gap * shut)}px`;
+      }
     });
   },
 };

@@ -52,3 +52,12 @@ A landing matches the mark as the letter draws it: the pattern rasterises the le
 - the mark should be at rest by the end of the cut: an entrance still fading the mark in at the hand-over shows as a fade
 - the flood carries no copy of the source element's label across the cut
 - one flat role: no gradient core and no rings
+
+## Library
+- elements: background
+- behaviour: scale, reveal, masking, transform
+- style: geometric, playful, experimental
+- purpose: transition, emphasise, guide
+- needs: none
+- sound: sub-drop, whoosh
+- settings: content=from,to; timing=hold,speed; movement=overscale; look=color,land

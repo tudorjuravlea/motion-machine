@@ -38,3 +38,12 @@ Transform, opacity and filter are written on both sections only while 0 < p < 1;
 - the incoming scene starts larger than the frame, so its edges are not seen until it settles
 - scaled about the frame centre only
 - the blur is not scaled by format
+
+## Library
+- elements: background
+- behaviour: camera-movement, scale, fade
+- style: premium, editorial
+- purpose: transition, explain
+- needs: none
+- sound: downlifter, whoosh
+- settings: movement=depth

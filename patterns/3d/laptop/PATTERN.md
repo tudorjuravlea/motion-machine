@@ -68,3 +68,12 @@ three.js (mrdoob/three.js), MIT: the vendored library (runtime/vendor/three/0.17
 - Screen overlays other than tap rings (callouts, a menu bar) are not drawn into the glass.
 - One laptop per slot; a frame image (`frame`) stays with devices/laptop.
 - A pose with `fill: 1` shows the screen's own picture edge to edge; a still shaped unlike the screen (16:10) is cover-cropped by the screen first, so bake a 16:9 picture into a 16:10 one with bars.
+
+## Library
+- elements: interface, image
+- behaviour: 3d-rotation, reveal, floating
+- style: premium, skeuomorphic, corporate
+- purpose: introduce, emphasise
+- needs: 3d
+- sound: whoosh, open
+- settings: content=statusTime,url,menu,asset,screen; movement=move,from,to; look=metal,status,browser,model,aa,glow,contact,contactSoft,occlusion,reflection,reflectSoft,studio,dof,tilt,brushed,lightSweep

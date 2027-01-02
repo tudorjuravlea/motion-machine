@@ -40,3 +40,12 @@ The element flies in along an arc, trailing a ribbon in a palette role that flut
 - The ribbon trails from one edge of the element's box, not from a point a layout marks.
 - Flying from `left` or `right`, an element at the frame's margin starts off frame and so does its ribbon; `below` keeps both in view.
 - A flag on a pole or a hanging cable are the same delayed-copies trail with a fixed end; only this streamer is built.
+
+## Library
+- elements: heading, word, card, image, icon, shape, logo
+- behaviour: slide, trail, wave
+- style: playful, organic
+- purpose: celebrate, introduce
+- needs: none
+- sound: whoosh
+- settings: movement=from,distance; look=role,width,wave

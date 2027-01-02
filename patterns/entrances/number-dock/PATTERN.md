@@ -35,3 +35,12 @@ original: our own design, no source.
 ## Known limits
 - The big number is sized from its own ink, so a number of three digits is scaled less than one of one digit and is never wider than the frame.
 - A camera move over the scene moves the big number with the rest.
+
+## Library
+- elements: number
+- behaviour: spring, scale, slide
+- style: editorial, geometric, corporate
+- purpose: highlight-number, introduce, transition
+- needs: number
+- sound: slide, whoosh
+- settings: timing=hold; movement=fill

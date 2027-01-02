@@ -39,3 +39,12 @@ original (our own design; no source)
 ## Known limits
 - the thread is redrawn from the left in each scene, not carried across the cut as one moving line
 - the heights come from the scene's place in the film, so a film that drops or reorders scenes changes where the thread meets the cut only between those scenes
+
+## Library
+- elements: line, background
+- behaviour: stroke-drawing, wave
+- style: organic, editorial, hand-drawn
+- purpose: guide, transition
+- needs: none
+- sound: none
+- settings: content=index; movement=waves; timing=drawS

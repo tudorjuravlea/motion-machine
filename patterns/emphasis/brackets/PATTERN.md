@@ -34,3 +34,12 @@ Four corner brackets snap in around the words from slightly outside, the element
 ## Known limits
 - The lift is a scale, so the element grows about its centre rather than toward a camera.
 - Works on text; on a picture slot the brackets frame the slot box only if it has text.
+
+## Library
+- elements: heading, word, number
+- behaviour: scale, slide
+- style: geometric, digital, minimal
+- purpose: emphasise, guide
+- needs: text
+- sound: tick, tap
+- settings: movement=lift

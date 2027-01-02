@@ -39,3 +39,12 @@ At p = 0 the picture is the sketch at rest: the incoming scene is see-through (i
 - A sketched cascade (`params.each`) straightens and lifts in place; only a whole slot moves onto its finished box.
 - The landing assumes a camera that moves and scales; a move that turns the scene in 3D (orbit) bends the finished box, and the line lands on its screen bounds.
 - The incoming beats' own entrances still run during the cut; their opacity is the cut's, but anything else they move (a rise) moves while the cut runs: give them `params.instant: true`.
+
+## Library
+- elements: background
+- behaviour: morph, transform, fade
+- style: hand-drawn, digital
+- purpose: transform, explain, transition
+- needs: none
+- sound: none
+- settings: none

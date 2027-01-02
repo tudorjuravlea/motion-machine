@@ -1,0 +1,51 @@
+{
+  "id": "demo-entrances-echo",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
+  "title": "entrances/echo demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/statement",
+      "duration": 4.5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "entrances/echo",
+          "text": "Say it once",
+          "params": {
+            "align": "center"
+          }
+        },
+        {
+          "at": 2.0,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "The echoes close into one line",
+          "params": {
+            "align": "center"
+          }
+        }
+      ],
+      "say": "Outline copies of the line close in until it is one solid line."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

@@ -42,3 +42,12 @@ Stageshow, MIT: the idea only (separate looks for a request, its answer and a li
 - Long badges push the nodes into the stacked layout; a badge that is wider than the card still overflows it.
 - The arrowheads are drawn by the pattern itself, since the kit's own head cannot be read by a browser.
 - A `cue` on the beat turns its sounds on; nothing is pressed here, so each part that lands has a soft `pop-in`, whatever the cue's name.
+
+## Library
+- elements: interface, card, line
+- behaviour: stroke-drawing, reveal, trail
+- style: digital, geometric, corporate
+- purpose: explain
+- needs: text
+- sound: pop-in
+- settings: content=from,to,request,reply,stream; look=surface

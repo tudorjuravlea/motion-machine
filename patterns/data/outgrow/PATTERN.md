@@ -53,3 +53,12 @@ original code; the idea follows Safiullah-Rahu/claude-video-skills (MIT), restat
 
 ## Known limits
 - Two to twenty-four figures, evenly spaced in time.
+
+## Library
+- elements: chart, line, number
+- behaviour: stroke-drawing, scale, counting, camera-movement
+- style: editorial, minimal, digital
+- purpose: emphasise, highlight-number, explain
+- needs: series
+- sound: riser, pop-in
+- settings: content=rows,unit

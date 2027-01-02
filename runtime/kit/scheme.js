@@ -9,6 +9,7 @@
 //   SWAP                        role -> the role whose colour it takes in an inverse scene (the others keep their own)
 //   luminance(hex)              relative luminance of a #rrggbb colour (WCAG)
 //   resolveScheme(name, color)  'base' | 'inverse' for a scheme name and the style's colour roles
+//   overGround(ink, muted)     the small text's colour over a scene's own background: muted, half way to ink
 //   schemeProps(read)           the custom properties an inverse scene sets, from a reader of the page's current ones
 
 export const SCHEMES = ['base', 'inverse', 'light', 'dark'];
@@ -29,6 +30,11 @@ export function resolveScheme(name, color) {
   if (scheme === 'base' || scheme === 'inverse') return scheme;
   const baseLighter = luminance(color.canvas) >= luminance(color.ink);
   return (scheme === 'light') === baseLighter ? 'base' : 'inverse';
+}
+
+export function overGround(ink, muted) {
+  const at = (hex, i) => parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16);
+  return `#${[0, 1, 2].map((i) => Math.round(at(ink, i) * 0.55 + at(muted, i) * 0.45).toString(16).padStart(2, '0')).join('')}`;
 }
 
 export function schemeProps(read) {

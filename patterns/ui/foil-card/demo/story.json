@@ -1,0 +1,24 @@
+{
+  "id": "demo-ui-foil-card",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "ui/foil-card demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/drawing",
+      "duration": 7,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A card tips in the light and the foil slides over it.",
+      "beats": [
+        { "at": 0, "slot": "picture", "fx": "ui/foil-card", "params": { "title": "Early access", "line": "For the first people in", "mark": "Member" } },
+        { "at": 0.1, "slot": "headline", "fx": "entrances/fade", "text": "Yours to keep" }
+      ]
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

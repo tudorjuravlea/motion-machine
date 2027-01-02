@@ -43,3 +43,12 @@ original
 - `points` is "x,y x,y" pairs separated by spaces or semicolons, or a bare comma list of y values; a single pair is read as two y values.
 - The chart is a fixed 2:1 box up to 70 % of the frame width.
 - Fewer than two points draw nothing (the readout still shows).
+
+## Library
+- elements: chart, line
+- behaviour: stroke-drawing, counting, trail
+- style: minimal, corporate, digital
+- purpose: explain, highlight-number
+- needs: series
+- sound: riser, tick
+- settings: content=points,fix,prefix,suffix; look=thick,size

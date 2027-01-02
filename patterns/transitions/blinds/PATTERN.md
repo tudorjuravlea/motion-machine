@@ -40,3 +40,12 @@ A repeating-gradient mask on the incoming section, written only while 0 < p < 1 
 - the slat edges are hard and not feathered
 - every slat opens at once; no stagger
 - the mask needs Chromium 120 or later (unprefixed mask-image)
+
+## Library
+- elements: background
+- behaviour: reveal, masking
+- style: geometric, retro, digital
+- purpose: transition
+- needs: none
+- sound: swipe
+- settings: movement=axis; look=slats

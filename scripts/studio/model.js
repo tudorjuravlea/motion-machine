@@ -24,7 +24,7 @@
 //   lanes[]  = { id, kind: 'slot'|'cues'|'moves', label, clips }: `slot:<name>` per slot name in
 //              first-appearance order, then `cues`, then `moves` (camera moves, ambient moves, screen actions)
 //   clip     = { id, kind: 'beat'|'cue'|'move'|'screen', scene, sceneStart, start, end, label, fx, selector,
-//                path, segments: { enter, rest, emphasis?, exit?, ret? }, editable: { at, out }, reason?,
+//                path, emphasis?, exit?, segments: { enter, rest, emphasis?, exit?, ret? }, editable: { at, out }, reason?,
 //                parent?, itemIndex?, beat? }
 //     itemIndex: a beat clip's index in schedule.items. beat: on cue, move and screen clips, the path of
 //     the beat they play on (null for a camera move). reason: why the clip cannot be edited, or, on an
@@ -128,7 +128,7 @@ export function timelineModel(sch, story, { format, grid } = {}) {
     const reason = lock ?? (it.parent ? CHILD : null);
     const flaw = !reason && exit && exit[0] < enter[0] ? BACKWARDS : null;
     const clip = {
-      id, kind: 'beat', scene: it.scene, sceneStart: sc.start, start: enter[0], end, label, fx: it.fx, selector: it.selector, path, segments,
+      id, kind: 'beat', scene: it.scene, sceneStart: sc.start, start: enter[0], end, label, fx: it.fx, ...(segments.emphasis ? { emphasis: it.beat.emphasis } : {}), ...(segments.exit ? { exit: own.beat.exit } : {}), selector: it.selector, path, segments,
       editable: { at: !reason, out: !reason }, ...(reason || flaw ? { reason: reason ?? flaw } : {}), ...(it.parent ? { parent: parent.clip.id } : {}), itemIndex: n,
     };
     if (!it.parent) { parents.set(it, { sc, j, clip, kids: 0 }); beatsBy.push({ clip, it, sc }); }

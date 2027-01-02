@@ -54,3 +54,12 @@ The figure comes from the beat's `value` (written as `data-value`); cite its fac
 - Rounding a near value to whole plates could hide a difference: choose a unit fine enough that two compared values never share a plate count.
 - A value of zero or below draws no plates (a note goes to `mm.warnings`); a negative quantity needs another pattern.
 - Grouping uses a narrow no-break space in every language, not the language's own separator.
+
+## Library
+- elements: chart, number, shape
+- behaviour: stagger, counting, slide
+- style: geometric, skeuomorphic, corporate
+- purpose: highlight-number, explain
+- needs: number
+- sound: tap, counter
+- settings: content=unit,rule,fix,prefix,suffix; look=per,ruler,size

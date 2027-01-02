@@ -1,0 +1,48 @@
+{
+  "id": "demo-text-shared-letters",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
+  "title": "text/shared-letters demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/title-stack",
+      "duration": 7,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "text/shared-letters",
+          "text": "Listen | Silent | Écoute bien | Écrire bien",
+          "params": {
+            "seconds": 6
+          }
+        },
+        {
+          "at": 1.0,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "The same letters, a new word"
+        }
+      ],
+      "say": "A single scene that shows text/shared-letters."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

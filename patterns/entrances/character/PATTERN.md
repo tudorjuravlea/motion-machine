@@ -61,3 +61,12 @@ Duration role: `slow` (a beat's `params.dur` overrides it). The hop, on the entr
 - In the rare frame where a line still crosses the safe margin with the stage at its CSS size, the stage gives up that room when the character arrives, so the text above it settles a few pixels lower at that instant.
 - A view the brand did not draw is made from the front: 3/4 narrows the silhouette, moves the face and shades the far limbs; side narrows it more, shows one eye and hides the far arm. A prismatic mascot looks better with its 3/4 view drawn (with a side `strip` and `seam`).
 - The model sheet has no labels: name what it shows in the scene's headline.
+
+## Library
+- elements: figure, illustration
+- behaviour: bounce, elastic, slide, floating
+- style: playful, organic
+- purpose: introduce, atmosphere
+- needs: none
+- sound: pop-in
+- settings: content=mood,to,who,sheet; movement=view,facing,look,from,d,idle; timing=bpm,offset

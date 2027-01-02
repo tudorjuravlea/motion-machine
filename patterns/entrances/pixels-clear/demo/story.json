@@ -1,0 +1,36 @@
+{
+  "id": "demo-entrances-pixels-clear",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "Demo: entrances/pixels-clear",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/media",
+      "duration": 4.2,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.1, "slot": "headline", "fx": "entrances/rise", "text": "It comes into focus." },
+        { "at": 0.3, "slot": "image", "fx": "entrances/pixels-clear", "asset": "assets/grid.png" }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "middle",
+      "layout": "layouts/media",
+      "duration": 4.0,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0.1, "slot": "headline", "fx": "entrances/rise", "text": "Square by square." },
+        { "at": 0.3, "slot": "image", "fx": "entrances/pixels-clear", "asset": "assets/desk.png", "params": { "wave": "out", "blocks": 4 } }
+      ],
+      "say": "A demo from the middle."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

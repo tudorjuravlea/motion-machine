@@ -32,3 +32,12 @@ original
 ## Known limits
 - carries no direction or weight, so a piece of nothing but fades reads flat
 - does not hide overlap: a faded-in element still counts as present for G-OVERLAP at rests
+
+## Library
+- elements: heading, paragraph, card, image, icon, button, shape, illustration, logo, chart
+- behaviour: fade
+- style: minimal, corporate, premium, editorial
+- purpose: introduce
+- needs: none
+- sound: none
+- settings: none

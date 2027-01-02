@@ -1,0 +1,48 @@
+{
+  "id": "demo-transitions-smear",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "Demo: transitions/smear",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "before",
+      "layout": "layouts/media",
+      "duration": 2.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "entrances/fade", "text": "Where it started.", "params": { "instant": true } },
+        { "at": 0, "slot": "image", "fx": "entrances/fade", "asset": "assets/desk.png", "params": { "instant": true } }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "after",
+      "layout": "layouts/media",
+      "duration": 2.8,
+      "cut": "transitions/smear",
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "entrances/fade", "text": "Where it stands.", "params": { "instant": true } },
+        { "at": 0, "slot": "image", "fx": "entrances/fade", "asset": "assets/grid.png", "params": { "instant": true } }
+      ],
+      "say": "A demo of the pattern."
+    },
+    {
+      "id": "down",
+      "layout": "layouts/statement",
+      "duration": 2.8,
+      "cut": "transitions/smear",
+      "cutParams": { "direction": "down", "thickness": 14 },
+      "move": null,
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "entrances/fade", "text": "And onwards.", "params": { "instant": true } }
+      ],
+      "say": "A scene with no picture."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

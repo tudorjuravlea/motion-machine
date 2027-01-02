@@ -39,6 +39,13 @@
         }
       ],
       "say": "A demo of the pattern."
+    },
+    {
+      "id": "weight", "layout": "layouts/statement", "duration": 4, "cut": "transitions/hard-cut", "move": null,
+      "beats": [
+        {"at": 0.2, "slot": "headline", "fx": "text/elastic", "text": "Heavy wave", "params": {"wave": "weight", "dur": 2.2}}
+      ],
+      "say": "A wave of weight runs through the letters."
     }
   ],
   "cta": {

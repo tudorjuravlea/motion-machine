@@ -24,3 +24,12 @@ At p = 1 the element is fully opaque with no transform; it adds no text and chan
 
 ## Known limits
 A hard step reads as a glitch on slow styles; it carries no travel, so W-FADE-ONLY counts it as a non-fade only by name.
+
+## Library
+- elements: heading
+- behaviour: reveal
+- style: minimal
+- purpose: introduce
+- needs: none
+- sound: none
+- settings: timing=at

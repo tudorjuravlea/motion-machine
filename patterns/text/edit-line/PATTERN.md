@@ -44,3 +44,12 @@ original: our own design, no source.
 - A cut is marked in the text, not found in the voice: say which words go.
 - A word that closes up onto another row crosses the line on the way.
 - A deck has no clock: the words arrive evenly over the entrance and the cuts follow.
+
+## Library
+- elements: paragraph, heading, word
+- behaviour: slide, stroke-drawing, stagger, transform
+- style: digital, editorial, minimal
+- purpose: transform, explain, rhythm
+- needs: text
+- sound: none
+- settings: content=line; timing=close,pace; movement=enter; look=bars

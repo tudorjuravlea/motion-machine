@@ -46,3 +46,12 @@ Brand knobs: variant, shape, line, accent, edge, face.
 - In 9x16 keep to four leaves across a chart level and one-word labels; a 16x9 frame takes six.
 - The mind map places a spoke's children around it on a wider ring and then pushes colliding boxes apart: depth two at most, three children per spoke.
 - A node may be as wide as the leaves under it (the root as wide as the chart); a leaf is one column wide, so long single words need a wide frame or the `tree` variant.
+
+## Library
+- elements: chart
+- behaviour: stroke-drawing, spring, stagger
+- style: corporate, minimal, geometric
+- purpose: explain
+- needs: series
+- sound: step, pop-in
+- settings: content=nodes,hero; look=variant,shape,line,accent,edge,face

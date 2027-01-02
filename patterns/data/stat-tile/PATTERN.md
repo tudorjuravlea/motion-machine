@@ -50,3 +50,12 @@ original
 - The delta is text only, with no arrow glyph, so it works in every bundled face.
 - The tile is as wide as its content; place it in a layout slot that gives it room.
 - Colour carries no meaning on its own: the sign is in the text.
+
+## Library
+- elements: card, number
+- behaviour: counting, fade, shimmer
+- style: corporate, premium, digital
+- purpose: highlight-number, introduce
+- needs: number
+- sound: pop-in, counter
+- settings: content=label,delta,from,fix,pad,prefix,suffix; look=size,surface

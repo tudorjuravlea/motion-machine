@@ -1,0 +1,30 @@
+{
+  "id": "demo-entrances-string-link",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "entrances/string-link demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "shapes",
+      "layout": "layouts/stage",
+      "duration": 4.8,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [ { "at": 0.1, "slot": "stage", "fx": "entrances/string-link" } ],
+      "say": "Strings join a circle and a square."
+    },
+    {
+      "id": "word",
+      "layout": "layouts/stage",
+      "duration": 4.8,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [ { "at": 0.1, "slot": "stage", "fx": "entrances/string-link", "params": { "from": "Memory", "to": "picture", "twist": 0.08 } } ],
+      "say": "Then a word and a picture."
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

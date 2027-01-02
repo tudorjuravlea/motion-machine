@@ -35,3 +35,12 @@ The outgoing scene is a sheet of paper that tears open and shows the incoming sc
 ## Known limits
 - On a wide frame a `slit` opens fast in its last third: its sides have further to go than its ends.
 - The rim takes the lighter of the outgoing scene's ink and canvas; a brand whose two are close in lightness gets a faint rim.
+
+## Library
+- elements: background
+- behaviour: reveal, masking
+- style: paper, hand-drawn, organic
+- purpose: transition, introduce
+- needs: none
+- sound: whoosh
+- settings: look=shape,rough,rim,seed

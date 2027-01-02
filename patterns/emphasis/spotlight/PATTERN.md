@@ -34,3 +34,12 @@ The dim is the element's own spread shadow, a style the kit restores on every se
 - sets `position: relative` and `z-index` while it runs
 - dims by covering with the canvas colour, so it also covers a photograph behind the text
 - takes no params from the beat
+
+## Library
+- elements: card, number, heading, image, chart
+- behaviour: fade
+- style: minimal, corporate, editorial
+- purpose: guide, emphasise
+- needs: none
+- sound: none
+- settings: look=dim

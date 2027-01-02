@@ -62,3 +62,12 @@ showcase, MIT, same author: the abstract device specs in `src/core/devices.js` (
 - With an asset the beat's text (the screen title) is hidden; a line to read goes in the scene's caption.
 - The kit instantiates `pattern.html` into the slot (`fragment: true`) and restores it before every seek; `pattern.js` still builds the same markup on a bare slot.
 - The camera notch and the menu sit over the screen and its content; the menu is micro-sized text and may not carry a fact.
+
+## Library
+- elements: interface, image
+- behaviour: 3d-rotation, reveal
+- style: minimal, skeuomorphic, corporate
+- purpose: introduce
+- needs: none
+- sound: open
+- settings: content=asset,frame,menu; movement=open; look=size,model

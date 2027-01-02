@@ -51,3 +51,12 @@ Brand knobs: mechanism, side, tone, plate, stroke.
 - A name longer than the plate's 82 % wraps onto a second line (balanced); the strip does not wrap and clips its role with an ellipsis.
 - `flip` reads best on a plate: with `plate: false` only the text turns.
 - The pill's capsule is sized from the plate's laid-out height at the moment it is drawn, so a font that loads late changes it for one frame only.
+
+## Library
+- elements: heading, word
+- behaviour: reveal, slide, stroke-drawing, typewriter
+- style: corporate, editorial, digital
+- purpose: introduce, state
+- needs: text
+- sound: slide, pop-in
+- settings: content=progress; movement=mechanism,side; look=tone,plate,stroke,caret

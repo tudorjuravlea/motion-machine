@@ -52,3 +52,12 @@ Exactly one group is visible at any instant (W-CAPTION) and groups swap on a har
 - a word grown by more than about 1.2 in a group of long words stands close to its neighbours (the room kept at its sides is less than its growth by the width of a space): use `group: 1` or a smaller `grow` for long words
 - `size: headline` on a long group wraps to many lines in a narrow format: keep `chars` low with it
 - the kit does not load `pattern.html` for the text group; the fragment is the reference
+
+## Library
+- elements: paragraph, word
+- behaviour: stagger, text-splitting, glow
+- style: digital, minimal, playful
+- purpose: emphasise, rhythm, guide
+- needs: text
+- sound: none
+- settings: timing=group,mode,lead,breaks,chars; movement=lift,grow; look=size

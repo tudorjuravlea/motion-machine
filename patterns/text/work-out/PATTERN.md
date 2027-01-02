@@ -39,3 +39,12 @@ original code; the idea follows mahdi13830510/intuition-engine (MIT) and Manimat
 
 ## Known limits
 - Put a space on both sides of every sign.
+
+## Library
+- elements: number, paragraph
+- behaviour: transform, scale, stagger
+- style: playful, minimal, corporate
+- purpose: explain, highlight-number
+- needs: script
+- sound: tick, slide
+- settings: content=steps

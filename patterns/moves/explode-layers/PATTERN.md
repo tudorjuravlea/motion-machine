@@ -34,3 +34,12 @@ Perspective shift: mid-scene the camera tips back and turns a little while the s
 - Writes `transform` on the layers, so an entrance on a layered slot should use individual properties (translate, scale, opacity).
 - W-AMBIENT warns on its scene: the move happens during the rest, because it is the scene's subject; that warning is expected.
 - Mid-move, near layers can cross over the text of far ones; schedule the scene's reading time after the fold.
+
+## Library
+- elements: background
+- behaviour: 3d-rotation, parallax, camera-movement
+- style: geometric, digital, futuristic
+- purpose: explain
+- needs: none
+- sound: open, whoosh
+- settings: movement=tilt,gap

@@ -11,9 +11,10 @@
 // One entry is one gesture: a drag, one inspector change, or one held key.
 import { applyEdits, EditRefused, roundTime } from '../ops.js';
 import { createHistory } from '../history.js';
+import { inMemory } from '../library-pick.js';
 import { pathForSelector } from '../model.js';
 import { forFormat } from '../../../runtime/kit/schedule.js';
-import { getJournal, getPiece, getSound, listen, postEdit, postUndo, putSelection } from './api.js';
+import { getJournal, getLibrary, getPiece, getSound, listen, postEdit, postUndo, putSelection } from './api.js';
 import { countsOf, createEngine, eachFromSchedule } from './engine.js';
 import { createStage } from './stage.js';
 import { barBeat, clock, createTransport, FPS } from './transport.js';
@@ -28,6 +29,7 @@ import { createReview } from './review.js';
 import { createVersions } from './versions.js';
 import { createComments } from './comments.js';
 import { createSound } from './sound.js';
+import { createLibrary } from './library.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -52,6 +54,7 @@ const S = {
   heardVersion: null,       // the story.json version the last of them announced
   stageStale: false,        // a style or asset change the stage has not loaded yet
   offline: false, unreadable: null, invalid: null,
+  tried: null,              // an animation being tried in the film: { until }, never written
   cleared: null,            // why the history was last cleared: 'outside' | null
 };
 const history = createHistory();
@@ -85,6 +88,7 @@ const inspector = createInspector($('#inspector'), {
   engine: { module: (r) => engine.module(r), layoutSlots: (r) => engine.layoutSlots(r) },
   onEdit: (edit, label) => commit([edit], { label }),
   onEscape: () => timeline.focusPath(S.selection?.path),
+  onLibrary: (part) => library.open(part),
 });
 const gate = createGate({ pill: $('#gate-pill'), panel: $('#gate'), onGo: go, getFormat: () => S.format });
 const keybar = createKeybar($('#keybar'), { onAll: () => openKeys() });
@@ -118,7 +122,58 @@ const comments = createComments({ stageRoot: $('#stage'), section: $('#comments'
 
 const sound = createSound({ button: $('#sound-btn'), transport, getSound, toast });
 
-const PAUSED = 'Edits are paused while the export runs: the story the gate checked is the story it renders.';
+// the library tries an animation on the stage from memory; only "Use this" writes
+const library = createLibrary({ root: $('#library'), button: $('#library-btn'), overlay: $('#compare'), getLibrary, toast,
+  ctx: () => ({ story: current().story, format: S.format, style: S.style, path: S.selection?.path ?? null, t: transport.t, model: S.view?.model, key: S.version, piece: S.piece, patternsBase: S.info?.patternsBase,
+    playing: transport.playing, readOnly: S.readOnly ?? (S.offline ? OFFLINE : null) }),
+  onTry: tryEdits, onStop: stopTrying, onUse: (edits, label) => commit(edits, { label }), onSelect: select, onAdded: showAdded,
+  onOpen: () => { versions.close(); exporter.close(); review.close(); } });
+
+/** Selects what was just added and moves the film to where it has landed, so it is seen. Without a beat: a scene, a moment in. */
+async function showAdded(scene, beat) {
+  await drawn();
+  if (beat === undefined) {
+    const sc = S.view.model.scenes[scene];
+    select(`/scenes/${scene}`);
+    return transport.seek(sc.start + Math.min(1.5, sc.duration / 2));
+  }
+  const c = clipsOf().find((x) => x.kind === 'beat' && !x.parent && sceneIx(x.path) === scene && x.path.endsWith(`/beats/${beat}`));
+  select(c?.path ?? `/scenes/${scene}/beats/${beat}`);
+  if (c) transport.seek(Math.max(c.start, Math.min((c.segments?.enter?.[1] ?? c.start) + 0.1, c.end - 1 / FPS, S.view.model.scenes[scene].end - 0.2)));
+}
+
+/** Plays `edits` in the film from memory, around the part they change. */
+async function tryEdits(edits, { scene, beat, part, name }) {
+  transport.pause();
+  const my = S.tried = { until: null };
+  S.loading++;
+  try {
+    const story = inMemory(current().story, edits, { style: S.style });
+    await recompute(story, { inspector: false });
+    if (S.tried !== my) return;
+    S.stageKey = null;
+    const mm = await stage.load({ format: S.format, t: transport.t, give: { story, style: S.style, base: `/${S.piece}/`, patternsBase: `/${S.info.patternsBase}/` } });
+    if (!mm || S.tried !== my) return;
+    $('.stage-trying').textContent = `Trying ${name}. Not saved.`;
+    $('.stage-trying').hidden = false;
+    const { model } = S.view, sc = model.scenes[scene], seg = clipsOf().find((c) => c.kind === 'beat' && !c.parent && c.path?.startsWith(sc.path + '/') && c.path.endsWith(`/beats/${beat}`))?.segments;
+    const [from, to] = part === 'cut' ? [sc.start - 0.8, sc.start + 1.6] : part === 'camera' || part === 'background' || !seg ? [sc.start, sc.end] : { entry: [seg.enter[0] - 0.3, seg.enter[1] + 1], main: [(seg.emphasis ?? seg.rest)[0] - 0.4, (seg.emphasis ?? seg.rest)[1] + 0.6], exit: [(seg.exit ?? seg.rest)[0] - 0.6, (seg.exit ?? seg.rest)[1] + 0.3] }[part];
+    transport.seek(Math.max(0, from));
+    my.until = Math.min(to, model.duration - 1 / FPS);
+    transport.toggle();
+  } catch (e) { toast(`Cannot try it: ${e.reason ?? e.message ?? e}`, 'error'); if (S.tried === my) { library.ended(); stopTrying(); } } finally { S.loading--; }
+}
+/** Puts the film on the stage and the timeline back to the file. */
+function stopTrying() {
+  if (!S.tried) return;
+  forgetTry();
+  transport.pause();
+  recompute();
+  reloadStage({ force: true });
+}
+function forgetTry() { S.tried = null; S.stageKey = null; $('.stage-trying').hidden = true; }
+
+const PAUSED = 'Edits are paused while the export runs, so the video is the film you checked.';
 /** Pauses editing while an export runs (the server refuses edits meanwhile too): read-only, a banner, then back. */
 function setPaused(on) {
   const ro = on ? (S.baseReadOnly ?? PAUSED) : S.baseReadOnly;
@@ -151,6 +206,7 @@ function draw({ inspector: withInspector = true } = {}) {
   gate.setLive(verdicts);
   readout(transport.t);
   if (withInspector) renderInspector();
+  if (!S.tried) library.refresh();
 }
 
 const renderInspector = () => (S.view ? inspector.render({ story: current().story, format: S.format, selection: S.selection, model: S.view.model, style: S.style, readOnly: S.readOnly, offline: S.offline, patterns: S.info.patterns ?? {} }) : Promise.resolve());
@@ -173,11 +229,16 @@ function onTime(t) {
   timeline.playhead(t);
   timeline.setMarks(transport.marks);
   if (transport.playing) timeline.follow(t);
+  if (S.tried?.until != null && transport.playing && t >= S.tried.until) { S.tried.until = null; transport.pause(); return; }
   readout(t);
 }
 
 let computeSeq = 0;
-async function recompute(story = current().story, opts) {
+let computed = Promise.resolve();
+const recompute = (story, opts) => (computed = compute(story, opts));
+/** When the timeline shows the last of what was asked of it. */
+async function drawn() { for (let last; last !== computed;) { last = computed; await last; } }
+async function compute(story = current().story, opts) {
   ensureFormat(story);
   const my = ++computeSeq;
   S.computing++;
@@ -202,14 +263,15 @@ async function runStage() {
   stageRunning = true;
   S.loading++;
   try {
-    while (S.stageKey !== `${S.version}|${S.format}`) {
+    while (!S.tried && S.stageKey !== `${S.version}|${S.format}`) {
       const key = `${S.version}|${S.format}`, version = S.version;
       const mm = await stage.load({ piece: S.piece, format: S.format, t: transport.t });
       if (!mm) continue;
       S.stageKey = key;
       S.stageVersion = version;
       const each = eachFromSchedule(mm.schedule);
-      if (!S.view || JSON.stringify(each) !== JSON.stringify(S.each)) { S.each = each; await recompute(); }
+      if (!S.view || JSON.stringify(each) !== JSON.stringify(S.each)) { S.each = each; recompute(); }
+      await drawn();
       S.schedMatch = sameSchedule(mm.schedule, S.view?.kit);
       if (S.schedMatch === false) console.warn('studio: the stage schedule and the studio schedule differ');
       stage.seek(transport.t);
@@ -228,6 +290,7 @@ function adopt(text, version) {
   S.story = JSON.parse(text);
   S.version = version;
   S.local = null;
+  if (S.tried) { forgetTry(); library.ended(); }   // the film on disk is what shows from here
 }
 
 const unreachableError = () => Object.assign(new Error('the studio server is not answering'), { unreachable: true });
@@ -496,6 +559,8 @@ function select(path) {
   timeline.setSelection(path);
   outlineSelection();
   if (S.view) renderInspector();
+  if (S.tried) { library.ended(); stopTrying(); }
+  library.refresh();
   clearTimeout(selTimer);
   selTimer = setTimeout(() => putSelection({ path, t: roundTime(transport.t), format: S.format }).catch(() => {}), 120);
 }
@@ -647,8 +712,9 @@ function setSnap(on) {
 
 document.addEventListener('keydown', (e) => {
   if (!keysEl.hidden) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeKeys(); } return; }
-  if (versions.compareKey(e)) return;
+  if (versions.compareKey(e) || library.compareKey(e)) return;
   if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'e') { e.preventDefault(); versions.close(); review.close(); exporter.toggle(); return; }
+  if (e.key === 'Escape' && library.isOpen && !e.target.closest?.('#timeline')) { e.preventDefault(); library.escape(); return; }
   if (e.key === 'Escape' && review.isOpen) { e.preventDefault(); review.close(); return; }
   if (e.key === 'Escape' && versions.isOpen) { e.preventDefault(); versions.close(); return; }
   if (e.key === 'Escape' && exporter.isOpen) { e.preventDefault(); exporter.close(); return; }
@@ -677,6 +743,7 @@ document.addEventListener('keydown', (e) => {
     case 'i': case 'I': transport.markIn(); break;
     case 'o': case 'O': transport.markOut(); break;
     case 'x': case 'X': transport.clearMarks(); break;
+    case 'b': case 'B': e.preventDefault(); library.toggle(); break;
     case 'c': case 'C': e.preventDefault(); comments.start(); break;
     case 'Escape': if (comments.composing) comments.cancel(); else select(null); break;
     case 's': setSnap(!S.snap); break;
@@ -757,7 +824,7 @@ window.studio = {
         clips: m.lanes.flatMap((l) => l.clips.map((c) => ({ id: c.id, kind: c.kind, lane: l.id, start: c.start, end: c.end, enterEnd: c.segments?.enter?.[1] ?? null, path: c.path, parent: c.parent ?? null, sceneIndex: c.path ? sceneIx(c.path) : Number(String(c.id).split(':')[1].split('.')[0]) }))),
         grid: { beats: m.grid.beats.length, bpm: m.grid.bpm },
       } : null,
-      undo: history.canUndo(), redo: history.canRedo(),
+      undo: history.canUndo(), redo: history.canRedo(), library: library.state(), tried: Boolean(S.tried),
     }));
   },
   select: (path) => select(path),

@@ -49,3 +49,12 @@ Brand knobs: kind, stroke, tone, face.
 - A brace or measure is a straight span; a curved or bent span is two marks.
 - Labels do not avoid each other or the picture's content: place by hand.
 - A tooltip's tail is a triangle in a fixed share of the type size; a very long label keeps its tail at the bubble's nearest end.
+
+## Library
+- elements: word, line, shape
+- behaviour: stroke-drawing, scale, fade, ripple
+- style: minimal, corporate, digital
+- purpose: explain, guide
+- needs: text
+- sound: tick, pop-in
+- settings: content=at,to; movement=place; look=kind,tone,stroke,face

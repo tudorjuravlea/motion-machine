@@ -1,0 +1,51 @@
+{
+  "id": "demo-emphasis-fireworks",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: emphasis/fireworks",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "layout": "layouts/statement",
+      "duration": 5.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "beats": [
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "We made it",
+          "emphasis": "emphasis/fireworks",
+          "params": {
+            "emphasis": {
+              "dur": 4.4
+            }
+          }
+        },
+        {
+          "at": 1.0,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "Thank you, everyone"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

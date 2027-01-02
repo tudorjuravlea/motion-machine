@@ -41,3 +41,12 @@ Stageshow, MIT: the idea only (a leader line that names one visible thing), writ
 - A device screen takes the same layout as its format: a wide screen puts the notes beside the card, a tall one below it.
 - The notes carry no fact: a claim in them is the story's to source.
 - A `cue` on the beat turns its sounds on; nothing is pressed here, so each part that lands has a soft `pop-in`, whatever the cue's name.
+
+## Library
+- elements: interface, card, line
+- behaviour: stroke-drawing, stagger, fade
+- style: minimal, editorial, corporate
+- purpose: explain, guide
+- needs: text
+- sound: pop-in
+- settings: content=title,rows,notes; look=surface

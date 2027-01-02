@@ -1,0 +1,14 @@
+/* ui/deck-shuffle: portrait cards of the surface role, each with a band of the accent along its top, stacked in the middle of the slot. */
+.mm-deck { position: absolute; inset: 0; font-family: var(--mm-font-text); font-weight: var(--mm-weight-text); letter-spacing: var(--mm-tracking-text); line-height: 1.2; }
+.mm-deck__card {
+  position: absolute; left: 50%; top: 50%; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--mm-color-surface); color: var(--mm-color-surfaceInk);
+  border: 0.04em solid var(--mm-color-line); border-radius: var(--mm-radius-3);
+}
+.mm-deck__band { flex: none; height: 8%; background: var(--mm-color-accent); }
+.mm-deck__body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.6em; padding: 0 0.8em; text-align: center; }
+.mm-deck__words { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: 132%; line-height: 1.12; text-wrap: balance; }
+.mm-deck__note { font-size: 86%; text-wrap: balance; }
+.mm-deck__index { flex: none; padding: 0 0 0.8em; text-align: center; font-family: var(--mm-font-mono); font-size: 70%; opacity: 0.72; }
+.mm-deck[data-front="accent"] .mm-deck__card { background: var(--mm-color-accent); color: var(--mm-color-accentInk); border-color: var(--mm-color-accentInk); }
+.mm-deck[data-front="accent"] .mm-deck__band { background: var(--mm-color-accentInk); }

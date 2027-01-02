@@ -1,0 +1,13 @@
+/* ui/icon-sign: the icon over its word; the disc sits in a notch cut out of the icon. */
+.mm-ui-icon-sign { position: absolute; inset: 0; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqmin; color: var(--mm-color-ink); }
+.mm-ui-icon-sign svg { flex: none; width: calc(68cqmin * var(--size)); height: calc(68cqmin * var(--size)); overflow: visible; }
+.mm-ui-icon-sign .icon { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.mm-ui-icon-sign .in-accent { color: var(--mm-color-accent); }
+.mm-ui-icon-sign .in-accent .sign { stroke: var(--mm-color-accentInk); }
+.mm-ui-icon-sign .in-ink { color: var(--mm-color-ink); }
+.mm-ui-icon-sign .in-ink .sign { stroke: var(--mm-color-canvas); }
+.mm-ui-icon-sign .disc { fill: currentColor; }
+.mm-ui-icon-sign .ring { fill: none; stroke: currentColor; }
+.mm-ui-icon-sign .sign { fill: none; stroke-linecap: round; }
+.mm-ui-icon-sign__words { display: grid; justify-items: center; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: calc(10cqmin * var(--size)); line-height: 1.2; }
+.mm-ui-icon-sign__word { grid-area: 1 / 1; white-space: nowrap; }

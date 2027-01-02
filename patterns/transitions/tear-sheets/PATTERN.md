@@ -37,3 +37,12 @@ The sheets lying on the table are ripped in two (or in four) and thrown off it; 
 ## Known limits
 - The table does not change during the cut: two scenes with different grounds change at once, under the flying pieces.
 - A sheet that holds a film, a canvas or a device screen is copied blank.
+
+## Library
+- elements: background
+- behaviour: slide, rotate, reveal
+- style: paper, hand-drawn
+- purpose: transition
+- needs: none
+- sound: slide, whoosh
+- settings: look=rip,rough,rim,seed

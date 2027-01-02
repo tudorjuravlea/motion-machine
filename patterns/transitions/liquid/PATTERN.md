@@ -53,3 +53,12 @@ original code; the idea follows office212/reely (MIT), restated as a pure functi
 
 ## Known limits
 - The two scenes are held still under it unless the piece lets scenes overlap.
+
+## Library
+- elements: background
+- behaviour: liquid, wave, reveal
+- style: liquid, playful, organic
+- purpose: transition, atmosphere
+- needs: none
+- sound: whoosh, swipe
+- settings: movement=from; look=first,second

@@ -41,3 +41,12 @@ Stageshow, MIT: the story shape only (one cause, then its dependents change in o
 - On a device's screen the type stays at the body floor, so a phone needs a tall frame.
 - The values carry no fact: a claim in them is the story's to source.
 - A `cue` on the beat sounds at the press; the thumb has a soft `slide` as it moves over.
+
+## Library
+- elements: interface, card, button
+- behaviour: slide, transform, stagger
+- style: minimal, corporate, digital
+- purpose: explain, transform
+- needs: script
+- sound: press, slide
+- settings: content=options,from,to; look=surface

@@ -43,3 +43,12 @@ The incoming section wears one SVG filter while 0 < p < 1: a seeded turbulence f
 - the field is stretched to the frame, so on a very tall format (9x16) its features are the same share of the short side and run longer along the long one
 - a glow role close to the canvas role is invisible: pick one with contrast, `accent` or `ink`
 - the filter flattens a 3D camera's depth on the incoming section for the length of the cut
+
+## Library
+- elements: background
+- behaviour: reveal, masking, glow, distortion
+- style: organic, experimental
+- purpose: transition, atmosphere
+- needs: none
+- sound: whoosh
+- settings: look=glow,width,scale,detail

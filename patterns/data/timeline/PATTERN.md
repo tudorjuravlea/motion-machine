@@ -49,3 +49,12 @@ Brand knobs: variant, orient, shape, line, accent, edge, face.
 - A roadmap or milestone label wraps at about a pitch (two for a roadmap): long labels need fewer items.
 - A gantt's name column is as wide as its widest name (at most 40 % of the stage) and its stage grows to hold the rows, so seven rows with long names can outgrow a square frame.
 - Past three milestones across, the names alternate below and above the track; a roadmap running down keeps its dates in a column beside the dots.
+
+## Library
+- elements: chart, line
+- behaviour: stroke-drawing, stagger, spring, scale
+- style: corporate, geometric, minimal
+- purpose: explain, guide
+- needs: series
+- sound: step, pop-in
+- settings: content=nodes,hero,unit; movement=orient; look=variant,shape,line,accent,edge,face

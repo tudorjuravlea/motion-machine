@@ -39,3 +39,12 @@ A conic-gradient mask on the incoming section, written only while 0 < p < 1 and 
 - always sweeps from twelve o'clock about the frame centre
 - the mask needs Chromium 120 or later (unprefixed mask-image)
 - no visible hand: only the edge of the reveal moves
+
+## Library
+- elements: background
+- behaviour: reveal, masking, rotate
+- style: retro, playful
+- purpose: transition
+- needs: none
+- sound: swipe
+- settings: movement=direction

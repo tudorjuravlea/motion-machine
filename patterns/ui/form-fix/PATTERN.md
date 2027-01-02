@@ -44,3 +44,12 @@ Stageshow, MIT: the story shape only (wrong value, error in its own lane, fix, b
 - On a device's screen the type stays at the body floor, so a phone needs a tall frame.
 - The error is one line; a longer one wraps and makes the reserved lane taller for the whole piece.
 - The fault has its own sign in every palette, not only a colour: a bar and the field's ring in the alert role (the accent where a brand has none), a round "!" icon and a small shake (0.3 s) as the error lands. The pointer moves up and clear of the button after the press, so the new word is not covered.
+
+## Library
+- elements: interface, card, button, cursor
+- behaviour: typewriter, fade
+- style: corporate, minimal, digital
+- purpose: explain, state
+- needs: text
+- sound: key-desktop, error
+- settings: content=label,wrong,error,right,button,done; look=surface

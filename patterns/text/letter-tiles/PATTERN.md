@@ -36,3 +36,12 @@ original
 
 ## Known limits
 - One line: a long word makes small tiles.
+
+## Library
+- elements: word
+- behaviour: stagger, slide, rotate, text-splitting
+- style: paper, playful, hand-drawn
+- purpose: introduce, celebrate
+- needs: text
+- sound: tap, pop-in
+- settings: look=crooked

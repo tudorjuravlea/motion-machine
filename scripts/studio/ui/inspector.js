@@ -10,7 +10,7 @@ import { h, num, parseNum } from './dom.js';
 
 const choicesOf = (spec) => /^enum\((.*)\)$/.exec(String(spec?.type ?? ''))?.[1]?.split('|') ?? (spec?.type === 'enum' && Array.isArray(spec.values) ? spec.values : null);
 
-export function createInspector(root, { engine, onEdit, onEscape }) {
+export function createInspector(root, { engine, onEdit, onEscape, onLibrary }) {
   let seq = 0, rendered = Promise.resolve();
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); onEscape(); } });
 
@@ -20,6 +20,13 @@ export function createInspector(root, { engine, onEdit, onEscape }) {
     wrap.append(lab, control);
     if (hint) wrap.append(h('span', 'field-hint', {}, hint));
     return wrap;
+  }
+
+  /** The way into the library for one part of the movement. */
+  function alternatives(part, what) {
+    const b = h('button', 'link-btn', { type: 'button', 'data-library': part }, `See ${what}`);
+    b.addEventListener('click', () => onLibrary(part));
+    return b;
   }
 
   function select(id, options, value, onChange, { disabled } = {}) {
@@ -128,6 +135,7 @@ export function createInspector(root, { engine, onEdit, onEscape }) {
       const roles = Object.entries(style?.entrances ?? {}).filter(([, ref]) => typeof ref === 'string').map(([r, ref]) => [`style:${r}`, `style: ${r} (${ref.split('/').pop()})`]);
       const fxs = [...new Set([beat.fx, ...roles.map((r) => r[0]), ...(patterns[group] ?? []).map((n) => `${group}/${n}`)])].map((v) => roles.find((r) => r[0] === v) ?? v);
       body.append(field('Entrance', select('f-fx', fxs, beat.fx, set('fx'), { disabled: dis }), { id: 'f-fx' }));
+      body.append(field('', alternatives('entry', 'other ways to arrive')));
       body.append(field('Text', input('f-text', null, beat.text ?? '', set('text'), { disabled: dis, rows: 2 }), { id: 'f-text' }));
       const times = h('div', 'span-inputs');
       times.append(

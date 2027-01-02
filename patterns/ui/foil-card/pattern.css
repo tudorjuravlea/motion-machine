@@ -1,0 +1,63 @@
+/* ui/foil-card: a surface card with a picture or a rosette, its words below, and over its face a slanted band of light
+   mixed from the accent, ink, muted and line roles, each one alone at an alpha. */
+.mm-foil { position: absolute; inset: 0; font-family: var(--mm-font-text); font-weight: var(--mm-weight-text); letter-spacing: var(--mm-tracking-text); line-height: 1.2; }
+.mm-foil__card {
+  position: absolute; left: 50%; top: 50%; box-sizing: border-box; display: flex; flex-direction: column; gap: 0.5em; padding: 0.6em;
+  overflow: hidden; isolation: isolate; background: var(--mm-color-surface); color: var(--mm-color-surfaceInk);
+  border: 0.06em solid var(--mm-color-line); border-radius: var(--mm-radius-3);
+}
+.mm-foil__art {
+  position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: var(--mm-radius-2);
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--mm-color-accent) 34%, transparent), color-mix(in srgb, var(--mm-color-accent) 8%, transparent) 70%);
+  border: 0.05em solid color-mix(in srgb, var(--mm-color-accent) 55%, transparent);
+}
+.mm-foil__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mm-foil__art svg { position: absolute; inset: 8%; width: 84%; height: 84%; fill: none; stroke: var(--mm-color-accent); stroke-width: 0.5; }
+.mm-foil__art svg .mm-foil__heart { fill: var(--mm-color-accent); stroke: var(--mm-color-surface); stroke-width: 2.4; }
+.mm-foil__band {
+  position: absolute; z-index: 1; top: -20%; height: 140%; transform: skewX(-18deg); pointer-events: none;
+  /* full over the picture, faint under the words */
+  -webkit-mask-image: linear-gradient(180deg, var(--mm-color-ink) 0 48%, color-mix(in srgb, var(--mm-color-ink) 34%, transparent) 62%);
+  mask-image: linear-gradient(180deg, var(--mm-color-ink) 0 48%, color-mix(in srgb, var(--mm-color-ink) 34%, transparent) 62%);
+  background-image: linear-gradient(90deg, transparent,
+    color-mix(in srgb, var(--mm-color-accent) 70%, transparent) calc(24% + var(--mm-foil-shift)),
+    color-mix(in srgb, var(--mm-color-ink) 34%, transparent) calc(40% + var(--mm-foil-shift)),
+    color-mix(in srgb, var(--mm-color-muted) 16%, transparent) calc(52% + var(--mm-foil-shift)),
+    color-mix(in srgb, var(--mm-color-accent) 55%, transparent) calc(64% + var(--mm-foil-shift)),
+    color-mix(in srgb, var(--mm-color-line) 45%, transparent) calc(78% + var(--mm-foil-shift)),
+    transparent);
+}
+.mm-foil__band::after {
+  content: ''; position: absolute; inset: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, var(--mm-color-ink) 35%, var(--mm-color-ink) 65%, transparent);
+  mask-image: linear-gradient(90deg, transparent, var(--mm-color-ink) 35%, var(--mm-color-ink) 65%, transparent);
+  background-image: repeating-linear-gradient(52deg, color-mix(in srgb, var(--mm-color-ink) 38%, transparent) 0 18%, transparent 18% 50%, color-mix(in srgb, var(--mm-color-canvas) 30%, transparent) 50% 68%, transparent 68% 100%);
+  background-size: calc(var(--mm-foil-grain) * 5) calc(var(--mm-foil-grain) * 5);
+}
+.mm-foil__band[data-texture="lines"]::after {
+  background-image: repeating-linear-gradient(52deg, color-mix(in srgb, var(--mm-color-ink) 36%, transparent) 0, color-mix(in srgb, var(--mm-color-ink) 36%, transparent) calc(var(--mm-foil-grain) * 0.35), transparent calc(var(--mm-foil-grain) * 0.35), transparent var(--mm-foil-grain));
+  background-size: auto;
+}
+.mm-foil__band[data-texture="dots"]::after {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--mm-color-ink) 55%, transparent) 30%, transparent 36%);
+  background-size: var(--mm-foil-grain) var(--mm-foil-grain);
+}
+.mm-foil__band[data-texture="weave"]::after {
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--mm-color-ink) 30%, transparent) 0 1.5px, transparent 1.5px var(--mm-foil-grain)),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--mm-color-canvas) 40%, transparent) 0 1.5px, transparent 1.5px var(--mm-foil-grain));
+  background-size: auto;
+}
+/* the print stands on the foil, so the light never washes the words out */
+.mm-foil__words, .mm-foil__mark { position: relative; z-index: 2; }
+.mm-foil__words { flex: none; display: flex; flex-direction: column; gap: 0.25em; padding: 0.15em 0.3em 0.3em; text-align: center; }
+.mm-foil__title { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: 150%; line-height: 1.12; text-wrap: balance; }
+.mm-foil__line { font-size: 78%; text-wrap: balance; }
+.mm-foil__mark {
+  position: absolute; top: 1.4em; left: 1.4em; font-family: var(--mm-font-mono); font-size: 62%; text-transform: uppercase;
+  padding: 0.25em 0.6em; border-radius: var(--mm-radius-1); background: var(--mm-color-accent); color: var(--mm-color-accentInk);
+}
+.mm-foil__star {
+  position: absolute; pointer-events: none; background: var(--mm-color-ink);
+  clip-path: polygon(50% 0, 54% 46%, 100% 50%, 54% 54%, 50% 100%, 46% 54%, 0 50%, 46% 46%);
+}

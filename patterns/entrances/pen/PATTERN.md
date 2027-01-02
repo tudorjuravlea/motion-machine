@@ -31,3 +31,12 @@ A drawing is drawn by a pen, stroke by stroke, and its label arrives as the pen 
 ## Known limits
 - Words over two lines are uncovered together, not one line after the other.
 - No pen is drawn; only its line is.
+
+## Library
+- elements: line, illustration, heading, word
+- behaviour: stroke-drawing, reveal, masking
+- style: hand-drawn, organic, editorial
+- purpose: guide, emphasise, explain
+- needs: none
+- sound: none
+- settings: timing=share

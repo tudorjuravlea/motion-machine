@@ -49,3 +49,12 @@ showcase, MIT, same author: the frame proportions, taken through devices/browser
 - Because the move is a scale, the device's corners and bars grow with it.
 - In a tall frame the device already nearly fills the width at rest, so it comes only a little closer.
 - Needs the layout to be inside `.mm-stage` (the kit guarantees it).
+
+## Library
+- elements: interface
+- behaviour: scale
+- style: minimal, corporate
+- purpose: explain, guide
+- needs: none
+- sound: whoosh
+- settings: none

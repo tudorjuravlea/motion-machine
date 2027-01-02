@@ -1,0 +1,23 @@
+{
+  "id": "demo-exits-shred",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "exits/shred demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/statement",
+      "duration": 4.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "The old line is shredded.",
+      "beats": [
+        { "at": 0, "slot": "headline", "fx": "entrances/fade", "text": "The old draft", "out": 0.9, "exit": "exits/shred", "params": { "instant": true, "align": "center", "exit": { "dur": 2.8 } } }
+      ]
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

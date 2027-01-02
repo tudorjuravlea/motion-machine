@@ -1,0 +1,24 @@
+{
+  "id": "demo-ui-folder-pages",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "ui/folder-pages demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/drawing",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "The folder opens and three pages rise out of it.",
+      "beats": [
+        { "at": 0, "slot": "picture", "fx": "ui/folder-pages", "params": { "pages": "The brief|The plan|The proof", "notes": "What we need|Who does what|How we know", "label": "Your project" } },
+        { "at": 0.1, "slot": "headline", "fx": "entrances/fade", "text": "All in one place" }
+      ]
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

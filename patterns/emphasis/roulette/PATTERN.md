@@ -35,3 +35,12 @@ prompt-motion.com, no licence: ideas only; no code taken. The idea of a highligh
 - the box follows each option's text, so options of very different lengths make it change width as it glides
 - the mark keys on the slot's `data-emphasis`: without `instant: true` on the answer it shows during the answer's own entrance, before the run
 - no sound is attached; a `sound/tick` cue per option is left to the piece
+
+## Library
+- elements: word, button
+- behaviour: slide, pulse
+- style: digital, playful
+- purpose: guide, emphasise
+- needs: text
+- sound: tick, ding
+- settings: timing=passes

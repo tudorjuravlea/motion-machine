@@ -58,3 +58,12 @@ original
 - A figure label is placed up and left of its mark (below and left where the line falls into it); a very long figure written as text can reach the axis.
 - The pencil lies over the figures it passes for a moment while it travels to the next mark.
 - A deck has no clock: the chart is drawn finished.
+
+## Library
+- elements: chart
+- behaviour: stroke-drawing, reveal, stagger
+- style: hand-drawn, paper, editorial, skeuomorphic
+- purpose: explain, highlight-number
+- needs: series
+- sound: tick, tap
+- settings: content=values,labels,pick; look=type,weight,rough,grid

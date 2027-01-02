@@ -36,3 +36,12 @@ original
 - the kit does not load `pattern.html` for the text group; the markup is built in `pattern.js` and the fragment is the reference
 - a phrase that wraps can change the block's height between turns
 - phrases split on the `sep` param, `|` by default
+
+## Library
+- elements: heading, word
+- behaviour: slide, transform, fade, stagger
+- style: digital, editorial, playful
+- purpose: rhythm, emphasise
+- needs: text
+- sound: tick, step
+- settings: content=sep; movement=d

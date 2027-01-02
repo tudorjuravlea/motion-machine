@@ -1,0 +1,13 @@
+/* text/translation: the line as the slot sets it, the translation smaller in the text face and muted below; the
+   threads are a hairline-and-a-half in one role, with a canvas halo so a crossing reads as over and under. */
+.mm-tr { position: relative; display: inline-flex; flex-direction: column; align-items: var(--mm-align); gap: var(--mm-tr-gap); }
+.mm-tr__line { display: block; white-space: nowrap; position: relative; z-index: 1; }
+.mm-tr__line--other { font-family: var(--mm-font-text); font-weight: var(--mm-weight-text); letter-spacing: var(--mm-tracking-text); font-size: calc(var(--mm-tr-size) * 100%); color: var(--mm-color-muted); }
+.mm-tr--columns { display: inline-grid; grid-template-columns: auto auto; column-gap: calc(var(--mm-tr-gap) * 1.8); align-items: stretch; text-wrap: nowrap; }
+.mm-tr--columns .mm-tr__line { display: flex; flex-direction: column; justify-content: space-around; align-items: flex-end; text-align: right; gap: 0.25em; }
+.mm-tr--columns .mm-tr__line--other { align-items: flex-start; text-align: left; font-size: calc((var(--mm-tr-size) + 1) * 50%); }
+.mm-tr__threads { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.mm-tr__threads path { fill: none; stroke-linecap: round; }
+.mm-tr__halo { stroke: var(--mm-color-canvas); stroke-width: 0.15em; }
+.mm-tr__thread { stroke: var(--mm-tr-ink); stroke-width: 0.044em; }
+.mm-tr__dot { fill: var(--mm-tr-ink); }

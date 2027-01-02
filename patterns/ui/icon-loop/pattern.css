@@ -1,0 +1,17 @@
+/* ui/icon-loop: one object large with its word, or six in a grid that turns with the room. */
+.mm-ui-icon-loop { position: absolute; inset: 0; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqmin; color: var(--mm-color-ink); }
+.mm-ui-icon-loop__grid { display: grid; gap: 4cqmin; grid-template-columns: auto; }
+.mm-ui-icon-loop svg { width: calc(72cqmin * var(--size)); height: calc(72cqmin * var(--size)); overflow: visible; }
+.mm-ui-icon-loop--all .mm-ui-icon-loop__grid { grid-template-columns: repeat(2, auto); }
+.mm-ui-icon-loop--all svg { width: calc(min(44cqw, 29cqh) * var(--size)); height: calc(min(44cqw, 29cqh) * var(--size)); }
+@container (min-aspect-ratio: 1 / 1) {
+  .mm-ui-icon-loop--all .mm-ui-icon-loop__grid { grid-template-columns: repeat(3, auto); }
+  .mm-ui-icon-loop--all svg { width: calc(min(29cqw, 44cqh) * var(--size)); height: calc(min(29cqw, 44cqh) * var(--size)); }
+}
+.mm-ui-icon-loop .lines { fill: none; stroke: currentColor; stroke-width: var(--w); stroke-linecap: round; stroke-linejoin: round; }
+.mm-ui-icon-loop .hot { stroke: var(--mm-color-accent); }
+.mm-ui-icon-loop .thin { stroke-width: calc(var(--w) * 0.6); }
+.mm-ui-icon-loop .dot { fill: var(--mm-color-accent); stroke: var(--mm-color-accent); }
+.mm-ui-icon-loop .puff { fill: var(--mm-color-muted); stroke: none; }
+.mm-ui-icon-loop .coat { fill: color-mix(in srgb, var(--mm-color-accent) 13%, transparent); }
+.mm-ui-icon-loop__word { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: calc(10cqmin * var(--size)); line-height: 1.2; white-space: nowrap; }

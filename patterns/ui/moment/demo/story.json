@@ -39,6 +39,84 @@
           "text": "One tab, one name"
         }
       ]
+    },
+    {
+      "id": "picture-1",
+      "layout": "layouts/drawing",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "The same moment on your own picture.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "ui/moment",
+          "asset": "assets/grid.png",
+          "params": {
+            "kind": "buttons/peel",
+            "dur": 4
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Your own picture"
+        }
+      ]
+    },
+    {
+      "id": "picture-2",
+      "layout": "layouts/drawing",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "The same moment on your own picture.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "ui/moment",
+          "asset": "assets/grid.png",
+          "params": {
+            "kind": "year-change/peel",
+            "dur": 4
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Your own picture"
+        }
+      ]
+    },
+    {
+      "id": "picture-3",
+      "layout": "layouts/drawing",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "The same moment on your own picture.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "ui/moment",
+          "asset": "assets/mark.svg",
+          "params": {
+            "kind": "word-styles/chrome",
+            "dur": 4
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Your own picture"
+        }
+      ]
     }
   ],
   "cta": {

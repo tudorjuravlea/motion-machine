@@ -27,3 +27,12 @@ original; vocabulary after references/pacing.md (Camera moves).
 
 ## Known limits
 - It adds nothing the null move does not; it is listed so a style can name it.
+
+## Library
+- elements: background
+- behaviour: still
+- style: minimal
+- purpose: rhythm
+- needs: none
+- sound: none
+- settings: none

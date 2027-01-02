@@ -30,3 +30,12 @@ original
 
 ## Known limits
 - Best in a heavy face: a thin stroke has no room for a rounded edge.
+
+## Library
+- elements: heading, word
+- behaviour: scale, distortion, elastic
+- style: playful, organic, experimental
+- purpose: introduce, atmosphere
+- needs: text
+- sound: pop-in
+- settings: look=dents

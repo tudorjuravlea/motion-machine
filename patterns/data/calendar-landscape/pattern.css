@@ -1,0 +1,29 @@
+/* data/calendar-landscape: the columns fill the slot; the highest day's name stands over it on a plate of the canvas. */
+.mm-calendar__land { position: absolute; left: 0; top: 0; overflow: visible; }
+.mm-calendar__land path { stroke-width: 0.6px; stroke-linejoin: round; }
+.mm-calendar__peak {
+  position: absolute;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: 80%;
+  padding: var(--mm-space-1) var(--mm-space-3);
+  border-radius: var(--mm-radius-2);
+  background: var(--mm-color-canvas);
+  color: var(--mm-color-ink);
+  text-align: center;
+  line-height: 1.1;
+}
+.mm-calendar__peak b {
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  font-size: var(--mm-size-h2);
+  font-variant-numeric: tabular-nums;
+}
+.mm-calendar__peak span {
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  font-size: var(--mm-size-body);
+}

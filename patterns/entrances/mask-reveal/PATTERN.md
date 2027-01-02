@@ -32,3 +32,12 @@ original
 ## Known limits
 - the wipe moves with the element's box, not its text, so use it on shrink-wrapped elements for a tight edge
 - no soft edge: clip-path edges are hard
+
+## Library
+- elements: heading, paragraph, card, image, illustration, logo, chart
+- behaviour: reveal, masking
+- style: minimal, editorial, corporate, geometric
+- purpose: introduce
+- needs: none
+- sound: slide
+- settings: movement=side

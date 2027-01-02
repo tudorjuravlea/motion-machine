@@ -37,3 +37,12 @@ At the end of the entrance the plain text is restored, so kerning and the DOM ar
 ## Known limits
 - the scatter is seeded by the slot's selector, so two slots with the same text scatter differently but each always the same
 - letters lose kerning while moving; it returns at rest
+
+## Library
+- elements: heading, word, character
+- behaviour: stagger, text-splitting, rotate, spring
+- style: playful, experimental
+- purpose: introduce, transform
+- needs: text
+- sound: whoosh, tick
+- settings: movement=d,turn; content=unit

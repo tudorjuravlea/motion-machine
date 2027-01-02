@@ -1,0 +1,52 @@
+{
+  "id": "demo-exits-smoke",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
+  "title": "exits/smoke demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/title-stack",
+      "duration": 4.5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "Grijile de ieri, duse",
+          "out": 1.4,
+          "exit": "exits/smoke",
+          "params": {
+            "exit": {
+              "dur": 1.6
+            }
+          }
+        },
+        {
+          "at": 0.6,
+          "slot": "sub",
+          "fx": "entrances/fade",
+          "text": "Gone, one letter at a time"
+        }
+      ],
+      "say": "A single scene that shows exits/smoke."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

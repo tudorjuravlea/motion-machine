@@ -57,3 +57,12 @@ original
 ## Known limits
 - The drawings are plain silhouettes.
 - A note holds about six words.
+
+## Library
+- elements: card, illustration, line
+- behaviour: stroke-drawing, reveal, stagger
+- style: paper, hand-drawn, skeuomorphic
+- purpose: explain, guide
+- needs: script
+- sound: tap, slide
+- settings: content=cards,threads,pick; movement=crooked

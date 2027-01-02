@@ -39,3 +39,12 @@ original: our own design, no source.
 - Four subjects; another is a picture.
 - The molecules are circles joined by bonds, not a model of water.
 - The drawing is fitted to the element's box without cropping: a very wide box leaves space at the sides.
+
+## Library
+- elements: illustration, shape
+- behaviour: transform, floating, rotate
+- style: hand-drawn, geometric, playful
+- purpose: explain, atmosphere
+- needs: none
+- sound: none
+- settings: content=subject; timing=dur; movement=tip

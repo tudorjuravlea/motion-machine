@@ -45,3 +45,12 @@ original: our own design, no source.
 - The paper is one flat colour: no printing, fold lines or tape.
 - The flaps use the element's own box, so a thing that does not fill its box shows paper beyond its shape.
 - Perspective is the browser's, one vanishing point for all four flaps.
+
+## Library
+- elements: image, card, illustration, shape
+- behaviour: 3d-rotation, reveal, spring, scale
+- style: paper, skeuomorphic, playful
+- purpose: introduce, celebrate
+- needs: none
+- sound: open
+- settings: movement=rise; look=paper

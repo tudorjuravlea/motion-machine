@@ -40,3 +40,12 @@ Reads `ctx.style.motion.travel` (the value of `--mm-travel`), which scales the a
 - One move per scene: a shake cannot run together with a push-in or a pan.
 - The hits are written in seconds, not tied to a beat: if the impact beat moves, move the hit with it.
 - A hit placed right at the scene's rest is dropped, since the rest must be still; to let it ring after the last landing, give the scene a later beat (or an emphasis) so the rest comes after the ring.
+
+## Library
+- elements: background
+- behaviour: camera-movement
+- style: experimental, playful
+- purpose: emphasise, rhythm
+- needs: none
+- sound: sub-drop, hit
+- settings: timing=hits,decay; movement=amp; look=seed

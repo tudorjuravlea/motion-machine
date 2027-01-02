@@ -36,3 +36,12 @@ Focus through glass: the other items of a list or grid soften and dim while this
 ## Known limits
 - Siblings are the slots that share the element's parent; a headline in another container stays sharp.
 - Blur on many large siblings is slower to render in software.
+
+## Library
+- elements: card, heading, paragraph
+- behaviour: scale, fade
+- style: premium, minimal, corporate
+- purpose: emphasise, guide
+- needs: none
+- sound: tick
+- settings: look=blur; movement=zoom

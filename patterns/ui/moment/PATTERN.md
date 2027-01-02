@@ -24,6 +24,8 @@ Do not use when:
 
 Brand knob: `pace` and `size` (`style.patterns["ui/moment"] = { pace: 0.8 }`); colours and faces are always the style's.
 
+A beat's `asset` (a logo or a picture) takes the place of the sample words in `buttons/peel` (it becomes a sticker whose corner lifts), `year-change/peel` (the sticker peels off and a fresh one is pressed on) and `word-styles/chrome` (its own shape turns to metal). Other kinds ignore it. Length, rest and sounds stay the sample's. Best with a logo on a transparent ground for chrome.
+
 ## Style variables consumed
 - `--mm-color-canvas`, `--mm-color-ink`, `--mm-color-accent`, `--mm-color-accentInk`, `--mm-color-surface`, `--mm-color-surfaceInk`, `--mm-color-muted`, `--mm-color-line`
 - `--mm-font-display`, `--mm-font-text`, `--mm-font-mono` and their weights
@@ -38,3 +40,12 @@ Public UI motion collections, films watched frame by frame in January 2027: the 
 - A beat shorter than one loop plays it faster; give a moment at least its own length (2 to 6 s).
 - Its sounds play only when the beat names a `cue`; each has its own (a click, a slide, a tick, keys), whatever the cue's name.
 - Words much longer than the built-in ones are set smaller.
+
+## Library
+- elements: interface, button, icon
+- behaviour: transform, spring
+- style: digital, minimal
+- purpose: explain, state
+- needs: none
+- sound: click, tick
+- settings: content=kind,words; timing=pace; look=size

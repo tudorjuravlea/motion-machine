@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "kind": "sequence",
+  "name": "Product feature",
+  "scenes": [
+    {
+      "id": "claim",
+      "layout": "layouts/statement",
+      "duration": 4.0,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "Orders that update themselves",
+          "cue": "hit"
+        },
+        {
+          "at": 1.45,
+          "slot": "sub",
+          "fx": "style:body",
+          "text": "No more asking where it is",
+          "cue": "pop-in"
+        }
+      ],
+      "say": "The feature in one line.",
+      "move": null,
+      "cutCue": "whoosh"
+    },
+    {
+      "id": "proof",
+      "layout": "layouts/drawing",
+      "duration": 7.0,
+      "cut": "transitions/push",
+      "beats": [
+        {
+          "at": 0.45,
+          "slot": "headline",
+          "fx": "style:headline",
+          "text": "You see every step",
+          "cue": "pop-in"
+        },
+        {
+          "at": 0.65,
+          "slot": "picture",
+          "fx": "ui/component",
+          "params": {
+            "kind": "toast",
+            "app": "Orders",
+            "steps": "0.6 add Order placed | Two items\n1.6 add Packed | Ready to leave\n2.6 add On its way | Arriving Friday\n3.6 expand"
+          }
+        }
+      ],
+      "say": "The feature at work: messages arrive one after another.",
+      "move": null,
+      "cutCue": "whoosh"
+    }
+  ]
+}

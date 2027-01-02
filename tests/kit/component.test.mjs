@@ -64,9 +64,9 @@ test('the schedule gives the beat its length and an event at every step of the s
   const story = JSON.parse(readFileSync(new URL('../../patterns/ui/component/demo/story.json', import.meta.url), 'utf8'));
   const style = JSON.parse(readFileSync(new URL('../../styles/presets/calm-product.json', import.meta.url), 'utf8'));
   const sch = schedule(story, style, { patterns: { 'ui/component': component } });
-  // the toast scene, the menu from 8.4 s, the tabs from 13.6 s, the sheet from 19.6 s
-  assert.deepEqual(sch.events.filter((e) => e.kind === 'step').map((e) => e.t), [0.6, 1.6, 2.6, 3.6, 4.8, 5.6, 9.2, 9.8, 10.2, 10.6, 11.1, 14.6, 15.8, 16.9, 20.2, 21.6, 23, 24.2]);
-  assert.deepEqual(sch.rests, [6.8, 12.3, 18.1, 25.4]);
+  // the toast scene, the menu from 8.4 s, the tabs from 13.6 s, the sheet from 19.6 s, the drawer from 26.8 s
+  assert.deepEqual(sch.events.filter((e) => e.kind === 'step').map((e) => e.t), [0.6, 1.6, 2.6, 3.6, 4.8, 5.6, 9.2, 9.8, 10.2, 10.6, 11.1, 14.6, 15.8, 16.9, 20.2, 21.6, 23, 24.2, 27.4, 27.9, 29.8, 30.3]);
+  assert.deepEqual(sch.rests, [6.8, 12.3, 18.1, 25.4, 31.5]);
 });
 
 test('component.js is pure of clocks and randomness', () => {

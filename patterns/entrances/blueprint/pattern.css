@@ -1,1 +1,6 @@
 @import url('../../../runtime/kit/figure.css');
+/* the word of `word`: solid in the ink outside the window, thin construction lines in the accent inside it */
+.mm-bp-word { position: absolute; left: 0; top: 0; overflow: visible; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); }
+.mm-bp-solid text { fill: var(--mm-color-ink); }
+.mm-bp-draft text, .mm-bp-draft circle { fill: none; stroke: var(--mm-color-accent); }
+.mm-bp-draft line { stroke: var(--mm-color-muted); }

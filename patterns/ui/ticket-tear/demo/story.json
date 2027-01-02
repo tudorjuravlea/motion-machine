@@ -1,0 +1,24 @@
+{
+  "id": "demo-ui-ticket-tear",
+  "kind": "film",
+  "formats": ["16x9", "9x16", "1x1"],
+  "title": "ui/ticket-tear demo",
+  "language": "en",
+  "facts": [],
+  "audio": { "track": null, "bpm": null, "beats": null },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/drawing",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "The ticket is torn hole by hole and the stub falls away.",
+      "beats": [
+        { "at": 0, "slot": "picture", "fx": "ui/ticket-tear", "params": { "mark": "Open evening", "title": "Come and see", "line": "Bring a friend", "stub": "Admit one" } },
+        { "at": 0.1, "slot": "headline", "fx": "entrances/fade", "text": "Your seat is ready" }
+      ]
+    }
+  ],
+  "cta": { "text": "motion-machine", "url": "github.com/tudorjuravlea/motion-machine" }
+}

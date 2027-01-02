@@ -35,3 +35,12 @@ The words are built from dots: seeded dots start scattered on a ring around the 
 ## Known limits
 - Text only: it samples the slot's words, not a picture or an SVG logo.
 - Drawn in software on the CPU canvas; a 900-dot slot is slower to export than a CSS entrance.
+
+## Library
+- elements: word, heading, number
+- behaviour: transform, reveal, fade
+- style: futuristic, digital, experimental
+- purpose: introduce, emphasise
+- needs: text
+- sound: riser
+- settings: look=dots,color

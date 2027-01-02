@@ -1,0 +1,133 @@
+{
+  "id": "cascade-emphasis",
+  "kind": "film",
+  "formats": [
+    "9x16"
+  ],
+  "title": "cascade emphasis",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "turns",
+      "layout": "layouts/statement",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0.5,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "Hello there",
+          "emphasis": "emphasis/indicate",
+          "main": {
+            "repeat": 3,
+            "restS": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "layout": "layouts/statement",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0.5,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "Hello there",
+          "out": 3,
+          "exit": "reverse"
+        }
+      ]
+    },
+    {
+      "id": "kids",
+      "layout": "layouts/statement",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0.5,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "One|Two|Three",
+          "params": {
+            "each": "line"
+          },
+          "out": 3,
+          "exit": "reverse"
+        }
+      ]
+    },
+    {
+      "id": "plain",
+      "layout": "layouts/statement",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0.5,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "Hello there"
+        }
+      ]
+    },
+    {
+      "id": "fast",
+      "layout": "layouts/statement",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0.5,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "Hello there",
+          "speed": 2
+        }
+      ]
+    },
+    {
+      "id": "spring",
+      "layout": "layouts/statement",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "",
+      "beats": [
+        {
+          "at": 0.5,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "Hello there",
+          "motion": {
+            "spring": {
+              "stiffness": 300,
+              "damping": 14
+            }
+          },
+          "speed": 0.5
+        }
+      ]
+    }
+  ]
+}

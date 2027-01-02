@@ -35,3 +35,12 @@ A ring is drawn around the element by hand, a little more than one turn with a w
 ## Known limits
 - No label: the ring marks only. Put a label in the next beat.
 - On a slot that wraps to several lines the ring circles all of them together.
+
+## Library
+- elements: word, number, heading
+- behaviour: stroke-drawing, reveal
+- style: hand-drawn, paper, editorial
+- purpose: emphasise, explain, guide
+- needs: text
+- sound: slide
+- settings: look=color,pad

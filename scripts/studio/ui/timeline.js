@@ -289,7 +289,7 @@ export function createTimeline(root, hooks) {
     const el = h('div', `clip${sel ? ' selected' : ''}${canAt ? ' editable' : ' locked'}${flagged ? ' flagged' : ''}`, {
       'data-clip': c.id, tabindex: -1, role: 'button', 'aria-pressed': sel ? 'true' : 'false',
       'aria-label': `${lane.label} beat "${c.label}" in ${c.scene}, at ${fixed(at)} s, ${String(c.fx).split('/').pop()}${c.reason ? `; ${c.reason}` : ''}${canAt ? '. Alt+arrows nudge, [ and ] trim, Delete removes, Enter edits' : ''}`,
-      title: `${c.label}\n${c.fx} · at ${fixed(at)} s${c.reason ? `\n${c.reason}` : ''}`,
+      title: `${c.label}\n${c.fx} · at ${fixed(at)} s${partsOf(c)}${c.reason ? `\n${c.reason}` : ''}`,
     });
     el.style.left = `${x(c.start)}px`;
     el.style.width = `${Math.max(3, (c.end - c.start) * pxPerS)}px`;
@@ -319,6 +319,13 @@ export function createTimeline(root, hooks) {
     el.style.left = `${x(c.start)}px`;
     if (c.kind !== 'cue') el.style.width = `${Math.max(2, (c.end - c.start) * pxPerS)}px`;
     return el;
+  }
+
+  /** What a bar's parts are and how long each lasts: "entry hop 1.60 s, main cradle 2.00 s, exit smoke 1.60 s". */
+  function partsOf(c) {
+    const plain = (ref) => String(ref).split('/').pop().replace(/-/g, ' '), { enter, emphasis, exit } = c.segments ?? {};
+    const parts = [['entry', enter, c.fx], ['main', emphasis, c.emphasis], ['exit', exit, c.exit]].filter(([, span]) => span && span[1] > span[0]);
+    return parts.length > 1 ? `\n${parts.map(([name, span, ref]) => `${name} ${plain(ref)} ${fixed(span[1] - span[0])} s`).join(', ')}` : '';
   }
 
   /** What a snap target is, in a word or two: "playhead", "beat 12", "intro end", "clip start", "scene end". */

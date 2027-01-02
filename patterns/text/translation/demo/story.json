@@ -1,0 +1,43 @@
+{
+  "id": "demo-text-translation",
+  "kind": "film",
+  "formats": [
+    "16x9",
+    "9x16",
+    "1x1"
+  ],
+  "title": "text/translation demo",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "demo",
+      "layout": "layouts/statement",
+      "duration": 5,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "beats": [
+        {
+          "at": 0.2,
+          "slot": "headline",
+          "fx": "text/translation",
+          "text": "Cafeaua bună cere puțină răbdare | Good coffee takes a little patience",
+          "params": {
+            "align": "center",
+            "pairs": "1-2, 2-1, 3-3, 4-4+5, 5-6"
+          }
+        }
+      ],
+      "say": "Threads join each word to its translation."
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

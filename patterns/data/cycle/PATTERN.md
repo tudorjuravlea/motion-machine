@@ -45,3 +45,12 @@ Brand knobs: shape, line, accent, face.
 ## Known limits
 - A circle, not an ellipse: the ring is as large as the shorter side of the stage allows, so a wide frame has room beside it.
 - Node labels wrap at about a third of the stage's width; very long labels shrink the ring.
+
+## Library
+- elements: chart
+- behaviour: stroke-drawing, spring, stagger
+- style: geometric, minimal, corporate
+- purpose: explain, guide
+- needs: series
+- sound: step, pop-in
+- settings: content=nodes,hero,centre; look=shape,line,accent,edge,face

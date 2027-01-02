@@ -1,0 +1,2 @@
+/* emphasis/fireworks: the show covers the frame behind the scene's content and never takes a pointer. */
+.mm-fireworks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

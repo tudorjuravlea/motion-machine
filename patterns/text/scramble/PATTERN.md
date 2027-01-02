@@ -52,3 +52,12 @@ At p = 1 the plain text is restored. Letters are fully resolved by 85 % of the e
 - `diff` keeps the common start and end of the two texts, not equal glyphs in the middle: "Lemon Banana" to "Simple" steps every glyph
 - a settled glyph in a role other than the slot's own steps back to the slot's colour at rest
 - the kit does not load `pattern.html` for the text group; the fragment is the reference
+
+## Library
+- elements: heading, word, number
+- behaviour: scrambling, text-splitting, transform
+- style: digital, futuristic, experimental
+- purpose: introduce, transform, state
+- needs: text
+- sound: key, tick
+- settings: content=before,charset,pool,diff; timing=rate,changes,settle,jitter,delay,hold,reversed; movement=from; look=noise,settled

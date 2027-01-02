@@ -43,3 +43,12 @@ Duration role: `slow`. Catalogue bands, in seconds: calm 1.0, medium 0.6, high 0
 - `slide`: the wind-up opens a strip of bare canvas on the leading edge for a few frames, `pull` of the frame wide
 - the zoom is about the frame's centre, so it dives toward the middle even if the subject sits elsewhere
 - a large `depth` pushes type beyond the frame before it fades
+
+## Library
+- elements: background
+- behaviour: scale, camera-movement, slide, fade
+- style: playful, premium
+- purpose: transition, emphasise
+- needs: none
+- sound: whoosh, sub-drop
+- settings: movement=mode,direction,pull,depth; timing=windup

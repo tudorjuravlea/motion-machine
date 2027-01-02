@@ -40,3 +40,12 @@ original
 ## Known limits
 - Seven kinds of four pictures. Another one is a list of shapes in `sets.js`.
 - No words and no photographs in a set.
+
+## Library
+- elements: background, illustration
+- behaviour: stagger, slide, stroke-drawing
+- style: geometric, paper, editorial
+- purpose: atmosphere, introduce
+- needs: none
+- sound: whoosh
+- settings: content=kind,variant,place

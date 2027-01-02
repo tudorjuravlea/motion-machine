@@ -42,3 +42,12 @@ original
 ## Known limits
 - Seven things, all seen from the front. Another one is a body, a face and its parts in `things.js`.
 - The mouth follows syllables, not sounds: it opens on "me" as wide as on "ma".
+
+## Library
+- elements: figure, illustration
+- behaviour: bounce, slide, floating
+- style: playful, hand-drawn, organic
+- purpose: introduce, explain, atmosphere
+- needs: none
+- sound: pop-in
+- settings: content=what,mood,speaks; movement=look,from,idle; look=made,dents

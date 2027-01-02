@@ -40,7 +40,7 @@ test('screen warnings from the kit or the schedule make G-PATTERN-REF warn', asy
 test('a sample fact with no visible data-sample label where it shows fails G-FACT-REF; with one it passes', async () => {
   const r = failsOnly(await run('G-FACT-REF/sample'), 'G-FACT-REF');
   assert.match(r.evidence.reason, /f1 is sample data.*data-sample/);
-  const { cpSync, rmSync, writeFileSync } = await import('node:fs');
+  const { cpSync, readFileSync, rmSync, writeFileSync } = await import('node:fs');
   const { join } = await import('node:path');
   const copy = join(NEG, 'G-FACT-REF', `.tmp-labelled-${process.pid}`);
   rmSync(copy, { recursive: true, force: true });
@@ -49,6 +49,14 @@ test('a sample fact with no visible data-sample label where it shows fails G-FAC
     writeFileSync(join(copy, 'piece.js'), "export function after() { const p = document.createElement('p'); p.dataset.sample = ''; p.dataset.keep = ''; p.textContent = 'Illustrative'; document.querySelector('.mm-stage').append(p); }\n");
     const ok = await run(copy, { only: ['G-FACT-REF'] });
     assert.equal(ok.rules[0].status, 'PASS', JSON.stringify(ok.rules[0]));
+    // a sample that carries its own words is labelled by the kit, in every scene that cites it
+    writeFileSync(join(copy, 'piece.js'), 'export function after() {}\n');
+    const file = join(copy, 'story.json'), bare = readFileSync(file, 'utf8'), story = JSON.parse(bare);
+    for (const f of story.facts) if (f.sample) f.label = 'Illustrative';
+    writeFileSync(file, JSON.stringify(story));
+    const kit = await run(copy, { only: ['G-FACT-REF'] });
+    assert.equal(kit.rules[0].status, 'PASS', JSON.stringify(kit.rules[0]));
+    writeFileSync(file, bare);
     // review: a label outside the stage does not count
     writeFileSync(join(copy, 'piece.js'), "export function after() { const p = document.createElement('p'); p.dataset.sample = ''; p.dataset.keep = ''; p.textContent = 'Illustrative'; p.style.cssText = 'position:absolute;left:-5000px;top:0'; document.querySelector('.mm-stage').append(p); }\n");
     const off = await run(copy, { only: ['G-FACT-REF'] });

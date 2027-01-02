@@ -43,3 +43,12 @@ original
 - The readout shares the ring's font size: a long prefix or suffix may crowd the circle.
 - No gradient, no end cap marker.
 - The SVG is rebuilt on every seek; it is cheap, but a story with dozens of rings at once would not be.
+
+## Library
+- elements: chart, number, shape
+- behaviour: stroke-drawing, counting
+- style: minimal, corporate, digital
+- purpose: state, highlight-number
+- needs: number
+- sound: loading, counter
+- settings: content=max,fix,prefix,suffix; look=thick,size

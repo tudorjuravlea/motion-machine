@@ -51,3 +51,12 @@ The beat's `asset` is the mark: an SVG under the piece's `assets/`. Its `path`, 
 - Outlines only: fills and strokes' own widths and colours in the SVG are ignored; the line is the style's ink at the style's pen.
 - The order is nearest-first, not a planned Euler path: a mark whose parts are far apart gets long bridges. Check with `whole: true` and reorder the parts in the SVG.
 - No holds or pools of ink at stops, and no accent stretch: the line keeps one colour.
+
+## Library
+- elements: logo, illustration, line
+- behaviour: stroke-drawing, camera-movement
+- style: hand-drawn, premium, organic, minimal
+- purpose: introduce, atmosphere
+- needs: picture
+- sound: none
+- settings: movement=follow,fit; physics=curves; look=weight,boil,whole

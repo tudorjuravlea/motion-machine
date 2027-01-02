@@ -41,3 +41,12 @@ A mask of one gradient layer per cell on the incoming section, written only whil
 - draws as many mask layers as there are cells (about 40 in 16x9, 110 in 9x16), which costs paint time
 - the cell order is the draw order of one seeded sequence: a custom `ctx.random` that keeps state between calls would make the transition impure
 - the mask needs Chromium 120 or later (unprefixed mask-image)
+
+## Library
+- elements: background
+- behaviour: reveal, masking, stagger
+- style: digital, geometric
+- purpose: transition
+- needs: none
+- sound: swipe
+- settings: timing=spread; look=cols

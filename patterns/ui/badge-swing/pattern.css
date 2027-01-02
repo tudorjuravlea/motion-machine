@@ -1,0 +1,25 @@
+/* ui/badge-swing: a printed strap of the accent from two pegs, a metal clip and a badge of the surface role. */
+.mm-badge { position: absolute; inset: 0; font-family: var(--mm-font-text); font-weight: var(--mm-weight-text); letter-spacing: var(--mm-tracking-text); line-height: 1.2; }
+.mm-badge__strap { position: absolute; inset: 0; overflow: visible; }
+.mm-badge__band { fill: none; stroke: var(--mm-color-accent); stroke-linecap: butt; }
+.mm-badge__print { fill: var(--mm-color-accentInk); font-family: var(--mm-font-mono); text-transform: uppercase; }
+.mm-badge__peg { fill: var(--mm-color-muted); }
+.mm-badge__card { position: absolute; }
+.mm-badge__clip { position: absolute; left: 41%; width: 18%; top: -1.3em; height: 1.9em; z-index: 1; box-sizing: border-box; border: 0.28em solid var(--mm-color-muted); border-radius: var(--mm-radius-2); }
+.mm-badge__face {
+  position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 0.7em; padding-bottom: 0.9em; overflow: hidden; text-align: center;
+  background: var(--mm-color-surface); color: var(--mm-color-surfaceInk); border: 0.08em solid var(--mm-color-line); border-radius: var(--mm-radius-3);
+  box-shadow: 0 var(--mm-space-2) var(--mm-space-4) color-mix(in srgb, var(--mm-device-shade) 40%, transparent);
+}
+.mm-badge__top {
+  flex: none; align-self: stretch; box-sizing: border-box; min-height: 3.2em; display: grid; place-items: center; padding: 0.9em 0.6em 0.5em;
+  background: var(--mm-color-accent); color: var(--mm-color-accentInk); font-family: var(--mm-font-mono); font-size: 80%; text-transform: uppercase;
+}
+.mm-badge__photo {
+  position: relative; flex: 1; min-height: 0; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border-radius: 50%;
+  background: color-mix(in srgb, var(--mm-color-accent) 20%, transparent); border: 0.14em solid var(--mm-color-accent);
+}
+.mm-badge__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mm-badge__initials { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); font-size: 240%; }
+.mm-badge__name { flex: none; align-self: stretch; padding: 0 0.4em; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: 160%; line-height: 1.1; text-wrap: balance; }
+.mm-badge__role { flex: none; padding: 0 0.6em; text-wrap: balance; }
