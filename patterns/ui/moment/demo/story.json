@@ -1,0 +1,48 @@
+{
+  "id": "demo-ui-moment",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: ui/moment",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "layout": "layouts/drawing",
+      "duration": 7.4,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "A demo of the pattern.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "picture",
+          "fx": "ui/moment",
+          "params": {
+            "kind": "tab-bars/expanding-label",
+            "dur": 6.3
+          }
+        },
+        {
+          "at": 0.1,
+          "slot": "headline",
+          "fx": "entrances/fade",
+          "text": "One tab, one name"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

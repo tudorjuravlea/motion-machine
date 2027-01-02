@@ -148,10 +148,10 @@ it before the treatment.
 
 The three agnostic modes (SPEC.md §13), recorded in the log. A style is a
 brand half (colour, type, composition) worn with a motion half (tempo, curves, cuts, entrances).
-- **Apply (preset or compose).** `mm new --kind <k> --style editorial|kinetic|calm-product|nocturne-kinetic|spot-mono|print-plates|blueprint|obsidian-premium --id
+- **Apply (preset or compose).** `mm new --kind <k> --style editorial|kinetic|calm-product|nocturne-kinetic|spot-mono|print-plates|blueprint|draughtpaper|obsidian-premium --id
   <id>` for fictional brands (the cheatsheet's "Looks" note says what each look asks of a story); or any brand with any motion: `mm style compose --brand
   <name|path> --motion <name|path> --out <piece>/style.json`. Shipped halves: brands `linen`,
-  `nocturne`, `paper`, `signal`, `greyfield`, `twoplate`, `draftline`, `obsidian`; motions `calm`, `kinetic`, `premium`, `grid`, `stop-motion`, `proof`.
+  `nocturne`, `paper`, `signal`, `greyfield`, `twoplate`, `draftline`, `draughtpaper`, `obsidian`; motions `calm`, `kinetic`, `premium`, `grid`, `stop-motion`, `proof`.
 - **Capture.** `mm brand capture --from <url|index.html|figma-export.json|DESIGN.md|folder of stills> --out
   <piece>/capture/<name>.json [--name <name>] [--color role=#hex]` (a typed hex wins; from stills the fonts land in `ask`, and W-ASK
   warns until they are set) and `mm motion capture --from <video> --out <piece>/capture/<name>.json [--name <name>] [--fps N]`;

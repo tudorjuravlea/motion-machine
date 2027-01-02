@@ -1,0 +1,127 @@
+{
+  "id": "demo-layouts-spec-sheet",
+  "kind": "film",
+  "formats": [
+    "9x16",
+    "1x1",
+    "16x9"
+  ],
+  "title": "Demo: layouts/spec-sheet",
+  "language": "en",
+  "facts": [],
+  "audio": {
+    "track": null,
+    "bpm": null,
+    "beats": null
+  },
+  "scenes": [
+    {
+      "id": "wall",
+      "layout": "layouts/spec-sheet",
+      "duration": 6,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "Six ways a tab bar says where you are.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "headline",
+          "fx": "entrances/rise",
+          "text": "Tab bars"
+        },
+        {
+          "at": 0.2,
+          "slot": "line",
+          "fx": "entrances/rise",
+          "text": "how they work"
+        },
+        {
+          "at": 0,
+          "slot": "sheet",
+          "fx": "ui/moment-wall",
+          "params": {
+            "set": "tab-bars",
+            "count": 6,
+            "board": true,
+            "walk": true,
+            "columns": 0,
+            "dur": 4.9
+          }
+        },
+        {
+          "at": 0.4,
+          "slot": "caption",
+          "fx": "text/caption-karaoke",
+          "text": "Six ways to say where you are.",
+          "params": {
+            "size": "subhead"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pill",
+      "layout": "layouts/spec-sheet",
+      "duration": 9,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "Speed makes it stretch.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "sheet",
+          "fx": "ui/spec-sheet",
+          "params": {
+            "kind": "tab-bars/sliding-pill",
+            "number": 1,
+            "of": 6,
+            "dur": 7.9
+          }
+        },
+        {
+          "at": 0.4,
+          "slot": "caption",
+          "fx": "text/caption-karaoke",
+          "text": "Speed makes it stretch.",
+          "params": {
+            "size": "subhead"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bubbles",
+      "layout": "layouts/spec-sheet",
+      "duration": 9,
+      "cut": "transitions/hard-cut",
+      "move": null,
+      "say": "Seven bubbles, one tap.",
+      "beats": [
+        {
+          "at": 0,
+          "slot": "sheet",
+          "fx": "ui/spec-sheet",
+          "params": {
+            "kind": "tab-bars/bubble-float",
+            "number": 6,
+            "of": 6,
+            "dur": 7.9
+          }
+        },
+        {
+          "at": 0.4,
+          "slot": "caption",
+          "fx": "text/caption-karaoke",
+          "text": "Seven bubbles, one tap.",
+          "params": {
+            "size": "subhead"
+          }
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "text": "motion-machine",
+    "url": "github.com/tudorjuravlea/motion-machine"
+  }
+}

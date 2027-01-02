@@ -1,0 +1,29 @@
+/* ui/moment-wall: a ruled grid of moments; the lit one stands on a coat of accent and its name turns to ink. */
+@import url('../../../runtime/kit/moments/moments.css');
+.mm-ui-wall {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  border-top: 1px solid var(--mm-color-line);
+  border-left: 1px solid var(--mm-color-line);
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-micro);
+  line-height: 1.2;
+}
+.mm-ui-wall__cell { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; border-right: 1px solid var(--mm-color-line); border-bottom: 1px solid var(--mm-color-line); overflow: hidden; }
+.mm-ui-wall__cell.is-lit { box-shadow: inset 0 0 0 0.16em var(--mm-color-accent); }
+.mm-ui-wall__pic { min-height: 0; padding: 0.2em; }
+.mm-ui-wall__name { padding: 0 0.6em 0.45em; color: var(--mm-color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.is-lit .mm-ui-wall__name { color: var(--mm-color-ink); }
+.mm-ui-wall.is-board { gap: var(--mm-space-3); border: 0; }
+.is-board .mm-ui-wall__cell, .is-board .mm-ui-wall__cell.is-lit { --c: var(--mm-color-muted); grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; padding-bottom: 0.5em; border: 0; box-shadow: none; background: linear-gradient(var(--c), var(--c)) 0 0 / 0.9em 2px, linear-gradient(var(--c), var(--c)) 0 0 / 2px 0.9em, linear-gradient(var(--c), var(--c)) 100% 0 / 0.9em 2px, linear-gradient(var(--c), var(--c)) 100% 0 / 2px 0.9em, linear-gradient(var(--c), var(--c)) 0 100% / 0.9em 2px, linear-gradient(var(--c), var(--c)) 0 100% / 2px 0.9em, linear-gradient(var(--c), var(--c)) 100% 100% / 0.9em 2px, linear-gradient(var(--c), var(--c)) 100% 100% / 2px 0.9em; background-repeat: no-repeat; }
+.is-board .mm-ui-wall__cell.is-lit { --c: var(--mm-color-accent); }
+.is-board .mm-ui-wall__pic { width: 100%; }
+.is-board .mm-ui-wall__name { display: flex; align-items: center; gap: 0.5em; max-width: 100%; box-sizing: border-box; color: var(--mm-color-ink); }
+.mm-ui-wall__no { flex: none; padding: 0.05em 0.35em; border: 2px solid currentColor; font-family: var(--mm-font-mono); font-weight: var(--mm-weight-mono); }
+.is-board .mm-ui-wall__title { white-space: normal; text-wrap: balance; font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: 0.04em; text-transform: uppercase; }
+.mm-ui-wall__tech { max-width: 100%; min-height: 2.4em; padding: 0 0.4em; text-align: center; text-wrap: balance; box-sizing: border-box; color: var(--mm-color-muted); font-family: var(--mm-font-mono); font-weight: var(--mm-weight-mono); }

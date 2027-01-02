@@ -1,0 +1,3 @@
+/* ui/moment: the drawing fills the slot it stands in and keeps its own proportions. */
+@import url('../../../runtime/kit/moments/moments.css');
+.mm-ui-moment { position: absolute; inset: 0; }

@@ -210,6 +210,12 @@ test('formatStory: content params go over the part\'s, and a value, fact and ass
   assert.deepEqual([b.text, b.value, b.fact, b.asset, b.params.d, b.params.side], ['Hi', 3, 'f1', 'assets/a.png', 5, 'left']);
 });
 
+test('formatStory: a slot with dur "scene" plays as long as its scene, less a second of rest', () => {
+  const f = edit(fixture(), (x) => { x.parts.claim.slots.headline.enterParams = { dur: 'scene' }; });
+  const scene = build({ format: f }).story.scenes.find((s) => s.id === 'claim-1'), b = scene.beats.find((x) => x.slot === 'headline');
+  assert.equal(b.params.dur, Math.round((scene.duration - b.at - 1.1) * 1000) / 1000);
+});
+
 test('formatStory: items fill the numbered slots of the family, staggered by the slot\'s gap', () => {
   const beats = sceneBeats(build().story, 'list-1');
   assert.deepEqual(beats.map((b) => b.slot), ['headline', 'item-1', 'item-2', 'item-3']);

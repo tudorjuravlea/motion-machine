@@ -1,0 +1,218 @@
+{
+  "name": "spec-sheet",
+  "version": 1,
+  "essence": {
+    "traits": [
+      "a product detail is taken apart on a sheet of graph paper, its measures written beside it while they change",
+      "the film opens on all the sheets at once, goes through them one by one and comes back to all of them",
+      "three short steps light up in turn beside a graph of what moves",
+      "the spoken words stand large under the sheet, the word being said in the accent"
+    ],
+    "notLike": [
+      "a feature list: every sheet shows the thing working",
+      "a white blueprint on blue: the paper is the brand's own ground"
+    ]
+  },
+  "brandable": {
+    "level": "nearly-all",
+    "fixed": [
+      {
+        "what": "graph paper in a double frame, in the brand's ink",
+        "pattern": "layouts/spec-sheet"
+      },
+      {
+        "what": "measures, steps and a graph round one moving detail",
+        "pattern": "ui/spec-sheet"
+      },
+      {
+        "what": "thin coats drawn as hatching"
+      }
+    ]
+  },
+  "fits": {
+    "kind": "film",
+    "formats": [
+      "9x16",
+      "1x1",
+      "16x9"
+    ],
+    "lengthS": [
+      12,
+      75
+    ],
+    "footage": "none",
+    "voice": "optional",
+    "music": "optional"
+  },
+  "order": [
+    {
+      "part": "all",
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "part": "sheet",
+      "count": [
+        1,
+        8
+      ]
+    },
+    {
+      "part": "ask",
+      "count": [
+        1,
+        1
+      ]
+    }
+  ],
+  "parts": {
+    "all": {
+      "layout": "layouts/spec-sheet",
+      "beat": "hook",
+      "lengthS": [
+        2.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 28,
+          "required": true,
+          "instant": true
+        },
+        "line": {
+          "enter": "entrances/fade",
+          "at": "start",
+          "maxChars": 40,
+          "instant": true
+        },
+        "sheet": {
+          "enter": "ui/moment-wall",
+          "enterParams": {
+            "board": true,
+            "dur": "scene"
+          },
+          "at": "start",
+          "required": true,
+          "cue": "click"
+        },
+        "caption": {
+          "enter": "text/caption-karaoke",
+          "enterParams": {
+            "size": "subhead"
+          },
+          "at": "start",
+          "maxChars": 60,
+          "required": true
+        }
+      },
+      "say": "All of them at once: give set and count, or kinds. Say how many there are."
+    },
+    "sheet": {
+      "layout": "layouts/spec-sheet",
+      "lengthS": [
+        5,
+        10
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "sheet": {
+          "enter": "ui/spec-sheet",
+          "enterParams": {
+            "dur": "scene"
+          },
+          "at": "start",
+          "required": true,
+          "cue": "click"
+        },
+        "caption": {
+          "enter": "text/caption-karaoke",
+          "enterParams": {
+            "size": "subhead"
+          },
+          "at": "start",
+          "maxChars": 60,
+          "required": true
+        }
+      },
+      "say": "One of them taken apart: give kind, number and of, and steps when the moment has none of its own."
+    },
+    "ask": {
+      "layout": "layouts/spec-sheet",
+      "beat": "action",
+      "lengthS": [
+        2.5,
+        8
+      ],
+      "cut": "transitions/hard-cut",
+      "slots": {
+        "headline": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "cue": "pop-in",
+          "maxChars": 28,
+          "required": true
+        },
+        "line": {
+          "enter": "entrances/rise",
+          "at": "start",
+          "maxChars": 40
+        },
+        "sheet": {
+          "enter": "ui/moment-wall",
+          "enterParams": {
+            "board": true,
+            "dur": "scene"
+          },
+          "at": "start",
+          "cue": "click",
+          "required": true
+        },
+        "caption": {
+          "enter": "text/caption-karaoke",
+          "enterParams": {
+            "size": "subhead"
+          },
+          "at": "start",
+          "maxChars": 60,
+          "required": false
+        }
+      },
+      "say": "Back to all of them, and one thing to do: which would you choose?"
+    }
+  },
+  "captions": {
+    "show": "never"
+  },
+  "cuts": {
+    "allow": [
+      "transitions/hard-cut"
+    ]
+  },
+  "beat": {
+    "cuts": "free",
+    "arrivals": "word",
+    "toleranceMs": 80,
+    "share": 0.5
+  },
+  "sound": {
+    "cues": {
+      "perSceneMax": 24
+    },
+    "music": {
+      "gain": -20
+    }
+  },
+  "opening": {
+    "wordsAtFirstFrame": true,
+    "changeByS": 2
+  },
+  "ending": {
+    "part": "ask",
+    "loop": false
+  }
+}

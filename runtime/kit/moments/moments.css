@@ -1,0 +1,17 @@
+/* The roles a small interface moment is drawn in (runtime/kit/moments/core.js). On a card they turn to the surface's own. */
+.mo-field {
+  --mo-ink: var(--mm-color-ink);
+  --mo-paper: var(--mm-color-canvas);
+  --mo-accent: var(--mm-color-accent);
+  --mo-onAccent: var(--mm-color-accentInk);
+  --mo-card: var(--mm-color-surface);
+  --mo-cardInk: var(--mm-color-surfaceInk);
+  --mo-mute: var(--mm-color-muted);
+  --mo-line: var(--mm-color-line);
+  --mo-soft: color-mix(in srgb, var(--mm-color-accent) 28%, transparent);
+  --mo-hush: color-mix(in srgb, var(--mm-color-ink) 12%, transparent);
+  --mo-dim: color-mix(in srgb, var(--mm-color-ink) 32%, transparent);
+}
+.mo { display: block; width: 100%; height: 100%; overflow: visible; }
+.mo-coat { fill: color-mix(in srgb, var(--mm-color-accent) 12%, transparent); }
+.mo-stroke { stroke: var(--mm-color-accent); stroke-width: 0.9; }

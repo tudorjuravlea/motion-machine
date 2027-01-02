@@ -49,6 +49,14 @@ test('G-LEGIBLE/micro-cta: data-micro text may not carry the call to action', as
   assert.equal(r.evidence.selector, '[data-scene="close"] [data-slot="sub"]');
 });
 
+test('G-LEGIBLE/mini: a word inside a miniature is part of the picture; the same word in a plain svg is measured', async () => {
+  const r = (await run('G-LEGIBLE/mini')).rules.find((x) => x.id === 'G-LEGIBLE');
+  assert.equal(r.status, 'FAIL');
+  const svgs = new Set(r.evidence.all.map((x) => x.selector).filter((s) => /svg/.test(s)));
+  assert.equal(svgs.size, 1, [...svgs].join('\n'));
+  assert.match([...svgs][0], /svg:nth-child\(7\)/);   // the second of the two, the plain one
+});
+
 test('G-LEGIBLE/pseudo: ::after small print is measured', async () => {
   const r = failsOnly(await run('G-LEGIBLE/pseudo'), 'G-LEGIBLE');
   assert.match(r.evidence.selector, /::after$/);

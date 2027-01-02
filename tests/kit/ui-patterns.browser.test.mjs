@@ -14,7 +14,7 @@ after(async () => { await browser?.close(); await server?.close(); });
 
 const frameOf = (page, t) => page.evaluate((x) => {
   window.mm.seek(x);
-  const root = document.querySelector('.mm-ui, .mm-one');   // the panel as drawn: one still hidden before its beat counts as absent
+  const root = document.querySelector('.mm-ui, .mm-one, .mo-field');   // the panel as drawn: one still hidden before its beat counts as absent
   return { t: x, html: root?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) ? root.outerHTML : '' };
 }, t);
 
@@ -42,7 +42,7 @@ for (const name of NAMES) {
       const { duration } = await o.mm.meta();
       const bad = await o.page.evaluate((t) => {
         window.mm.seek(t);
-        const root = document.querySelector('.mm-ui, .mm-one__shape');
+        const root = document.querySelector('.mm-ui, .mm-one__shape, .mo-field');
         const stage = document.querySelector('.mm-stage').getBoundingClientRect();
         const safe = parseFloat(getComputedStyle(root).getPropertyValue('--mm-safe'));
         const k = stage.width / document.querySelector('.mm-stage').offsetWidth;

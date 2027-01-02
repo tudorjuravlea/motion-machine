@@ -66,7 +66,7 @@ for (const name of readdirSync(join(ROOT, 'patterns/ui'))) for (const [device, f
     try {
       const bad = await o.page.evaluate((t) => {
         window.mm.seek(t);
-        const scr = document.querySelector('[data-screen]'), root = scr.querySelector('.mm-ui'), out = [];
+        const scr = document.querySelector('[data-screen]'), root = scr.querySelector('.mm-ui, .mo-field'), out = [];
         if (root.scrollWidth > root.clientWidth + 1) out.push(`wider than the screen by ${root.scrollWidth - root.clientWidth}px`);
         if (root.scrollHeight > root.clientHeight + 1) out.push(`taller than the screen by ${root.scrollHeight - root.clientHeight}px`);
         const box = root.getBoundingClientRect(), glass = scr.getBoundingClientRect();

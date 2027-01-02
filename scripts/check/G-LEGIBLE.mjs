@@ -1,7 +1,7 @@
 // G-LEGIBLE (SPEC §7, §12, AXIOM 10): at every rest each visible text element's rendered
 // size (computed font-size times the scale its transforms give it on screen) is at least the
 // format's body floor, or the micro floor when it carries data-micro, which may not carry a fact or the
-// call to action. Decoration (data-decor: a layout's backdrop words) keeps the body floor and may not
+// call to action; a word inside an <svg data-mini>, one of many small pictures, is not measured. Decoration (data-decor: a layout's backdrop words) keeps the body floor and may not
 // carry a fact or the call to action either: it is drawn to be looked at, not read for what the piece says. Read at rests and at the last instant of a film scene with no rest (text still arriving
 // there is not measured for size). ::before/::after text counts.
 // Measured at full scale; the phone sheet is for eyes, not for this rule.
@@ -69,6 +69,7 @@ export default async function (ctx) {
       if (what) carrying.push({ instant: round(t), selector: el.selector, mark, measured: `${mark} text carries ${what}`, text: el.text.slice(0, 80) });
     }
     for (const el of settledTexts(s)) {
+      if (el.mini) continue;   // a word in a miniature is part of the picture
       const floor = el.micro ? micro : body;
       const px = el.renderedPx ?? el.fontPx;
       if (px < floor - EPS) small.push({ instant: round(t), selector: el.selector, measured: round(px, 2), threshold: floor, micro: el.micro, computed: round(el.fontPx, 2), scale: round(el.scale ?? 1, 4) });

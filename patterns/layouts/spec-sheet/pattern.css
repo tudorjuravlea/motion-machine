@@ -1,0 +1,45 @@
+/* layouts/spec-sheet: a drawing board's sheet: graph paper ruled fine and coarse, a double frame, a name over one board and the spoken words under it. */
+.sheet {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  padding: calc(var(--mm-safe) + var(--mm-space-3)) var(--mm-safe);
+  box-sizing: border-box;
+  color: var(--mm-color-ink);
+  font-family: var(--mm-font-text);
+}
+[data-platform] .sheet { padding: max(var(--mm-safe), calc(var(--mm-zone-top) + var(--mm-space-3))) max(var(--mm-safe), var(--mm-zone-side)) max(var(--mm-safe), var(--mm-zone-bottom)); }
+.sheet__frame {
+  --cell: calc(var(--mm-size-body) * 1.25);
+  position: absolute;
+  inset: calc(var(--mm-safe) * 0.45);
+  border: 2px solid var(--mm-color-muted);
+  outline: 1px solid var(--mm-color-line);
+  outline-offset: -8px;
+  background:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--mm-color-ink) 15%, transparent) 0 2px, transparent 2px calc(var(--cell) * 5)),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--mm-color-ink) 15%, transparent) 0 2px, transparent 2px calc(var(--cell) * 5)),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--mm-color-ink) 6%, transparent) 0 1px, transparent 1px var(--cell)),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--mm-color-ink) 6%, transparent) 0 1px, transparent 1px var(--cell));
+}
+.sheet__headline, .sheet__line { position: relative; margin: 0; text-align: center; text-wrap: balance; }
+.sheet__headline { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); letter-spacing: var(--mm-tracking-display); font-size: var(--mm-size-h1); line-height: 1.05; }
+.sheet__line { margin-top: var(--mm-space-2); font-size: var(--mm-size-body); }
+.sheet__board { position: relative; grid-row: 3; min-height: 0; }
+.sheet__line:not([data-empty]) ~ .sheet__board, .sheet__headline:not([data-empty]) ~ .sheet__board { margin-top: var(--mm-space-4); }
+.sheet__caption {
+  position: relative;
+  grid-row: 4;
+  margin: var(--mm-space-4) 0 0;
+  min-height: 2.4em;
+  font-family: var(--mm-font-display);
+  font-weight: var(--mm-weight-display);
+  letter-spacing: var(--mm-tracking-display);
+  font-size: calc(var(--mm-size-h2) * 1.05);
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+.sheet [data-slot][data-empty]:not(.sheet__board) { display: none; }
+[data-format="1x1"] .sheet__caption, [data-format="16x9"] .sheet__caption { font-size: calc(var(--mm-size-body) * 1.5); min-height: 1.3em; }

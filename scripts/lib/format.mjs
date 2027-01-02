@@ -48,6 +48,8 @@ export const showsWhole = (format) => { const t = Object.values(format.parts).fi
 const LEAD = 0.3;
 /** An arrival on a spoken word comes in this long before the word, seconds. */
 const WORD_LEAD = 0.1;
+/** A slot with dur "scene" plays as long as its scene and leaves this much still at the end, in seconds. */
+const REST = 1.1;
 /** Seconds between items, or staggered slots, when the slot gives no gap. */
 const GAP = 0.15;
 /** What a slot takes to arrive when the builder is not told (seconds), for "after the slot before it has settled". */
@@ -499,6 +501,7 @@ export function formatStory({ format, content, words = [], duration = null, grid
         if (tg.fact != null) beat.fact = tg.fact;
         if (tg.asset != null) beat.asset = tg.asset;
         if (Object.keys(params).length || tg.mark) beat.params = { ...params, ...(tg.mark ? { mark: tg.mark } : {}) };
+        if (params.dur === 'scene') beat.params.dur = Math.max(0.5, r3(duration_ - at - REST));
         if (def.exit) beat.exit = def.exit;
         if (def.exit && def.holdS != null && duration_ > at + def.holdS + 0.3 + 1e-9) beat.out = r3(at + def.holdS);
         if (def.emphasis) beat.emphasis = def.emphasis;

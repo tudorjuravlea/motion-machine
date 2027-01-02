@@ -14,7 +14,7 @@
     },
     {
       "id": "f2",
-      "text": "336 patterns in 13 groups, none carrying a brand.",
+      "text": "340 patterns in 13 groups, none carrying a brand.",
       "source": "node scripts/mm.mjs pattern list; README.md"
     },
     {
@@ -107,8 +107,8 @@
           "at": 0.5,
           "slot": "figure",
           "fx": "style:figure",
-          "value": 336,
-          "text": "336",
+          "value": 340,
+          "text": "340",
           "fact": "f2",
           "cue": "hit"
         },
@@ -120,7 +120,7 @@
           "fact": "f2"
         }
       ],
-      "say": "336 patterns, and the style decides how each one moves."
+      "say": "340 patterns, and the style decides how each one moves."
     },
     {
       "id": "cta",

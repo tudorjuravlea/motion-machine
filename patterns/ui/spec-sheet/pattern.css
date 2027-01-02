@@ -1,0 +1,44 @@
+/* ui/spec-sheet: a sheet from a drawing board. The moment stands between corner marks, its steps and its graph under a rule; wide, they stand beside it. */
+@import url('../../../runtime/kit/moments/moments.css');
+.mm-ui-sheet {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1.15fr) auto / minmax(0, 1fr);
+  gap: var(--mm-space-3);
+  color: var(--mm-color-ink);
+  font-family: var(--mm-font-text);
+  font-weight: var(--mm-weight-text);
+  letter-spacing: var(--mm-tracking-text);
+  font-size: var(--mm-size-body);
+  line-height: 1.25;
+}
+.mm-ui-sheet__top { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--mm-space-5); min-height: 1.3em; }
+.mm-ui-sheet__top:empty { display: none; }
+.mm-ui-sheet__dashes { display: flex; gap: 0.35em; }
+.mm-ui-sheet__dash { flex: 1; height: 0.16em; background: var(--mm-color-line); }
+.mm-ui-sheet__done { height: 100%; background: var(--mm-color-accent); }
+.mm-ui-sheet__count { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); font-variant-numeric: tabular-nums; }
+.mm-ui-sheet__stage { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: var(--mm-space-2); justify-items: center; padding: var(--mm-space-4); background: linear-gradient(var(--mm-color-muted), var(--mm-color-muted)) 0 0 / 1.6em 2px, linear-gradient(var(--mm-color-muted), var(--mm-color-muted)) 0 0 / 2px 1.6em, linear-gradient(var(--mm-color-muted), var(--mm-color-muted)) 100% 0 / 1.6em 2px, linear-gradient(var(--mm-color-muted), var(--mm-color-muted)) 100% 0 / 2px 1.6em, linear-gradient(var(--mm-color-muted), var(--mm-color-muted)) 0 100% / 1.6em 2px, linear-gradient(var(--mm-color-muted), var(--mm-color-muted)) 0 100% / 2px 1.6em, linear-gradient(var(--mm-color-muted), var(--mm-color-muted)) 100% 100% / 1.6em 2px, linear-gradient(var(--mm-color-muted), var(--mm-color-muted)) 100% 100% / 2px 1.6em; background-repeat: no-repeat; }
+.mm-ui-sheet__pic { width: 100%; min-height: 0; }
+.mm-ui-sheet__name { display: flex; align-items: center; justify-content: center; gap: 0.6em; }
+.mm-ui-sheet__no { flex: none; padding: 0.15em 0.45em; border: 3px solid var(--mm-color-ink); font-family: var(--mm-font-mono); font-weight: var(--mm-weight-mono); }
+.mm-ui-sheet__title { font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); font-size: calc(var(--mm-size-body) * 1.35); letter-spacing: 0.14em; text-transform: uppercase; }
+.mm-ui-sheet__tech { font-family: var(--mm-font-mono); font-weight: var(--mm-weight-mono); color: var(--mm-color-muted); text-align: center; }
+.mm-ui-sheet__foot { padding-bottom: 0.1em; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--mm-space-4); align-items: center; padding-top: var(--mm-space-3); border-top: 2px solid var(--mm-color-line); }
+.mm-ui-sheet__steps { display: grid; gap: var(--mm-space-4); }
+.mm-ui-sheet__step { display: grid; grid-template-columns: auto 1fr; gap: 0.6em; align-items: center; }
+.mm-ui-sheet__letter { display: grid; place-items: center; width: 1.7em; height: 1.7em; border: 3px solid var(--mm-color-ink); font-family: var(--mm-font-display); font-weight: var(--mm-weight-display); }
+.is-now .mm-ui-sheet__letter { border-color: var(--mm-color-accent); background: var(--mm-color-accent); color: var(--mm-color-accentInk); }
+.mm-ui-sheet__say { text-wrap: balance; }
+.mm-ui-sheet__graph { aspect-ratio: 132 / 122; min-width: 0; max-height: 100%; }
+[data-format="16x9"] .mm-ui-sheet { grid-template: auto minmax(0, 1fr) / minmax(0, 1.15fr) minmax(0, 1fr); column-gap: var(--mm-space-5); }
+[data-format="16x9"] .mm-ui-sheet__top { grid-column: 1 / -1; }
+[data-format="16x9"] .mm-ui-sheet__top:empty ~ * { grid-row: 1 / -1; }
+[data-format="16x9"] .mm-ui-sheet__foot { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); padding: 0 0 0.1em var(--mm-space-4); border-top: 0; border-left: 2px solid var(--mm-color-line); }
+[data-format="16x9"] .mm-ui-sheet__graph { height: 100%; aspect-ratio: auto; }
+/* a square has no room for everything: the graph steps aside and the steps take turns, so the moment stays large */
+[data-format="1x1"] :is(.mm-ui-sheet__graph, .mm-ui-sheet__step:not(.is-now)) { display: none; }
+[data-format="1x1"] .mm-ui-sheet__steps { min-height: 1.7em; }
+[data-format="1x1"] .mm-ui-sheet__foot { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+[data-format="1x1"] .mm-ui-sheet__stage { padding: var(--mm-space-2); }
